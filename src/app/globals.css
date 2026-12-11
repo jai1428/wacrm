@@ -35,6 +35,8 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-green: var(--brand-green);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -92,6 +94,8 @@
 
 :root,
 html[data-mode="dark"] {
+  --brand-blue: #4C9BFF;
+  --brand-green: #59C236;
   --background: oklch(0.13 0.01 260);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.18 0.01 260);
@@ -125,6 +129,8 @@ html[data-mode="dark"] {
 }
 
 html[data-mode="light"] {
+  --brand-blue: #0051C6;
+  --brand-green: #3EBD00;
   --background: oklch(0.99 0.002 260);
   --foreground: oklch(0.21 0.01 260);
   --card: oklch(1 0 0);
@@ -159,7 +165,22 @@ html[data-mode="light"] {
 
 /* ---- ACCENT: primary color ---- */
 
+/* Metawox brand blue (#0A5FD6) — the default accent. See the
+   Metawox brand design system for usage rules. */
 :root,
+html[data-theme="metawox"] {
+  --primary: oklch(0.516 0.197 259.4);
+  --primary-foreground: oklch(1 0 0);
+  --primary-hover: oklch(0.574 0.195 257.9);
+  --primary-soft: oklch(0.516 0.197 259.4 / 0.12);
+  --primary-soft-2: oklch(0.516 0.197 259.4 / 0.2);
+  --ring: oklch(0.516 0.197 259.4);
+  --chart-1: oklch(0.516 0.197 259.4);
+  --sidebar-primary: oklch(0.516 0.197 259.4);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-ring: oklch(0.516 0.197 259.4);
+}
+
 html[data-theme="violet"] {
   --primary: oklch(0.526 0.247 293);
   --primary-foreground: oklch(0.985 0 0);
