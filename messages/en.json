@@ -2094,9 +2094,13 @@
         "dark": "dark"
       },
       "themes": {
+        "metawox": {
+          "name": "Metawox",
+          "tagline": "The Metawox brand blue — the default."
+        },
         "violet": {
           "name": "Violet",
-          "tagline": "The default — confident, slightly playful."
+          "tagline": "Confident, slightly playful."
         },
         "emerald": {
           "name": "Emerald",

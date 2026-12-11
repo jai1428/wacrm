@@ -2094,9 +2094,13 @@
         "dark": "다크"
       },
       "themes": {
+        "metawox": {
+          "name": "Metawox",
+          "tagline": "Metawox 브랜드 블루 — 기본값입니다."
+        },
         "violet": {
           "name": "바이올렛",
-          "tagline": "자신감에 경쾌함을 더한 기본 테마입니다."
+          "tagline": "자신감에 경쾌함을 더한 테마입니다."
         },
         "emerald": {
           "name": "에메랄드",

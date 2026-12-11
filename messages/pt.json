@@ -2094,9 +2094,13 @@
         "dark": "escuro"
       },
       "themes": {
+        "metawox": {
+          "name": "Metawox",
+          "tagline": "O azul da marca Metawox — o padrão."
+        },
         "violet": {
           "name": "Violeta",
-          "tagline": "O padrão — transmite confiança com um toque descontraído."
+          "tagline": "Transmite confiança com um toque descontraído."
         },
         "emerald": {
           "name": "Esmeralda",

@@ -2094,9 +2094,13 @@
         "dark": "oscuro"
       },
       "themes": {
+        "metawox": {
+          "name": "Metawox",
+          "tagline": "El azul de la marca Metawox: el predeterminado."
+        },
         "violet": {
           "name": "Violeta",
-          "tagline": "El predeterminado: transmite confianza con un toque divertido."
+          "tagline": "Transmite confianza con un toque divertido."
         },
         "emerald": {
           "name": "Esmeralda",
