@@ -30,7 +30,7 @@ const GROUPS: { id: string; heading: string; intro: string; items: Integration[]
   {
     id: "ai",
     heading: "AI providers",
-    intro: "Bring your own key. Metawox uses it for AI replies, drafts and knowledge base search.",
+    intro: "Pay per reply from your Metawox AI wallet, or bring your own key for AI replies, drafts and knowledge base search.",
     items: [
       { icon: Bot, name: "OpenAI", body: "Use OpenAI models for the AI agent and reply drafts, and OpenAI embeddings for knowledge base search.", href: "/features/ai-agent" },
       { icon: BrainCircuit, name: "Anthropic", body: "Use Anthropic's Claude models for the AI agent and reply drafts.", href: "/features/ai-agent" },
@@ -67,7 +67,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "Do I need my own AI subscription?",
-    a: "Yes. The AI agent uses your own OpenAI or Anthropic API key, and you pay the provider directly for what you use.",
+    a: "No. You can pay for AI replies from your Metawox AI wallet. If you prefer, connect your own OpenAI or Anthropic key and pay the provider directly.",
   },
 ];
 
