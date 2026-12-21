@@ -3,6 +3,7 @@ import { SITE_URL } from "@/content/marketing";
 
 const APP_PATHS = [
   "/api/",
+  "/admin",
   "/dashboard",
   "/inbox",
   "/contacts",
