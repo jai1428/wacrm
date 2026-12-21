@@ -152,7 +152,7 @@ export const PRODUCT_PAGES: MarketingPage[] = [
       },
       {
         q: "How much does a WhatsApp broadcast cost?",
-        a: "Meta charges per template message based on its category and the recipient's country, billed to your own WhatsApp Business account. Metawox adds no markup on these charges.",
+        a: "Meta charges per delivered template message, based on its category and the recipient's country, and bills your own WhatsApp Business account. Metawox adds a platform fee of 10% of Meta's rate on each template message, paid from your Metawox message wallet. You see both before you send.",
       },
       {
         q: "Why was my template rejected?",
@@ -221,7 +221,7 @@ export const PRODUCT_PAGES: MarketingPage[] = [
       "Metawox's AI agent drafts WhatsApp replies or answers customers from your own FAQs and policies, with a reply cap per chat and clean handoff to your team.",
     h1: "AI agent for WhatsApp that answers from your knowledge base",
     intro:
-      "The Metawox AI agent answers customer questions on WhatsApp using your own FAQs, policies and price lists, or drafts replies for your team to check. It hands the chat to a person when needed and runs on your own OpenAI or Anthropic key.",
+      "The Metawox AI agent answers customer questions on WhatsApp using your own FAQs, policies and price lists, or drafts replies for your team to check. It hands the chat to a person when needed. Pay for it from your Metawox AI wallet, or run it on your own OpenAI or Anthropic key.",
     sections: [
       {
         heading: "Answer WhatsApp questions with AI, day and night",
@@ -242,12 +242,12 @@ export const PRODUCT_PAGES: MarketingPage[] = [
         ],
       },
       {
-        heading: "Your AI key, your data",
-        body: "Metawox connects to the AI provider you choose. You pay the provider directly, and Metawox charges no per-seat AI fee.",
+        heading: "Two ways to pay for AI",
+        body: "Top up your Metawox AI wallet and pay per AI reply, or connect your own key and pay your AI provider directly.",
         points: [
-          { title: "OpenAI or Anthropic", body: "Use the model provider you already trust." },
-          { title: "Encrypted keys", body: "Your API key is stored encrypted." },
-          { title: "Smarter search", body: "Add an embeddings key for semantic search across your knowledge base." },
+          { title: "Metawox AI wallet", body: "Top up and pay per AI reply. Replies stop when the wallet is empty, so there are no surprise bills." },
+          { title: "Or bring your own key", body: "Use your OpenAI or Anthropic key, stored encrypted, and pay your provider directly." },
+          { title: "Separate from messages", body: "AI has its own wallet, apart from your WhatsApp message wallet, so each cost is clear." },
         ],
       },
     ],
@@ -262,7 +262,7 @@ export const PRODUCT_PAGES: MarketingPage[] = [
       },
       {
         q: "Which AI models does Metawox support?",
-        a: "Metawox works with OpenAI and Anthropic models through your own API key.",
+        a: "Metawox AI, paid from your AI wallet, or OpenAI and Anthropic models through your own API key.",
       },
     ],
     related: ["shared-inbox", "automations", "developer-api"],
@@ -663,7 +663,7 @@ export const GENERAL_FAQS: Faq[] = [
   },
   {
     q: "Who pays for WhatsApp messages?",
-    a: "Meta charges per template message and bills your own WhatsApp Business account directly. Metawox adds no markup. Replies inside a customer's 24-hour window are free within Meta's limits.",
+    a: "Meta charges per delivered template message and bills your own WhatsApp Business account. Metawox adds a platform fee of 10% of Meta's rate on each template message, paid from your Metawox message wallet. You see both before you send. Each number also gets 1,000 free replies a month inside the 24-hour window; Meta charges for replies after that.",
   },
   {
     q: "Can I keep my current WhatsApp number?",
@@ -675,7 +675,7 @@ export const GENERAL_FAQS: Faq[] = [
   },
   {
     q: "Which AI does the AI agent use?",
-    a: "You connect your own OpenAI or Anthropic key. Your key is stored encrypted and you pay the AI provider directly for what you use.",
+    a: "Use Metawox AI and pay per reply from your AI wallet, or connect your own OpenAI or Anthropic key, stored encrypted, and pay the provider directly.",
   },
   {
     q: "Is my customers' data safe?",
@@ -694,7 +694,11 @@ export const GENERAL_FAQS: Faq[] = [
 export const PRICING_FAQS: Faq[] = [
   {
     q: "How much does WhatsApp Business API cost with Metawox?",
-    a: "You pay for a Metawox plan plus Meta's per-message charges. Meta bills template messages directly to your own WhatsApp Business account, and Metawox adds no markup.",
+    a: "Three parts: your Metawox plan; Meta's per-message charges, which Meta bills to your own WhatsApp Business account; and Metawox's platform fee of 10% of Meta's rate per template message, paid from your message wallet. AI replies are paid from a separate AI wallet, or by your own AI key.",
+  },
+  {
+    q: "What are the message wallet and the AI wallet?",
+    a: "Two separate prepaid balances in Metawox. The message wallet pays Metawox's platform fee on template messages; sending pauses when it is empty. The AI wallet pays for Metawox AI replies; AI replies pause when it is empty. Keeping them apart means each cost is clear and one never uses the other's balance.",
   },
   {
     q: "Are prices inclusive of GST?",
