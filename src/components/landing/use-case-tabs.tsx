@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
+import Link from "next/link";
 import { Check } from "lucide-react";
 
 type UseCase = {
@@ -9,11 +10,14 @@ type UseCase = {
   scenario: string;
   steps: string[];
   uses: string[];
+  /** Solution page for this use case. */
+  href: string;
 };
 
 const USE_CASES: UseCase[] = [
   {
     id: "shops",
+    href: "/solutions/retail-ecommerce",
     label: "Shops and D2C brands",
     scenario:
       "Customers ask about stock, delivery and returns all day. Your team answers from one inbox while the AI agent handles the repeat questions.",
@@ -26,6 +30,7 @@ const USE_CASES: UseCase[] = [
   },
   {
     id: "coaching",
+    href: "/solutions/education",
     label: "Coaching and education",
     scenario:
       "Course enquiries arrive in bursts after every ad or exam result. Each enquiry becomes a lead your counsellors can follow up.",
@@ -38,6 +43,7 @@ const USE_CASES: UseCase[] = [
   },
   {
     id: "real-estate",
+    href: "/solutions/real-estate",
     label: "Real estate",
     scenario:
       "Buyers message several agents at once and expect quick answers. Leads are assigned fairly and nobody misses a site visit.",
@@ -50,6 +56,7 @@ const USE_CASES: UseCase[] = [
   },
   {
     id: "clinics",
+    href: "/solutions/healthcare",
     label: "Clinics and wellness",
     scenario:
       "Patients book, reschedule and ask for timings on WhatsApp. Front-desk staff share one number instead of a personal phone.",
@@ -62,6 +69,7 @@ const USE_CASES: UseCase[] = [
   },
   {
     id: "travel",
+    href: "/solutions/travel",
     label: "Travel and tours",
     scenario:
       "Travellers compare packages over long chats. The whole conversation stays attached to the deal until the trip is paid.",
@@ -74,6 +82,7 @@ const USE_CASES: UseCase[] = [
   },
   {
     id: "local",
+    href: "/solutions/local-services",
     label: "Salons and local services",
     scenario:
       "Bookings, reschedules and price questions come in while you are with a customer. Metawox keeps them organised until you are free.",
@@ -86,11 +95,12 @@ const USE_CASES: UseCase[] = [
   },
 ];
 
+const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
 export function UseCaseTabs() {
   const [active, setActive] = useState(0);
   const base = useId();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const current = USE_CASES[active];
 
   function onKeyDown(e: React.KeyboardEvent<HTMLButtonElement>, i: number) {
     let next = i;
@@ -123,7 +133,7 @@ export function UseCaseTabs() {
               role="tab"
               id={`${base}-tab-${u.id}`}
               aria-selected={selected}
-              aria-controls={`${base}-panel`}
+              aria-controls={`${base}-panel-${u.id}`}
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(i)}
               onKeyDown={(e) => onKeyDown(e, i)}
@@ -138,31 +148,41 @@ export function UseCaseTabs() {
           );
         })}
       </div>
-      <div
-        role="tabpanel"
-        id={`${base}-panel`}
-        aria-labelledby={`${base}-tab-${current.id}`}
-        className="rounded-2xl bg-background p-7 ring-1 ring-border"
-      >
-        <h3 className="text-xl font-bold">{current.label}</h3>
-        <p className="mt-2 max-w-2xl leading-7 text-muted-foreground">{current.scenario}</p>
-        <ul className="mt-6 space-y-3">
-          {current.steps.map((s) => (
-            <li key={s} className="flex gap-3">
-              <Check className="mt-1 h-4 w-4 shrink-0 text-brand-green" aria-hidden="true" />
-              <span>{s}</span>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-6 flex flex-wrap items-center gap-2 text-sm">
-          <span className="text-muted-foreground">Uses</span>
-          {current.uses.map((u) => (
-            <span key={u} className="rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary">
-              {u}
-            </span>
-          ))}
+      {USE_CASES.map((current, i) => (
+        <div
+          key={current.id}
+          role="tabpanel"
+          id={`${base}-panel-${current.id}`}
+          aria-labelledby={`${base}-tab-${current.id}`}
+          hidden={i !== active}
+          className="rounded-2xl bg-background p-7 ring-1 ring-border"
+        >
+          <h3 className="text-xl font-bold">WhatsApp for {lowerFirst(current.label)}</h3>
+          <p className="mt-2 max-w-2xl leading-7 text-muted-foreground">{current.scenario}</p>
+          <ul className="mt-6 space-y-3">
+            {current.steps.map((s) => (
+              <li key={s} className="flex gap-3">
+                <Check className="mt-1 h-4 w-4 shrink-0 text-brand-green" aria-hidden="true" />
+                <span>{s}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 flex flex-wrap items-center gap-2 text-sm">
+            <span className="text-muted-foreground">Uses</span>
+            {current.uses.map((u) => (
+              <span key={u} className="rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary">
+                {u}
+              </span>
+            ))}
+          </div>
+          <Link
+            href={current.href}
+            className="mt-6 inline-flex text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            See how {lowerFirst(current.label)} use Metawox
+          </Link>
         </div>
-      </div>
+      ))}
     </div>
   );
 }
