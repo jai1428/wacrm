@@ -1,0 +1,26 @@
+import type { Metadata } from 'next'
+import { requireAdmin, ROLE_LABELS } from '@/lib/admin/auth'
+import { supabaseAdmin } from '@/lib/ai/admin-client'
+import { AdminNav } from './admin-nav'
+
+export const metadata: Metadata = {
+  title: { default: 'Metawox admin', template: '%s · Metawox admin' },
+  robots: { index: false, follow: false, nocache: true },
+}
+
+export const dynamic = 'force-dynamic'
+
+export default async function AdminPanelLayout({ children }: { children: React.ReactNode }) {
+  const session = await requireAdmin()
+  const { count } = await supabaseAdmin()
+    .from('subscriptions')
+    .select('account_id', { count: 'exact', head: true })
+    .eq('status', 'past_due')
+
+  return (
+    <div className="flex min-h-screen flex-col bg-background text-foreground lg:flex-row">
+      <AdminNav name={session.name} roleLabel={ROLE_LABELS[session.role]} pastDue={count ?? 0} />
+      <main className="min-w-0 flex-1 space-y-6 p-5 sm:p-8">{children}</main>
+    </div>
+  )
+}
