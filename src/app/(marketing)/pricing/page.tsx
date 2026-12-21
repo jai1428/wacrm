@@ -49,7 +49,7 @@ const COMPARE: { group: string; rows: { label: string; values: [Cell, Cell, Cell
     rows: [
       { label: "Basic automations", values: [true, true, true] },
       { label: "Advanced automations and chat flows", values: [false, true, true] },
-      { label: "AI agent (your own OpenAI or Anthropic key)", values: [false, true, true] },
+      { label: "AI agent (AI wallet or your own key)", values: [false, true, true] },
     ],
   },
   {
@@ -90,8 +90,8 @@ export default function PricingPage() {
           </h1>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">
             {SHOW_PRICES
-              ? "Pick a Metawox plan for your team size. Prices are per month, before 18% GST. Meta's WhatsApp message charges are billed separately by Meta, with no markup from us."
-              : "Metawox has three plans, Starter, Growth and Pro, sized by team and features. Launch prices are coming soon: start a free trial today and we will share prices before your trial ends. Meta's WhatsApp message charges are billed separately by Meta, with no markup from us."}
+              ? "Pick a Metawox plan for your team size. Prices are per month, before 18% GST. Meta bills WhatsApp message charges to your own account, and Metawox's per-message fee comes from your message wallet."
+              : "Metawox has three plans, Starter, Growth and Pro, sized by team and features. Launch prices are coming soon: start a free trial today and we will share prices before your trial ends. Messages and AI are paid separately, from two prepaid wallets, so plan prices never hide usage costs."}
           </p>
           <h2 className="sr-only">Metawox plans</h2>
           <PlanCards />
@@ -141,8 +141,15 @@ export default function PricingPage() {
           <div>
             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">How WhatsApp Business API charges work</h2>
             <p className="mt-3 leading-7 text-muted-foreground">
-              Your total cost is your Metawox plan plus Meta&apos;s charges for template messages. Meta bills those
-              charges to your own WhatsApp Business account, so you always see exactly what Meta charges.
+              Meta bills its message charges to your own WhatsApp Business account, at Meta&apos;s published rates.
+              On each template message, Metawox adds a platform fee of 10% of Meta&apos;s rate, paid from your
+              Metawox message wallet. Before a broadcast you see both: what Meta will charge and the Metawox fee.
+            </p>
+            <h3 className="mt-6 font-semibold">Two wallets, kept apart</h3>
+            <p className="mt-1 text-sm leading-6 text-muted-foreground">
+              The message wallet pays the Metawox fee on template messages. The AI wallet pays for Metawox AI replies.
+              Each pauses its own sending when empty, and neither can use the other&apos;s balance. Using your own AI
+              key? Then AI needs no wallet.
             </p>
           </div>
           <ul className="grid gap-6 sm:grid-cols-2">
@@ -152,7 +159,7 @@ export default function PricingPage() {
             </li>
             <li>
               <h3 className="font-semibold">Utility templates</h3>
-              <p className="mt-1 text-sm leading-6 text-muted-foreground">Order updates, reminders and confirmations. Usually cheaper than marketing, and free inside an open customer service window.</p>
+              <p className="mt-1 text-sm leading-6 text-muted-foreground">Order updates, reminders and confirmations. Charged per message delivered, at a much lower rate than marketing.</p>
             </li>
             <li>
               <h3 className="font-semibold">Authentication templates</h3>
@@ -160,7 +167,7 @@ export default function PricingPage() {
             </li>
             <li>
               <h3 className="font-semibold">Replies within 24 hours</h3>
-              <p className="mt-1 text-sm leading-6 text-muted-foreground">When a customer messages you, your free-form replies in the next 24 hours are not charged by Meta.</p>
+              <p className="mt-1 text-sm leading-6 text-muted-foreground">Each number gets 1,000 free replies a month inside the 24-hour window. After that, Meta charges per reply.</p>
             </li>
           </ul>
         </div>
