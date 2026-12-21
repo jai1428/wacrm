@@ -13,7 +13,7 @@ export default function TermsPage() {
   return (
     <>
       <h1>Terms of Service</h1>
-      <p className="text-sm text-muted-foreground">Effective date: 20 December 2026</p>
+      <p className="text-sm text-muted-foreground">Effective date: 21 December 2026</p>
 
       <p>
         These terms apply to your use of Metawox, a WhatsApp CRM service operated by Growwlisting
@@ -48,6 +48,29 @@ export default function TermsPage() {
         Messaging relies on Meta&apos;s WhatsApp Business Platform. Meta may charge for messages, limit
         or suspend accounts under its own policies, and we are not responsible for Meta&apos;s services.
       </p>
+
+      <h2>Message and AI charges</h2>
+      <ul>
+        <li>
+          Meta bills its WhatsApp message charges to your own WhatsApp Business account. You are
+          responsible for keeping a valid payment method with Meta. We do not pay or advance Meta&apos;s
+          charges for you.
+        </li>
+        <li>
+          On each template message sent through Metawox, we charge a platform fee of 10% of Meta&apos;s
+          published rate for that message, paid from your prepaid Metawox message wallet. Template
+          sending pauses when the message wallet is empty.
+        </li>
+        <li>
+          If you use Metawox AI, each AI reply is paid from your prepaid Metawox AI wallet, a separate
+          balance from the message wallet. AI replies pause when the AI wallet is empty. If you connect
+          your own AI provider key instead, your provider bills you directly.
+        </li>
+        <li>
+          Wallet balances can only be used for Metawox services, and one wallet&apos;s balance cannot be
+          used for the other. Fees and rates in force are shown in the app before you send.
+        </li>
+      </ul>
 
       <h2>Availability</h2>
       <p>
