@@ -29,6 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const metadata: Metadata = {
+  metadataBase: new URL("https://metawox.com"),
   title: {
     default: "Metawox",
     template: "%s — Metawox",
