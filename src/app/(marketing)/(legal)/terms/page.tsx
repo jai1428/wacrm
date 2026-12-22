@@ -62,13 +62,15 @@ export default function TermsPage() {
           sending pauses when the message wallet is empty.
         </li>
         <li>
-          If you use Metawox AI, each AI reply is paid from your prepaid Metawox AI wallet, a separate
-          balance from the message wallet. AI replies pause when the AI wallet is empty. If you connect
+          If you use Metawox AI, it is charged by tokens from your prepaid Metawox AI wallet, a separate
+          balance from the message wallet. One credit equals 1,000 tokens, counting the input and output
+          tokens the AI model reports for each call. AI pauses when the AI wallet is empty. If you connect
           your own AI provider key instead, your provider bills you directly.
         </li>
         <li>
           Wallet balances can only be used for Metawox services, and one wallet&apos;s balance cannot be
-          used for the other. Fees and rates in force are shown in the app before you send.
+          used for the other. The minimum recharge is ₹500. Fees and rates in force are shown in the
+          app before you send.
         </li>
       </ul>
 
