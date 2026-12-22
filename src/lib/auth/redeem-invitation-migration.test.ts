@@ -14,6 +14,10 @@ const tablesWithoutDomainData = new Set([
   "account_invitations",
   "member_presence",
   "pending_message_statuses",
+  // Created automatically for every workspace (070, 071); money and
+  // history live in payments and wallet_ledger, which are checked.
+  "subscriptions",
+  "wallets",
 ]);
 
 function accountScopedTables(): Set<string> {
