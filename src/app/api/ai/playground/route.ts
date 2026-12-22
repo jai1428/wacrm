@@ -8,6 +8,8 @@ import { buildSystemPrompt } from '@/lib/ai/defaults'
 import { latestUserMessage } from '@/lib/ai/query'
 import { AiError, type ChatMessage } from '@/lib/ai/types'
 import { getT } from '@/lib/i18n/translate'
+import { supabaseAdmin } from '@/lib/ai/admin-client'
+import { chargeAiTokens, hasAiBalance } from '@/lib/wallets/server'
 
 const t = getT('Api')
 
@@ -75,6 +77,17 @@ export async function POST(request: Request) {
       )
     }
 
+    if (config.billing === 'metawox' && !(await hasAiBalance(supabaseAdmin(), accountId))) {
+      return NextResponse.json(
+        {
+          error:
+            'Your AI wallet is empty, so Metawox AI is paused. Recharge in Settings > Wallets to continue.',
+          code: 'ai_wallet_empty',
+        },
+        { status: 402 },
+      )
+    }
+
     const knowledge = await retrieveKnowledge(
       supabase,
       accountId,
@@ -87,7 +100,18 @@ export async function POST(request: Request) {
       knowledge,
     })
 
-    const { text, handoff } = await generateReply({ config, systemPrompt, messages })
+    const { text, handoff, usage } = await generateReply({ config, systemPrompt, messages })
+    // Test chats on Metawox AI use real tokens, so they are charged too.
+    if (config.billing === 'metawox') {
+      await chargeAiTokens(supabaseAdmin(), {
+        accountId,
+        usage,
+        fallbackText: systemPrompt + messages.map((m) => m.content).join('\n') + text,
+        mode: 'playground',
+        model: config.model,
+        actorUserId: userId,
+      })
+    }
     return NextResponse.json({ reply: text, handoff })
   } catch (err) {
     if (err instanceof AiError) {
