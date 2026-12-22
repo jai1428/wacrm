@@ -221,7 +221,7 @@ export const PRODUCT_PAGES: MarketingPage[] = [
       "Metawox's AI agent drafts WhatsApp replies or answers customers from your own FAQs and policies, with a reply cap per chat and clean handoff to your team.",
     h1: "AI agent for WhatsApp that answers from your knowledge base",
     intro:
-      "The Metawox AI agent answers customer questions on WhatsApp using your own FAQs, policies and price lists, or drafts replies for your team to check. It hands the chat to a person when needed. Pay for it from your Metawox AI wallet, or run it on your own OpenAI or Anthropic key.",
+      "The Metawox AI agent answers customer questions on WhatsApp using your own FAQs, policies and price lists, or drafts replies for your team to check. It hands the chat to a person when needed. Pay for it by the tokens it uses from your Metawox AI wallet, or run it on your own OpenAI or Anthropic key.",
     sections: [
       {
         heading: "Answer WhatsApp questions with AI, day and night",
@@ -243,9 +243,10 @@ export const PRODUCT_PAGES: MarketingPage[] = [
       },
       {
         heading: "Two ways to pay for AI",
-        body: "Top up your Metawox AI wallet and pay per AI reply, or connect your own key and pay your AI provider directly.",
+        body: "Pay for what each reply actually uses, counted in tokens like every major AI provider does, or connect your own key and pay your AI provider directly.",
         points: [
-          { title: "Metawox AI wallet", body: "Top up and pay per AI reply. Replies stop when the wallet is empty, so there are no surprise bills." },
+          { title: "Pay by tokens, not per reply", body: "1 credit = 1,000 tokens. A short answer uses fewer credits than a long one, and every reply shows its exact token count." },
+          { title: "Alerts before you run out", body: "A usage bar turns yellow at 70%, orange at 80% and amber at 90%, when you and your admins get an alert. At 100% AI pauses, so there are no surprise bills." },
           { title: "Or bring your own key", body: "Use your OpenAI or Anthropic key, stored encrypted, and pay your provider directly." },
           { title: "Separate from messages", body: "AI has its own wallet, apart from your WhatsApp message wallet, so each cost is clear." },
         ],
@@ -263,6 +264,10 @@ export const PRODUCT_PAGES: MarketingPage[] = [
       {
         q: "Which AI models does Metawox support?",
         a: "Metawox AI, paid from your AI wallet, or OpenAI and Anthropic models through your own API key.",
+      },
+      {
+        q: "How are AI tokens counted?",
+        a: "A token is a small piece of text; 1,000 tokens is about 750 English words. Each AI reply counts the tokens it reads (your instructions, the matching parts of your knowledge base and the recent chat) plus the tokens it writes. Credits used = total tokens ÷ 1,000, so a reply that reads 1,400 tokens and writes 100 uses 1.5 credits.",
       },
     ],
     related: ["shared-inbox", "automations", "developer-api"],
@@ -675,7 +680,7 @@ export const GENERAL_FAQS: Faq[] = [
   },
   {
     q: "Which AI does the AI agent use?",
-    a: "Use Metawox AI and pay per reply from your AI wallet, or connect your own OpenAI or Anthropic key, stored encrypted, and pay the provider directly.",
+    a: "Use Metawox AI and pay by tokens from your AI wallet (1 credit = 1,000 tokens), or connect your own OpenAI or Anthropic key, stored encrypted, and pay the provider directly.",
   },
   {
     q: "Is my customers' data safe?",
@@ -694,11 +699,19 @@ export const GENERAL_FAQS: Faq[] = [
 export const PRICING_FAQS: Faq[] = [
   {
     q: "How much does WhatsApp Business API cost with Metawox?",
-    a: "Three parts: your Metawox plan; Meta's per-message charges, which Meta bills to your own WhatsApp Business account; and Metawox's platform fee of 10% of Meta's rate per template message, paid from your message wallet. AI replies are paid from a separate AI wallet, or by your own AI key.",
+    a: "Three parts: your Metawox plan; Meta's per-message charges, which Meta bills to your own WhatsApp Business account; and Metawox's platform fee of 10% of Meta's rate per template message, paid from your message wallet. Metawox AI is paid by tokens from a separate AI wallet, or by your own AI key.",
   },
   {
     q: "What are the message wallet and the AI wallet?",
-    a: "Two separate prepaid balances in Metawox. The message wallet pays Metawox's platform fee on template messages; sending pauses when it is empty. The AI wallet pays for Metawox AI replies; AI replies pause when it is empty. Keeping them apart means each cost is clear and one never uses the other's balance.",
+    a: "Two separate prepaid balances in Metawox. The message wallet pays Metawox's platform fee on template messages; sending pauses when it is empty. The AI wallet pays for Metawox AI by tokens used; AI pauses when it is empty. Keeping them apart means each cost is clear and one never uses the other's balance. The minimum recharge is ₹500.",
+  },
+  {
+    q: "Why is Metawox AI charged by tokens and not per reply?",
+    a: "So you only pay for what each reply uses. A quick answer costs less than a long one. 1 credit = 1,000 tokens, counting what the AI reads plus what it writes, the same way OpenAI, Anthropic and Google count usage. Every reply is listed in your AI wallet with its token count.",
+  },
+  {
+    q: "How will I know before a wallet runs out?",
+    a: "Each wallet shows a usage bar since your last recharge: yellow at 70% used, orange at 80% and amber at 90%, when the workspace owner and admins get an alert. At 100% it turns red and that wallet's service pauses until you recharge.",
   },
   {
     q: "Are prices inclusive of GST?",
