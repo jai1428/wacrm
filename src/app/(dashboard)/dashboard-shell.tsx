@@ -8,6 +8,7 @@ import { Sidebar } from "@/components/layout/sidebar";
 import { Header } from "@/components/layout/header";
 import { AccountAccessAlert } from "@/components/layout/account-access-alert";
 import { AnnouncementBanner } from "@/components/layout/announcement-banner";
+import { WalletAlertBanner } from "@/components/layout/wallet-alert-banner";
 import { PresenceHeartbeat } from "@/components/presence/presence-heartbeat";
 import { BrowserNotificationsListener } from "@/components/notifications/browser-notifications-listener";
 
@@ -62,6 +63,8 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
           <AccountAccessAlert />
           {/* Notices from the Metawox team, sent from /admin. */}
           <AnnouncementBanner />
+          {/* Wallet usage at 70% or more. */}
+          <WalletAlertBanner />
           {children}
         </main>
       </div>
