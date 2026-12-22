@@ -10,9 +10,13 @@ import { latestUserMessage } from '@/lib/ai/query'
 import { logAiUsage } from '@/lib/ai/usage'
 import { supabaseAdmin } from '@/lib/ai/admin-client'
 import { AiError } from '@/lib/ai/types'
+import { chargeAiTokens, hasAiBalance } from '@/lib/wallets/server'
 import { getT } from '@/lib/i18n/translate'
 
 const t = getT('Api')
+
+const AI_WALLET_EMPTY =
+  'Your AI wallet is empty, so Metawox AI is paused. Recharge in Settings > Wallets to continue.'
 
 /**
  * POST /api/ai/draft  (agent+)
@@ -79,6 +83,13 @@ export async function POST(request: Request) {
       )
     }
 
+    if (config.billing === 'metawox' && !(await hasAiBalance(supabaseAdmin(), accountId))) {
+      return NextResponse.json(
+        { error: AI_WALLET_EMPTY, code: 'ai_wallet_empty' },
+        { status: 402 },
+      )
+    }
+
     const messages = await buildConversationContext(supabase, conversationId)
     // Nothing to draft from — a brand-new thread with no customer text
     // would otherwise produce a nonsensical reply-to-nothing.
@@ -124,9 +135,22 @@ export async function POST(request: Request) {
         provider: config.provider,
         model: config.model,
         usage,
+        billedToWallet: config.billing === 'metawox',
       })
     } catch (logErr) {
       console.error('[ai/draft] usage log skipped:', logErr)
+    }
+
+    if (config.billing === 'metawox') {
+      await chargeAiTokens(supabaseAdmin(), {
+        accountId,
+        usage,
+        fallbackText: systemPrompt + messages.map((m) => m.content).join('\n') + text,
+        mode: 'draft',
+        model: config.model,
+        conversationId,
+        actorUserId: userId,
+      })
     }
 
     return NextResponse.json({ draft: text })
