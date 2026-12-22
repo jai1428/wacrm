@@ -91,6 +91,7 @@ export async function POST(request: Request) {
 
     try {
       await validateAiCredentials({
+        billing: 'own_key',
         provider,
         model,
         apiKey: apiKeyPlain,
