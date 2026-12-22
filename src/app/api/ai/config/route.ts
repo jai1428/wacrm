@@ -8,7 +8,9 @@ import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit
 import { encrypt, decrypt } from '@/lib/whatsapp/encryption'
 import { validateAiCredentials } from '@/lib/ai/validate'
 import { embedTexts } from '@/lib/ai/embeddings'
-import { AiError, type AiProvider } from '@/lib/ai/types'
+import { AiError, type AiProvider, type StoredAiProvider } from '@/lib/ai/types'
+import { metawoxAiPlatform } from '@/lib/ai/config'
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { normalizeOpenAiCompatibleBaseUrl } from '@/lib/ai/providers/openai-compatible'
 import { canReuseStoredAiKey } from '@/lib/ai/stored-key'
 import { getT } from '@/lib/i18n/translate'
@@ -82,10 +84,24 @@ export async function POST(request: Request) {
     const body = await request.json().catch(() => null)
     if (!body || typeof body !== 'object') return bad(t('common.invalidRequestBody'))
 
-    const provider = body.provider as AiProvider
-    if (provider !== 'openai' && provider !== 'anthropic' && provider !== 'openai_compatible') {
+    const storedProvider = body.provider as StoredAiProvider
+    if (
+      storedProvider !== 'openai' &&
+      storedProvider !== 'anthropic' &&
+      storedProvider !== 'openai_compatible' &&
+      storedProvider !== 'metawox'
+    ) {
       return bad(t('ai.providerInvalid'))
     }
+    // Metawox AI: no key, no model choice. Runs on the platform model and
+    // is paid from the AI wallet.
+    if (storedProvider === 'metawox') {
+      if (!metawoxAiPlatform()) {
+        return bad('Metawox AI is not switched on yet. Use your own key for now.')
+      }
+      return saveMetawoxAi(body, { supabase, accountId, userId })
+    }
+    const provider: AiProvider = storedProvider
     const model = typeof body.model === 'string' ? body.model.trim() : ''
     if (!model) return bad(t('ai.modelRequired'))
 
@@ -182,6 +198,7 @@ export async function POST(request: Request) {
     if (credentialsChanged) {
       try {
         await validateAiCredentials({
+          billing: 'own_key',
           provider,
           model,
           apiKey: apiKeyPlain,
@@ -299,4 +316,65 @@ export async function DELETE() {
   } catch (err) {
     return toErrorResponse(err)
   }
+}
+
+/**
+ * Save the "Metawox AI" choice. The behaviour settings (prompt,
+ * switches, handoff) are kept as sent; the stored key is cleared because
+ * Metawox AI never uses a customer key.
+ */
+async function saveMetawoxAi(
+  body: Record<string, unknown>,
+  ctx: { supabase: SupabaseClient; accountId: string; userId: string },
+) {
+  const { supabase, accountId, userId } = ctx
+  const systemPrompt =
+    typeof body.system_prompt === 'string' && body.system_prompt.trim()
+      ? body.system_prompt.trim()
+      : null
+  let maxPer = Number(body.auto_reply_max_per_conversation)
+  if (!Number.isFinite(maxPer)) maxPer = 3
+  maxPer = Math.min(20, Math.max(1, Math.floor(maxPer)))
+
+  const rawHandoff =
+    typeof body.handoff_agent_id === 'string' ? body.handoff_agent_id.trim() : ''
+  let handoffAgentId: string | null = null
+  if (rawHandoff) {
+    const { data: member } = await supabase
+      .from('profiles')
+      .select('user_id')
+      .eq('account_id', accountId)
+      .eq('user_id', rawHandoff)
+      .maybeSingle()
+    if (!member) return bad(t('ai.handoffNotMember'))
+    handoffAgentId = rawHandoff
+  }
+
+  const row: Record<string, unknown> = {
+    provider: 'metawox',
+    model: 'metawox-ai',
+    base_url: null,
+    api_key: '',
+    system_prompt: systemPrompt,
+    is_active: body.is_active === true,
+    auto_reply_enabled: body.auto_reply_enabled === true,
+    auto_reply_max_per_conversation: maxPer,
+  }
+  if ('handoff_agent_id' in body) row.handoff_agent_id = handoffAgentId
+
+  const { data: existing } = await supabase
+    .from('ai_configs')
+    .select('id')
+    .eq('account_id', accountId)
+    .maybeSingle()
+  const { error } = existing
+    ? await supabase.from('ai_configs').update(row).eq('account_id', accountId)
+    : await supabase
+        .from('ai_configs')
+        .insert({ account_id: accountId, created_by: userId, ...row })
+  if (error) {
+    console.error('[ai/config POST] Metawox AI save error:', error)
+    return NextResponse.json({ error: t('ai.saveConfigFailed') }, { status: 500 })
+  }
+  return NextResponse.json({ success: true })
 }
