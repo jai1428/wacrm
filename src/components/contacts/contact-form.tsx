@@ -1,5 +1,6 @@
 'use client';
 
+import { CompanyDatalist } from '@/components/companies/company-datalist';
 import { useState, useEffect } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
@@ -332,8 +333,11 @@ export function ContactForm({
               value={company}
               onChange={(e) => setCompany(e.target.value)}
               placeholder={t('companyPlaceholder')}
+              list="cf-company-options"
+              autoComplete="off"
               className="bg-muted border-border text-foreground placeholder:text-muted-foreground"
             />
+            <CompanyDatalist id="cf-company-options" />
           </div>
 
           <div className="space-y-2">
