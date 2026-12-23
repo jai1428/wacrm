@@ -912,6 +912,15 @@ async function processMessage(
       })
   const contentConsumed = flowConsumed || automationConsumed
 
+  // Inbox routing (migration 076): hand an unassigned chat to the next
+  // agent in rotation when the workspace has routing on. Best-effort.
+  if (!conversation.assigned_agent_id) {
+    const { error: routeError } = await supabaseAdmin().rpc('auto_assign_conversation', {
+      p_conversation_id: conversation.id,
+    })
+    if (routeError) console.error('[webhook] auto-assign failed:', routeError.message)
+  }
+
   const automationTriggers: (
     | 'new_contact_created'
     | 'first_inbound_message'
