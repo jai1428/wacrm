@@ -22,6 +22,7 @@ import {
   Plus,
   MessageSquareDashed,
   Zap,
+  MessageCircleReply,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GatedButton } from "@/components/ui/gated-button";
@@ -116,6 +117,9 @@ interface MessageComposerProps {
   onSendMedia: (payload: SendMediaPayload) => void;
   onSendInteractive: (payload: InteractiveMessagePayload, replyToId?: string) => void;
   onOpenTemplates: () => void;
+  /** Sends the workspace's reopen template in one click, when one is set. */
+  onReopen?: () => void;
+  reopening?: boolean;
   replyTo?: ReplyDraft | null;
   onClearReply?: () => void;
 }
@@ -138,6 +142,8 @@ export function MessageComposer({
   onSendMedia,
   onSendInteractive,
   onOpenTemplates,
+  onReopen,
+  reopening = false,
   replyTo,
   onClearReply,
 }: MessageComposerProps) {
@@ -568,15 +574,29 @@ export function MessageComposer({
           <p className="text-xs text-amber-400">
             {t("sessionExpiredHint")}
           </p>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="h-7 text-xs text-amber-400 hover:text-amber-300"
-            onClick={onOpenTemplates}
-          >
-            <LayoutTemplate className="mr-1 h-3 w-3" />
-            {t("templates")}
-          </Button>
+          <div className="flex shrink-0 items-center gap-1">
+            {onReopen && !readOnly && (
+              <Button
+                size="sm"
+                className="h-7 text-xs"
+                onClick={onReopen}
+                disabled={reopening}
+                title="Send your reopen template so the customer can reply and continue the chat"
+              >
+                {reopening ? <Loader2 className="mr-1 h-3 w-3 animate-spin" /> : <MessageCircleReply className="mr-1 h-3 w-3" />}
+                Reopen chat
+              </Button>
+            )}
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-7 text-xs text-amber-400 hover:text-amber-300"
+              onClick={onOpenTemplates}
+            >
+              <LayoutTemplate className="mr-1 h-3 w-3" />
+              {t("templates")}
+            </Button>
+          </div>
         </div>
       )}
 
