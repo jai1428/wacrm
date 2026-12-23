@@ -147,9 +147,20 @@ export default function PricingPage() {
             </p>
             <h3 className="mt-6 font-semibold">Two wallets, kept apart</h3>
             <p className="mt-1 text-sm leading-6 text-muted-foreground">
-              The message wallet pays the Metawox fee on template messages. The AI wallet pays for Metawox AI replies.
+              The message wallet pays the Metawox fee on template messages. The AI wallet pays for Metawox AI.
               Each pauses its own sending when empty, and neither can use the other&apos;s balance. Using your own AI
-              key? Then AI needs no wallet.
+              key? Then AI needs no wallet. The minimum recharge is ₹500.
+            </p>
+            <h3 className="mt-6 font-semibold">Metawox AI is charged by tokens</h3>
+            <p className="mt-1 text-sm leading-6 text-muted-foreground">
+              1 credit = 1,000 tokens. Each reply counts what the AI reads (your instructions, the matching parts of
+              your knowledge base and the recent chat) plus what it writes, the way OpenAI, Anthropic and Google count
+              usage. A reply that reads 1,400 tokens and writes 100 uses 1.5 credits.
+            </p>
+            <h3 className="mt-6 font-semibold">Alerts before you run out</h3>
+            <p className="mt-1 text-sm leading-6 text-muted-foreground">
+              A usage bar turns yellow at 70% used, orange at 80% and amber at 90%, when you and your admins get an
+              alert. At 100% it turns red and that wallet&apos;s service pauses, so recharge in advance.
             </p>
           </div>
           <ul className="grid gap-6 sm:grid-cols-2">

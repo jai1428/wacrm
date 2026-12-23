@@ -30,7 +30,7 @@ const GROUPS: { id: string; heading: string; intro: string; items: Integration[]
   {
     id: "ai",
     heading: "AI providers",
-    intro: "Pay per reply from your Metawox AI wallet, or bring your own key for AI replies, drafts and knowledge base search.",
+    intro: "Pay by tokens from your Metawox AI wallet, or bring your own key for AI replies, drafts and knowledge base search.",
     items: [
       { icon: Bot, name: "OpenAI", body: "Use OpenAI models for the AI agent and reply drafts, and OpenAI embeddings for knowledge base search.", href: "/features/ai-agent" },
       { icon: BrainCircuit, name: "Anthropic", body: "Use Anthropic's Claude models for the AI agent and reply drafts.", href: "/features/ai-agent" },
@@ -67,7 +67,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "Do I need my own AI subscription?",
-    a: "No. You can pay for AI replies from your Metawox AI wallet. If you prefer, connect your own OpenAI or Anthropic key and pay the provider directly.",
+    a: "No. You can use Metawox AI and pay by tokens from your AI wallet (1 credit = 1,000 tokens). If you prefer, connect your own OpenAI or Anthropic key and pay the provider directly.",
   },
 ];
 
