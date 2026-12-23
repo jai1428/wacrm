@@ -37,6 +37,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { SettingsPanelHead } from './settings-panel-head';
 import { TemplateLibraryDialog } from '@/components/templates/template-library-dialog';
 import type { LibraryTemplate } from '@/lib/templates/library';
+import { PhonePreview } from '@/components/templates/phone-preview';
 import {
   Dialog,
   DialogContent,
@@ -723,7 +724,7 @@ export function TemplateManager() {
           }
         }}
       >
-        <DialogContent className="bg-popover border-border sm:max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="bg-popover border-border sm:max-w-2xl lg:max-w-5xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-popover-foreground">
               {editingId ? t('dialogEditTitle') : t('dialogNewTitle')}
@@ -742,6 +743,7 @@ export function TemplateManager() {
             </div>
           )}
 
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_290px]">
           <div className="space-y-4 py-2">
             <div className="space-y-2">
               <Label className="text-muted-foreground">{t('templateName')}</Label>
@@ -1142,6 +1144,26 @@ export function TemplateManager() {
                 </div>
               )}
             </div>
+          </div>
+
+          <aside>
+            <div className="lg:sticky lg:top-0">
+              <p className="mb-2 text-center text-xs font-medium text-muted-foreground">Preview on a phone</p>
+              <PhonePreview
+                headerFormat={form.header_format}
+                headerText={form.header_content}
+                headerSample={form.header_sample}
+                headerMediaUrl={form.header_media_url}
+                body={form.body_text}
+                bodySamples={form.body_samples}
+                footer={form.footer_text}
+                buttons={form.buttons}
+              />
+              <p className="mt-2 text-center text-[11px] text-muted-foreground">
+                Sample values fill the variables. Blue ones still need a sample.
+              </p>
+            </div>
+          </aside>
           </div>
 
           <DialogFooter className="bg-popover border-border">
