@@ -68,6 +68,7 @@ import {
   withBusinessReaction,
 } from "@/lib/inbox/business-reaction";
 import { toast } from "sonner";
+import { isReopenEligible, reopenBodyValues } from "@/lib/inbox/reopen-template";
 import { Button } from "@/components/ui/button";
 import {
   confirmedSendUpdate,
@@ -193,7 +194,30 @@ export function MessageThread({
   const tTimer = useTranslations("Inbox.sessionTimer");
   const tQuote = useTranslations("Inbox.replyQuote");
 
-  const { user } = useAuth();
+  const { user, accountId } = useAuth();
+  // One-click "Reopen chat" template (migration 077), chosen in Settings → Inbox.
+  const [reopenTemplate, setReopenTemplate] = useState<MessageTemplate | null>(null);
+  const [reopening, setReopening] = useState(false);
+  useEffect(() => {
+    if (!accountId) return;
+    let cancelled = false;
+    (async () => {
+      const db = createClient();
+      const { data: acct } = await db
+        .from("accounts")
+        .select("reopen_template_name, reopen_template_language")
+        .eq("id", accountId)
+        .maybeSingle();
+      if (!acct?.reopen_template_name) return;
+      let q = db.from("message_templates").select("*").eq("account_id", accountId).eq("name", acct.reopen_template_name);
+      if (acct.reopen_template_language) q = q.eq("language", acct.reopen_template_language);
+      const { data: tpl } = await q.limit(1).maybeSingle();
+      if (!cancelled && tpl && isReopenEligible(tpl as MessageTemplate)) setReopenTemplate(tpl as MessageTemplate);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [accountId]);
   const { getPresence, getRow, now } = usePresence();
   const [loading, setLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -839,6 +863,16 @@ export function MessageThread({
     [conversation, onNewMessage, onUpdateMessage, t],
   );
 
+  const handleReopen = useCallback(async () => {
+    if (!reopenTemplate || reopening) return;
+    setReopening(true);
+    try {
+      await handleSendTemplate(reopenTemplate, { body: reopenBodyValues(reopenTemplate, contact?.name) });
+    } finally {
+      setReopening(false);
+    }
+  }, [reopenTemplate, reopening, handleSendTemplate, contact?.name]);
+
   // Build a quick id → Message map so reply quotes can be rendered without
   // an extra fetch — the thread already holds the full conversation.
   const messagesById = useMemo(() => {
@@ -1303,6 +1337,8 @@ export function MessageThread({
         onSendMedia={handleSendMedia}
         onSendInteractive={handleSendInteractive}
         onOpenTemplates={handleOpenTemplates}
+        onReopen={reopenTemplate ? handleReopen : undefined}
+        reopening={reopening}
         replyTo={replyTo}
         onClearReply={() => setReplyTo(null)}
       />
