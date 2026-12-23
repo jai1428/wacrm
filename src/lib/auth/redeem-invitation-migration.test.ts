@@ -35,6 +35,10 @@ const tablesWithoutDomainData = new Set([
   "contact_segments",
   // Activity log (086): history of changes, not business data.
   "activity_log",
+  // AI switches (087) are settings; insights only exist for conversations,
+  // which are already checked.
+  "ai_features",
+  "conversation_insights",
 ]);
 
 function accountScopedTables(): Set<string> {

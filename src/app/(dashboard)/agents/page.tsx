@@ -2,15 +2,17 @@
 
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Bot, Sparkles, Settings2, BarChart3 } from 'lucide-react';
+import { Bot, Sparkles, Settings2, BarChart3, PieChart } from 'lucide-react';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { AiPlayground } from '@/components/agents/ai-playground';
 import { AiUsageCard } from '@/components/agents/ai-usage';
 import { AiConfig } from '@/components/settings/ai-config';
+import { AiFeaturesCard } from '@/components/agents/ai-features-card';
+import { InsightsPanel } from '@/components/agents/insights-panel';
 import { useAuth } from '@/hooks/use-auth';
 import { canEditSettings } from '@/lib/auth/roles';
 
-type Tab = 'playground' | 'setup' | 'usage';
+type Tab = 'playground' | 'setup' | 'insights' | 'usage';
 
 export default function AgentsPage() {
   const t = useTranslations('Agents');
@@ -63,6 +65,9 @@ export default function AgentsPage() {
             <TabsTrigger value="setup">
               <Settings2 className="mr-1.5 h-4 w-4" /> {t('tabSetup')}
             </TabsTrigger>
+            <TabsTrigger value="insights">
+              <PieChart className="mr-1.5 h-4 w-4" /> Insights
+            </TabsTrigger>
             {canViewUsage && (
               <TabsTrigger value="usage">
                 <BarChart3 className="mr-1.5 h-4 w-4" /> {t('tabUsage')}
@@ -74,8 +79,13 @@ export default function AgentsPage() {
             <AiPlayground onGoToSetup={() => setTab('setup')} />
           </TabsContent>
 
-          <TabsContent value="setup" className="mt-4">
+          <TabsContent value="setup" className="mt-4 space-y-6">
             <AiConfig />
+            <AiFeaturesCard />
+          </TabsContent>
+
+          <TabsContent value="insights" className="mt-4">
+            <InsightsPanel />
           </TabsContent>
 
           {canViewUsage && (
