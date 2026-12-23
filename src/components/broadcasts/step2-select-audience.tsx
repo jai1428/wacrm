@@ -89,7 +89,7 @@ export function Step2SelectAudience({
   // The picked file's name, shown back to the user. The parsed rows
   // themselves live on `audience.csvContacts` (owned by the wizard) so
   // they survive stepping forward and back.
-  const [pickedCsvName, setPickedCsvName] = useState<string | null>(null);
+  const [pickedCsvName, setPickedCsvName] = useState<string | null>(audience.csvLabel ?? null);
   const csvInputRef = useRef<HTMLInputElement>(null);
 
   const csvCount = audience.csvContacts?.length ?? 0;

@@ -43,6 +43,7 @@ import {
 } from '@/lib/broadcast-status';
 import { isBroadcastDeliveryInFlight } from '@/lib/whatsapp/broadcast-delivery-lease';
 import { useTranslations } from 'next-intl';
+import { BroadcastResults } from '@/components/broadcasts/broadcast-results';
 
 interface StatCardProps {
   label: string;
@@ -512,6 +513,8 @@ export default function BroadcastDetailPage() {
       </div>
 
       <FunnelChart steps={funnelSteps} />
+
+      <BroadcastResults broadcastName={broadcast.name} recipients={recipients} />
 
       {/* Recipients Table */}
       <div className="rounded-xl border border-border bg-card">
