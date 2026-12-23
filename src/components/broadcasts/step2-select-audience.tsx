@@ -181,7 +181,7 @@ export function Step2SelectAudience({
       // fires `change` (the browser suppresses it for an identical value).
       e.target.value = '';
       setPickedCsvName(null);
-      onUpdate({ ...audience, csvContacts: undefined });
+      onUpdate({ ...audience, csvContacts: undefined, csvColumns: undefined });
       return;
     }
 
@@ -195,7 +195,7 @@ export function Step2SelectAudience({
     }
 
     setPickedCsvName(selected.name);
-    onUpdate({ ...audience, csvContacts: result.contacts });
+    onUpdate({ ...audience, csvContacts: result.contacts, csvColumns: result.columns, csvLabel: undefined });
   }
 
   function toggleTag(tagId: string) {
@@ -262,6 +262,8 @@ export function Step2SelectAudience({
                       : undefined,
                   csvContacts:
                     option.type === 'csv' ? audience.csvContacts : undefined,
+                  csvColumns:
+                    option.type === 'csv' ? audience.csvColumns : undefined,
                 })
               }
               className={`flex items-start gap-3 rounded-xl border p-4 text-left transition-all ${
@@ -385,6 +387,10 @@ export function Step2SelectAudience({
             <p className="mt-0.5 text-xs text-muted-foreground">
               {t('selectAudience.csvFormatDesc')}
             </p>
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              Add more columns, such as order_id or amount, to put each person&apos;s own details in the message.
+              Excel files: save as CSV first.
+            </p>
           </div>
 
           <button
@@ -405,6 +411,11 @@ export function Step2SelectAudience({
             {csvCount > 0 && (
               <p className="text-xs text-primary">
                 {t('selectAudience.csvContactsFound', { count: csvCount })}
+              </p>
+            )}
+            {csvCount > 0 && (audience.csvColumns?.length ?? 0) > 0 && (
+              <p className="text-xs text-muted-foreground">
+                Columns you can use in the message: {audience.csvColumns!.join(', ')}
               </p>
             )}
           </button>

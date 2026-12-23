@@ -18,7 +18,7 @@ import { extractTemplateVariables } from '@/lib/whatsapp/template-validators';
 import { CONTACT_VARIABLE_FIELDS, contactVariableValue } from '@/lib/broadcast-variables';
 import { isSendableMediaUrl } from '@/lib/storage/media-ref';
 
-type VariableType = 'static' | 'field' | 'custom_field';
+type VariableType = 'static' | 'field' | 'custom_field' | 'csv_column';
 
 interface VariableMapping {
   type: VariableType;
@@ -29,6 +29,10 @@ interface Step3Props {
   template: MessageTemplate;
   variables: Record<string, VariableMapping>;
   onUpdate: (variables: Record<string, VariableMapping>) => void;
+  /** Columns of the uploaded CSV, when the audience is a file. */
+  csvColumns?: string[];
+  /** The file's first row, to show in the preview. */
+  csvSample?: Record<string, string>;
   /** Media URL for an IMAGE/VIDEO/DOCUMENT header, when the template has one. */
   headerMediaUrl: string;
   onHeaderMediaUrlChange: (url: string) => void;
@@ -59,6 +63,8 @@ export function Step3Personalize({
   template,
   variables,
   onUpdate,
+  csvColumns = [],
+  csvSample,
   headerMediaUrl,
   onHeaderMediaUrlChange,
   onNext,
@@ -203,6 +209,8 @@ export function Step3Personalize({
           replacement = contactVariableValue(contact, mapping.value) ?? placeholder;
         } else if (mapping.type === 'custom_field' && mapping.value) {
           replacement = customValues.get(mapping.value) || placeholder;
+        } else if (mapping.type === 'csv_column' && mapping.value) {
+          replacement = csvSample?.[mapping.value] || placeholder;
         }
       }
       text = text.replaceAll(placeholder, replacement);
@@ -214,6 +222,7 @@ export function Step3Personalize({
     placeholders,
     firstContact,
     firstContactCustomValues,
+    csvSample,
     t,
   ]);
 
@@ -318,13 +327,20 @@ export function Step3Personalize({
                         <SelectItem value="custom_field">
                           {t('personalize.typeCustom')}
                         </SelectItem>
+                        {csvColumns.length > 0 && (
+                          <SelectItem value="csv_column">Column from your file</SelectItem>
+                        )}
                       </SelectContent>
                     </Select>
                   </div>
 
                   <div>
                     <label className="mb-1.5 block text-xs font-medium text-muted-foreground">
-                      {mapping.type === 'static' ? t('personalize.staticValue') : t('personalize.contactField')}
+                      {mapping.type === 'static'
+                        ? t('personalize.staticValue')
+                        : mapping.type === 'csv_column'
+                          ? 'Column'
+                          : t('personalize.contactField')}
                     </label>
                     {mapping.type === 'static' ? (
                       <Input
@@ -335,6 +351,23 @@ export function Step3Personalize({
                         placeholder={t('personalize.enterValue')}
                         className="border-border bg-muted text-foreground placeholder:text-muted-foreground"
                       />
+                    ) : mapping.type === 'csv_column' ? (
+                      <Select
+                        value={mapping.value || undefined}
+                        onValueChange={(val) => updateVariable(key, { value: val || '' })}
+                      >
+                        <SelectTrigger className="w-full border-border bg-muted text-foreground">
+                          <SelectValue placeholder="Pick a column" />
+                        </SelectTrigger>
+                        <SelectContent className="border-border bg-popover">
+                          {csvColumns.map((col) => (
+                            <SelectItem key={col} value={col}>
+                              {col}
+                              {csvSample?.[col] ? ` (e.g. ${csvSample[col].slice(0, 24)})` : ''}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                     ) : mapping.type === 'field' ? (
                       <Select
                         value={mapping.value || undefined}
