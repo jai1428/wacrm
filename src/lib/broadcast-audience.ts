@@ -28,6 +28,8 @@ export interface AudienceConfig {
   tagIds?: string[];
   customField?: CustomFieldFilter;
   csvContacts?: CsvAudienceRow[];
+  /** Name shown for the CSV list, e.g. the file name or a retargeted group. */
+  csvLabel?: string;
   excludeTagIds?: string[];
   countryCode?: string;
 }

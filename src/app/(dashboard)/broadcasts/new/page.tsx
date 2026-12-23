@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
@@ -12,7 +12,8 @@ import { Step3Personalize } from '@/components/broadcasts/step3-personalize';
 import { Step4ScheduleSend } from '@/components/broadcasts/step4-schedule-send';
 import { useBroadcastSending } from '@/hooks/use-broadcast-sending';
 import type { AudienceConfig } from '@/lib/broadcast-audience';
-import { Check } from 'lucide-react';
+import { Check, Target } from 'lucide-react';
+import { RETARGET_STORAGE_KEY, type RetargetHandoff } from '@/lib/broadcast-results';
 import { useTranslations } from 'next-intl';
 
 const steps = [
@@ -36,6 +37,27 @@ export default function NewBroadcastPage() {
   >({});
   const [headerMediaUrl, setHeaderMediaUrl] = useState('');
   const [name, setName] = useState('');
+  const [retargetNote, setRetargetNote] = useState<string | null>(null);
+
+  // A "Retarget" button on a broadcast's results hands over a group of
+  // phone numbers; start the wizard with them as the audience.
+  useEffect(() => {
+    if (!window.location.search.includes('retarget=1')) return;
+    let handoff: RetargetHandoff | null = null;
+    try {
+      const raw = sessionStorage.getItem(RETARGET_STORAGE_KEY);
+      sessionStorage.removeItem(RETARGET_STORAGE_KEY);
+      handoff = raw ? (JSON.parse(raw) as RetargetHandoff) : null;
+    } catch {
+      handoff = null;
+    }
+    if (!handoff || !Array.isArray(handoff.rows) || handoff.rows.length === 0) return;
+    const label = `${handoff.label} from ${handoff.fromBroadcast}`;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of the handoff after mount
+    setAudience({ type: 'csv', csvContacts: handoff.rows, csvLabel: label });
+    setName(`${handoff.fromBroadcast} - ${handoff.label}`.slice(0, 120));
+    setRetargetNote(`Retargeting ${handoff.rows.length.toLocaleString('en-IN')} people: ${label}. Pick a template to continue.`);
+  }, []);
 
   async function handleSend() {
     if (!template) return;
@@ -133,6 +155,13 @@ export default function NewBroadcastPage() {
           {t('subtitle')}
         </p>
       </div>
+
+      {retargetNote && (
+        <div className="flex items-start gap-2 rounded-xl border border-primary/20 bg-primary/5 p-3 text-sm text-foreground">
+          <Target className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+          <p>{retargetNote}</p>
+        </div>
+      )}
 
       {/* Step Indicator */}
       <div className="flex items-center justify-between">
