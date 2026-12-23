@@ -1,6 +1,8 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
+import { MESSAGE_UNITS_PER_RUPEE } from '@/lib/wallets/levels'
+import { clearBillingCache } from '@/lib/billing/template-fee'
 import { audit, isAdminRole, requireAdmin } from '@/lib/admin/auth'
 import { supabaseAdmin } from '@/lib/ai/admin-client'
 import { FEATURE_KEYS, LIMIT_KEYS, type LimitKey, type SubscriptionStatus } from '@/lib/admin/data'
@@ -317,7 +319,7 @@ export async function walletTopup(_: ActionResult | null, fd: FormData): Promise
   }
   if (entry === 'adjustment' && !note) return { ok: false, message: 'Add a note saying why.' }
 
-  const units = kind === 'ai' ? Math.round(amount * perCredit) : Math.round(amount * 100)
+  const units = kind === 'ai' ? Math.round(amount * perCredit) : Math.round(amount * MESSAGE_UNITS_PER_RUPEE)
   const { error } = await db.rpc('wallet_apply', {
     p_account_id: accountId,
     p_kind: kind,
@@ -350,23 +352,108 @@ export async function saveWalletSettings(_: ActionResult | null, fd: FormData): 
   if (minInr === 'invalid' || minInr === null || minInr < 1) return { ok: false, message: 'Minimum recharge must be a whole number of rupees.' }
   if (price === 'invalid' || (price !== null && price <= 0)) return { ok: false, message: 'Credit price must be more than zero, or empty.' }
   if (fee === 'invalid' || fee === null || fee < 0 || fee > 100) return { ok: false, message: 'Fee must be between 0 and 100%.' }
+  const wabaIds = str(fd, 'platformWabaIds')
+    .split(/[\s,]+/)
+    .map((x) => x.trim())
+    .filter(Boolean)
+  if (wabaIds.some((x) => !/^\d{5,20}$/.test(x))) {
+    return { ok: false, message: 'Metawox WhatsApp account IDs must be numbers, separated by commas.' }
+  }
   const patch = {
     ai_tokens_per_credit: perCredit,
     wallet_min_topup_inr: minInr,
     ai_credit_price_paise: price === null ? null : Math.round(price * 100),
     message_fee_pct: fee,
+    message_wallet_enforced: fd.get('enforceMessageWallet') === 'on',
+    platform_waba_ids: wabaIds,
     updated_at: new Date().toISOString(),
   }
   const { error } = await supabaseAdmin().from('platform_settings').update(patch).eq('id', 1)
   if (error) return { ok: false, message: error.message }
+  clearBillingCache()
   await audit(session, 'updated wallet settings', null, {
     tokensPerCredit: perCredit,
     minTopupInr: minInr,
     creditPriceInr: price,
     messageFeePct: fee,
+    enforceMessageWallet: patch.message_wallet_enforced,
+    platformWabaIds: wabaIds,
   })
   revalidatePath('/admin/plans')
   return { ok: true, message: 'Wallet settings saved.' }
+}
+
+const RATE_CATEGORIES = ['marketing', 'utility', 'authentication'] as const
+
+/**
+ * Save Meta's rate card. Each row is a dialling prefix (91 = India)
+ * with a rate per category in rupees; a blank new row is ignored and
+ * a row with every rate blank is removed.
+ */
+export async function saveMetaRates(_: ActionResult | null, fd: FormData): Promise<ActionResult> {
+  const session = await requireAdmin('manage_plans')
+  const prefixes = fd.getAll('prefix').map((v) => String(v).trim())
+  const countries = fd.getAll('country').map((v) => String(v).trim())
+  const upserts: { dial_prefix: string; country: string; category: string; rate_inr: number }[] = []
+  const removals: { dial_prefix: string; category: string }[] = []
+  const seen = new Set<string>()
+  for (let i = 0; i < prefixes.length; i++) {
+    const prefix = prefixes[i].replace(/^\+/, '')
+    const country = countries[i] || ''
+    const values = RATE_CATEGORIES.map((c) => String(fd.getAll(`rate_${c}`)[i] ?? '').trim())
+    if (!prefix && values.every((v) => !v)) continue
+    if (!/^\d{1,4}$/.test(prefix)) return { ok: false, message: `"${prefix || '(blank)'}" is not a dialling code like 91.` }
+    if (seen.has(prefix)) return { ok: false, message: `Dialling code ${prefix} is listed twice.` }
+    seen.add(prefix)
+    if (!country) return { ok: false, message: `Add a country name for +${prefix}.` }
+    for (let j = 0; j < RATE_CATEGORIES.length; j++) {
+      const raw = values[j]
+      if (!raw) {
+        removals.push({ dial_prefix: prefix, category: RATE_CATEGORIES[j] })
+        continue
+      }
+      const n = Number(raw)
+      if (!Number.isFinite(n) || n < 0 || n > 1000) {
+        return { ok: false, message: `The ${RATE_CATEGORIES[j]} rate for +${prefix} is not a valid amount.` }
+      }
+      upserts.push({ dial_prefix: prefix, country, category: RATE_CATEGORIES[j], rate_inr: n })
+    }
+  }
+  const db = supabaseAdmin()
+  if (upserts.length) {
+    const { error } = await db
+      .from('meta_rates')
+      .upsert(upserts.map((u) => ({ ...u, updated_at: new Date().toISOString() })), {
+        onConflict: 'dial_prefix,category',
+      })
+    if (error) return { ok: false, message: error.message }
+  }
+  for (const r of removals) {
+    await db.from('meta_rates').delete().eq('dial_prefix', r.dial_prefix).eq('category', r.category)
+  }
+  // Rows removed from the form entirely.
+  const { data: existing } = await db.from('meta_rates').select('dial_prefix')
+  const gone = [...new Set((existing ?? []).map((r) => r.dial_prefix))].filter((p) => !seen.has(p))
+  for (const p of gone) await db.from('meta_rates').delete().eq('dial_prefix', p)
+  clearBillingCache()
+  await audit(session, 'updated Meta rate card', null, { countries: [...seen], removed: gone })
+  revalidatePath('/admin/plans')
+  return { ok: true, message: 'Rate card saved.' }
+}
+
+/** Mark a workspace as Metawox's own: no fees, may use Metawox numbers. */
+export async function setInternalWorkspace(_: ActionResult | null, fd: FormData): Promise<ActionResult> {
+  const session = await requireAdmin('manage_customers')
+  const accountId = accountIdFrom(fd)
+  const internal = str(fd, 'internal') === 'true'
+  const { error } = await supabaseAdmin()
+    .from('subscriptions')
+    .update({ is_internal: internal })
+    .eq('account_id', accountId)
+  if (error) return { ok: false, message: error.message }
+  await audit(session, internal ? 'marked workspace internal' : 'marked workspace as customer', accountId, {})
+  refreshCustomer(accountId)
+  return { ok: true, message: internal ? 'Marked as a Metawox team workspace.' : 'Marked as a customer workspace.' }
 }
 
 // ------------------------------------------------------------

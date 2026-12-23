@@ -2,13 +2,15 @@ import { supabaseAdmin } from '@/lib/ai/admin-client'
 import { loadWalletSettings, loadWallets } from '@/lib/wallets/server'
 import {
   formatCredits,
+  formatMessageUnits,
   formatPaise,
   formatTokens,
   type WalletKind,
 } from '@/lib/wallets/levels'
 import { UsageBar } from '@/components/wallets/usage-bar'
 import { ActionForm, SubmitButton } from '../../action-form'
-import { walletTopup } from '../../actions'
+import { setInternalWorkspace, walletTopup } from '../../actions'
+import { loadAiPlanCredits } from '@/lib/wallets/server'
 import { Panel, buttonClass, inputClass } from '../../ui'
 import { formatDateTime } from '@/lib/admin/data'
 
@@ -26,7 +28,7 @@ interface LedgerRow {
 /** Both wallets of one workspace, with recharge for the billing team. */
 export async function WalletPanel({ accountId, canRecharge }: { accountId: string; canRecharge: boolean }) {
   const db = supabaseAdmin()
-  const [wallets, settings, ledger, aiCfg] = await Promise.all([
+  const [wallets, settings, ledger, aiCfg, plan, sub] = await Promise.all([
     loadWallets(db, accountId),
     loadWalletSettings(db),
     db
@@ -36,7 +38,10 @@ export async function WalletPanel({ accountId, canRecharge }: { accountId: strin
       .order('created_at', { ascending: false })
       .limit(12),
     db.from('ai_configs').select('provider').eq('account_id', accountId).maybeSingle(),
+    loadAiPlanCredits(db, accountId),
+    db.from('subscriptions').select('is_internal').eq('account_id', accountId).maybeSingle(),
   ])
+  const internal = Boolean(sub.data?.is_internal)
   const per = settings.tokensPerCredit
   const rows = (ledger.data ?? []) as LedgerRow[]
   const aiMode = aiCfg.data?.provider === 'metawox' ? 'Metawox AI' : aiCfg.data ? 'Own key' : 'Not set up'
@@ -49,7 +54,7 @@ export async function WalletPanel({ accountId, canRecharge }: { accountId: strin
         <div className="flex items-baseline justify-between gap-3">
           <span className="text-[13px] font-medium">{kind === 'ai' ? 'AI wallet' : 'Message wallet'}</span>
           <span className="text-sm font-semibold tabular-nums">
-            {kind === 'ai' ? `${formatCredits(bal, per)} credits` : formatPaise(bal)}
+            {kind === 'ai' ? `${formatCredits(bal, per)} credits` : formatMessageUnits(bal)}
           </span>
         </div>
         {w.cycle_base > 0 ? (
@@ -59,7 +64,8 @@ export async function WalletPanel({ accountId, canRecharge }: { accountId: strin
         )}
         {kind === 'ai' && (
           <p className="text-xs text-muted-foreground">
-            {formatTokens(bal)} tokens. AI mode: {aiMode}.
+            {formatTokens(bal)} tokens of top-up. Plan credits this month:{' '}
+            {formatCredits(plan.planBalance, per)} of {formatCredits(plan.planAllowance, per)}. AI mode: {aiMode}.
           </p>
         )}
       </div>
@@ -71,6 +77,22 @@ export async function WalletPanel({ accountId, canRecharge }: { accountId: strin
       <div className="space-y-5">
         {show('ai')}
         {show('message')}
+
+        <ActionForm action={setInternalWorkspace} className="flex items-center justify-between gap-3 rounded-md border border-border p-3 text-[13px]">
+          <input type="hidden" name="accountId" value={accountId} />
+          <input type="hidden" name="internal" value={internal ? 'false' : 'true'} />
+          <span>
+            <span className="font-medium">{internal ? 'Metawox team workspace' : 'Customer workspace'}</span>
+            <span className="block text-xs text-muted-foreground">
+              {internal
+                ? 'No template fees; may use Metawox WhatsApp numbers.'
+                : 'Pays template fees; must use its own WhatsApp Business account.'}
+            </span>
+          </span>
+          {canRecharge && (
+            <SubmitButton className={buttonClass}>{internal ? 'Make customer' : 'Make team workspace'}</SubmitButton>
+          )}
+        </ActionForm>
 
         {canRecharge && (
           <ActionForm action={walletTopup} className="flex flex-wrap items-end gap-2 border-t border-border pt-4">
@@ -122,7 +144,7 @@ export async function WalletPanel({ accountId, canRecharge }: { accountId: strin
                   <span className="shrink-0 tabular-nums">
                     {r.kind === 'ai'
                       ? `${r.charged >= 0 ? '+' : '−'}${formatCredits(Math.abs(r.charged), per)} cr`
-                      : `${r.charged >= 0 ? '+' : '−'}${formatPaise(Math.abs(r.charged))}`}
+                      : `${r.charged >= 0 ? '+' : '−'}${formatMessageUnits(Math.abs(r.charged))}`}
                   </span>
                 </li>
               ))}

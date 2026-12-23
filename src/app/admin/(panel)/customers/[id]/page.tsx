@@ -72,7 +72,7 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
     automations: automations.count ?? 0,
     flows: flows.count ?? 0,
   }
-  const usageRows = LIMIT_KEYS.filter((k) => k.key !== 'ai_replies_per_month').map((k) => {
+  const usageRows = LIMIT_KEYS.filter((k) => k.key !== 'ai_credits_per_month').map((k) => {
     const limit = effectiveLimit(workspace, plan, k.key)
     const value = used[k.key] ?? 0
     const overridden = !!sub && k.key in sub.limitOverrides
