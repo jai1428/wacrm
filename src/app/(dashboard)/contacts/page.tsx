@@ -3,7 +3,8 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { DISPOSITION_DOT, useDispositions } from '@/components/leads/lead-panel';
 import { followUpBucket, LEAD_SOURCES, leadSourceLabel } from '@/lib/leads/leads';
-import { applyContactFilters, filterRpcParams, normalizeFilters, type ContactFilters } from '@/lib/contacts/contact-filters';
+import { applyContactFilters, filterRpcParams, needsFilterRpc, normalizeFilters, type ContactFilters, type FieldFilter } from '@/lib/contacts/contact-filters';
+import { FieldFilterMenu } from '@/components/contacts/field-filter-menu';
 import { SegmentsMenu } from '@/components/contacts/segments-menu';
 import { useCompanies } from '@/components/companies/use-companies';
 import { useFieldDefs } from '@/components/custom-fields/use-field-defs';
@@ -95,6 +96,7 @@ export default function ContactsPage() {
   const [followUpFilter, setFollowUpFilter] = useState<'' | 'overdue' | 'today' | 'upcoming' | 'none'>('');
   const [leadSourceFilter, setLeadSourceFilter] = useState<string>('');
   const [companyFilter, setCompanyFilter] = useState<string>('');
+  const [fieldFilters, setFieldFilters] = useState<FieldFilter[]>([]);
   const dispositions = useDispositions();
   const companies = useCompanies();
   // Lead fields shown as columns, and their values for the rows on screen.
@@ -159,8 +161,9 @@ export default function ContactsPage() {
         followUp: followUpFilter,
         leadSource: leadSourceFilter,
         companyId: companyFilter,
+        fields: fieldFilters,
       }),
-    [search, selectedTagIds, countryCode, dispositionFilter, touchedFilter, followUpFilter, leadSourceFilter, companyFilter],
+    [search, selectedTagIds, countryCode, dispositionFilter, touchedFilter, followUpFilter, leadSourceFilter, companyFilter, fieldFilters],
   );
 
   /** Replaces every filter at once (applying a saved segment). */
@@ -173,6 +176,7 @@ export default function ContactsPage() {
     setFollowUpFilter(f.followUp ?? '');
     setLeadSourceFilter(f.leadSource ?? '');
     setCompanyFilter(f.companyId ?? '');
+    setFieldFilters(f.fields ?? []);
     setPage(0);
   }, []);
 
@@ -191,7 +195,7 @@ export default function ContactsPage() {
     let count: number;
     let countIsExact = true;
 
-    if ((currentFilters.tagIds?.length ?? 0) > 0) {
+    if (needsFilterRpc(currentFilters)) {
       // Tag filter active — resolve it server-side (join + distinct +
       // windowed total count + pagination) so a tag covering many
       // contacts can't silently truncate the result or overflow an IN
@@ -423,7 +427,8 @@ export default function ContactsPage() {
     !!touchedFilter ||
     !!followUpFilter ||
     !!leadSourceFilter ||
-    !!companyFilter;
+    !!companyFilter ||
+    fieldFilters.length > 0;
 
   function toggleTagFilter(tagId: string) {
     setSelectedTagIds((prev) =>
@@ -627,12 +632,21 @@ export default function ContactsPage() {
               ))}
             </select>
           ) : null}
+          <FieldFilterMenu
+            fields={leadFields ?? []}
+            value={fieldFilters}
+            onChange={(next) => {
+              setFieldFilters(next);
+              setPage(0);
+            }}
+          />
           <SegmentsMenu
             filters={currentFilters}
             onApply={applyFilters}
             tags={allTags}
             dispositions={dispositions ?? []}
             companies={companies ?? []}
+            fields={leadFields ?? []}
           />
         </div>
 
