@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { requireAdmin } from '@/lib/admin/auth'
+import { supabaseAdmin } from '@/lib/ai/admin-client'
 import {
   daysUntil,
   formatInr,
@@ -23,7 +24,17 @@ export default async function AdminOverviewPage({
 }) {
   await requireAdmin('view')
   const { error } = await searchParams
-  const [workspaces, plans] = await Promise.all([loadWorkspaces(), loadPlans()])
+  const [workspaces, plans, lowWallets] = await Promise.all([
+    loadWorkspaces(),
+    loadPlans(),
+    supabaseAdmin()
+      .from('wallets')
+      .select('account_id, kind, balance, alert_level')
+      .gte('alert_level', 90)
+      .gt('cycle_base', 0)
+      .order('alert_level', { ascending: false })
+      .limit(20),
+  ])
   const now = requestTime()
   const planById = new Map(plans.map((p) => [p.id, p]))
 
@@ -104,6 +115,25 @@ export default async function AdminOverviewPage({
       href: '/admin/whatsapp',
       cta: 'Open',
     })
+
+  // Wallets at 90% used or empty, since their last recharge.
+  const nameById = new Map(workspaces.map((w) => [w.id, w.name]))
+  for (const w of lowWallets.data ?? []) {
+    const label = w.kind === 'ai' ? 'AI wallet' : 'Message wallet'
+    const empty = w.alert_level >= 100
+    alerts.push({
+      tag: empty ? `${label} empty` : `${label} 90%`,
+      tone: empty ? 'critical' : 'warning',
+      title: `${nameById.get(w.account_id) ?? 'A workspace'}: ${label.toLowerCase()} ${empty ? 'is empty' : 'is 90% used'}`,
+      detail: empty
+        ? w.kind === 'ai'
+          ? 'Metawox AI has stopped for this workspace.'
+          : 'Template messages have stopped for this workspace.'
+        : 'The customer has been alerted. A reminder call could help.',
+      href: `/admin/customers/${w.account_id}`,
+      cta: 'Open',
+    })
+  }
 
   const planMix = plans.map((p) => ({ plan: p, count: paying.filter((w) => w.sub!.planId === p.id).length }))
   const payingTotal = paying.length

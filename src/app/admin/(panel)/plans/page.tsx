@@ -1,19 +1,27 @@
 import { can, requireAdmin } from '@/lib/admin/auth'
 import { FEATURE_KEYS, LIMIT_KEYS, loadPlans, loadSettings, loadWorkspaces } from '@/lib/admin/data'
 import { ActionForm, SubmitButton } from '../action-form'
-import { savePlans } from '../actions'
+import { savePlans, saveWalletSettings } from '../actions'
+import { supabaseAdmin } from '@/lib/ai/admin-client'
+import { loadWalletSettings } from '@/lib/wallets/server'
 import { PageHeader, Panel, inputClass, primaryButtonClass } from '../ui'
 
 export const metadata = { title: 'Plans and limits' }
 
 export default async function PlansPage() {
   const session = await requireAdmin('view')
-  const [plans, settings, workspaces] = await Promise.all([loadPlans(), loadSettings(), loadWorkspaces()])
+  const [plans, settings, workspaces, wallet] = await Promise.all([
+    loadPlans(),
+    loadSettings(),
+    loadWorkspaces(),
+    loadWalletSettings(supabaseAdmin()),
+  ])
   const editable = can(session.role, 'manage_plans')
   const subsByPlan = (id: string) =>
     workspaces.filter((w) => w.sub?.planId === id && (w.sub.status === 'active' || w.sub.status === 'past_due')).length
 
   return (
+    <>
     <ActionForm action={savePlans} className="flex flex-col gap-6">
       <PageHeader
         title="Plans and limits"
@@ -144,5 +152,44 @@ export default async function PlansPage() {
           : 'Only a super admin can change plans.'}
       </p>
     </ActionForm>
+
+    <ActionForm action={saveWalletSettings} className="flex flex-col gap-4">
+      <Panel title="Wallets" aside="Message wallet and AI wallet, for every workspace">
+        <fieldset disabled={!editable} className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(200px,1fr))]">
+          <label className="flex flex-col gap-1.5 text-sm font-semibold">
+            Tokens in 1 AI credit
+            <input name="tokensPerCredit" inputMode="numeric" defaultValue={wallet.tokensPerCredit} className={`${inputClass} w-32`} />
+            <span className="text-xs font-normal text-muted-foreground">Input + output tokens, as the AI provider counts them.</span>
+          </label>
+          <label className="flex flex-col gap-1.5 text-sm font-semibold">
+            Price of 1 AI credit (₹)
+            <input
+              name="creditPriceInr"
+              inputMode="decimal"
+              defaultValue={wallet.creditPricePaise == null ? '' : wallet.creditPricePaise / 100}
+              placeholder="Not set"
+              className={`${inputClass} w-32`}
+            />
+            <span className="text-xs font-normal text-muted-foreground">Decide in the P&amp;L. Leave empty until then.</span>
+          </label>
+          <label className="flex flex-col gap-1.5 text-sm font-semibold">
+            Minimum recharge (₹)
+            <input name="minTopupInr" inputMode="numeric" defaultValue={wallet.minTopupInr} className={`${inputClass} w-32`} />
+            <span className="text-xs font-normal text-muted-foreground">Applies to both wallets.</span>
+          </label>
+          <label className="flex flex-col gap-1.5 text-sm font-semibold">
+            Metawox fee on template messages (%)
+            <input name="messageFeePct" inputMode="decimal" defaultValue={wallet.messageFeePct} className={`${inputClass} w-32`} />
+            <span className="text-xs font-normal text-muted-foreground">Of Meta&apos;s rate, taken from the message wallet.</span>
+          </label>
+        </fieldset>
+        {editable && (
+          <div>
+            <SubmitButton className={primaryButtonClass}>Save wallet settings</SubmitButton>
+          </div>
+        )}
+      </Panel>
+    </ActionForm>
+    </>
   )
 }
