@@ -1,7 +1,8 @@
 import { can, requireAdmin } from '@/lib/admin/auth'
 import { FEATURE_KEYS, LIMIT_KEYS, loadPlans, loadSettings, loadWorkspaces } from '@/lib/admin/data'
 import { ActionForm, SubmitButton } from '../action-form'
-import { savePlans, saveWalletSettings } from '../actions'
+import { saveMetaRates, savePlans, saveWalletSettings } from '../actions'
+import { loadBillingSettings, loadRates, type MetaRate } from '@/lib/billing/template-fee'
 import { supabaseAdmin } from '@/lib/ai/admin-client'
 import { loadWalletSettings } from '@/lib/wallets/server'
 import { PageHeader, Panel, inputClass, primaryButtonClass } from '../ui'
@@ -16,6 +17,11 @@ export default async function PlansPage() {
     loadWorkspaces(),
     loadWalletSettings(supabaseAdmin()),
   ])
+  const [billing, rates] = await Promise.all([
+    loadBillingSettings(supabaseAdmin()),
+    loadRates(supabaseAdmin()),
+  ])
+  const rateRows = groupRates(rates)
   const editable = can(session.role, 'manage_plans')
   const subsByPlan = (id: string) =>
     workspaces.filter((w) => w.sub?.planId === id && (w.sub.status === 'active' || w.sub.status === 'past_due')).length
@@ -182,6 +188,20 @@ export default async function PlansPage() {
             <input name="messageFeePct" inputMode="decimal" defaultValue={wallet.messageFeePct} className={`${inputClass} w-32`} />
             <span className="text-xs font-normal text-muted-foreground">Of Meta&apos;s rate, taken from the message wallet.</span>
           </label>
+          <label className="flex flex-col gap-1.5 text-sm font-semibold">
+            Metawox WhatsApp account IDs
+            <input name="platformWabaIds" defaultValue={billing.platformWabaIds.join(', ')} className={inputClass} />
+            <span className="text-xs font-normal text-muted-foreground">Customers can&apos;t connect numbers on these accounts. Team workspaces can.</span>
+          </label>
+          <label className="flex items-start gap-2 text-sm font-semibold">
+            <input type="checkbox" name="enforceMessageWallet" defaultChecked={billing.enforced} className="mt-1" />
+            <span>
+              Stop template messages when the message wallet is empty
+              <span className="block text-xs font-normal text-muted-foreground">
+                Keep off until online recharge is live. While off, fees are only taken from wallets that have been recharged.
+              </span>
+            </span>
+          </label>
         </fieldset>
         {editable && (
           <div>
@@ -190,6 +210,65 @@ export default async function PlansPage() {
         )}
       </Panel>
     </ActionForm>
+
+    <ActionForm action={saveMetaRates} className="flex flex-col gap-4">
+      <Panel title="Meta rate card" aside="Rupees per delivered message, before GST. The Metawox fee is a share of these.">
+        <fieldset disabled={!editable} className="overflow-x-auto">
+          <table className="w-full min-w-[560px] text-sm">
+            <thead>
+              <tr className="text-left text-xs text-muted-foreground">
+                <th className="py-2 pr-2 font-medium">Dialling code</th>
+                <th className="py-2 pr-2 font-medium">Country</th>
+                <th className="py-2 pr-2 font-medium">Marketing ₹</th>
+                <th className="py-2 pr-2 font-medium">Utility ₹</th>
+                <th className="py-2 font-medium">Authentication ₹</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[...rateRows, null, null].map((r, i) => (
+                <tr key={r?.prefix ?? `new-${i}`}>
+                  <td className="py-1 pr-2">
+                    <input name="prefix" defaultValue={r?.prefix ?? ''} placeholder="971" className={`${inputClass} w-20`} />
+                  </td>
+                  <td className="py-1 pr-2">
+                    <input name="country" defaultValue={r?.country ?? ''} placeholder="UAE" className={`${inputClass} w-36`} />
+                  </td>
+                  {(['marketing', 'utility', 'authentication'] as const).map((c) => (
+                    <td key={c} className="py-1 pr-2">
+                      <input
+                        name={`rate_${c}`}
+                        inputMode="decimal"
+                        defaultValue={r?.[c] ?? ''}
+                        className={`${inputClass} w-24`}
+                      />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-2 text-xs text-muted-foreground">
+            Matched on the longest dialling code of the recipient&apos;s number. A country with no row is not charged a fee.
+            Clear a whole row to remove it.
+          </p>
+        </fieldset>
+        {editable && (
+          <div>
+            <SubmitButton className={primaryButtonClass}>Save rate card</SubmitButton>
+          </div>
+        )}
+      </Panel>
+    </ActionForm>
     </>
   )
+}
+
+function groupRates(rates: MetaRate[]) {
+  const by = new Map<string, { prefix: string; country: string; marketing?: number; utility?: number; authentication?: number }>()
+  for (const r of rates) {
+    const row = by.get(r.dial_prefix) ?? { prefix: r.dial_prefix, country: r.country }
+    row[r.category] = r.rate_inr
+    by.set(r.dial_prefix, row)
+  }
+  return [...by.values()].sort((a, b) => a.country.localeCompare(b.country))
 }
