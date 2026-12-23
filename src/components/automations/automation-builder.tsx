@@ -106,6 +106,8 @@ export interface BuilderInitial {
   trigger_type: AutomationTriggerType
   trigger_config: Record<string, unknown>
   is_active: boolean
+  /** Sequence mode: cancel the remaining steps when the contact replies. */
+  stop_on_reply?: boolean
   steps: BuilderStep[]
 }
 
@@ -699,6 +701,7 @@ export function AutomationBuilder({ initial }: { initial: BuilderInitial }) {
         trigger_type: state.trigger_type,
         trigger_config: state.trigger_config,
         is_active: state.is_active,
+        stop_on_reply: !!state.stop_on_reply,
         steps: toApiSteps(state.steps),
       }
 
@@ -789,6 +792,21 @@ export function AutomationBuilder({ initial }: { initial: BuilderInitial }) {
               onConfigChange={(c) => patchTop("trigger_config", c)}
               t={t}
             />
+            <label className="mt-3 flex w-full max-w-md items-start gap-3 rounded-lg border border-border bg-card px-3 py-2.5 text-sm">
+              <Switch
+                checked={!!state.stop_on_reply}
+                onCheckedChange={(v) => patchTop("stop_on_reply", !!v)}
+                aria-label="Stop when the contact replies"
+                className="mt-0.5"
+              />
+              <span>
+                <span className="block font-medium text-foreground">Stop when the contact replies</span>
+                <span className="block text-xs text-muted-foreground">
+                  Makes this a sequence: if the customer sends any message, their remaining waiting steps are
+                  cancelled. Messages sent more than 24 hours after their last message must be templates.
+                </span>
+              </span>
+            </label>
             <StepList
               steps={state.steps}
               basePath={[]}
