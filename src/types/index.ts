@@ -204,7 +204,7 @@ export interface Conversation {
 // Notifications (migration 027)
 // ============================================================
 
-export type NotificationType = 'conversation_assigned' | 'wallet_low';
+export type NotificationType = 'conversation_assigned' | 'wallet_low' | 'mention';
 
 export interface Notification {
   id: string;

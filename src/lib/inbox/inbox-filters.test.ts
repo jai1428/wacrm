@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Conversation } from "@/types";
 import {
   applyInboxFilter,
+  pinnedFirst,
   isAwaitingReply,
   isWindowClosing,
   parseInboxFilter,
@@ -93,3 +94,34 @@ describe("applyInboxFilter", () => {
     expect(list.map((c) => c.id)).toEqual(before);
   });
 });
+
+describe('viewer filters', () => {
+  const base = { unread_count: 0, status: 'open' } as const
+  const convs = [
+    { ...base, id: 'a', assigned_agent_id: 'me' },
+    { ...base, id: 'b', assigned_agent_id: 'other' },
+    { ...base, id: 'c', assigned_agent_id: 'me', status: 'closed' },
+    { ...base, id: 'd', assigned_agent_id: null },
+  ] as unknown as Conversation[]
+
+  it('mine shows open chats assigned to me', () => {
+    expect(applyInboxFilter(convs, 'mine', 0, { userId: 'me' }).map((c) => c.id)).toEqual(['a'])
+    expect(applyInboxFilter(convs, 'mine', 0, {})).toEqual([])
+  })
+
+  it('pinned and mentions use the viewer sets', () => {
+    expect(applyInboxFilter(convs, 'pinned', 0, { pinnedIds: new Set(['d', 'b']) }).map((c) => c.id)).toEqual(['b', 'd'])
+    expect(applyInboxFilter(convs, 'mentions', 0, { mentionedIds: new Set(['c']) }).map((c) => c.id)).toEqual(['c'])
+    expect(applyInboxFilter(convs, 'pinned', 0)).toEqual([])
+  })
+
+  it('pinnedFirst floats pins and keeps order', () => {
+    expect(pinnedFirst(convs, new Set(['c', 'b'])).map((c) => c.id)).toEqual(['b', 'c', 'a', 'd'])
+    expect(pinnedFirst(convs, new Set())).toBe(convs)
+  })
+
+  it('parses the new filters from the URL', () => {
+    expect(parseInboxFilter('mine')).toBe('mine')
+    expect(parseInboxFilter('mentions')).toBe('mentions')
+  })
+})

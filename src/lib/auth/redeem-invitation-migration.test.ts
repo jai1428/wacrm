@@ -18,6 +18,9 @@ const tablesWithoutDomainData = new Set([
   // history live in payments and wallet_ledger, which are checked.
   "subscriptions",
   "wallets",
+  // Personal inbox settings (075): pins and saved views, not business data.
+  "conversation_pins",
+  "inbox_views",
 ]);
 
 function accountScopedTables(): Set<string> {
