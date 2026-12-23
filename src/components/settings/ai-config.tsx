@@ -27,7 +27,8 @@ import {
 import { SettingsPanelHead } from './settings-panel-head';
 import { AiKnowledgeCard } from './ai-knowledge';
 import { AI_PROVIDER_DEFAULT_MODEL } from '@/lib/ai/defaults';
-import type { AiProvider } from '@/lib/ai/types';
+import type { AiProvider, StoredAiProvider } from '@/lib/ai/types';
+import Link from 'next/link';
 import type { AccountMember } from '@/types';
 import { fetchAccountMembers, memberLabel } from '@/lib/account/members';
 import { useTranslations } from 'next-intl';
@@ -44,10 +45,11 @@ const PROVIDER_LABEL: Record<Exclude<AiProvider, 'openai_compatible'>, string> =
   anthropic: 'Anthropic (Claude)',
 };
 
-const KEY_PLACEHOLDER: Record<AiProvider, string> = {
-  openai: 'sk-...',
-  anthropic: 'sk-ant-...',
+const KEY_PLACEHOLDER: Record<StoredAiProvider, string> = {
+  openai: 'Paste your OpenAI API key',
+  anthropic: 'Paste your Anthropic API key',
   openai_compatible: 'your-api-key',
+  metawox: '',
 };
 
 export function AiConfig() {
@@ -61,7 +63,7 @@ export function AiConfig() {
   const [removing, setRemoving] = useState(false);
 
   const [configured, setConfigured] = useState(false);
-  const [provider, setProvider] = useState<AiProvider>('openai');
+  const [provider, setProvider] = useState<StoredAiProvider>('openai');
   const [model, setModel] = useState(AI_PROVIDER_DEFAULT_MODEL.openai);
   const [baseUrl, setBaseUrl] = useState('');
   const [apiKey, setApiKey] = useState('');
@@ -130,8 +132,9 @@ export function AiConfig() {
 
   // Swap the model default when the provider changes, unless the user
   // typed a custom model.
-  const handleProviderChange = (next: AiProvider) => {
+  const handleProviderChange = (next: StoredAiProvider) => {
     setProvider(next);
+    if (next === 'metawox') return;
     const isDefaultModel =
       model === AI_PROVIDER_DEFAULT_MODEL.openai ||
       model === AI_PROVIDER_DEFAULT_MODEL.anthropic ||
@@ -145,6 +148,8 @@ export function AiConfig() {
   // undefined = leave unchanged; '' typed = null (clear); text = set.
   const embeddingsKeyPayload = () =>
     embeddingsKeyEdited ? embeddingsKey.trim() || null : undefined;
+
+  const isMetawox = provider === 'metawox';
 
   const buildBody = () => ({
     provider,
@@ -183,7 +188,7 @@ export function AiConfig() {
   };
 
   const handleSave = async () => {
-    if (!model.trim()) {
+    if (!isMetawox && !model.trim()) {
       toast.error(t('missingModel'));
       return;
     }
@@ -191,7 +196,7 @@ export function AiConfig() {
       toast.error(t('missingBaseUrl'));
       return;
     }
-    if (!configured && !keyEdited) {
+    if (!isMetawox && !(configured && hasStoredKey) && !keyEdited) {
       toast.error(t('missingApiKey'));
       return;
     }
@@ -287,13 +292,14 @@ export function AiConfig() {
                 <Label>{t('provider')}</Label>
                 <Select
                   value={provider}
-                  onValueChange={(v) => handleProviderChange(v as AiProvider)}
+                  onValueChange={(v) => handleProviderChange(v as StoredAiProvider)}
                   disabled={disabled}
                 >
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
+                    <SelectItem value="metawox">Metawox AI (paid from AI wallet)</SelectItem>
                     <SelectItem value="openai">{PROVIDER_LABEL.openai}</SelectItem>
                     <SelectItem value="anthropic">
                       {PROVIDER_LABEL.anthropic}
@@ -305,16 +311,20 @@ export function AiConfig() {
                 </Select>
               </div>
 
+              {!isMetawox && (
               <div className="space-y-2">
                 <Label htmlFor="ai-model">{t('model')}</Label>
                 <Input
                   id="ai-model"
                   value={model}
                   onChange={(e) => setModel(e.target.value)}
-                  placeholder={AI_PROVIDER_DEFAULT_MODEL[provider]}
+                  placeholder={
+                    isMetawox ? '' : AI_PROVIDER_DEFAULT_MODEL[provider as AiProvider]
+                  }
                   disabled={disabled}
                 />
               </div>
+              )}
 
               {provider === 'openai_compatible' && (
                 <div className="space-y-2">
@@ -332,6 +342,24 @@ export function AiConfig() {
               )}
             </div>
 
+            {isMetawox ? (
+              <div className="rounded-md border border-border bg-muted/40 p-3 text-sm text-muted-foreground">
+                <p className="font-medium text-foreground">No API key needed</p>
+                <p className="mt-1">
+                  Metawox AI is charged by tokens from your AI wallet: 1 credit = 1,000
+                  tokens. Each reply uses the tokens it reads (your instructions, knowledge
+                  base and recent chat) plus the tokens it writes. AI pauses when the
+                  wallet is empty.
+                </p>
+                <Link
+                  href="/settings?tab=wallets"
+                  className="mt-2 inline-block font-medium text-primary hover:underline"
+                >
+                  See your AI wallet
+                </Link>
+              </div>
+            ) : (
+            <>
             <div className="space-y-2">
               <Label htmlFor="ai-key">{t('apiKey')}</Label>
               <div className="flex gap-2">
@@ -403,7 +431,7 @@ export function AiConfig() {
                     setEmbeddingsKeyEdited(true);
                   }
                 }}
-                placeholder="sk-... (OpenAI)"
+                placeholder="Paste an OpenAI API key"
                 disabled={disabled}
                 autoComplete="off"
               />
@@ -413,6 +441,8 @@ export function AiConfig() {
                 })}
               </p>
             </div>
+            </>
+            )}
           </CardContent>
         </Card>
 
