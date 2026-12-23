@@ -291,7 +291,9 @@ export async function deliverBroadcast(
         break;
       } catch (error) {
         const message = error instanceof Error ? error.message : 'Unknown error';
-        lastError = message;
+        // Keep Meta's code with the text so results can group failures.
+        const metaCode = (error as { code?: unknown } | null)?.code;
+        lastError = typeof metaCode === 'number' ? `[${metaCode}] ${message}` : message;
         // Only a "recipient not allowed" error is worth another variant.
         if (!isRecipientNotAllowedError(message)) break;
       }
