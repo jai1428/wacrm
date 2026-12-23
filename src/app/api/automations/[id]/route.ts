@@ -106,6 +106,7 @@ export async function PATCH(
   ] as const) {
     if (k in body) update[k] = body[k]
   }
+  if (typeof body.stop_on_reply === 'boolean') update.stop_on_reply = body.stop_on_reply
 
   // If this PATCH leaves the automation active (either explicitly
   // activating it OR editing an already-active one), validate the

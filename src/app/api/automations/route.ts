@@ -62,13 +62,14 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => null)
   if (!body) return NextResponse.json({ error: t('common.invalidJson') }, { status: 400 })
 
-  const { name, description, trigger_type, trigger_config, is_active, steps, template } = body
+  const { name, description, trigger_type, trigger_config, is_active, steps, template, stop_on_reply } = body
 
   let effectiveSteps: BuilderStepInput[] | undefined = steps
   let effectiveName = name
   let effectiveDescription = description
   let effectiveTriggerType = trigger_type
   let effectiveTriggerConfig = trigger_config
+  let effectiveStopOnReply: boolean = typeof stop_on_reply === 'boolean' ? stop_on_reply : false
 
   if (template && (!steps || steps.length === 0)) {
     const tpl = getTemplate(template)
@@ -78,6 +79,7 @@ export async function POST(request: Request) {
       effectiveTriggerType = effectiveTriggerType ?? tpl.trigger_type
       effectiveTriggerConfig = effectiveTriggerConfig ?? tpl.trigger_config
       effectiveSteps = tpl.steps as unknown as BuilderStepInput[]
+      if (typeof stop_on_reply !== 'boolean') effectiveStopOnReply = !!tpl.stop_on_reply
     }
   }
 
@@ -118,6 +120,7 @@ export async function POST(request: Request) {
       trigger_type: effectiveTriggerType,
       trigger_config: effectiveTriggerConfig ?? {},
       is_active: !!is_active,
+      stop_on_reply: effectiveStopOnReply,
     })
     .select()
     .single()

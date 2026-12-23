@@ -48,6 +48,7 @@ function NewAutomationPageInner() {
         trigger_type: t.trigger_type,
         trigger_config: t.trigger_config as Record<string, unknown>,
         is_active: false,
+        stop_on_reply: !!t.stop_on_reply,
         steps,
       }
     }

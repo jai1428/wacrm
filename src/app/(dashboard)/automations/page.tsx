@@ -16,6 +16,8 @@ import {
   Users,
   PhoneCall,
   Loader2,
+  ListOrdered,
+  ShoppingCart,
 } from "lucide-react"
 
 import { createClient } from "@/lib/supabase/client"
@@ -49,6 +51,8 @@ const TEMPLATE_ORDER: TemplateSlug[] = [
   "out_of_office",
   "lead_qualifier",
   "follow_up_reminder",
+  "lead_followup_sequence",
+  "cart_recovery_sequence",
 ]
 
 const TEMPLATE_ICON: Record<TemplateSlug, typeof Zap> = {
@@ -56,6 +60,8 @@ const TEMPLATE_ICON: Record<TemplateSlug, typeof Zap> = {
   out_of_office: Clock,
   lead_qualifier: Users,
   follow_up_reminder: PhoneCall,
+  lead_followup_sequence: ListOrdered,
+  cart_recovery_sequence: ShoppingCart,
 }
 
 export default function AutomationsPage() {
@@ -157,7 +163,7 @@ export default function AutomationsPage() {
     )
   }
 
-  const showTemplates = automations.length < 3
+  const showTemplates = true
 
   return (
     <div className="space-y-6">
