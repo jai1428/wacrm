@@ -1,6 +1,8 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { DISPOSITION_DOT, useDispositions } from '@/components/leads/lead-panel';
+import { dayBounds, followUpBucket } from '@/lib/leads/leads';
 import { createClient } from '@/lib/supabase/client';
 import { toast } from 'sonner';
 import type { Contact, Tag, ContactTag } from '@/types';
@@ -87,6 +89,11 @@ export default function ContactsPage() {
   // Tag filter — contacts shown must have ANY of these tags (OR).
   const [selectedTagIds, setSelectedTagIds] = useState<string[]>([]);
   const [countryCode, setCountryCode] = useState<string | null>(null);
+  // Lead filters (migration 080).
+  const [dispositionFilter, setDispositionFilter] = useState<string>('');
+  const [touchedFilter, setTouchedFilter] = useState<'' | 'touched' | 'untouched'>('');
+  const [followUpFilter, setFollowUpFilter] = useState<'' | 'overdue' | 'today' | 'upcoming' | 'none'>('');
+  const dispositions = useDispositions();
 
   // Modals
   const [formOpen, setFormOpen] = useState(false);
@@ -156,6 +163,11 @@ export default function ContactsPage() {
         p_phone_pattern: phonePattern,
         p_limit: PAGE_SIZE,
         p_offset: from,
+        p_disposition_id: dispositionFilter || null,
+        p_touched: touchedFilter || null,
+        p_follow_up: followUpFilter || null,
+        p_day_start: dayBounds().start.toISOString(),
+        p_day_end: dayBounds().end.toISOString(),
       });
       if (seq !== fetchSeq.current) return; // superseded by a newer fetch
       if (error) {
@@ -177,6 +189,19 @@ export default function ContactsPage() {
       const searchFilter = contactSearchFilter(term, { includeEmail: true });
       if (searchFilter) query = query.or(searchFilter);
       if (phonePattern) query = query.like('phone_normalized', phonePattern);
+      if (dispositionFilter) query = query.eq('disposition_id', dispositionFilter);
+      if (touchedFilter === 'touched') query = query.not('first_touched_at', 'is', null);
+      if (touchedFilter === 'untouched') query = query.is('first_touched_at', null);
+      if (followUpFilter) {
+        // Same rules as the database filter: overdue = before now,
+        // today = later today, upcoming = from tomorrow.
+        const nowIso = new Date().toISOString();
+        const tomorrow = dayBounds().end.toISOString();
+        if (followUpFilter === 'none') query = query.is('next_follow_up_at', null);
+        if (followUpFilter === 'overdue') query = query.lt('next_follow_up_at', nowIso);
+        if (followUpFilter === 'today') query = query.gte('next_follow_up_at', nowIso).lt('next_follow_up_at', tomorrow);
+        if (followUpFilter === 'upcoming') query = query.gte('next_follow_up_at', tomorrow);
+      }
 
       const { data, count: exactCount, error } = await query;
       if (seq !== fetchSeq.current) return; // superseded by a newer fetch
@@ -233,7 +258,7 @@ export default function ContactsPage() {
 
     setContacts(enriched);
     setLoading(false);
-  }, [supabase, page, search, selectedTagIds, countryCode, tagsMap, t]);
+  }, [supabase, page, search, selectedTagIds, countryCode, dispositionFilter, touchedFilter, followUpFilter, tagsMap, t]);
 
   // Load-once-on-mount-ish data fetches. Each setter inside runs
   // inside an async promise completion (Supabase await), not
@@ -350,7 +375,12 @@ export default function ContactsPage() {
     a.name.localeCompare(b.name)
   );
   const hasActiveFilters =
-    search.trim().length > 0 || selectedTagIds.length > 0 || countryCode !== null;
+    search.trim().length > 0 ||
+    selectedTagIds.length > 0 ||
+    countryCode !== null ||
+    !!dispositionFilter ||
+    !!touchedFilter ||
+    !!followUpFilter;
 
   function toggleTagFilter(tagId: string) {
     setSelectedTagIds((prev) =>
@@ -496,6 +526,40 @@ export default function ContactsPage() {
             }}
             className="shrink-0 hover:bg-muted"
           />
+
+          <select
+            value={dispositionFilter}
+            onChange={(e) => { setDispositionFilter(e.target.value); setPage(0); }}
+            aria-label="Filter by disposition"
+            className="h-9 shrink-0 rounded-md border border-border bg-card px-2 text-sm text-muted-foreground"
+          >
+            <option value="">All dispositions</option>
+            {(dispositions ?? []).map((d) => (
+              <option key={d.id} value={d.id}>{d.label}</option>
+            ))}
+          </select>
+          <select
+            value={touchedFilter}
+            onChange={(e) => { setTouchedFilter(e.target.value as typeof touchedFilter); setPage(0); }}
+            aria-label="Filter by touched or untouched"
+            className="h-9 shrink-0 rounded-md border border-border bg-card px-2 text-sm text-muted-foreground"
+          >
+            <option value="">Touched and untouched</option>
+            <option value="untouched">Untouched</option>
+            <option value="touched">Touched</option>
+          </select>
+          <select
+            value={followUpFilter}
+            onChange={(e) => { setFollowUpFilter(e.target.value as typeof followUpFilter); setPage(0); }}
+            aria-label="Filter by follow-up"
+            className="h-9 shrink-0 rounded-md border border-border bg-card px-2 text-sm text-muted-foreground"
+          >
+            <option value="">Any follow-up</option>
+            <option value="overdue">Follow-up overdue</option>
+            <option value="today">Follow-up later today</option>
+            <option value="upcoming">Follow-up upcoming</option>
+            <option value="none">No follow-up</option>
+          </select>
         </div>
 
         {/* Active tag-filter chips */}
@@ -582,6 +646,8 @@ export default function ContactsPage() {
               <TableHead className="text-muted-foreground hidden md:table-cell">{t('tableColumns.email')}</TableHead>
               <TableHead className="text-muted-foreground hidden lg:table-cell">{t('tableColumns.company')}</TableHead>
               <TableHead className="text-muted-foreground hidden md:table-cell">{t('tableColumns.tags')}</TableHead>
+              <TableHead className="text-muted-foreground">Disposition</TableHead>
+              <TableHead className="text-muted-foreground hidden md:table-cell">Follow-up</TableHead>
               <TableHead className="text-muted-foreground hidden lg:table-cell">{t('tableColumns.createdAt')}</TableHead>
               <TableHead className="text-muted-foreground w-12" />
             </TableRow>
@@ -589,7 +655,7 @@ export default function ContactsPage() {
           <TableBody>
             {loading ? (
               <TableRow className="border-border">
-                <TableCell colSpan={8} className="text-center py-12">
+                <TableCell colSpan={10} className="text-center py-12">
                   <div className="flex flex-col items-center gap-2">
                     <Loader2 className="size-6 animate-spin text-primary" />
                     <p className="text-sm text-muted-foreground">{t('loading')}</p>
@@ -598,7 +664,7 @@ export default function ContactsPage() {
               </TableRow>
             ) : contacts.length === 0 ? (
               <TableRow className="border-border">
-                <TableCell colSpan={8} className="text-center py-12">
+                <TableCell colSpan={10} className="text-center py-12">
                   <div className="flex flex-col items-center gap-2">
                     <Users className="size-8 text-muted-foreground" />
                     <p className="text-sm text-muted-foreground">
@@ -672,6 +738,48 @@ export default function ContactsPage() {
                         </span>
                       )}
                     </div>
+                  </TableCell>
+                  <TableCell className="text-xs">
+                    {(() => {
+                      const d = dispositions?.find((x) => x.id === contact.disposition_id);
+                      if (d) {
+                        return (
+                          <span className="inline-flex items-center gap-1.5 text-foreground">
+                            <span className={`size-2 rounded-full ${DISPOSITION_DOT[d.color] ?? 'bg-neutral-400'}`} />
+                            {d.label}
+                          </span>
+                        );
+                      }
+                      return contact.first_touched_at ? (
+                        <span className="text-muted-foreground">-</span>
+                      ) : (
+                        <span className="rounded-full bg-red-500/10 px-2 py-0.5 text-[10px] font-medium text-red-600 dark:text-red-400">
+                          Untouched
+                        </span>
+                      );
+                    })()}
+                  </TableCell>
+                  <TableCell className="hidden text-xs md:table-cell">
+                    {contact.next_follow_up_at ? (
+                      <span
+                        className={
+                          followUpBucket(contact.next_follow_up_at) === 'overdue'
+                            ? 'font-medium text-red-600 dark:text-red-400'
+                            : followUpBucket(contact.next_follow_up_at) === 'today'
+                              ? 'font-medium text-amber-700 dark:text-amber-400'
+                              : 'text-muted-foreground'
+                        }
+                      >
+                        {new Date(contact.next_follow_up_at).toLocaleString(locale, {
+                          day: 'numeric',
+                          month: 'short',
+                          hour: 'numeric',
+                          minute: '2-digit',
+                        })}
+                      </span>
+                    ) : (
+                      <span className="text-muted-foreground">-</span>
+                    )}
                   </TableCell>
                   <TableCell className="text-muted-foreground text-xs hidden lg:table-cell">
                     {new Date(contact.created_at).toLocaleDateString(locale, {
