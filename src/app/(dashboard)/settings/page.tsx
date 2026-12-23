@@ -21,6 +21,7 @@ import { MembersTab } from '@/components/settings/members-tab';
 import { ApiKeysSettings } from '@/components/settings/api-keys-settings';
 import { WalletsPanel } from '@/components/settings/wallets-panel';
 import { LinksPanel } from '@/components/settings/links-panel';
+import { RoutingPanel } from '@/components/settings/routing-panel';
 import {
   resolveSection,
   type SettingsSection,
@@ -86,6 +87,7 @@ function SettingsPageInner() {
     inbox: <InboxSettings />,
     deals: <DealsSettings />,
     members: <MembersTab />,
+    routing: <RoutingPanel />,
     api: <ApiKeysSettings />,
   };
 

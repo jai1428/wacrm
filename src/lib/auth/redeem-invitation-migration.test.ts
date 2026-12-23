@@ -21,6 +21,11 @@ const tablesWithoutDomainData = new Set([
   // Personal inbox settings (075): pins and saved views, not business data.
   "conversation_pins",
   "inbox_views",
+  // Team setup and routing settings (076): no customer data.
+  "teams",
+  "team_members",
+  "routing_settings",
+  "routing_state",
 ]);
 
 function accountScopedTables(): Set<string> {
