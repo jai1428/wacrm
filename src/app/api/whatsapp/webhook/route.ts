@@ -912,6 +912,16 @@ async function processMessage(
       })
   const contentConsumed = flowConsumed || automationConsumed
 
+  // Sequences (migration 079): the contact replied, so cancel their
+  // waiting follow-ups in automations set to stop on reply. Best-effort.
+  {
+    const { error: stopError } = await supabaseAdmin().rpc('cancel_sequences_on_reply', {
+      p_account_id: accountId,
+      p_contact_id: contactRecord.id,
+    })
+    if (stopError) console.error('[webhook] stop-on-reply failed:', stopError.message)
+  }
+
   // Inbox routing (migration 076): hand an unassigned chat to the next
   // agent in rotation when the workspace has routing on. Best-effort.
   if (!conversation.assigned_agent_id) {
