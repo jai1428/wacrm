@@ -935,6 +935,7 @@ async function runStep(step: AutomationStep, args: ExecuteArgs): Promise<string>
           .select('id')
           .eq('id', customFieldId)
           .eq('account_id', args.automation.account_id)
+          .eq('entity', 'contact')
           .maybeSingle()
         if (!field) {
           return `field ${cfg.field} not writable from automations`
