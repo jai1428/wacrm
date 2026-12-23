@@ -1,4 +1,5 @@
 import { NextResponse, after } from 'next/server'
+import { chargeTemplateFee } from '@/lib/billing/template-fee'
 import { createClient } from '@supabase/supabase-js'
 import { decrypt, encrypt, isLegacyFormat } from '@/lib/whatsapp/encryption'
 import { markRegisteredFromInbound } from '@/lib/whatsapp/registration-from-inbound'
@@ -154,6 +155,8 @@ interface WhatsAppWebhookEntry {
          * explanation. See #535.
          */
         errors?: MetaError[]
+        /** Meta's pricing for this message: whether it is billable and its category. */
+        pricing?: { billable?: boolean; category?: string; pricing_model?: string }
       }>
     }
     field: string
@@ -437,6 +440,7 @@ async function handleStatusUpdate(
     timestamp: string
     recipient_id: string
     errors?: MetaError[]
+    pricing?: { billable?: boolean; category?: string; pricing_model?: string }
   },
   accountId: string | null
 ) {
@@ -483,7 +487,22 @@ async function handleStatusUpdate(
     failure,
   })
 
-  // 3) Webhook fan-out for messages we store (inbox / API sends).
+  // 3) Metawox fee for a delivered billable template, from the
+  //    workspace's message wallet. Charged once per message.
+  if (
+    accountId &&
+    (status.status === 'delivered' || status.status === 'read') &&
+    status.pricing?.billable
+  ) {
+    await chargeTemplateFee(supabaseAdmin(), {
+      accountId,
+      wamid: status.id,
+      recipient: status.recipient_id,
+      category: status.pricing.category,
+    })
+  }
+
+  // 4) Webhook fan-out for messages we store (inbox / API sends).
   //    Runs last so a slow subscriber can't delay the mirrors above.
   if (!accountId) return
   for (const advanced of advancedMessages) {
