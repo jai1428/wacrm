@@ -14,6 +14,8 @@ import { metaApiBase } from './meta-version'
 import { getT } from '@/lib/i18n/translate'
 import { resolveMetaMediaLink } from '@/lib/storage/media-access'
 import { isMediaHeaderKind } from './media-header-types'
+import { canSendTemplate, MessageWalletEmptyError } from '@/lib/billing/template-fee'
+import { supabaseAdmin } from '@/lib/ai/admin-client'
 
 const ti = getT('Validation.interactive')
 
@@ -578,6 +580,20 @@ export async function sendTemplateMessage(
     messageParams,
     contextMessageId,
   } = args
+
+  // Message wallet: when the switch is on and the workspace's wallet
+  // is empty, templates stop here, before Meta is called. Fails open
+  // (sends) if the check itself errors, so a database hiccup never
+  // blocks messages. Skipped under unit tests, which stub fetch.
+  if (accountId && process.env.SUPABASE_SERVICE_ROLE_KEY && !process.env.VITEST) {
+    let allowed = true
+    try {
+      allowed = await canSendTemplate(supabaseAdmin(), accountId)
+    } catch (err) {
+      console.error('[template send] wallet check failed; sending anyway:', err)
+    }
+    if (!allowed) throw new MessageWalletEmptyError()
+  }
 
   const templatePayload: Record<string, unknown> = {
     name: templateName,
