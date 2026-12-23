@@ -11,6 +11,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { describeFilters, hasFilters, normalizeFilters, type ContactFilters } from '@/lib/contacts/contact-filters';
 import { createClient } from '@/lib/supabase/client';
 import type { ContactSegment, LeadDisposition, Tag } from '@/types';
+import type { FieldDef } from '@/lib/custom-fields/field-types';
 
 /** Segments the current user can see: shared ones and their own. */
 export async function loadSegments(accountId: string): Promise<ContactSegment[]> {
@@ -28,10 +29,11 @@ interface Props {
   tags: Pick<Tag, 'id' | 'name'>[];
   dispositions: Pick<LeadDisposition, 'id' | 'label'>[];
   companies: { id: string; name: string }[];
+  fields?: Pick<FieldDef, 'id' | 'field_name' | 'field_type'>[];
 }
 
 /** Save the Contacts filters as a named segment, or apply a saved one. */
-export function SegmentsMenu({ filters, onApply, tags, dispositions, companies }: Props) {
+export function SegmentsMenu({ filters, onApply, tags, dispositions, companies, fields = [] }: Props) {
   const { user, accountId, canEditSettings } = useAuth();
   const [open, setOpen] = useState(false);
   const [segments, setSegments] = useState<ContactSegment[] | null>(null);
@@ -44,8 +46,9 @@ export function SegmentsMenu({ filters, onApply, tags, dispositions, companies }
       tags: new Map(tags.map((t) => [t.id, t.name])),
       dispositions: new Map(dispositions.map((d) => [d.id, d.label])),
       companies: new Map(companies.map((c) => [c.id, c.name])),
+      fields: new Map(fields.map((f) => [f.id, f])),
     }),
-    [tags, dispositions, companies],
+    [tags, dispositions, companies, fields],
   );
 
   useEffect(() => {

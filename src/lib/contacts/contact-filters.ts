@@ -4,8 +4,42 @@ import { phoneCountryLikePattern, findPhoneCountry } from '@/lib/contacts/phone-
 import { contactSearchFilter, contactSearchPattern } from '@/lib/contacts/search-filter';
 import { dayBounds, leadSourceLabel } from '@/lib/leads/leads';
 import { fetchAllPages } from '@/lib/supabase/paged-query';
+import { formatFieldValue, type FieldDef } from '@/lib/custom-fields/field-types';
 
 export type TouchedFilter = '' | 'touched' | 'untouched';
+
+/** How a custom field is compared (see custom_value_matches in migration 084). */
+export type FieldOp = 'is' | 'is_not' | 'contains' | 'gte' | 'lte' | 'has' | 'empty' | 'not_empty';
+export interface FieldFilter {
+  field: string;
+  op: FieldOp;
+  value?: string;
+}
+const FIELD_OPS: FieldOp[] = ['is', 'is_not', 'contains', 'gte', 'lte', 'has', 'empty', 'not_empty'];
+export const NO_VALUE_OPS: FieldOp[] = ['empty', 'not_empty'];
+
+/** The comparisons that make sense for each field type. */
+export function opsForType(type: string): { op: FieldOp; label: string }[] {
+  const presence = [
+    { op: 'not_empty' as const, label: 'is filled in' },
+    { op: 'empty' as const, label: 'is empty' },
+  ];
+  switch (type) {
+    case 'number':
+    case 'currency':
+      return [{ op: 'gte', label: 'is at least' }, { op: 'lte', label: 'is at most' }, { op: 'is', label: 'equals' }, ...presence];
+    case 'date':
+    case 'datetime':
+      return [{ op: 'gte', label: 'is on or after' }, { op: 'lte', label: 'is on or before' }, ...presence];
+    case 'select':
+    case 'boolean':
+      return [{ op: 'is', label: 'is' }, { op: 'is_not', label: 'is not' }, ...presence];
+    case 'multiselect':
+      return [{ op: 'has', label: 'includes' }, ...presence];
+    default:
+      return [{ op: 'contains', label: 'contains' }, { op: 'is', label: 'is exactly' }, ...presence];
+  }
+}
 export type FollowUpFilter = '' | 'overdue' | 'today' | 'upcoming' | 'none';
 
 /**
@@ -21,6 +55,8 @@ export interface ContactFilters {
   followUp?: FollowUpFilter;
   leadSource?: string;
   companyId?: string;
+  /** Conditions on custom lead fields; all must match. */
+  fields?: FieldFilter[];
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -49,6 +85,22 @@ export function normalizeFilters(raw: unknown): ContactFilters {
   if (source && /^[a-z_]+$/.test(source)) out.leadSource = source;
   const company = id(r.companyId);
   if (company) out.companyId = company;
+  if (Array.isArray(r.fields)) {
+    const fields: FieldFilter[] = [];
+    for (const raw of r.fields.slice(0, 10)) {
+      const f = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
+      const fieldId = id(f.field);
+      const op = FIELD_OPS.includes(f.op as FieldOp) ? (f.op as FieldOp) : null;
+      if (!fieldId || !op) continue;
+      if (NO_VALUE_OPS.includes(op)) {
+        fields.push({ field: fieldId, op });
+        continue;
+      }
+      const value = str(f.value);
+      if (value) fields.push({ field: fieldId, op, value });
+    }
+    if (fields.length) out.fields = fields;
+  }
   return out;
 }
 
@@ -109,6 +161,7 @@ export function filterRpcParams(f: ContactFilters, now = new Date()) {
     p_day_end: end.toISOString(),
     p_lead_source: f.leadSource || null,
     p_company_id: f.companyId || null,
+    p_field_filters: f.fields?.length ? f.fields : null,
   };
 }
 
@@ -119,10 +172,32 @@ const FOLLOW_UP_LABELS: Record<Exclude<FollowUpFilter, ''>, string> = {
   none: 'No follow-up',
 };
 
+/** True when the filters need the database function (tags or custom fields). */
+export function needsFilterRpc(f: ContactFilters): boolean {
+  return (f.tagIds?.length ?? 0) > 0 || (f.fields?.length ?? 0) > 0;
+}
+
+/** "Budget is at least ₹50,00,000" for one field filter. */
+export function describeFieldFilter(
+  ff: FieldFilter,
+  field: Pick<FieldDef, 'field_name' | 'field_type'> | undefined,
+): string {
+  const name = field?.field_name ?? 'A field';
+  const label = opsForType(field?.field_type ?? 'text').find((o) => o.op === ff.op)?.label ?? ff.op;
+  if (NO_VALUE_OPS.includes(ff.op)) return `${name} ${label}`;
+  const shown = field ? formatFieldValue(field, ff.value) || ff.value : ff.value;
+  return `${name} ${label} ${shown}`;
+}
+
 /** Short phrases describing the filters, e.g. ["Untouched", "Tag: VIP"]. */
 export function describeFilters(
   f: ContactFilters,
-  names: { tags?: Map<string, string>; dispositions?: Map<string, string>; companies?: Map<string, string> } = {},
+  names: {
+    tags?: Map<string, string>;
+    dispositions?: Map<string, string>;
+    companies?: Map<string, string>;
+    fields?: Map<string, Pick<FieldDef, 'field_name' | 'field_type'>>;
+  } = {},
 ): string[] {
   const parts: string[] = [];
   if (f.search) parts.push(`"${f.search}"`);
@@ -136,6 +211,7 @@ export function describeFilters(
   if (f.followUp) parts.push(FOLLOW_UP_LABELS[f.followUp]);
   if (f.leadSource) parts.push(`Source: ${leadSourceLabel(f.leadSource)}`);
   if (f.companyId) parts.push(`Company: ${names.companies?.get(f.companyId) ?? 'a company'}`);
+  for (const ff of f.fields ?? []) parts.push(describeFieldFilter(ff, names.fields?.get(ff.field)));
   return parts;
 }
 
@@ -143,6 +219,19 @@ export function describeFilters(
 export async function fetchFilteredContactIds(db: SupabaseClient, raw: ContactFilters): Promise<Set<string>> {
   const f = normalizeFilters(raw);
   const now = new Date();
+  if (f.fields?.length) {
+    // Field conditions are checked by the database, page by page.
+    const ids = new Set<string>();
+    const params = filterRpcParams(f, now);
+    for (let offset = 0; ; offset += 1000) {
+      const { data, error } = await db.rpc('filter_contacts_by_tags', { ...params, p_limit: 1000, p_offset: offset });
+      if (error) throw error;
+      const rows = (data ?? []) as { contact: { id: string } }[];
+      for (const r of rows) ids.add(r.contact.id);
+      if (rows.length < 1000) break;
+    }
+    return ids;
+  }
   const rows = await fetchAllPages<{ id: string }>((from, to) => {
     // Supabase's builder types are too deep to infer through the generic.
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

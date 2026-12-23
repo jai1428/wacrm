@@ -13,6 +13,7 @@ import { parseBroadcastCsv } from '@/lib/broadcast-csv';
 import { ContactSegment, CustomField, Tag } from '@/types';
 import { useAuth } from '@/hooks/use-auth';
 import { loadSegments } from '@/components/contacts/segments-menu';
+import { useFieldDefs } from '@/components/custom-fields/use-field-defs';
 import { describeFilters, normalizeFilters } from '@/lib/contacts/contact-filters';
 import { Button } from '@/components/ui/button';
 import { PhoneCountrySelect } from '@/components/contacts/phone-country-select';
@@ -91,6 +92,7 @@ export function Step2SelectAudience({
     },
   ], [t]);
   const { accountId } = useAuth();
+  const leadFields = useFieldDefs('contact');
   const [segments, setSegments] = useState<ContactSegment[] | null>(null);
   useEffect(() => {
     if (audience.type !== 'segment' || !accountId || segments) return;
@@ -346,7 +348,7 @@ export function Step2SelectAudience({
                   >
                     <span className="text-sm text-foreground">{seg.name}</span>
                     <span className="text-xs text-muted-foreground">
-                      {describeFilters(filters, { tags: new Map(tags.map((tg) => [tg.id, tg.name])) }).join(' · ') || 'All contacts'}
+                      {describeFilters(filters, { tags: new Map(tags.map((tg) => [tg.id, tg.name])), fields: new Map((leadFields ?? []).map((f) => [f.id, f])) }).join(' · ') || 'All contacts'}
                     </span>
                   </button>
                 );

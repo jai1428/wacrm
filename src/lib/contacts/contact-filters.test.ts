@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { applyContactFilters, describeFilters, filterRpcParams, hasFilters, normalizeFilters } from './contact-filters';
+import type { FieldType } from '@/lib/custom-fields/field-types';
+
+import { applyContactFilters, describeFilters, filterRpcParams, hasFilters, needsFilterRpc, normalizeFilters, opsForType } from './contact-filters';
 
 const ID = '11111111-2222-4333-8444-555555555555';
 const ID2 = '66666666-7777-4888-9999-aaaaaaaaaaaa';
@@ -87,5 +89,40 @@ describe('describeFilters', () => {
         { tags: new Map([[ID, 'VIP']]), dispositions: new Map([[ID2, 'Interested']]) },
       ),
     ).toEqual(['Tag: VIP', 'Interested', 'Touched', 'No follow-up', 'Source: Click-to-WhatsApp ad']);
+  });
+});
+
+describe('field filters', () => {
+  it('keeps valid field conditions and drops broken ones', () => {
+    expect(
+      normalizeFilters({
+        fields: [
+          { field: ID, op: 'gte', value: '5000000' },
+          { field: ID2, op: 'empty', value: 'ignored' },
+          { field: ID, op: 'gte' },
+          { field: 'nope', op: 'is', value: 'x' },
+          { field: ID, op: 'explode', value: 'x' },
+        ],
+      }),
+    ).toEqual({ fields: [{ field: ID, op: 'gte', value: '5000000' }, { field: ID2, op: 'empty' }] });
+  });
+
+  it('sends field conditions to the database and needs it for them', () => {
+    const f = { fields: [{ field: ID, op: 'is' as const, value: '2 BHK' }] };
+    expect(filterRpcParams(f).p_field_filters).toEqual(f.fields);
+    expect(filterRpcParams({}).p_field_filters).toBeNull();
+    expect(needsFilterRpc(f)).toBe(true);
+    expect(needsFilterRpc({ touched: 'touched' })).toBe(false);
+  });
+
+  it('describes field conditions in words', () => {
+    const fields = new Map<string, { field_name: string; field_type: FieldType }>([
+      [ID, { field_name: 'Budget', field_type: 'currency' }],
+      [ID2, { field_name: 'Site visit', field_type: 'datetime' }],
+    ]);
+    expect(
+      describeFilters({ fields: [{ field: ID, op: 'gte', value: '5000000' }, { field: ID2, op: 'empty' }] }, { fields }),
+    ).toEqual(['Budget is at least ₹50,00,000', 'Site visit is empty']);
+    expect(opsForType('multiselect').map((o) => o.op)).toEqual(['has', 'not_empty', 'empty']);
   });
 });
