@@ -457,6 +457,20 @@ export const TEMPLATE_LIBRARY: LibraryTemplate[] = [
     body_samples: ['Amit', 'Growwlisting'],
   },
   {
+    id: 'reopen_chat',
+    industry: 'Any business',
+    title: 'Reopen chat',
+    useFor: 'After 24 hours of silence, so you can keep helping. Use it as your Reopen chat template.',
+    name: 'reopen_chat',
+    category: 'Marketing',
+    language: 'en',
+    body_text:
+      'Hi {{1}}, thanks for chatting with us earlier. Reply to this message whenever you are ready and we will pick up where we left off.',
+    body_samples: ['Priya'],
+    footer_text: STOP,
+    buttons: [{ type: 'QUICK_REPLY', text: 'Continue chat' }],
+  },
+  {
     id: 'reengage',
     industry: 'Any business',
     title: 'We miss you',
