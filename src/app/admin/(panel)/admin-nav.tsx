@@ -29,15 +29,18 @@ export function AdminNav({
   name,
   roleLabel,
   pastDue,
+  lowWallets = 0,
 }: {
   name: string
   roleLabel: string
   pastDue: number
+  /** Wallets at 90% used or empty; shown on Overview. */
+  lowWallets?: number
 }) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const items: NavItem[] = [
-    { href: '/admin', label: 'Overview', icon: Activity },
+    { href: '/admin', label: 'Overview', icon: Activity, badge: lowWallets },
     { href: '/admin/customers', label: 'Customers', icon: Users },
     { href: '/admin/billing', label: 'Subscriptions and payments', icon: CreditCard, badge: pastDue },
     { href: '/admin/plans', label: 'Plans and limits', icon: ListPlus },

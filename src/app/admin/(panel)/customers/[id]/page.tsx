@@ -17,6 +17,7 @@ import {
   requestTime,
 } from '@/lib/admin/data'
 import { ActionForm, SubmitButton } from '../../action-form'
+import { WalletPanel } from './wallet-panel'
 import {
   addNote,
   changePlan,
@@ -203,6 +204,8 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
               </div>
             )}
           </Panel>
+
+          <WalletPanel accountId={id} canRecharge={can(session.role, 'billing')} />
 
           <Panel title="Usage" aside="Against this workspace's limits">
             {usageRows.map((u) => (

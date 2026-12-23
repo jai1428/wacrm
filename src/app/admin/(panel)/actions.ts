@@ -273,6 +273,103 @@ export async function saveSettings(_: ActionResult | null, fd: FormData): Promis
 }
 
 // ------------------------------------------------------------
+// Wallets
+// ------------------------------------------------------------
+
+function decimalOrInvalid(raw: string): number | 'invalid' | null {
+  const cleaned = raw.replace(/[,\s₹]/g, '')
+  if (cleaned === '') return null
+  if (!/^-?\d+(\.\d{1,2})?$/.test(cleaned)) return 'invalid'
+  return Number(cleaned)
+}
+
+/**
+ * Add to a workspace wallet. "Recharge" is a paid top-up (amount paid
+ * must meet the minimum recharge); "Adjustment" is a free credit or a
+ * correction and may be negative. AI wallet amounts are in credits,
+ * message wallet amounts in rupees.
+ */
+export async function walletTopup(_: ActionResult | null, fd: FormData): Promise<ActionResult> {
+  const session = await requireAdmin('billing')
+  const accountId = accountIdFrom(fd)
+  const kind = str(fd, 'kind')
+  if (kind !== 'ai' && kind !== 'message') return { ok: false, message: 'Pick a wallet.' }
+  const entry = str(fd, 'entry') === 'adjustment' ? 'adjustment' : 'topup'
+  const amount = decimalOrInvalid(str(fd, 'amount'))
+  if (amount === 'invalid' || amount === null || amount === 0) {
+    return { ok: false, message: kind === 'ai' ? 'Enter the credits to add.' : 'Enter the rupees to add.' }
+  }
+  if (entry === 'topup' && amount < 0) return { ok: false, message: 'A recharge must be positive.' }
+  const paid = decimalOrInvalid(str(fd, 'paid'))
+  if (paid === 'invalid' || (paid !== null && paid < 0)) return { ok: false, message: 'Amount paid is not a number.' }
+  const note = str(fd, 'note').slice(0, 300)
+
+  const db = supabaseAdmin()
+  const { data: settings } = await db
+    .from('platform_settings')
+    .select('ai_tokens_per_credit, wallet_min_topup_inr')
+    .eq('id', 1)
+    .maybeSingle()
+  const perCredit = settings?.ai_tokens_per_credit ?? 1000
+  const minInr = settings?.wallet_min_topup_inr ?? 500
+  if (entry === 'topup' && (paid ?? 0) < minInr) {
+    return { ok: false, message: `A recharge needs at least ₹${minInr} paid. Use Adjustment for free credit.` }
+  }
+  if (entry === 'adjustment' && !note) return { ok: false, message: 'Add a note saying why.' }
+
+  const units = kind === 'ai' ? Math.round(amount * perCredit) : Math.round(amount * 100)
+  const { error } = await db.rpc('wallet_apply', {
+    p_account_id: accountId,
+    p_kind: kind,
+    p_entry: entry,
+    p_amount: units,
+    p_paid_paise: paid === null ? null : Math.round(paid * 100),
+    p_ref: 'admin',
+    p_details: { note: note || null, by: session.name },
+    p_actor: session.user.id,
+  })
+  if (error) return { ok: false, message: error.message }
+  const what = kind === 'ai' ? `${amount} AI credits` : `₹${amount} to the message wallet`
+  await audit(session, entry === 'topup' ? 'recharged wallet' : 'adjusted wallet', accountId, {
+    wallet: kind,
+    amount,
+    paidInr: paid,
+    note: note || null,
+  })
+  refreshCustomer(accountId)
+  return { ok: true, message: `${entry === 'topup' ? 'Recharged' : 'Adjusted'}: ${what}.` }
+}
+
+export async function saveWalletSettings(_: ActionResult | null, fd: FormData): Promise<ActionResult> {
+  const session = await requireAdmin('manage_plans')
+  const perCredit = intOrNull(str(fd, 'tokensPerCredit'))
+  const minInr = intOrNull(str(fd, 'minTopupInr'))
+  const price = decimalOrInvalid(str(fd, 'creditPriceInr'))
+  const fee = decimalOrInvalid(str(fd, 'messageFeePct'))
+  if (perCredit === 'invalid' || perCredit === null || perCredit < 1) return { ok: false, message: 'Tokens per credit must be a whole number.' }
+  if (minInr === 'invalid' || minInr === null || minInr < 1) return { ok: false, message: 'Minimum recharge must be a whole number of rupees.' }
+  if (price === 'invalid' || (price !== null && price <= 0)) return { ok: false, message: 'Credit price must be more than zero, or empty.' }
+  if (fee === 'invalid' || fee === null || fee < 0 || fee > 100) return { ok: false, message: 'Fee must be between 0 and 100%.' }
+  const patch = {
+    ai_tokens_per_credit: perCredit,
+    wallet_min_topup_inr: minInr,
+    ai_credit_price_paise: price === null ? null : Math.round(price * 100),
+    message_fee_pct: fee,
+    updated_at: new Date().toISOString(),
+  }
+  const { error } = await supabaseAdmin().from('platform_settings').update(patch).eq('id', 1)
+  if (error) return { ok: false, message: error.message }
+  await audit(session, 'updated wallet settings', null, {
+    tokensPerCredit: perCredit,
+    minTopupInr: minInr,
+    creditPriceInr: price,
+    messageFeePct: fee,
+  })
+  revalidatePath('/admin/plans')
+  return { ok: true, message: 'Wallet settings saved.' }
+}
+
+// ------------------------------------------------------------
 // Admin team
 // ------------------------------------------------------------
 
