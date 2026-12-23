@@ -37,6 +37,9 @@ import { contactHandle } from "@/lib/whatsapp/wa-identity";
 import { addContactTag, deleteContactTag } from "@/lib/contacts/tag-api";
 import { fetchAccountMembers } from "@/lib/account/members";
 import { LeadPanel, type LeadFields } from "@/components/leads/lead-panel";
+import { RecordFieldsPanel } from "@/components/custom-fields/record-fields-panel";
+import { useFieldDefs } from "@/components/custom-fields/use-field-defs";
+import type { FieldDef } from "@/lib/custom-fields/field-types";
 import { LeadHistory } from "@/components/leads/lead-history";
 import { activeMentionQuery, insertMention, matchMembers, mentionedUserIds } from "@/lib/inbox/mentions";
 import type { AccountMember } from "@/types";
@@ -276,6 +279,9 @@ export function ContactSidebar({ contact, conversationId = null }: ContactSideba
               setHistoryKey((k) => k + 1);
             }}
           />
+
+          {/* Custom lead details marked for the inbox */}
+          <InboxDetails contactId={contact.id} />
 
           {/* Divider */}
           <div className="my-4 border-t border-border" />
@@ -521,5 +527,22 @@ export function ContactSidebar({ contact, conversationId = null }: ContactSideba
         </div>
       </ScrollArea>
     </div>
+  );
+}
+
+const inInbox = (f: FieldDef) => f.show_in_inbox;
+
+/** The lead's custom details shown beside the chat (fields marked "Show in the inbox"). */
+function InboxDetails({ contactId }: { contactId: string }) {
+  const fields = useFieldDefs("contact");
+  if (!fields || !fields.some(inInbox)) return null;
+  return (
+    <>
+      <div className="my-4 border-t border-border" />
+      <div className="space-y-2">
+        <p className="px-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">Details</p>
+        <RecordFieldsPanel key={contactId} entity="contact" recordId={contactId} include={inInbox} />
+      </div>
+    </>
   );
 }

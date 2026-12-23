@@ -46,7 +46,10 @@ import {
   LayoutTemplate,
 } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import { planCustomValueWrites } from '@/lib/contacts/custom-value-writes';
+import { checkAll, toFieldDef, type FieldDef } from '@/lib/custom-fields/field-types';
+import { saveCustomValues } from '@/lib/custom-fields/values';
+import { CustomFieldsForm } from '@/components/custom-fields/custom-fields-form';
+import { canSeeField } from '@/components/custom-fields/use-field-defs';
 import { contactHandle } from '@/lib/whatsapp/wa-identity';
 import { parseInternationalPhone } from '@/lib/whatsapp/phone-utils';
 import { ContactReferralSourceLine } from '@/components/contacts/contact-referral-source';
@@ -67,7 +70,7 @@ export function ContactDetailView({
   const t = useTranslations('Contacts.detailView');
   const locale = useLocale();
   const supabase = createClient();
-  const { accountId, defaultCurrency } = useAuth();
+  const { accountId, accountRole, defaultCurrency } = useAuth();
 
   const [contact, setContact] = useState<Contact | null>(null);
   const [historyKey, setHistoryKey] = useState(0);
@@ -99,7 +102,8 @@ export function ContactDetailView({
   const [loadingNotes, setLoadingNotes] = useState(false);
 
   // Custom fields tab
-  const [customFields, setCustomFields] = useState<CustomField[]>([]);
+  const [customFields, setCustomFields] = useState<FieldDef[]>([]);
+  const [customErrors, setCustomErrors] = useState<Record<string, string>>({});
   const [customValues, setCustomValues] = useState<Record<string, string>>({});
   const [savingCustom, setSavingCustom] = useState(false);
   const [loadingCustom, setLoadingCustom] = useState(false);
@@ -161,14 +165,14 @@ export function ContactDetailView({
     setLoadingCustom(true);
 
     const [fieldsRes, valuesRes] = await Promise.all([
-      supabase.from('custom_fields').select('*').order('field_name'),
+      supabase.from('custom_fields').select('*').eq('entity', 'contact').order('position').order('field_name'),
       supabase
         .from('contact_custom_values')
         .select('*')
         .eq('contact_id', contactId),
     ]);
 
-    if (fieldsRes.data) setCustomFields(fieldsRes.data);
+    if (fieldsRes.data) setCustomFields((fieldsRes.data as CustomField[]).map(toFieldDef).filter((f) => canSeeField(accountRole, f)));
     if (valuesRes.data) {
       const map: Record<string, string> = {};
       valuesRes.data.forEach((v) => {
@@ -177,7 +181,7 @@ export function ContactDetailView({
       setCustomValues(map);
     }
     setLoadingCustom(false);
-  }, [contactId, supabase]);
+  }, [contactId, supabase, accountRole]);
 
   const fetchDeals = useCallback(async () => {
     if (!contactId) return;
@@ -315,30 +319,19 @@ export function ContactDetailView({
 
   async function saveCustomFields() {
     if (!contactId) return;
+    const visible: Record<string, string> = {};
+    for (const f of customFields) visible[f.id] = customValues[f.id] ?? '';
+    const checked = checkAll(customFields, visible);
+    setCustomErrors(checked.errors);
+    if (Object.keys(checked.errors).length > 0) {
+      toast.error('Please fix the highlighted fields.');
+      return;
+    }
     setSavingCustom(true);
 
     try {
-      const { upserts, clearedFieldIds } = planCustomValueWrites(
-        contactId,
-        customValues
-      );
-
-      if (upserts.length > 0) {
-        const { error } = await supabase
-          .from('contact_custom_values')
-          .upsert(upserts, { onConflict: 'contact_id,custom_field_id' });
-        if (error) throw error;
-      }
-
-      if (clearedFieldIds.length > 0) {
-        const { error } = await supabase
-          .from('contact_custom_values')
-          .delete()
-          .eq('contact_id', contactId)
-          .in('custom_field_id', clearedFieldIds);
-        if (error) throw error;
-      }
-
+      await saveCustomValues(supabase, 'contact', contactId, checked.values);
+      setCustomValues((prev) => ({ ...prev, ...checked.values }));
       toast.success(t('toastCustomFieldsSaved'));
     } catch {
       toast.error(t('toastCustomFieldsFailed'));
@@ -682,25 +675,23 @@ export function ContactDetailView({
                     {t('noCustomFields')}
                   </p>
                 ) : (
-                  <div className="space-y-3">
-                    {customFields.map((field) => (
-                      <div key={field.id} className="space-y-1.5">
-                        <Label className="text-muted-foreground text-xs capitalize">
-                          {field.field_name}
-                        </Label>
-                        <Input
-                          value={customValues[field.id] ?? ''}
-                          onChange={(e) =>
-                            setCustomValues((prev) => ({
-                              ...prev,
-                              [field.id]: e.target.value,
-                            }))
-                          }
-                          placeholder={t('enterCustomField', { name: field.field_name })}
-                          className="bg-muted border-border text-foreground h-8 text-sm placeholder:text-muted-foreground"
-                        />
-                      </div>
-                    ))}
+                  <div className="space-y-4">
+                    <CustomFieldsForm
+                      fields={customFields}
+                      values={customValues}
+                      errors={customErrors}
+                      compact
+                      idPrefix="cd"
+                      onChange={(id, v) => {
+                        setCustomValues((prev) => ({ ...prev, [id]: v }));
+                        setCustomErrors((prev) => {
+                          if (!prev[id]) return prev;
+                          const next = { ...prev };
+                          delete next[id];
+                          return next;
+                        });
+                      }}
+                    />
                     <Button
                       onClick={saveCustomFields}
                       disabled={savingCustom}
