@@ -1,0 +1,161 @@
+/** One row of the workspace activity log (migration 086). */
+export interface ActivityRow {
+  id: string;
+  actor_user_id: string | null;
+  action: string;
+  entity_type: string;
+  entity_id: string | null;
+  entity_label: string | null;
+  details: {
+    changed?: string[];
+    changes?: Record<string, { from: unknown; to: unknown }>;
+    role?: string;
+  } | null;
+  created_at: string;
+}
+
+/** What each kind of record is called in the log, and its filter label. */
+export const ACTIVITY_AREAS: Record<string, { noun: string; area: string }> = {
+  field: { noun: 'field', area: 'Custom fields' },
+  outcome: { noun: 'lead outcome', area: 'Lead outcomes' },
+  tag: { noun: 'tag', area: 'Tags' },
+  template: { noun: 'template', area: 'Templates' },
+  automation: { noun: 'automation', area: 'Automations' },
+  flow: { noun: 'flow', area: 'Flows' },
+  pipeline: { noun: 'pipeline', area: 'Pipelines' },
+  broadcast: { noun: 'broadcast', area: 'Broadcasts' },
+  link: { noun: 'short link', area: 'Links' },
+  quick_reply: { noun: 'quick reply', area: 'Quick replies' },
+  team: { noun: 'team', area: 'Teams & routing' },
+  routing: { noun: 'auto-assign settings', area: 'Teams & routing' },
+  member: { noun: 'member', area: 'Team members' },
+  invitation: { noun: 'invitation', area: 'Team members' },
+  whatsapp: { noun: 'WhatsApp connection', area: 'WhatsApp' },
+  api_key: { noun: 'API key', area: 'API keys and webhooks' },
+  webhook: { noun: 'webhook', area: 'API keys and webhooks' },
+  segment: { noun: 'saved segment', area: 'Segments' },
+  company: { noun: 'company', area: 'Companies' },
+  workspace: { noun: 'workspace settings', area: 'Workspace settings' },
+  contact: { noun: 'contact', area: 'Contacts' },
+};
+
+/** Filter options: one per area, each covering one or more record kinds. */
+export function activityAreaOptions(): { label: string; types: string[] }[] {
+  const byArea = new Map<string, string[]>();
+  for (const [type, meta] of Object.entries(ACTIVITY_AREAS)) {
+    byArea.set(meta.area, [...(byArea.get(meta.area) ?? []), type]);
+  }
+  return [...byArea.entries()].map(([label, types]) => ({ label, types })).sort((a, b) => a.label.localeCompare(b.label));
+}
+
+const COLUMN_WORDS: Record<string, string> = {
+  field_name: 'name',
+  field_type: 'type',
+  field_options: 'options',
+  is_required: 'required',
+  visible_to: 'who can see it',
+  show_in_list: 'Contacts column',
+  show_in_inbox: 'shown in inbox',
+  help_text: 'help text',
+  default_value: 'default value',
+  is_closed: 'closed outcome',
+  is_active: 'on/off',
+  trigger_type: 'trigger',
+  trigger_config: 'trigger settings',
+  body_text: 'message text',
+  header_type: 'header',
+  footer_text: 'footer',
+  content_text: 'text',
+  interactive_payload: 'buttons',
+  reopen_template_name: 'reopen-chat template',
+  reopen_template_language: 'reopen-chat template language',
+  default_currency: 'currency',
+  scheduled_at: 'schedule',
+  revoked_at: 'revoked',
+  expires_at: 'expiry',
+  phone_number_id: 'phone number ID',
+  waba_id: 'business account ID',
+  access_token: 'access token',
+  verify_token: 'verify token',
+  online_only: 'online agents only',
+  team_id: 'team',
+  disposition_id: 'outcome',
+  account_role: 'role',
+};
+
+export function columnWords(col: string): string {
+  return COLUMN_WORDS[col] ?? col.replace(/_/g, ' ');
+}
+
+function show(v: unknown): string {
+  if (v === null || v === undefined || v === '') return 'empty';
+  if (typeof v === 'boolean') return v ? 'yes' : 'no';
+  return String(v);
+}
+
+/** "turned it on", "status draft → active", "renamed from X". */
+export function describeChanges(details: ActivityRow['details']): string {
+  const changes = details?.changes ?? {};
+  const parts: string[] = [];
+  for (const [col, { from, to }] of Object.entries(changes)) {
+    if (col === 'is_active' || (col === 'enabled' && typeof to === 'boolean')) {
+      parts.push(to ? 'turned it on' : 'turned it off');
+    } else if (col === 'name' || col === 'field_name' || col === 'label' || col === 'title') {
+      parts.push(`renamed from "${show(from)}" to "${show(to)}"`);
+    } else {
+      parts.push(`${columnWords(col)} ${show(from)} → ${show(to)}`);
+    }
+  }
+  const shown = new Set(Object.keys(changes));
+  const others = (details?.changed ?? []).filter((c) => !shown.has(c)).map(columnWords);
+  if (others.length) parts.push(`updated ${others.join(', ')}`);
+  return parts.join('; ');
+}
+
+/** One sentence for a log row, e.g. 'Jai added field "Budget"'. */
+export function describeActivity(row: ActivityRow, actorName: string | null): string {
+  const who = actorName ?? 'Metawox';
+  const noun = ACTIVITY_AREAS[row.entity_type]?.noun ?? row.entity_type.replace(/_/g, ' ');
+  const label = row.entity_label ? ` "${row.entity_label}"` : '';
+  switch (row.action) {
+    case 'created':
+      return row.entity_type === 'invitation' ? `${who} invited${label || ' someone'} to the workspace` : `${who} added ${noun}${label}`;
+    case 'deleted':
+      return row.entity_type === 'invitation' ? `${who} cancelled the invitation${label}` : `${who} deleted ${noun}${label}`;
+    case 'updated': {
+      const what = describeChanges(row.details);
+      return `${who} changed ${noun}${label}${what ? `: ${what}` : ''}`;
+    }
+    case 'member_joined':
+      return `${row.entity_label ?? 'A member'} joined the workspace${row.details?.role ? ` as ${row.details.role}` : ''}`;
+    case 'member_left':
+      return `${row.entity_label ?? 'A member'} left or was removed from the workspace`;
+    case 'role_changed': {
+      const c = row.details?.changes?.account_role;
+      return `${who} changed ${row.entity_label ?? 'a member'}'s role${c ? ` from ${show(c.from)} to ${show(c.to)}` : ''}`;
+    }
+    default:
+      return `${who} ${row.action.replace(/_/g, ' ')} ${noun}${label}`;
+  }
+}
+
+function csvCell(v: string): string {
+  return /[",\n\r]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+}
+
+/** CSV text for export: time, person, area, item, what happened. */
+export function activityCsv(rows: ActivityRow[], nameOf: (userId: string | null) => string | null): string {
+  const header = ['Time', 'Person', 'Area', 'Item', 'What happened'];
+  const lines = rows.map((r) =>
+    [
+      new Date(r.created_at).toISOString(),
+      nameOf(r.actor_user_id) ?? 'Metawox',
+      ACTIVITY_AREAS[r.entity_type]?.area ?? r.entity_type,
+      r.entity_label ?? '',
+      describeActivity(r, nameOf(r.actor_user_id)),
+    ]
+      .map(csvCell)
+      .join(','),
+  );
+  return [header.join(','), ...lines].join('\r\n');
+}

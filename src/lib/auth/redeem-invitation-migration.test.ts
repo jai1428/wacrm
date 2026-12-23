@@ -33,6 +33,8 @@ const tablesWithoutDomainData = new Set([
   "contact_events",
   // Saved segments (081) are filter settings, not customer data.
   "contact_segments",
+  // Activity log (086): history of changes, not business data.
+  "activity_log",
 ]);
 
 function accountScopedTables(): Set<string> {

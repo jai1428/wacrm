@@ -18,6 +18,7 @@ import { FieldsAndTagsPanel } from '@/components/settings/fields-and-tags-panel'
 import { DealsSettings } from '@/components/settings/deals-settings';
 import { InboxSettings } from '@/components/settings/inbox-settings';
 import { MembersTab } from '@/components/settings/members-tab';
+import { ActivityLogPanel } from '@/components/settings/activity-log-panel';
 import { ApiKeysSettings } from '@/components/settings/api-keys-settings';
 import { WalletsPanel } from '@/components/settings/wallets-panel';
 import { LinksPanel } from '@/components/settings/links-panel';
@@ -89,6 +90,7 @@ function SettingsPageInner() {
     members: <MembersTab />,
     routing: <RoutingPanel />,
     api: <ApiKeysSettings />,
+    activity: <ActivityLogPanel />,
   };
 
   return (
