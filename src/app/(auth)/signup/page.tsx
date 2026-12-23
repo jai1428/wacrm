@@ -17,6 +17,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { CheckCircle, UsersRound } from "lucide-react";
+import { INDUSTRIES } from "@/lib/custom-fields/industry-packs";
 
 // `useSearchParams` opts the component out of static prerendering
 // unless wrapped in Suspense — same pattern as /login.
@@ -39,6 +40,8 @@ function SignupPageInner() {
   const t = useTranslations("SignupPage");
 
   const [fullName, setFullName] = useState("");
+  // Sets up the new workspace with a starter pack (not asked when joining a team).
+  const [industry, setIndustry] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -84,6 +87,7 @@ function SignupPageInner() {
       options: {
         data: {
           full_name: fullName,
+          ...(!inviteToken && industry ? { industry } : {}),
         },
         emailRedirectTo,
       },
@@ -179,6 +183,37 @@ function SignupPageInner() {
                 className="border-border bg-muted text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-primary/20"
               />
             </div>
+
+            {!inviteToken && (
+              <div className="flex flex-col gap-2">
+                <Label htmlFor="industry" className="text-muted-foreground">
+                  Your industry
+                </Label>
+                <select
+                  id="industry"
+                  value={industry}
+                  onChange={(e) => setIndustry(e.target.value)}
+                  required
+                  className="h-9 w-full rounded-md border border-border bg-muted px-2.5 text-sm text-foreground focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
+                >
+                  <option value="" disabled>
+                    Choose your industry
+                  </option>
+                  {INDUSTRIES.map((i) => (
+                    <option key={i.key} value={i.key}>
+                      {i.label}
+                    </option>
+                  ))}
+                </select>
+                <p className="text-xs text-muted-foreground">
+                  {industry === "other"
+                    ? "You'll start with a blank setup and can add your own fields."
+                    : industry
+                    ? `We'll set up fields like ${INDUSTRIES.find((i) => i.key === industry)?.example.toLowerCase()}. You can change everything later.`
+                    : "We'll set up lead fields, outcomes and a sales pipeline for your business. You can change everything later."}
+                </p>
+              </div>
+            )}
 
             <div className="flex flex-col gap-2">
               <Label htmlFor="email" className="text-muted-foreground">
