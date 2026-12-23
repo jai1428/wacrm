@@ -20,6 +20,7 @@ import { InboxSettings } from '@/components/settings/inbox-settings';
 import { MembersTab } from '@/components/settings/members-tab';
 import { ApiKeysSettings } from '@/components/settings/api-keys-settings';
 import { WalletsPanel } from '@/components/settings/wallets-panel';
+import { LinksPanel } from '@/components/settings/links-panel';
 import {
   resolveSection,
   type SettingsSection,
@@ -77,6 +78,7 @@ function SettingsPageInner() {
     security: <SecurityPanel />,
     appearance: <AppearancePanel />,
     whatsapp: <WhatsAppConfig />,
+    links: <LinksPanel />,
     wallets: <WalletsPanel />,
     templates: <TemplateManager />,
     'quick-replies': <QuickRepliesManager />,
