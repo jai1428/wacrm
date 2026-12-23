@@ -48,10 +48,14 @@ export interface SendButtonsNodeConfig {
     /** node_key the runner advances to when this button is tapped. */
     next_node_key: string;
   }>;
+  /** Optional lead custom field (custom_fields.id) that stores the tapped button's title. */
+  save_to_field?: string;
 }
 
 export interface SendListNodeConfig {
   text: string;
+  /** Optional lead custom field (custom_fields.id) that stores the picked row's title. */
+  save_to_field?: string;
   /** Label of the tap-to-expand button on the message bubble. */
   button_label: string;
   header_text?: string;
@@ -134,6 +138,8 @@ export interface CollectInputNodeConfig {
   regex?: string;
   /** Node to advance to after capture. */
   next_node_key: string;
+  /** Optional lead custom field (custom_fields.id) that also stores the answer. */
+  save_to_field?: string;
 }
 
 export type ConditionOperator =

@@ -33,6 +33,7 @@
  */
 
 import { supabaseAdmin } from "./admin-client";
+import { checkFieldValue, type FieldType } from "@/lib/custom-fields/field-types";
 import {
   engineSendInteractiveButtons,
   engineSendInteractiveList,
@@ -90,6 +91,72 @@ export function matchReplyId(
     return null;
   }
   return null;
+}
+
+/** The visible title of the tapped button or list row, if any. */
+export function replyTitle(
+  node: { node_type: string; config: Record<string, unknown> },
+  reply_id: string,
+): string | null {
+  if (node.node_type === "send_buttons") {
+    const cfg = node.config as unknown as SendButtonsNodeConfig;
+    return cfg.buttons?.find((b) => b.reply_id === reply_id)?.title ?? null;
+  }
+  if (node.node_type === "send_list") {
+    const cfg = node.config as unknown as SendListNodeConfig;
+    for (const section of cfg.sections ?? []) {
+      const hit = section.rows?.find((r) => r.reply_id === reply_id);
+      if (hit) return hit.title;
+    }
+  }
+  return null;
+}
+
+/**
+ * Saves a customer's answer into a lead custom field when the step asks
+ * for it. Best effort: a missing field, a value that doesn't fit the
+ * field's type, or a write error is logged and never stops the flow.
+ */
+async function saveAnswerToField(
+  db: AdminClient,
+  run: FlowRunRow,
+  nodeKey: string,
+  fieldId: string | undefined,
+  answer: string | null,
+): Promise<void> {
+  if (!fieldId || !answer || !run.contact_id) return;
+  try {
+    const { data: field } = await db
+      .from("custom_fields")
+      .select("id, field_name, field_type, field_options")
+      .eq("id", fieldId)
+      .eq("account_id", run.account_id)
+      .eq("entity", "contact")
+      .maybeSingle();
+    if (!field) {
+      await logEvent(db, run.id, "node_entered", nodeKey, { field_saved: false, reason: "field_missing" });
+      return;
+    }
+    const f = field as { id: string; field_name: string; field_type: FieldType; field_options?: Record<string, unknown> };
+    // A button title fills a multi-select as a single choice.
+    const input = f.field_type === "multiselect" ? JSON.stringify([answer]) : answer;
+    const checked = checkFieldValue(f, input);
+    if (checked.error || !checked.value) {
+      await logEvent(db, run.id, "node_entered", nodeKey, { field_saved: false, reason: "value_does_not_fit" });
+      return;
+    }
+    const { error } = await db
+      .from("contact_custom_values")
+      .upsert(
+        { contact_id: run.contact_id, custom_field_id: f.id, value: checked.value },
+        { onConflict: "contact_id,custom_field_id" },
+      );
+    await logEvent(db, run.id, "node_entered", nodeKey, error
+      ? { field_saved: false, reason: "write_failed" }
+      : { field_saved: true, field: f.field_name });
+  } catch {
+    // Never let a field save break the conversation.
+  }
 }
 
 /**
@@ -1116,6 +1183,7 @@ async function handleReplyForActiveRun(
         captured_key: cfg.var_key,
         captured_length: captured.length,
       });
+      await saveAnswerToField(db, run, currentNode.node_key, cfg.save_to_field, captured);
       const outcome = await advanceFromNodeKey(db, run, cfg.next_node_key, nodes);
       return { consumed: true, flow_run_id: run.id, outcome: outcome.outcome };
     }
@@ -1124,6 +1192,10 @@ async function handleReplyForActiveRun(
   if (matched) {
     if (!(await claimReplyTransition(db, run, matched))) {
       return lostReplyRace(db, run, currentNode.node_key);
+    }
+    if (message.kind === "interactive_reply") {
+      const cfg = currentNode.config as { save_to_field?: string };
+      await saveAnswerToField(db, run, currentNode.node_key, cfg.save_to_field, replyTitle(currentNode, message.reply_id));
     }
     const outcome = await advanceFromNodeKey(db, run, matched, nodes);
     return {
