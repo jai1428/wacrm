@@ -12,6 +12,7 @@ import {
   Pencil,
   RotateCcw,
   Upload,
+  BookOpen,
 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import {
@@ -34,6 +35,8 @@ import { Badge } from '@/components/ui/badge';
 import { useTranslations } from 'next-intl';
 import { Card, CardContent } from '@/components/ui/card';
 import { SettingsPanelHead } from './settings-panel-head';
+import { TemplateLibraryDialog } from '@/components/templates/template-library-dialog';
+import type { LibraryTemplate } from '@/lib/templates/library';
 import {
   Dialog,
   DialogContent,
@@ -102,6 +105,16 @@ const COMMON_LANGUAGE_CODES = [
   'en_US',
   'en_GB',
   'en',
+  'hi',
+  'bn',
+  'mr',
+  'ta',
+  'te',
+  'gu',
+  'kn',
+  'ml',
+  'pa',
+  'ur',
   'es',
   'es_ES',
   'es_MX',
@@ -262,6 +275,30 @@ export function TemplateManager() {
   function openCreate() {
     setEditingId(null);
     setForm(emptyForm);
+    setDialogOpen(true);
+  }
+
+  const [libraryOpen, setLibraryOpen] = useState(false);
+
+  /** Fill the new template form from a library template. */
+  function applyLibraryTemplate(lib: LibraryTemplate) {
+    const taken = new Set(templates.map((x) => `${x.name}|${x.language}`));
+    let name = lib.name;
+    for (let n = 2; taken.has(`${name}|${lib.language}`); n++) name = `${lib.name}_${n}`;
+    setEditingId(null);
+    setForm({
+      ...emptyForm,
+      name,
+      category: lib.category,
+      language: lib.language,
+      header_format: lib.header_text ? 'text' : 'none',
+      header_content: lib.header_text ?? '',
+      body_text: lib.body_text,
+      body_samples: [...lib.body_samples],
+      footer_text: lib.footer_text ?? '',
+      buttons: (lib.buttons ?? []).map((b) => ({ ...b })),
+    });
+    setLibraryOpen(false);
     setDialogOpen(true);
   }
 
@@ -535,6 +572,10 @@ export function TemplateManager() {
               <RefreshCw className={`size-4 ${syncing ? 'animate-spin' : ''}`} />
               {syncing ? t('syncing') : t('syncFromMeta')}
             </Button>
+            <Button variant="outline" onClick={() => setLibraryOpen(true)}>
+              <BookOpen className="size-4" />
+              Template library
+            </Button>
             <Button onClick={openCreate}>
               <Plus className="size-4" />
               {t('newTemplate')}
@@ -543,6 +584,8 @@ export function TemplateManager() {
         }
       />
 
+      <TemplateLibraryDialog open={libraryOpen} onOpenChange={setLibraryOpen} onPick={applyLibraryTemplate} />
+
       {templates.length === 0 ? (
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-12 text-center">
@@ -550,6 +593,10 @@ export function TemplateManager() {
             <p className="text-muted-foreground text-xs mt-1">
               {t('createFirst')}
             </p>
+            <Button variant="outline" size="sm" className="mt-4" onClick={() => setLibraryOpen(true)}>
+              <BookOpen className="size-4" />
+              Start from the template library
+            </Button>
           </CardContent>
         </Card>
       ) : (
