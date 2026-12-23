@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { isInternalWorkspace, isPlatformWaba, loadBillingSettings } from '@/lib/billing/template-fee'
 import { createClient as createAdminClient } from '@supabase/supabase-js'
 import {
   ForbiddenError,
@@ -264,6 +265,24 @@ export async function POST(request: Request) {
         { status: 400 }
       )
     }
+    // Billing safety: numbers on Metawox's own Meta account would put
+    // this workspace's message charges on Metawox. Only internal
+    // workspaces may use them.
+    if (waba_id) {
+      const admin = supabaseAdmin()
+      const billing = await loadBillingSettings(admin)
+      if (isPlatformWaba(billing, waba_id) && !(await isInternalWorkspace(admin, accountId))) {
+        return NextResponse.json(
+          {
+            error:
+              "This WhatsApp Business account belongs to Metawox, so it can't be connected here. Connect a number from your own WhatsApp Business account; Meta then bills your account directly.",
+            field: 'waba_id',
+          },
+          { status: 400 }
+        )
+      }
+    }
+
     const metaCtx: MetaErrorContext = { phoneNumberId: phone_number_id, wabaId: waba_id || null }
 
     if (pin !== undefined && pin !== null && pin !== '') {
