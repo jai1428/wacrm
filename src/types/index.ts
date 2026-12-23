@@ -130,11 +130,36 @@ export interface Contact {
   first_touched_at?: string | null;
   last_touched_at?: string | null;
   lead_source?: string | null;
+  company_id?: string | null;
+  lead_link_id?: string | null;
   created_at: string;
   updated_at: string;
   /** Hydrated by queries that embed `contact_tags(tags(*))` (e.g. the
    *  Inbox conversation list, for tag filtering). Absent otherwise. */
   tags?: Tag[];
+}
+
+export interface Company {
+  id: string;
+  account_id: string;
+  name: string;
+  website: string | null;
+  industry: string | null;
+  size: string | null;
+  city: string | null;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ContactSegment {
+  id: string;
+  account_id: string;
+  name: string;
+  filters: Record<string, unknown>;
+  shared: boolean;
+  created_by: string;
+  created_at: string;
 }
 
 export interface LeadDisposition {

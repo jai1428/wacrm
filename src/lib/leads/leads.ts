@@ -56,11 +56,15 @@ export function toLocalInput(iso: string | null | undefined): string {
 const SOURCE_LABELS: Record<string, string> = {
   whatsapp: 'WhatsApp message',
   whatsapp_ad: 'Click-to-WhatsApp ad',
+  link: 'Short link or QR code',
   manual: 'Added by a teammate',
   import: 'Imported',
   api: 'API',
   broadcast_csv: 'Broadcast file',
 };
+
+/** Sources people can filter by, in the order they are listed. */
+export const LEAD_SOURCES = ['whatsapp', 'whatsapp_ad', 'link', 'manual', 'import', 'api'] as const;
 
 export function leadSourceLabel(source: string | null | undefined): string {
   if (!source) return 'Unknown';
@@ -96,6 +100,8 @@ export function describeEvent(e: Pick<ContactEvent, 'kind' | 'detail'>, actor?: 
       return `${by('removed tag')} ${str('tag')}`;
     case 'first_reply':
       return by('sent the first reply');
+    case 'link':
+      return `Came from the short link ${str('label') || str('slug')}`;
     case 'ad_click':
       return `Came back from an ad${str('ad') ? `: ${str('ad')}` : ''}`;
     default:
