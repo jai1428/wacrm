@@ -175,7 +175,7 @@ const AI_POINTS = [
   { title: "One-click drafts", body: "The AI suggests a reply in the inbox. Your teammate edits it or sends it as it is." },
   { title: "Answers from your knowledge base", body: "Add FAQs, policies and price lists. The AI replies from your content, not from guesswork." },
   { title: "Clean human handoff", body: "Set a cap per conversation. When a customer needs a person, the AI steps back." },
-  { title: "Pay per reply, or bring your key", body: "Pay for AI replies from a separate AI wallet, or connect your own OpenAI or Anthropic key." },
+  { title: "Pay by tokens, or bring your key", body: "Pay only for the tokens each reply uses, from a separate AI wallet. Or connect your own OpenAI or Anthropic key." },
 ];
 
 const TOOLS = [
@@ -501,7 +501,7 @@ export function PlanCards() {
         <span className="font-semibold">Your cost = your Metawox plan + message charges + AI, if you use it.</span>{" "}
         <span className="text-muted-foreground">
           Meta bills template messages to your own WhatsApp Business account, and Metawox adds a platform fee of 10% of
-          Meta&apos;s rate from your message wallet. Metawox AI replies come from a separate AI wallet.
+          Meta&apos;s rate from your message wallet. Metawox AI is paid by tokens from a separate AI wallet.
           Need more than Pro?{" "}
           <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline-offset-4 hover:underline">
             Talk to us on WhatsApp
