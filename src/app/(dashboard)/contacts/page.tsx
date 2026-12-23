@@ -1,8 +1,11 @@
 'use client';
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { DISPOSITION_DOT, useDispositions } from '@/components/leads/lead-panel';
-import { dayBounds, followUpBucket } from '@/lib/leads/leads';
+import { followUpBucket, LEAD_SOURCES, leadSourceLabel } from '@/lib/leads/leads';
+import { applyContactFilters, filterRpcParams, normalizeFilters, type ContactFilters } from '@/lib/contacts/contact-filters';
+import { SegmentsMenu } from '@/components/contacts/segments-menu';
+import { useCompanies } from '@/components/companies/use-companies';
 import { createClient } from '@/lib/supabase/client';
 import { toast } from 'sonner';
 import type { Contact, Tag, ContactTag } from '@/types';
@@ -57,14 +60,9 @@ import { ContactDetailView } from '@/components/contacts/contact-detail-view';
 import { ImportModal } from '@/components/contacts/import-modal';
 import { CustomFieldsManager } from '@/components/contacts/custom-fields-manager';
 import { PhoneCountrySelect } from '@/components/contacts/phone-country-select';
-import { phoneCountryLikePattern } from '@/lib/contacts/phone-country';
 import { useCan } from '@/hooks/use-can';
 import { GatedButton } from '@/components/ui/gated-button';
 import { useLocale, useTranslations } from 'next-intl';
-import {
-  contactSearchFilter,
-  contactSearchPattern,
-} from '@/lib/contacts/search-filter';
 import { pageAfterRangeError, pageAfterShrink } from '@/lib/contacts/page-bounds';
 
 const PAGE_SIZE = 25;
@@ -93,7 +91,16 @@ export default function ContactsPage() {
   const [dispositionFilter, setDispositionFilter] = useState<string>('');
   const [touchedFilter, setTouchedFilter] = useState<'' | 'touched' | 'untouched'>('');
   const [followUpFilter, setFollowUpFilter] = useState<'' | 'overdue' | 'today' | 'upcoming' | 'none'>('');
+  const [leadSourceFilter, setLeadSourceFilter] = useState<string>('');
+  const [companyFilter, setCompanyFilter] = useState<string>('');
   const dispositions = useDispositions();
+  const companies = useCompanies();
+  // Seeded by /contacts?company=<id> (the Companies page links here).
+  useEffect(() => {
+    const company = new URLSearchParams(window.location.search).get('company');
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reads the URL once on load
+    if (company) setCompanyFilter(company);
+  }, []);
 
   // Modals
   const [formOpen, setFormOpen] = useState(false);
@@ -135,6 +142,34 @@ export default function ContactsPage() {
     }
   }, [supabase]);
 
+  const currentFilters = useMemo<ContactFilters>(
+    () =>
+      normalizeFilters({
+        search,
+        tagIds: selectedTagIds,
+        countryCode,
+        dispositionId: dispositionFilter,
+        touched: touchedFilter,
+        followUp: followUpFilter,
+        leadSource: leadSourceFilter,
+        companyId: companyFilter,
+      }),
+    [search, selectedTagIds, countryCode, dispositionFilter, touchedFilter, followUpFilter, leadSourceFilter, companyFilter],
+  );
+
+  /** Replaces every filter at once (applying a saved segment). */
+  const applyFilters = useCallback((f: ContactFilters) => {
+    setSearch(f.search ?? '');
+    setSelectedTagIds(f.tagIds ?? []);
+    setCountryCode(f.countryCode ?? null);
+    setDispositionFilter(f.dispositionId ?? '');
+    setTouchedFilter(f.touched ?? '');
+    setFollowUpFilter(f.followUp ?? '');
+    setLeadSourceFilter(f.leadSource ?? '');
+    setCompanyFilter(f.companyId ?? '');
+    setPage(0);
+  }, []);
+
   const fetchContacts = useCallback(async () => {
     const seq = ++fetchSeq.current;
     setLoading(true);
@@ -145,29 +180,20 @@ export default function ContactsPage() {
 
     const from = page * PAGE_SIZE;
     const to = from + PAGE_SIZE - 1;
-    const term = search.trim();
-    const phonePattern = phoneCountryLikePattern(countryCode);
 
     let contactRows: Contact[];
     let count: number;
     let countIsExact = true;
 
-    if (selectedTagIds.length > 0) {
+    if ((currentFilters.tagIds?.length ?? 0) > 0) {
       // Tag filter active — resolve it server-side (join + distinct +
       // windowed total count + pagination) so a tag covering many
       // contacts can't silently truncate the result or overflow an IN
       // clause. See migration 025_filter_contacts_by_tags.
       const { data, error } = await supabase.rpc('filter_contacts_by_tags', {
-        p_tag_ids: selectedTagIds,
-        p_search: contactSearchPattern(term),
-        p_phone_pattern: phonePattern,
+        ...filterRpcParams(currentFilters),
         p_limit: PAGE_SIZE,
         p_offset: from,
-        p_disposition_id: dispositionFilter || null,
-        p_touched: touchedFilter || null,
-        p_follow_up: followUpFilter || null,
-        p_day_start: dayBounds().start.toISOString(),
-        p_day_end: dayBounds().end.toISOString(),
       });
       if (seq !== fetchSeq.current) return; // superseded by a newer fetch
       if (error) {
@@ -186,22 +212,7 @@ export default function ContactsPage() {
         .order('created_at', { ascending: false })
         .range(from, to);
 
-      const searchFilter = contactSearchFilter(term, { includeEmail: true });
-      if (searchFilter) query = query.or(searchFilter);
-      if (phonePattern) query = query.like('phone_normalized', phonePattern);
-      if (dispositionFilter) query = query.eq('disposition_id', dispositionFilter);
-      if (touchedFilter === 'touched') query = query.not('first_touched_at', 'is', null);
-      if (touchedFilter === 'untouched') query = query.is('first_touched_at', null);
-      if (followUpFilter) {
-        // Same rules as the database filter: overdue = before now,
-        // today = later today, upcoming = from tomorrow.
-        const nowIso = new Date().toISOString();
-        const tomorrow = dayBounds().end.toISOString();
-        if (followUpFilter === 'none') query = query.is('next_follow_up_at', null);
-        if (followUpFilter === 'overdue') query = query.lt('next_follow_up_at', nowIso);
-        if (followUpFilter === 'today') query = query.gte('next_follow_up_at', nowIso).lt('next_follow_up_at', tomorrow);
-        if (followUpFilter === 'upcoming') query = query.gte('next_follow_up_at', tomorrow);
-      }
+      query = applyContactFilters(query, currentFilters);
 
       const { data, count: exactCount, error } = await query;
       if (seq !== fetchSeq.current) return; // superseded by a newer fetch
@@ -258,7 +269,7 @@ export default function ContactsPage() {
 
     setContacts(enriched);
     setLoading(false);
-  }, [supabase, page, search, selectedTagIds, countryCode, dispositionFilter, touchedFilter, followUpFilter, tagsMap, t]);
+  }, [supabase, page, currentFilters, tagsMap, t]);
 
   // Load-once-on-mount-ish data fetches. Each setter inside runs
   // inside an async promise completion (Supabase await), not
@@ -380,7 +391,9 @@ export default function ContactsPage() {
     countryCode !== null ||
     !!dispositionFilter ||
     !!touchedFilter ||
-    !!followUpFilter;
+    !!followUpFilter ||
+    !!leadSourceFilter ||
+    !!companyFilter;
 
   function toggleTagFilter(tagId: string) {
     setSelectedTagIds((prev) =>
@@ -560,6 +573,37 @@ export default function ContactsPage() {
             <option value="upcoming">Follow-up upcoming</option>
             <option value="none">No follow-up</option>
           </select>
+          <select
+            value={leadSourceFilter}
+            onChange={(e) => { setLeadSourceFilter(e.target.value); setPage(0); }}
+            aria-label="Filter by lead source"
+            className="h-9 shrink-0 rounded-md border border-border bg-card px-2 text-sm text-muted-foreground"
+          >
+            <option value="">All sources</option>
+            {LEAD_SOURCES.map((src) => (
+              <option key={src} value={src}>{leadSourceLabel(src)}</option>
+            ))}
+          </select>
+          {(companies?.length ?? 0) > 0 || companyFilter ? (
+            <select
+              value={companyFilter}
+              onChange={(e) => { setCompanyFilter(e.target.value); setPage(0); }}
+              aria-label="Filter by company"
+              className="h-9 shrink-0 rounded-md border border-border bg-card px-2 text-sm text-muted-foreground max-w-48"
+            >
+              <option value="">All companies</option>
+              {(companies ?? []).map((c) => (
+                <option key={c.id} value={c.id}>{c.name}</option>
+              ))}
+            </select>
+          ) : null}
+          <SegmentsMenu
+            filters={currentFilters}
+            onApply={applyFilters}
+            tags={allTags}
+            dispositions={dispositions ?? []}
+            companies={companies ?? []}
+          />
         </div>
 
         {/* Active tag-filter chips */}
