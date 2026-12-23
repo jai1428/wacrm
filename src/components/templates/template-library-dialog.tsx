@@ -12,33 +12,8 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
+import { PhonePreview } from './phone-preview';
 import { INDUSTRIES, TEMPLATE_LIBRARY, type Industry, type LibraryTemplate } from '@/lib/templates/library';
-
-/** Body text with the sample values filled in, as the customer will see it. */
-function filled(t: LibraryTemplate): string {
-  return t.body_text.replace(/\{\{(\d+)\}\}/g, (_, n) => t.body_samples[Number(n) - 1] ?? `{{${n}}}`);
-}
-
-function Preview({ t }: { t: LibraryTemplate }) {
-  return (
-    <div className="rounded-lg bg-muted/60 p-3">
-      <div className="max-w-sm rounded-lg rounded-tl-none bg-card p-3 text-sm text-foreground shadow-sm">
-        {t.header_text && <p className="mb-1 font-semibold">{t.header_text}</p>}
-        <p className="whitespace-pre-line">{filled(t)}</p>
-        {t.footer_text && <p className="mt-1.5 text-xs text-muted-foreground">{t.footer_text}</p>}
-      </div>
-      {t.buttons && t.buttons.length > 0 && (
-        <div className="mt-1 flex max-w-sm flex-col gap-1">
-          {t.buttons.map((b, i) => (
-            <span key={i} className="rounded-md bg-card px-3 py-1.5 text-center text-xs font-medium text-primary shadow-sm">
-              {b.text}
-            </span>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
 
 /**
  * Ready-made templates by industry. "Use this template" hands it to the
@@ -145,7 +120,14 @@ export function TemplateLibraryDialog({
                   {selected.category} template · {selected.useFor}
                 </p>
               </div>
-              <Preview t={selected} />
+              <PhonePreview
+                headerFormat={selected.header_text ? 'text' : 'none'}
+                headerText={selected.header_text}
+                body={selected.body_text}
+                bodySamples={selected.body_samples}
+                footer={selected.footer_text}
+                buttons={selected.buttons}
+              />
               <p className="text-xs text-muted-foreground">
                 Shown with sample values. {'{{1}}'}, {'{{2}}'} and so on are filled in for each customer when you send.
                 {selected.buttons?.some((b) => b.type === 'URL') && ' Change the example.com links to your own before submitting.'}
