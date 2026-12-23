@@ -38,7 +38,9 @@ export type {
 export type VariableMapping =
   | { type: 'static'; value: string }
   | { type: 'field'; value: string }
-  | { type: 'custom_field'; value: string };
+  | { type: 'custom_field'; value: string }
+  /** A column of the uploaded CSV, by header; `value` is the header. */
+  | { type: 'csv_column'; value: string };
 
 interface BroadcastPayload {
   name: string;
@@ -122,6 +124,7 @@ export function resolveVariables(
   variables: Record<string, VariableMapping>,
   contact: Contact,
   customValues?: Map<string, string>,
+  csvValues?: Record<string, string>,
 ): string[] {
   // Keys are typically "1","2",... — numeric-aware sort keeps
   // {{1}} before {{10}}.
@@ -137,6 +140,8 @@ export function resolveVariables(
     if (v.type === 'static') return v.value;
 
     if (v.type === 'field') return contactVariableValue(contact, v.value) ?? '';
+
+    if (v.type === 'csv_column') return csvValues?.[v.value] ?? '';
 
     // custom_field
     return customValues?.get(v.value) ?? '';
@@ -371,6 +376,13 @@ export function useBroadcastSending(): UseBroadcastSendingReturn {
         supabase,
         contacts.map((c) => c.id),
       );
+      // CSV broadcasts: each row's own columns, found by phone number.
+      const csvValuesByPhone = new Map<string, Record<string, string>>();
+      if (payload.audience.type === 'csv') {
+        for (const row of payload.audience.csvContacts ?? []) {
+          if (row.values) csvValuesByPhone.set(normalizeKey(row.phone), row.values);
+        }
+      }
       const paramsByContact = new Map(
         contacts.map((contact) => [
           contact.id,
@@ -378,6 +390,7 @@ export function useBroadcastSending(): UseBroadcastSendingReturn {
             payload.variables,
             contact,
             customValueIndex.get(contact.id),
+            csvValuesByPhone.get(normalizeKey(contact.phone ?? '')),
           ),
         ]),
       );

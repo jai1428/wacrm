@@ -30,7 +30,7 @@ describe('parseBroadcastCsv', () => {
     });
   });
 
-  it('drops the extra columns the importer understands', () => {
+  it('keeps other columns for template variables, but not tags', () => {
     const result = parseBroadcastCsv(
       `phone,name,email,company,tags
 +15551230000,Ada,ada@example.com,Analytical Engines,"VIP, Lead"`
@@ -39,7 +39,23 @@ describe('parseBroadcastCsv', () => {
       ok: true,
       duplicates: 0,
       invalid: 0,
-      contacts: [{ phone: '+15551230000', name: 'Ada' }],
+      columns: ['email', 'company'],
+      contacts: [
+        {
+          phone: '+15551230000',
+          name: 'Ada',
+          values: { email: 'ada@example.com', company: 'Analytical Engines' },
+        },
+      ],
+    });
+  });
+
+  it('keeps any custom column, such as an order number or amount', () => {
+    const result = parseBroadcastCsv(`phone,name,Order ID,amount\n+919800000001,Priya,MW1042,"1,499"`);
+    expect(result).toMatchObject({
+      ok: true,
+      columns: ['order id', 'amount'],
+      contacts: [{ phone: '+919800000001', name: 'Priya', values: { 'order id': 'MW1042', amount: '1,499' } }],
     });
   });
 

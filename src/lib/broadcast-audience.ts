@@ -21,6 +21,8 @@ export type AudienceType = 'all' | 'tags' | 'custom_field' | 'csv';
 export interface CsvAudienceRow {
   phone: string;
   name?: string;
+  /** The row's other columns by header, for filling template variables. */
+  values?: Record<string, string>;
 }
 
 export interface AudienceConfig {
@@ -30,6 +32,8 @@ export interface AudienceConfig {
   csvContacts?: CsvAudienceRow[];
   /** Name shown for the CSV list, e.g. the file name or a retargeted group. */
   csvLabel?: string;
+  /** Columns of the uploaded file that template variables can use. */
+  csvColumns?: string[];
   excludeTagIds?: string[];
   countryCode?: string;
 }

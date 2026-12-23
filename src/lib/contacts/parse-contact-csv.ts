@@ -10,6 +10,13 @@ export interface ParsedContactRow {
   company?: string;
   /** Tag names from the optional `tags` column (comma/semicolon separated). */
   tagNames: string[];
+  /**
+   * Every other column's value by its header (lower-case), email and
+   * company included, so a broadcast can fill template variables from
+   * any column of the file. Phone, name and tags are left out (name
+   * goes on the contact itself).
+   */
+  values?: Record<string, string>;
 }
 
 /** Split a CSV cell into unique tag names (case-insensitive de-dupe). */
@@ -44,6 +51,8 @@ export interface ParseContactCsvResult {
   hasTagsColumn: boolean;
   /** True when the CSV header includes a `company` column. */
   hasCompanyColumn: boolean;
+  /** Headers usable as template variables, in file order (see `values`). */
+  valueColumns?: string[];
 }
 
 export function parseContactCsv(text: string): ParseContactCsvResult {
@@ -79,6 +88,14 @@ export function parseContactCsv(text: string): ParseContactCsvResult {
   const companyIdx = headers.indexOf('company');
   const tagsIdx = headers.indexOf('tags');
 
+  const valueColumns: string[] = [];
+  const valueIdx: number[] = [];
+  headers.forEach((h, idx) => {
+    if (!h || idx === phoneIdx || idx === tagsIdx || idx === nameIdx || valueColumns.includes(h)) return;
+    valueColumns.push(h);
+    valueIdx.push(idx);
+  });
+
   const rows: ParsedContactRow[] = [];
 
   for (let i = 1; i < lines.length; i++) {
@@ -110,6 +127,11 @@ export function parseContactCsv(text: string): ParseContactCsvResult {
           : undefined,
       tagNames:
         tagsIdx >= 0 ? parseTagCell(values[tagsIdx]?.replace(/["']/g, '')) : [],
+      ...(valueColumns.length > 0 && {
+        values: Object.fromEntries(
+          valueColumns.map((col, k) => [col, values[valueIdx[k]]?.replace(/^["']|["']$/g, '').trim() ?? '']),
+        ),
+      }),
     });
   }
 
@@ -118,6 +140,7 @@ export function parseContactCsv(text: string): ParseContactCsvResult {
     hasPhoneColumn: true,
     hasTagsColumn: tagsIdx >= 0,
     hasCompanyColumn: companyIdx >= 0,
+    ...(valueColumns.length > 0 && { valueColumns }),
   };
 }
 

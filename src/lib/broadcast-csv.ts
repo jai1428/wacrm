@@ -26,6 +26,8 @@ import { parseContactCsv } from '@/lib/contacts/parse-contact-csv';
 export interface BroadcastCsvContact {
   phone: string;
   name?: string;
+  /** The row's other columns by header, for filling template variables. */
+  values?: Record<string, string>;
 }
 
 export type BroadcastCsvError =
@@ -46,11 +48,13 @@ export type ParseBroadcastCsvResult =
        * a CSV of national-format numbers doesn't silently shrink.
        */
       invalid: number;
+      /** Columns a template variable can be filled from, when the file has any beyond phone and name. */
+      columns?: string[];
     }
   | { ok: false; error: BroadcastCsvError };
 
 export function parseBroadcastCsv(text: string): ParseBroadcastCsvResult {
-  const { rows, hasPhoneColumn } = parseContactCsv(text);
+  const { rows, hasPhoneColumn, valueColumns = [] } = parseContactCsv(text);
 
   if (!hasPhoneColumn) return { ok: false, error: 'missing_phone_column' };
 
@@ -61,10 +65,13 @@ export function parseBroadcastCsv(text: string): ParseBroadcastCsvResult {
     ok: true,
     // Drop email/company/tags: the broadcast audience only addresses
     // people, and `name` is the sole field template variables can map.
-    contacts: unique.map(({ phone, name }) =>
-      name ? { phone, name } : { phone }
-    ),
+    contacts: unique.map(({ phone, name, values }) => ({
+      phone,
+      ...(name ? { name } : {}),
+      ...(values && valueColumns.length > 0 ? { values } : {}),
+    })),
     duplicates,
     invalid,
+    ...(valueColumns.length > 0 ? { columns: valueColumns } : {}),
   };
 }

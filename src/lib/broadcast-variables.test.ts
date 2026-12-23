@@ -60,6 +60,18 @@ describe("resolveVariables", () => {
     ).toEqual(["Ada Lovelace", "Analytical Engines Ltd", "today"]);
   });
 
+  it("fills a CSV column from the recipient's own row", () => {
+    expect(
+      resolveVariables(
+        { "1": { type: "field", value: "name" }, "2": { type: "csv_column", value: "order id" } },
+        contact,
+        undefined,
+        { "order id": "MW1042" },
+      ),
+    ).toEqual(["Ada Lovelace", "MW1042"]);
+    expect(resolveVariables({ "1": { type: "csv_column", value: "amount" } }, contact)).toEqual([""]);
+  });
+
   it("sends an empty string when the contact has no company", () => {
     expect(
       resolveVariables({ "1": { type: "field", value: "company" } }, { ...contact, company: undefined }),
