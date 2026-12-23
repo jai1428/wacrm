@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+import { CompanyDatalist } from '@/components/companies/company-datalist';
 import { useState, useEffect, useCallback } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { addContactTag, deleteContactTag } from '@/lib/contacts/tag-api';
@@ -426,7 +428,13 @@ export function ContactDetailView({
                     {contact.company && (
                       <span className="flex items-center gap-1">
                         <Building2 className="size-3" />
-                        {contact.company}
+                        {contact.company_id ? (
+                          <Link href={`/companies?open=${contact.company_id}`} className="hover:text-foreground hover:underline">
+                            {contact.company}
+                          </Link>
+                        ) : (
+                          contact.company
+                        )}
                       </span>
                     )}
                   </div>
@@ -537,8 +545,11 @@ export function ContactDetailView({
                     <Input
                       value={editCompany}
                       onChange={(e) => setEditCompany(e.target.value)}
+                      list="cd-company-options"
+                      autoComplete="off"
                       className="bg-muted border-border text-foreground h-8 text-sm"
                     />
+                    <CompanyDatalist id="cd-company-options" />
                   </div>
                   <Button
                     onClick={saveDetails}

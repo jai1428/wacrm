@@ -31,6 +31,8 @@ interface WaLink {
   clicks: number;
   last_click_at: string | null;
   created_at: string;
+  /** New leads whose first message matched this link's message. */
+  contacts?: { count: number }[];
 }
 
 function useCopy() {
@@ -133,7 +135,7 @@ export function LinksPanel() {
     if (!accountId) return;
     const { data, error } = await createClient()
       .from('wa_links')
-      .select('id, slug, label, phone, message, clicks, last_click_at, created_at')
+      .select('id, slug, label, phone, message, clicks, last_click_at, created_at, contacts(count)')
       .eq('account_id', accountId)
       .order('created_at', { ascending: false });
     if (error) {
@@ -275,6 +277,9 @@ export function LinksPanel() {
           </div>
           <Field label="Message typed for the customer" hint="Leave empty to use the message from your chat link above.">
             <Textarea value={newMessage} onChange={(e) => setNewMessage(e.target.value)} rows={2} maxLength={1000} placeholder={message} />
+            <p className="text-xs text-muted-foreground">
+              New leads who send this message are credited to the link. Give each link its own message, e.g. &quot;Hi, I saw your Diwali poster&quot;, to tell them apart.
+            </p>
           </Field>
           <Button onClick={createLink} disabled={creating || !newLabel.trim() || !slugOk || !phoneOk}>
             {creating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
@@ -297,7 +302,9 @@ export function LinksPanel() {
                         <p className="truncate text-xs text-muted-foreground">
                           {url.replace(/^https?:\/\//, '')} ·{' '}
                           <span className="tabular-nums">{l.clicks.toLocaleString('en-IN')}</span>{' '}
-                          {l.clicks === 1 ? 'open' : 'opens'}
+                          {l.clicks === 1 ? 'open' : 'opens'},{' '}
+                          <span className="tabular-nums">{(l.contacts?.[0]?.count ?? 0).toLocaleString('en-IN')}</span>{' '}
+                          {(l.contacts?.[0]?.count ?? 0) === 1 ? 'lead' : 'leads'}
                           {l.last_click_at ? `, last ${new Date(l.last_click_at).toLocaleDateString('en-IN')}` : ''}
                         </p>
                       </div>
