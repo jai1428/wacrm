@@ -203,6 +203,16 @@ export interface CustomField {
   field_type: string;
   field_options?: Record<string, unknown>;
   created_at: string;
+  /** v2 settings (migration 082); see src/lib/custom-fields/field-types.ts. */
+  entity?: 'contact' | 'deal' | 'company';
+  help_text?: string | null;
+  default_value?: string | null;
+  is_required?: boolean;
+  section?: string | null;
+  position?: number;
+  visible_to?: 'viewer' | 'agent' | 'admin';
+  show_in_list?: boolean;
+  show_in_inbox?: boolean;
 }
 
 export interface ContactCustomValue {
