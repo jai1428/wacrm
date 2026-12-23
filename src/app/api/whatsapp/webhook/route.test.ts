@@ -228,9 +228,10 @@ vi.mock('@supabase/supabase-js', () => ({
       }
     },
     rpc: (name: string, args: Record<string, unknown>) => {
-      // Inbox routing (076) runs on every unassigned inbound chat; it is
-      // covered on its own, so it stays out of the unread-bump counts.
-      if (name !== 'auto_assign_conversation') h.state.rpcCalls.push({ name, args })
+      // Inbox routing (076) and stop-on-reply (079) run on every inbound
+      // message; they are covered on their own, so they stay out of the
+      // unread-bump counts.
+      if (name !== 'auto_assign_conversation' && name !== 'cancel_sequences_on_reply') h.state.rpcCalls.push({ name, args })
       return Promise.resolve({ data: null, error: null })
     },
     // Service-role Storage, used by the inbound-media mirror (#466).
