@@ -7,10 +7,12 @@ import {
   matchesContactFilters,
   normalizeConversations,
 } from "@/lib/inbox/conversations";
-import { applyInboxFilter, type InboxFilter } from "@/lib/inbox/inbox-filters";
+import { applyInboxFilter, pinnedFirst, type InboxFilter } from "@/lib/inbox/inbox-filters";
+import { useAuth } from "@/hooks/use-auth";
+import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import type { Conversation, ConversationStatus, Tag } from "@/types";
-import { Search, ChevronDown, X, SquarePen } from "lucide-react";
+import { Search, ChevronDown, X, SquarePen, Pin, BookmarkPlus } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { useLocale, useTranslations } from "next-intl";
 import { getDateLocale } from "@/i18n/date-locale";
@@ -62,8 +64,15 @@ export function ConversationList({
   const tGate = useTranslations("GatedButton");
   const canSend = useCan("send-messages");
   
+  const label = useCallback(
+    (key: string, fallback: string) => (t.has(key) ? t(key) : fallback),
+    [t],
+  );
   const FILTER_OPTIONS: { label: string; value: InboxFilter }[] = useMemo(() => [
     { label: t("filterAll"), value: "all" },
+    { label: label("filterMine", "Assigned to me"), value: "mine" },
+    { label: label("filterPinned", "Pinned"), value: "pinned" },
+    { label: label("filterMentions", "Mentions"), value: "mentions" },
     { label: t("filterUnread"), value: "unread" },
     { label: t("filterWaiting"), value: "waiting" },
     { label: t("filterUnassigned"), value: "unassigned" },
@@ -71,7 +80,7 @@ export function ConversationList({
     { label: t("filterOpen"), value: "open" },
     { label: t("filterPending"), value: "pending" },
     { label: t("filterClosed"), value: "closed" },
-  ], [t]);
+  ], [t, label]);
 
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<InboxFilter>(initialFilter);
@@ -88,6 +97,13 @@ export function ConversationList({
   const [tags, setTags] = useState<Tag[]>([]);
   const [selectedTagIds, setSelectedTagIds] = useState<string[]>([]);
   const [selectedCompany, setSelectedCompany] = useState<string | null>(null);
+  const { user, accountId } = useAuth();
+  const userId = user?.id ?? null;
+  const [pinnedIds, setPinnedIds] = useState<Set<string>>(() => new Set());
+  const [mentionedIds, setMentionedIds] = useState<Set<string>>(() => new Set());
+  const [views, setViews] = useState<SavedView[]>([]);
+  const [namingView, setNamingView] = useState(false);
+  const [viewName, setViewName] = useState("");
 
   // Keep the latest callback in a ref so the fetch effect below can
   // have a stable, empty-dep identity. Previously the fetch useCallback
@@ -142,6 +158,104 @@ export function ConversationList({
     // up on any events sent while the WS was disconnected or throttled.
   }, [resyncToken]);
 
+  // This teammate's pins, mentions (last 30 days) and saved views.
+  useEffect(() => {
+    if (!userId) return;
+    const supabase = createClient();
+    let cancelled = false;
+    (async () => {
+      const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+      const [pins, mentions, saved] = await Promise.all([
+        supabase.from("conversation_pins").select("conversation_id").eq("user_id", userId),
+        supabase
+          .from("notifications")
+          .select("conversation_id")
+          .eq("user_id", userId)
+          .eq("type", "mention")
+          .gte("created_at", since)
+          .not("conversation_id", "is", null),
+        supabase.from("inbox_views").select("id, name, config").eq("user_id", userId).order("created_at"),
+      ]);
+      if (cancelled) return;
+      setPinnedIds(new Set((pins.data ?? []).map((r) => r.conversation_id as string)));
+      setMentionedIds(new Set((mentions.data ?? []).map((r) => r.conversation_id as string)));
+      setViews((saved.data ?? []) as SavedView[]);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [userId, resyncToken]);
+
+  const togglePin = useCallback(
+    async (conv: Conversation) => {
+      if (!userId || !accountId) return;
+      const supabase = createClient();
+      const pinned = pinnedIds.has(conv.id);
+      setPinnedIds((prev) => {
+        const next = new Set(prev);
+        if (pinned) next.delete(conv.id);
+        else next.add(conv.id);
+        return next;
+      });
+      const { error } = pinned
+        ? await supabase.from("conversation_pins").delete().eq("user_id", userId).eq("conversation_id", conv.id)
+        : await supabase
+            .from("conversation_pins")
+            .insert({ user_id: userId, conversation_id: conv.id, account_id: accountId });
+      if (error) {
+        toast.error(pinned ? "Couldn't unpin this chat." : "Couldn't pin this chat.");
+        setPinnedIds((prev) => {
+          const next = new Set(prev);
+          if (pinned) next.add(conv.id);
+          else next.delete(conv.id);
+          return next;
+        });
+      }
+    },
+    [userId, accountId, pinnedIds],
+  );
+
+  const applyView = useCallback((view: SavedView) => {
+    const c = view.config ?? {};
+    setFilter(c.filter ?? "all");
+    setSelectedTagIds(Array.isArray(c.tagIds) ? c.tagIds : []);
+    setSelectedCompany(c.company ?? null);
+    setSearch(c.search ?? "");
+  }, []);
+
+  const saveView = useCallback(async () => {
+    const name = viewName.trim();
+    if (!name || !userId || !accountId) return;
+    const config: SavedViewConfig = {
+      filter,
+      tagIds: selectedTagIds,
+      company: selectedCompany,
+      search: search.trim(),
+    };
+    const { data, error } = await createClient()
+      .from("inbox_views")
+      .insert({ user_id: userId, account_id: accountId, name, config })
+      .select("id, name, config")
+      .single();
+    if (error || !data) {
+      toast.error("Couldn't save this view.");
+      return;
+    }
+    setViews((v) => [...v, data as SavedView]);
+    setNamingView(false);
+    setViewName("");
+    toast.success(`Saved view "${name}"`);
+  }, [viewName, userId, accountId, filter, selectedTagIds, selectedCompany, search]);
+
+  const deleteView = useCallback(async (id: string) => {
+    const { error } = await createClient().from("inbox_views").delete().eq("id", id);
+    if (error) {
+      toast.error("Couldn't delete this view.");
+      return;
+    }
+    setViews((v) => v.filter((x) => x.id !== id));
+  }, []);
+
   // Tag definitions for the filter picker — loaded once so labels/colours
   // stay stable regardless of which conversations happen to be loaded.
   useEffect(() => {
@@ -175,7 +289,7 @@ export function ConversationList({
   }, [tags]);
 
   const filtered = useMemo(() => {
-    let result = applyInboxFilter(conversations, filter, now);
+    let result = applyInboxFilter(conversations, filter, now, { userId, pinnedIds, mentionedIds });
 
     // Contact-based filters (tags via OR logic, exact company match).
     if (selectedTagIds.length > 0 || selectedCompany !== null) {
@@ -197,8 +311,8 @@ export function ConversationList({
       });
     }
 
-    return result;
-  }, [conversations, filter, now, search, selectedTagIds, selectedCompany]);
+    return filter === "waiting" || filter === "expiring" ? result : pinnedFirst(result, pinnedIds);
+  }, [conversations, filter, now, search, selectedTagIds, selectedCompany, userId, pinnedIds, mentionedIds]);
 
   const toggleTag = useCallback((id: string) => {
     setSelectedTagIds((prev) =>
@@ -212,6 +326,7 @@ export function ConversationList({
   }, []);
 
   const hasContactFilters = selectedTagIds.length > 0 || selectedCompany !== null;
+  const canSaveView = filter !== "all" || hasContactFilters || search.trim() !== "";
 
   const handleSearchChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -378,6 +493,64 @@ export function ConversationList({
           )}
         </div>
 
+        {(views.length > 0 || canSaveView) && (
+          <div className="flex flex-wrap items-center gap-1" aria-label="Saved views">
+            {views.map((v) => (
+              <span key={v.id} className="inline-flex items-center rounded-full border border-border text-[11px]">
+                <button
+                  type="button"
+                  onClick={() => applyView(v)}
+                  className="max-w-28 truncate py-0.5 pl-2 pr-1 text-foreground hover:text-primary"
+                  title={`Show "${v.name}"`}
+                >
+                  {v.name}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => deleteView(v.id)}
+                  aria-label={`Delete view ${v.name}`}
+                  className="py-0.5 pl-0.5 pr-1.5 text-muted-foreground hover:text-foreground"
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              </span>
+            ))}
+            {canSaveView &&
+              (namingView ? (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    saveView();
+                  }}
+                  className="flex items-center gap-1"
+                >
+                  <Input
+                    autoFocus
+                    value={viewName}
+                    onChange={(e) => setViewName(e.target.value)}
+                    onKeyDown={(e) => e.key === "Escape" && setNamingView(false)}
+                    placeholder="Name this view"
+                    maxLength={40}
+                    aria-label="View name"
+                    className="h-6 w-32 px-2 text-[11px]"
+                  />
+                  <button type="submit" className="px-1 text-[11px] text-primary disabled:opacity-50" disabled={!viewName.trim()}>
+                    Save
+                  </button>
+                </form>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setNamingView(true)}
+                  className="inline-flex items-center gap-1 px-1 text-[11px] text-muted-foreground hover:text-foreground"
+                >
+                  <BookmarkPlus className="h-3 w-3" />
+                  Save view
+                </button>
+              ))}
+          </div>
+        )}
+
         {hasContactFilters && (
           <div className="flex flex-wrap items-center gap-1">
             {selectedTagIds.map((id) => {
@@ -439,6 +612,8 @@ export function ConversationList({
                 conversation={conv}
                 isActive={conv.id === activeConversationId}
                 onSelect={handleSelect}
+                pinned={pinnedIds.has(conv.id)}
+                onTogglePin={userId ? togglePin : undefined}
                 t={t}
               />
             ))}
@@ -449,10 +624,25 @@ export function ConversationList({
   );
 }
 
+interface SavedViewConfig {
+  filter?: InboxFilter;
+  tagIds?: string[];
+  company?: string | null;
+  search?: string;
+}
+
+interface SavedView {
+  id: string;
+  name: string;
+  config: SavedViewConfig;
+}
+
 interface ConversationItemProps {
   conversation: Conversation;
   isActive: boolean;
   onSelect: (conversation: Conversation) => void;
+  pinned?: boolean;
+  onTogglePin?: (conversation: Conversation) => void;
   t: ReturnType<typeof useTranslations>;
 }
 
@@ -460,6 +650,8 @@ function ConversationItem({
   conversation,
   isActive,
   onSelect,
+  pinned = false,
+  onTogglePin,
   t,
 }: ConversationItemProps) {
   const dateLocale = getDateLocale(useLocale());
@@ -479,10 +671,12 @@ function ConversationItem({
     : "";
 
   return (
+    <div className="group relative">
     <button
       onClick={handleClick}
       className={cn(
         "flex w-full items-start gap-3 px-3 py-3 text-left transition-colors hover:bg-muted/50",
+        onTogglePin && "pr-9",
         isActive && "border-l-2 border-primary bg-muted/70"
       )}
     >
@@ -528,5 +722,23 @@ function ConversationItem({
         </div>
       </div>
     </button>
+    {onTogglePin && (
+      <button
+        type="button"
+        onClick={() => onTogglePin(conversation)}
+        aria-pressed={pinned}
+        aria-label={pinned ? `Unpin chat with ${displayName}` : `Pin chat with ${displayName}`}
+        title={pinned ? "Unpin" : "Pin to top"}
+        className={cn(
+          "absolute right-2 top-2.5 rounded p-1 transition-opacity focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          pinned
+            ? "text-primary opacity-100"
+            : "text-muted-foreground hover:text-foreground lg:opacity-0 lg:group-hover:opacity-100",
+        )}
+      >
+        <Pin className={cn("h-3.5 w-3.5", pinned && "fill-current")} />
+      </button>
+    )}
+    </div>
   );
 }

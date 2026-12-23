@@ -35,12 +35,17 @@ import { useLocale, useTranslations } from "next-intl";
 import { getDateLocale } from "@/i18n/date-locale";
 import { contactHandle } from "@/lib/whatsapp/wa-identity";
 import { addContactTag, deleteContactTag } from "@/lib/contacts/tag-api";
+import { fetchAccountMembers } from "@/lib/account/members";
+import { activeMentionQuery, insertMention, matchMembers, mentionedUserIds } from "@/lib/inbox/mentions";
+import type { AccountMember } from "@/types";
 
 interface ContactSidebarProps {
   contact: Contact | null;
+  /** The open conversation, so a teammate @mentioned in a note can jump to it. */
+  conversationId?: string | null;
 }
 
-export function ContactSidebar({ contact }: ContactSidebarProps) {
+export function ContactSidebar({ contact, conversationId = null }: ContactSidebarProps) {
   const tSidebar = useTranslations("Inbox.sidebar");
   const dateLocale = getDateLocale(useLocale());
   const tThread = useTranslations("Inbox.messageThread");
@@ -55,6 +60,22 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
   const [savingTags, setSavingTags] = useState(false);
   const [newNote, setNewNote] = useState("");
   const [addingNote, setAddingNote] = useState(false);
+  const { user } = useAuth();
+  const [members, setMembers] = useState<AccountMember[]>([]);
+  const [mentionIndex, setMentionIndex] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchAccountMembers().then((m) => {
+      if (!cancelled) setMembers(m);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [accountId]);
+
+  const mentionQuery = activeMentionQuery(newNote);
+  const mentionOptions = mentionQuery === null ? [] : matchMembers(members, mentionQuery, user?.id);
 
   const fetchContactData = useCallback(async () => {
     if (!contact) return;
@@ -157,9 +178,21 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
     if (!error && data) {
       setNotes((prev) => [data, ...prev]);
       setNewNote("");
+      const mentioned = mentionedUserIds(data.note_text, members, user?.id);
+      if (mentioned.length > 0) {
+        const { data: count, error: mentionError } = await supabase.rpc("notify_mentions", {
+          p_contact_id: contact.id,
+          p_conversation_id: conversationId,
+          p_user_ids: mentioned,
+          p_note: data.note_text,
+        });
+        if (mentionError) toast.error("Note saved, but teammates couldn't be notified.");
+        else if (typeof count === "number" && count > 0)
+          toast.success(count === 1 ? "Teammate notified" : `${count} teammates notified`);
+      }
     }
     setAddingNote(false);
-  }, [contact, newNote, accountId]);
+  }, [contact, newNote, accountId, members, user?.id, conversationId]);
 
   if (!contact) {
     return (
@@ -363,13 +396,59 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
             </div>
             <div className="mt-2">
               <div className="flex gap-2">
+                <div className="relative flex-1">
                 <textarea
                   value={newNote}
-                  onChange={(e) => setNewNote(e.target.value)}
+                  onChange={(e) => {
+                    setNewNote(e.target.value);
+                    setMentionIndex(0);
+                  }}
+                  onKeyDown={(e) => {
+                    if (mentionOptions.length === 0) return;
+                    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                      e.preventDefault();
+                      const step = e.key === "ArrowDown" ? 1 : -1;
+                      setMentionIndex((i) => (i + step + mentionOptions.length) % mentionOptions.length);
+                    } else if (e.key === "Enter" || e.key === "Tab") {
+                      e.preventDefault();
+                      const pick = mentionOptions[mentionIndex] ?? mentionOptions[0];
+                      setNewNote((v) => insertMention(v, pick.full_name));
+                    }
+                  }}
                   placeholder={tSidebar("addNotePlaceholder")}
+                  aria-describedby="note-mention-hint"
                   rows={2}
-                  className="flex-1 resize-none rounded-lg border border-border bg-muted px-3 py-2 text-xs text-foreground placeholder-muted-foreground outline-none focus:border-primary/50"
+                  className="w-full resize-none rounded-lg border border-border bg-muted px-3 py-2 text-xs text-foreground placeholder-muted-foreground outline-none focus:border-primary/50"
                 />
+                {mentionOptions.length > 0 && (
+                  <ul
+                    role="listbox"
+                    aria-label="Mention a teammate"
+                    className="absolute left-0 right-0 top-full z-20 mt-1 overflow-hidden rounded-lg border border-border bg-popover py-1 shadow-md"
+                  >
+                    {mentionOptions.map((m, i) => (
+                      <li key={m.user_id} role="option" aria-selected={i === mentionIndex}>
+                        <button
+                          type="button"
+                          onMouseDown={(e) => {
+                            e.preventDefault();
+                            setNewNote((v) => insertMention(v, m.full_name));
+                          }}
+                          className={cn(
+                            "w-full truncate px-3 py-1.5 text-left text-xs",
+                            i === mentionIndex ? "bg-muted text-foreground" : "text-popover-foreground hover:bg-muted",
+                          )}
+                        >
+                          {m.full_name}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <p id="note-mention-hint" className="mt-1 text-[10px] text-muted-foreground">
+                  Type @ and a teammate&apos;s name to notify them.
+                </p>
+                </div>
                 <Button
                   size="sm"
                   className="h-auto bg-primary px-2 hover:bg-primary/90"
