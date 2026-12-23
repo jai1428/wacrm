@@ -8,6 +8,7 @@ import { CustomFieldsSettings } from './custom-fields-settings';
 import { SettingsPanelHead } from './settings-panel-head';
 import { TagManager } from './tag-manager';
 import { DispositionsManager } from './dispositions-manager';
+import { StarterPackCard } from './starter-pack-card';
 
 /**
  * "Fields & tags" section — merges the former Tags and Custom Fields
@@ -29,6 +30,7 @@ export function FieldsAndTagsPanel() {
       <TagManager />
       <DispositionsManager canEdit={canEditSettings} />
       {canEditSettings ? <CustomFieldsSettings /> : null}
+      {canEditSettings ? <StarterPackCard /> : null}
     </section>
   );
 }
