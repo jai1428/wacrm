@@ -1,5 +1,6 @@
 'use client';
 
+import { formatFieldValue, type FieldType } from '@/lib/custom-fields/field-types';
 import { useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
@@ -158,12 +159,17 @@ async function fetchCustomValueIndex(
 ): Promise<CustomValueIndex> {
   const index: CustomValueIndex = new Map();
   const rows = await fetchAllInChunks<
-    { contact_id: string; custom_field_id: string; value: string | null },
+    {
+      contact_id: string;
+      custom_field_id: string;
+      value: string | null;
+      custom_fields: { field_type: string } | { field_type: string }[] | null;
+    },
     string
   >(contactIds, (slice, from, to) =>
     supabase
       .from('contact_custom_values')
-      .select('contact_id, custom_field_id, value')
+      .select('contact_id, custom_field_id, value, custom_fields(field_type)')
       .in('contact_id', slice)
       .order('id')
       .range(from, to),
@@ -171,7 +177,10 @@ async function fetchCustomValueIndex(
 
   for (const row of rows) {
     const bucket = index.get(row.contact_id) ?? new Map<string, string>();
-    bucket.set(row.custom_field_id, row.value ?? '');
+    // Sent as people read it: ₹ amounts, dates, Yes/No, joined lists.
+    const def = Array.isArray(row.custom_fields) ? row.custom_fields[0] : row.custom_fields;
+    const type = (def?.field_type ?? 'text') as FieldType;
+    bucket.set(row.custom_field_id, formatFieldValue({ field_type: type }, row.value ?? '') || (row.value ?? ''));
     index.set(row.contact_id, bucket);
   }
   return index;
