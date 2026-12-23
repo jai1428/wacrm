@@ -228,7 +228,9 @@ vi.mock('@supabase/supabase-js', () => ({
       }
     },
     rpc: (name: string, args: Record<string, unknown>) => {
-      h.state.rpcCalls.push({ name, args })
+      // Inbox routing (076) runs on every unassigned inbound chat; it is
+      // covered on its own, so it stays out of the unread-bump counts.
+      if (name !== 'auto_assign_conversation') h.state.rpcCalls.push({ name, args })
       return Promise.resolve({ data: null, error: null })
     },
     // Service-role Storage, used by the inbound-media mirror (#466).
