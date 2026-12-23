@@ -894,15 +894,16 @@ async function runStep(step: AutomationStep, args: ExecuteArgs): Promise<string>
       if (!args.contactId) throw new Error(tErr('needsContact', { step: 'assign_conversation' }))
       let agentId = cfg.agent_id
       if (cfg.mode === 'round_robin') {
-        // Pick any member of the account. The existing implementation
-        // only ever returned the automation's author; preserving that
-        // shape until a real round-robin algorithm replaces it.
-        const { data: profiles } = await db
-          .from('profiles')
-          .select('user_id')
-          .eq('account_id', args.automation.account_id)
-          .limit(1)
-        agentId = profiles?.[0]?.user_id
+        // Same rotation as inbox routing (migration 076): the agent who
+        // got a chat least recently, from the routing team if one is set.
+        // Online status is not required here, so an automation always
+        // finds someone when the workspace has agents.
+        const { data: picked, error: pickError } = await db.rpc('pick_next_agent', {
+          p_account_id: args.automation.account_id,
+          p_online_only: false,
+        })
+        if (pickError) throw new Error(pickError.message)
+        agentId = (picked as string | null) ?? undefined
       }
       if (!agentId) return 'no agent resolved'
       await db
