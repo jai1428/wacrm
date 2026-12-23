@@ -66,7 +66,9 @@ export function Step4ScheduleSend({
   }, [audience]);
 
   const audienceLabel =
-    audience.type === 'all'
+    audience.type === 'segment'
+      ? `Saved segment: ${audience.segmentName ?? ''}`
+      : audience.type === 'all'
       ? t('scheduleSend.audienceAll')
       : audience.type === 'tags'
         ? t('scheduleSend.audienceTags')

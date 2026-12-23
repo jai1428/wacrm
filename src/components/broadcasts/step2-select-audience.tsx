@@ -10,7 +10,10 @@ import {
   type CustomFieldOperator,
 } from '@/lib/broadcast-audience';
 import { parseBroadcastCsv } from '@/lib/broadcast-csv';
-import { CustomField, Tag } from '@/types';
+import { ContactSegment, CustomField, Tag } from '@/types';
+import { useAuth } from '@/hooks/use-auth';
+import { loadSegments } from '@/components/contacts/segments-menu';
+import { describeFilters, normalizeFilters } from '@/lib/contacts/contact-filters';
 import { Button } from '@/components/ui/button';
 import { PhoneCountrySelect } from '@/components/contacts/phone-country-select';
 import { toast } from 'sonner';
@@ -25,6 +28,7 @@ import {
   ArrowLeft,
   X,
   Globe,
+  Bookmark,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
@@ -79,7 +83,19 @@ export function Step2SelectAudience({
       description: t('selectAudience.csvDesc'),
       icon: Upload,
     },
+    {
+      type: 'segment',
+      label: 'Saved segment',
+      description: 'A segment saved on the Contacts page, such as untouched leads or a disposition.',
+      icon: Bookmark,
+    },
   ], [t]);
+  const { accountId } = useAuth();
+  const [segments, setSegments] = useState<ContactSegment[] | null>(null);
+  useEffect(() => {
+    if (audience.type !== 'segment' || !accountId || segments) return;
+    loadSegments(accountId).then(setSegments);
+  }, [audience.type, accountId, segments]);
   const [tags, setTags] = useState<Tag[]>([]);
   const [customFields, setCustomFields] = useState<CustomField[]>([]);
   const [loadingTags, setLoadingTags] = useState(false);
@@ -145,6 +161,8 @@ export function Step2SelectAudience({
         csvContacts: audience.csvContacts,
         excludeTagIds: audience.excludeTagIds,
         countryCode: audience.countryCode,
+        segmentId: audience.segmentId,
+        segmentFilters: audience.segmentFilters,
       });
     } catch {
       count = null;
@@ -157,6 +175,8 @@ export function Step2SelectAudience({
     audience.tagIds,
     audience.customField,
     audience.csvContacts,
+    audience.segmentId,
+    audience.segmentFilters,
     audience.excludeTagIds,
     audience.countryCode,
   ]);
@@ -231,7 +251,8 @@ export function Step2SelectAudience({
       audience.customField.value.length > 0) ||
     (audience.type === 'csv' &&
       audience.csvContacts &&
-      audience.csvContacts.length > 0);
+      audience.csvContacts.length > 0) ||
+    (audience.type === 'segment' && !!audience.segmentId);
 
   return (
     <div className="space-y-6">
@@ -264,6 +285,9 @@ export function Step2SelectAudience({
                     option.type === 'csv' ? audience.csvContacts : undefined,
                   csvColumns:
                     option.type === 'csv' ? audience.csvColumns : undefined,
+                  segmentId: option.type === 'segment' ? audience.segmentId : undefined,
+                  segmentName: option.type === 'segment' ? audience.segmentName : undefined,
+                  segmentFilters: option.type === 'segment' ? audience.segmentFilters : undefined,
                 })
               }
               className={`flex items-start gap-3 rounded-xl border p-4 text-left transition-all ${
@@ -291,6 +315,45 @@ export function Step2SelectAudience({
           );
         })}
       </div>
+
+      {audience.type === 'segment' && (
+        <div className="rounded-xl border border-border bg-card/50 p-4">
+          <p className="mb-3 text-sm font-medium text-foreground">Choose a segment</p>
+          {segments === null ? (
+            <Loader2 className="h-5 w-5 animate-spin text-primary" />
+          ) : segments.length === 0 ? (
+            <p className="text-sm text-muted-foreground">
+              No saved segments yet. On the Contacts page, set some filters and use Segments to save them.
+            </p>
+          ) : (
+            <div className="space-y-1.5" role="radiogroup" aria-label="Saved segments">
+              {segments.map((seg) => {
+                const picked = audience.segmentId === seg.id;
+                const filters = normalizeFilters(seg.filters);
+                return (
+                  <button
+                    key={seg.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={picked}
+                    onClick={() =>
+                      onUpdate({ ...audience, segmentId: seg.id, segmentName: seg.name, segmentFilters: filters })
+                    }
+                    className={`flex w-full flex-col rounded-lg border px-3 py-2 text-left ${
+                      picked ? 'border-primary bg-primary/5' : 'border-border hover:bg-muted/50'
+                    }`}
+                  >
+                    <span className="text-sm text-foreground">{seg.name}</span>
+                    <span className="text-xs text-muted-foreground">
+                      {describeFilters(filters, { tags: new Map(tags.map((tg) => [tg.id, tg.name])) }).join(' · ') || 'All contacts'}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
 
       {audience.type === 'tags' && (
         <div className="rounded-xl border border-border bg-card/50 p-4">
