@@ -1,6 +1,8 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useFieldDefs } from '@/components/custom-fields/use-field-defs';
+import { autoMapColumns, mappableColumns, rowFieldValues } from '@/lib/custom-fields/import-mapping';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
 import {
@@ -133,6 +135,15 @@ export function ImportModal({
 
   const [file, setFile] = useState<File | null>(null);
   const [parsedRows, setParsedRows] = useState<ParsedContactRow[]>([]);
+  // Extra file columns and the lead field each one fills ('' = not imported).
+  const leadFields = useFieldDefs('contact');
+  const [extraColumns, setExtraColumns] = useState<string[]>([]);
+  const [columnMap, setColumnMap] = useState<Record<string, string>>({});
+  const [mapTouched, setMapTouched] = useState(false);
+  useEffect(() => {
+    if (mapTouched || !leadFields || extraColumns.length === 0) return;
+    setColumnMap(autoMapColumns(extraColumns, leadFields));
+  }, [extraColumns, leadFields, mapTouched]);
   const [hasTagsColumn, setHasTagsColumn] = useState(false);
   const [hasCompanyColumn, setHasCompanyColumn] = useState(false);
   const [tagColorByKey, setTagColorByKey] = useState<Map<string, string>>(
@@ -155,6 +166,9 @@ export function ImportModal({
     setHasCompanyColumn(false);
     setTagColorByKey(new Map());
     setResult(null);
+    setExtraColumns([]);
+    setColumnMap({});
+    setMapTouched(false);
     if (fileInputRef.current) fileInputRef.current.value = '';
   }
 
@@ -175,7 +189,11 @@ export function ImportModal({
       rows,
       hasTagsColumn: csvHasTags,
       hasCompanyColumn: csvHasCompany,
+      valueColumns,
     } = parseContactCsv(text);
+    setExtraColumns(mappableColumns(valueColumns));
+    setColumnMap({});
+    setMapTouched(false);
 
     if (rows.length === 0) {
       toast.error(t('toastNoValidRows'));
@@ -274,6 +292,8 @@ export function ImportModal({
       }
 
       const tagAssignments: ContactTagAssignment[] = [];
+      const fieldAssignments: { contactId: string; cells?: Record<string, string> }[] = [];
+      const mapsAnyField = Object.values(columnMap).some(Boolean);
 
       // 4) Batch insert the genuinely-new rows in chunks of 50. The DB
       //    unique index is the backstop: a 23505 (race, or a format
@@ -311,6 +331,7 @@ export function ImportModal({
 
             if (!singleErr && singleData) {
               imported++;
+              if (mapsAnyField) fieldAssignments.push({ contactId: singleData.id, cells: source.values });
               if (source.tagNames.length > 0) {
                 tagAssignments.push({
                   contactId: singleData.id,
@@ -347,6 +368,7 @@ export function ImportModal({
           // parallel inserts, zip by phone or returned id instead.
           for (let j = 0; j < inserted.length; j++) {
             const source = chunk[j];
+            if (source && mapsAnyField) fieldAssignments.push({ contactId: inserted[j].id, cells: source.values });
             if (!source || source.tagNames.length === 0) continue;
             tagAssignments.push({
               contactId: inserted[j].id,
@@ -367,6 +389,33 @@ export function ImportModal({
         );
       } catch {
         toast.warning(t('toastTagsWarning'));
+      }
+
+      // 6) Custom field values from the matched columns.
+      let invalidValues = 0;
+      if (fieldAssignments.length > 0 && leadFields) {
+        const byId = new Map(leadFields.map((f) => [f.id, f]));
+        const rowsToSave: { contact_id: string; custom_field_id: string; value: string }[] = [];
+        for (const a of fieldAssignments) {
+          const { values, invalid } = rowFieldValues(a.cells, columnMap, byId);
+          invalidValues += invalid;
+          for (const [fieldId, value] of Object.entries(values)) {
+            rowsToSave.push({ contact_id: a.contactId, custom_field_id: fieldId, value });
+          }
+        }
+        try {
+          for (let k = 0; k < rowsToSave.length; k += 500) {
+            const { error: valuesError } = await supabase
+              .from('contact_custom_values')
+              .upsert(rowsToSave.slice(k, k + 500), { onConflict: 'contact_id,custom_field_id' });
+            if (valuesError) throw valuesError;
+          }
+        } catch {
+          toast.warning("Contacts were imported, but some custom field values weren't saved.");
+        }
+        if (invalidValues > 0) {
+          toast.info(`${invalidValues} ${invalidValues === 1 ? 'value was' : 'values were'} left out because ${invalidValues === 1 ? "it didn't" : "they didn't"} fit the field (for example, text in a date field).`);
+        }
       }
 
       setResult({
@@ -598,6 +647,40 @@ export function ImportModal({
                 <p className="text-center text-[11px] text-muted-foreground">
                   {t('moreRows', { count: parsedRows.length - PREVIEW_LIMIT })}
                 </p>
+              )}
+
+              {extraColumns.length > 0 && leadFields && leadFields.length > 0 && (
+                <div className="space-y-2 rounded-xl border border-border bg-background/50 p-3">
+                  <p className="text-xs font-medium text-popover-foreground">Other columns in your file</p>
+                  <p className="text-[11px] text-muted-foreground">
+                    Choose which lead field each column fills. Columns named like a field are matched for you.
+                  </p>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    {extraColumns.map((col) => (
+                      <label key={col} className="flex items-center gap-2 text-xs">
+                        <span className="w-28 shrink-0 truncate font-mono text-muted-foreground" title={col}>
+                          {col}
+                        </span>
+                        <select
+                          value={columnMap[col] ?? ''}
+                          onChange={(e) => {
+                            setMapTouched(true);
+                            setColumnMap((prev) => ({ ...prev, [col]: e.target.value }));
+                          }}
+                          aria-label={`Field for column ${col}`}
+                          className="h-8 min-w-0 flex-1 rounded-md border border-border bg-background px-2 text-xs text-foreground"
+                        >
+                          <option value="">Don&apos;t import</option>
+                          {leadFields.map((f) => (
+                            <option key={f.id} value={f.id} disabled={Object.entries(columnMap).some(([c, id]) => id === f.id && c !== col)}>
+                              {f.field_name}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    ))}
+                  </div>
+                </div>
               )}
             </div>
           )}
