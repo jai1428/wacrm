@@ -58,7 +58,7 @@ RETURNS BOOLEAN
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
   SELECT EXISTS (
     SELECT 1 FROM custom_fields f
-     WHERE f.id = p_field_id AND is_account_member(f.account_id, f.visible_to)
+     WHERE f.id = p_field_id AND is_account_member(f.account_id, f.visible_to::account_role_enum)
   )
 $$;
 REVOKE ALL ON FUNCTION custom_field_visible(UUID) FROM PUBLIC, anon;
