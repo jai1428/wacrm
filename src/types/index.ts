@@ -122,11 +122,37 @@ export interface Contact {
   avatar_url?: string;
   referral_source?: ContactReferralSource | null;
   referral_received_at?: string | null;
+  /** Lead tracking (migration 080). */
+  disposition_id?: string | null;
+  disposition_at?: string | null;
+  next_follow_up_at?: string | null;
+  follow_up_note?: string | null;
+  first_touched_at?: string | null;
+  last_touched_at?: string | null;
+  lead_source?: string | null;
   created_at: string;
   updated_at: string;
   /** Hydrated by queries that embed `contact_tags(tags(*))` (e.g. the
    *  Inbox conversation list, for tag filtering). Absent otherwise. */
   tags?: Tag[];
+}
+
+export interface LeadDisposition {
+  id: string;
+  account_id: string;
+  label: string;
+  color: string;
+  position: number;
+  is_closed: boolean;
+}
+
+export interface ContactEvent {
+  id: string;
+  contact_id: string;
+  actor_user_id: string | null;
+  kind: string;
+  detail: Record<string, unknown>;
+  created_at: string;
 }
 
 export interface Tag {
@@ -204,7 +230,7 @@ export interface Conversation {
 // Notifications (migration 027)
 // ============================================================
 
-export type NotificationType = 'conversation_assigned' | 'wallet_low' | 'mention';
+export type NotificationType = 'conversation_assigned' | 'wallet_low' | 'mention' | 'follow_up_due';
 
 export interface Notification {
   id: string;

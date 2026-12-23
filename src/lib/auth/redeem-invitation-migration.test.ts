@@ -26,6 +26,11 @@ const tablesWithoutDomainData = new Set([
   "team_members",
   "routing_settings",
   "routing_state",
+  // Lead tracking (080): dispositions are seeded for every workspace (so
+  // they can't count as data), and history only exists for contacts,
+  // which are already checked.
+  "lead_dispositions",
+  "contact_events",
 ]);
 
 function accountScopedTables(): Set<string> {
