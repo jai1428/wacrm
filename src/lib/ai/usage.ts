@@ -11,6 +11,8 @@ export interface LogAiUsageArgs {
   model: string
   /** Provider usage; a no-op when null (nothing worth recording). */
   usage: AiUsage | null
+  /** True when the tokens were charged to the Metawox AI wallet. */
+  billedToWallet?: boolean
 }
 
 /**
@@ -41,6 +43,7 @@ export async function logAiUsage(
       prompt_tokens: args.usage.promptTokens,
       completion_tokens: args.usage.completionTokens,
       total_tokens: args.usage.totalTokens,
+      ...(args.billedToWallet ? { billed_to_wallet: true } : {}),
     })
     if (error) {
       console.error('[ai usage] log insert failed:', error)

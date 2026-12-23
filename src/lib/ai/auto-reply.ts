@@ -6,6 +6,7 @@ import { generateReply } from './generate'
 import { buildSystemPrompt } from './defaults'
 import { buildHandoffSummary } from './handoff'
 import { logAiUsage } from './usage'
+import { chargeAiTokens, hasAiBalance } from '@/lib/wallets/server'
 import { latestUserMessage } from './query'
 import {
   engineSendText,
@@ -63,6 +64,9 @@ export async function dispatchInboundToAiReply(
 
     const config = await loadAiConfig(db, accountId)
     if (!config || !config.autoReplyEnabled) return
+    // Metawox AI stops when the AI wallet is empty; the message stays in
+    // the inbox for a person to answer.
+    if (config.billing === 'metawox' && !(await hasAiBalance(db, accountId))) return
 
     // Deterministic, user-configured responders win over the LLM — the
     // caller already excludes messages a Flow consumed. Message-level
@@ -154,7 +158,18 @@ export async function dispatchInboundToAiReply(
       provider: config.provider,
       model: config.model,
       usage,
+      billedToWallet: config.billing === 'metawox',
     })
+    if (config.billing === 'metawox') {
+      await chargeAiTokens(db, {
+        accountId,
+        usage,
+        fallbackText: systemPrompt + messages.map((m) => m.content).join('\n') + text,
+        mode: 'auto_reply',
+        model: config.model,
+        conversationId,
+      })
+    }
 
     if (handoff || !text) {
       // The model can't (or shouldn't) answer — stop auto-replying on

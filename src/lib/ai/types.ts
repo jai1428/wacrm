@@ -8,12 +8,20 @@
 
 export type AiProvider = 'openai' | 'anthropic' | 'openai_compatible'
 
+/** What `ai_configs.provider` can hold: a BYO-key provider, or Metawox AI
+ *  (runs on the platform key and is paid from the workspace AI wallet). */
+export type StoredAiProvider = AiProvider | 'metawox'
+
 /**
  * Account AI setup, decrypted and ready to use. Produced by
  * `loadAiConfig` — `apiKey` is the plaintext BYO provider key
  * (stored AES-256-GCM-encrypted at rest).
  */
 export interface AiConfig {
+  /** `own_key`: the account's key, billed by the provider directly.
+   *  `metawox`: Metawox AI on the platform key, charged per token from
+   *  the AI wallet. */
+  billing?: 'own_key' | 'metawox'
   provider: AiProvider
   model: string
   /** Base URL for OpenAI-compatible providers; null for native providers. */

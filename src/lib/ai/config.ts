@@ -1,9 +1,25 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { decrypt } from '@/lib/whatsapp/encryption'
-import type { AiConfig } from './types'
+import type { AiConfig, AiProvider } from './types'
+import { AI_PROVIDER_DEFAULT_MODEL } from './defaults'
+
+/**
+ * The platform model behind Metawox AI, from server env:
+ * METAWOX_AI_API_KEY (required), METAWOX_AI_PROVIDER (anthropic or
+ * openai, default anthropic) and METAWOX_AI_MODEL (optional). Returns
+ * null when Metawox AI is not set up on this deployment.
+ */
+export function metawoxAiPlatform(): { provider: AiProvider; model: string; apiKey: string } | null {
+  const apiKey = process.env.METAWOX_AI_API_KEY?.trim()
+  if (!apiKey) return null
+  const provider: AiProvider =
+    process.env.METAWOX_AI_PROVIDER?.trim() === 'openai' ? 'openai' : 'anthropic'
+  const model = process.env.METAWOX_AI_MODEL?.trim() || AI_PROVIDER_DEFAULT_MODEL[provider]
+  return { provider, model, apiKey }
+}
 
 interface AiConfigRow {
-  provider: 'openai' | 'anthropic' | 'openai_compatible'
+  provider: 'openai' | 'anthropic' | 'openai_compatible' | 'metawox'
   model: string
   base_url: string | null
   api_key: string
@@ -48,6 +64,30 @@ export async function loadAiConfig(
   // The Playground passes requireActive:false so an admin can test the
   // agent before flipping the master switch on.
   if (requireActive && !row.is_active) return null
+
+  // Metawox AI: no customer key, the platform model is used instead.
+  if (row.provider === 'metawox') {
+    const platform = metawoxAiPlatform()
+    if (!platform) {
+      console.error('[ai config] Metawox AI selected but METAWOX_AI_API_KEY is not set.')
+      return null
+    }
+    return {
+      billing: 'metawox',
+      provider: platform.provider,
+      model: platform.model,
+      baseUrl: null,
+      apiKey: platform.apiKey,
+      systemPrompt: row.system_prompt,
+      isActive: row.is_active,
+      autoReplyEnabled: row.auto_reply_enabled,
+      autoReplyMaxPerConversation: row.auto_reply_max_per_conversation,
+      handoffAgentId: row.handoff_agent_id,
+      // Semantic search needs an embeddings key; Metawox AI uses the
+      // keyword search over the knowledge base.
+      embeddingsApiKey: null,
+    }
+  }
   // Defensive: the column is NOT NULL, but a partial write / manual DB
   // edit could leave it empty. Treat a missing key as "not configured"
   // rather than letting decrypt() throw on null.
@@ -71,6 +111,7 @@ export async function loadAiConfig(
   }
 
   return {
+    billing: 'own_key',
     provider: row.provider,
     model: row.model,
     baseUrl: row.base_url,
