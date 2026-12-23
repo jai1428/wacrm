@@ -217,6 +217,32 @@ export const HELP_ARTICLES: HelpArticle[] = [
     ],
   },
   {
+    slug: 'ai-insights-and-follow-up',
+    title: 'AI Insights and AI follow-up',
+    category: 'Automation',
+    summary: 'Let AI sum up closed chats and nudge leads who go quiet.',
+    sections: [
+      {
+        paragraphs: ['Both use your AI setup in AI Agents → Setup. With Metawox AI, each use is paid from the AI wallet, and both stop when it runs out. An owner or admin turns them on under "More AI help".'],
+      },
+      {
+        heading: 'AI Insights',
+        paragraphs: [
+          'A few minutes after a chat is closed, AI notes what it was about (for example Pricing, Booking or Complaint), how the customer felt (positive, neutral or negative) and a one-line summary.',
+          'The Insights tab in AI Agents shows your resolution rate, how customers felt by day, the most common reasons people message you, and the latest closed chats.',
+        ],
+      },
+      {
+        heading: 'AI follow-up',
+        paragraphs: [
+          'When a lead goes quiet after your reply, AI sends one short, polite nudge in their language, picking up where the chat left off. You choose how long to wait (1 to 20 hours) and the hours it may send.',
+          'It only sends while WhatsApp\'s 24-hour window is open, at most once until the lead writes again, and never to closed chats, leads with a closed outcome, chats where AI was handed off to a person, or anyone who asked you to stop.',
+        ],
+      },
+    ],
+    links: [{ label: 'Open AI Agents', href: '/agents' }],
+  },
+  {
     slug: 'lead-tracking',
     title: 'Track leads: outcome, follow-ups and history',
     category: 'Leads and contacts',
@@ -350,4 +376,41 @@ export function searchArticles(query: string): HelpArticle[] {
       .toLowerCase();
     return words.every((w) => text.includes(w));
   });
+}
+
+const STOP_WORDS = new Set(
+  'a an and are can do does for from how i in is it my of on or the to what when where which who why will with you your me we our this that be get set up use using add new create make want need please'.split(' '),
+);
+
+/** Full text of an article, for search and for the help assistant. */
+export function articleText(a: HelpArticle): string {
+  return [
+    a.title,
+    a.summary,
+    ...a.sections.flatMap((s) => [s.heading ?? '', ...(s.paragraphs ?? []), ...(s.steps ?? []).map((st, i) => `${i + 1}. ${st}`)]),
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
+/** The articles most related to a free-text question, best first (any word counts; title words count more). */
+export function rankArticles(question: string, limit = 4): HelpArticle[] {
+  const words = [...new Set(question.toLowerCase().match(/[a-z0-9₹]+/g) ?? [])].filter((w) => w.length > 1 && !STOP_WORDS.has(w));
+  if (words.length === 0) return [];
+  const scored = HELP_ARTICLES.map((a) => {
+    const title = `${a.title} ${a.summary}`.toLowerCase();
+    const body = articleText(a).toLowerCase();
+    let score = 0;
+    for (const w of words) {
+      const stem = w.length > 4 ? w.replace(/(ing|es|s|ed)$/, '') : w;
+      if (title.includes(stem)) score += 3;
+      else if (body.includes(stem)) score += 1;
+    }
+    return { a, score };
+  });
+  return scored
+    .filter((s) => s.score > 0)
+    .sort((x, y) => y.score - x.score)
+    .slice(0, limit)
+    .map((s) => s.a);
 }

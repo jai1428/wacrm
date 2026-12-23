@@ -53,3 +53,13 @@ describe('help articles', () => {
     expect(searchArticles('zzzz-nothing')).toEqual([]);
   });
 });
+
+describe('rankArticles', () => {
+  it('finds the right guide for everyday questions', async () => {
+    const { rankArticles } = await import('@/lib/help/articles');
+    expect(rankArticles('How do I message a customer after 24 hours?')[0]?.slug).toBe('reopen-chat');
+    expect(rankArticles('how to import contacts from excel')[0]?.slug).toBe('import-contacts');
+    expect(rankArticles('add budget field for leads')[0]?.slug).toBe('custom-fields');
+    expect(rankArticles('the of and')).toEqual([]);
+  });
+});
