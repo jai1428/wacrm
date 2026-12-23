@@ -20,6 +20,8 @@ import {
   SheetDescription,
 } from '@/components/ui/sheet';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+import { LeadPanel } from '@/components/leads/lead-panel';
+import { LeadHistory } from '@/components/leads/lead-history';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -66,6 +68,7 @@ export function ContactDetailView({
   const { accountId, defaultCurrency } = useAuth();
 
   const [contact, setContact] = useState<Contact | null>(null);
+  const [historyKey, setHistoryKey] = useState(0);
   const [loading, setLoading] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
 
@@ -287,6 +290,7 @@ export function ContactDetailView({
       toast.error(t('toastNoteAddFailed'));
     } else {
       setNewNote('');
+      setHistoryKey((k) => k + 1);
       fetchNotes();
       toast.success(t('toastNoteAdded'));
     }
@@ -482,10 +486,25 @@ export function ContactDetailView({
                 >
                   {t('tabs.deals')}
                 </TabsTrigger>
+                <TabsTrigger
+                  value="history"
+                  className="data-active:bg-muted data-active:text-primary text-muted-foreground"
+                >
+                  History
+                </TabsTrigger>
               </TabsList>
 
               {/* Details Tab */}
               <TabsContent value="details" className="flex-1 overflow-y-auto px-4 py-3">
+                <div className="mb-4 rounded-lg border border-border p-3">
+                  <LeadPanel
+                    contact={contact}
+                    onChange={(patch) => {
+                      setContact((c) => (c ? { ...c, ...patch } : c));
+                      setHistoryKey((k) => k + 1);
+                    }}
+                  />
+                </div>
                 <div className="space-y-3">
                   <div className="space-y-1.5">
                     <Label className="text-muted-foreground text-xs">{t('name')}</Label>
@@ -743,6 +762,11 @@ export function ContactDetailView({
                     ))}
                   </div>
                 )}
+              </TabsContent>
+
+              {/* History Tab */}
+              <TabsContent value="history" className="flex-1 overflow-y-auto px-4 py-3">
+                <LeadHistory contactId={contact.id} refreshKey={historyKey} />
               </TabsContent>
             </Tabs>
           </div>

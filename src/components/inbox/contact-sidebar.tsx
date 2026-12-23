@@ -36,6 +36,8 @@ import { getDateLocale } from "@/i18n/date-locale";
 import { contactHandle } from "@/lib/whatsapp/wa-identity";
 import { addContactTag, deleteContactTag } from "@/lib/contacts/tag-api";
 import { fetchAccountMembers } from "@/lib/account/members";
+import { LeadPanel, type LeadFields } from "@/components/leads/lead-panel";
+import { LeadHistory } from "@/components/leads/lead-history";
 import { activeMentionQuery, insertMention, matchMembers, mentionedUserIds } from "@/lib/inbox/mentions";
 import type { AccountMember } from "@/types";
 
@@ -73,6 +75,11 @@ export function ContactSidebar({ contact, conversationId = null }: ContactSideba
       cancelled = true;
     };
   }, [accountId]);
+
+  // Lead fields saved here, layered over the contact the inbox passed in.
+  const [leadPatch, setLeadPatch] = useState<{ id: string; patch: Partial<LeadFields> } | null>(null);
+  const [historyKey, setHistoryKey] = useState(0);
+  const [showHistory, setShowHistory] = useState(false);
 
   const mentionQuery = activeMentionQuery(newNote);
   const mentionOptions = mentionQuery === null ? [] : matchMembers(members, mentionQuery, user?.id);
@@ -178,6 +185,7 @@ export function ContactSidebar({ contact, conversationId = null }: ContactSideba
     if (!error && data) {
       setNotes((prev) => [data, ...prev]);
       setNewNote("");
+      setHistoryKey((k) => k + 1);
       const mentioned = mentionedUserIds(data.note_text, members, user?.id);
       if (mentioned.length > 0) {
         const { data: count, error: mentionError } = await supabase.rpc("notify_mentions", {
@@ -255,6 +263,19 @@ export function ContactSidebar({ contact, conversationId = null }: ContactSideba
               </div>
             )}
           </div>
+
+          {/* Divider */}
+          <div className="my-4 border-t border-border" />
+
+          {/* Lead: disposition, follow-up, touched, source */}
+          <LeadPanel
+            compact
+            contact={{ ...contact, ...(leadPatch?.id === contact.id ? leadPatch.patch : {}) }}
+            onChange={(patch) => {
+              setLeadPatch((prev) => ({ id: contact.id, patch: { ...(prev?.id === contact.id ? prev.patch : {}), ...patch } }));
+              setHistoryKey((k) => k + 1);
+            }}
+          />
 
           {/* Divider */}
           <div className="my-4 border-t border-border" />
@@ -475,6 +496,27 @@ export function ContactSidebar({ contact, conversationId = null }: ContactSideba
                 ))}
               </div>
             </div>
+          </div>
+
+          {/* Divider */}
+          <div className="my-4 border-t border-border" />
+
+          {/* Lead history */}
+          <div>
+            <button
+              type="button"
+              onClick={() => setShowHistory((v) => !v)}
+              aria-expanded={showHistory}
+              className="flex w-full items-center justify-between px-1 text-xs font-medium uppercase tracking-wider text-muted-foreground hover:text-foreground"
+            >
+              History
+              <span className="normal-case tracking-normal">{showHistory ? 'Hide' : 'Show'}</span>
+            </button>
+            {showHistory && (
+              <div className="mt-3 px-1">
+                <LeadHistory contactId={contact.id} refreshKey={historyKey} limit={30} />
+              </div>
+            )}
           </div>
         </div>
       </ScrollArea>
