@@ -23,6 +23,7 @@ import {
   UserCog,
   Users,
   Building2,
+  CircleHelp,
   UsersRound,
   Workflow,
   X,
@@ -106,7 +107,8 @@ const navItems: NavItem[] = [
   { href: "/agents", labelKey: "aiAgents", icon: Bot },
 ];
 
-const bottomNavItems = [
+const bottomNavItems: { href: string; labelKey: string; label?: string; icon: typeof Settings }[] = [
+  { href: "/help", labelKey: "help", label: "Help", icon: CircleHelp },
   { href: "/settings", labelKey: "settings", icon: Settings },
 ];
 
@@ -285,7 +287,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
                     )}
                   >
                     <item.icon className="h-4 w-4" />
-                    {t(item.labelKey as string)}
+                    {item.label ?? t(item.labelKey as string)}
                   </Link>
                 </li>
               );

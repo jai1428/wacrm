@@ -1,0 +1,353 @@
+/**
+ * Help center articles (roadmap #19). Plain, short how-tos for the
+ * features Metawox has today. Each section is a heading with steps or
+ * paragraphs; `links` point to the screen the article is about.
+ */
+
+export interface HelpSection {
+  heading?: string;
+  paragraphs?: string[];
+  steps?: string[];
+}
+
+export interface HelpArticle {
+  slug: string;
+  title: string;
+  category: HelpCategory;
+  summary: string;
+  sections: HelpSection[];
+  links?: { label: string; href: string }[];
+}
+
+export type HelpCategory = 'Getting started' | 'Leads and contacts' | 'Messaging' | 'Automation' | 'Sales' | 'Team and account';
+
+export const HELP_CATEGORIES: HelpCategory[] = [
+  'Getting started',
+  'Leads and contacts',
+  'Messaging',
+  'Automation',
+  'Sales',
+  'Team and account',
+];
+
+export const HELP_ARTICLES: HelpArticle[] = [
+  {
+    slug: 'connect-whatsapp',
+    title: 'Connect your WhatsApp number',
+    category: 'Getting started',
+    summary: 'Link your WhatsApp Business number so chats, broadcasts and automations can run.',
+    sections: [
+      {
+        steps: [
+          'Go to Settings → WhatsApp.',
+          'Enter the details of your WhatsApp Business account from Meta (phone number ID, business account ID and access token), or follow the on-screen steps.',
+          'Save. When the status shows Connected, new messages start arriving in your inbox.',
+        ],
+      },
+      {
+        heading: 'Good to know',
+        paragraphs: [
+          'Meta bills your WhatsApp Business account for template messages. Metawox adds a small fee per delivered template, paid from your message wallet.',
+          'Your number\'s quality rating and daily sending limit are shown when you send a broadcast.',
+        ],
+      },
+    ],
+    links: [{ label: 'Open WhatsApp settings', href: '/settings?tab=whatsapp' }],
+  },
+  {
+    slug: 'import-contacts',
+    title: 'Add and import contacts',
+    category: 'Getting started',
+    summary: 'Add people one by one or upload a CSV file, including tags and your own fields.',
+    sections: [
+      {
+        heading: 'Add one contact',
+        steps: ['Go to Contacts and choose Add Contact.', 'Enter the phone number with its country code, for example +91 98765 43210.', 'Fill in any details, including required fields, and save.'],
+      },
+      {
+        heading: 'Import a file',
+        steps: [
+          'Prepare a CSV with a "phone" column. Optional columns: name, email, company and tags (separate tags with commas).',
+          'Go to Contacts → Import and choose the file. You see a preview first.',
+          'Any other columns are listed under "Other columns in your file". Columns named like one of your fields (for example "budget") are matched for you; pick a field for the rest or leave them out.',
+          'Import. Numbers already in Metawox are skipped, and values that don\'t fit a field (like text in a date field) are left out and counted.',
+        ],
+      },
+    ],
+    links: [{ label: 'Open Contacts', href: '/contacts' }],
+  },
+  {
+    slug: 'custom-fields',
+    title: 'Set up your own fields',
+    category: 'Leads and contacts',
+    summary: 'Track exactly what your business needs on leads, deals and companies.',
+    sections: [
+      {
+        steps: [
+          'Go to Settings → Fields & tags, then the Custom fields card.',
+          'Pick Leads, Deals or Companies, then add a field.',
+          'Choose a type: short or long text, number, amount (₹), date, date and time, dropdown, multi-select, yes/no, email, phone or link.',
+          'Optionally add help text, a default value and a section, and mark it Required.',
+        ],
+      },
+      {
+        heading: 'Required fields',
+        paragraphs: ['A required field must be filled when a teammate adds or edits a record by hand. Leads that arrive on WhatsApp are never blocked.'],
+      },
+      {
+        heading: 'Who can see a field',
+        paragraphs: ['Set a field to Everyone, Agents and above, or Admins and owner only. People below that role don\'t see the field or its values, and can\'t filter by it.'],
+      },
+      {
+        heading: 'Starter packs',
+        paragraphs: ['On the same page, the Industry starter pack card adds ready-made fields, lead outcomes and a pipeline for real estate, education, clinics, loans and insurance, travel, e-commerce, automobile or agencies. It only adds what\'s missing.'],
+      },
+      {
+        heading: 'Where fields show up',
+        paragraphs: [
+          'On the contact page, in the add/edit forms, as columns on the Contacts page (if you turn that on), next to the chat in the inbox, and in the Fields filter.',
+          'Flows can save a customer\'s answer into a field, and broadcasts can use field values in template variables.',
+        ],
+      },
+    ],
+    links: [{ label: 'Open Fields & tags', href: '/settings?tab=fields' }],
+  },
+  {
+    slug: 'links-and-qr',
+    title: 'WhatsApp links, QR codes and website button',
+    category: 'Getting started',
+    summary: 'Let people start a chat from ads, posters and your website, and see which link brought each lead.',
+    sections: [
+      {
+        steps: [
+          'Go to Settings → Links, QR & widget.',
+          'Write the message people will send, then copy the link or download the QR code.',
+          'Create short links (metawox.com/l/your-name) to count opens per poster, ad or campaign.',
+          'Copy the website chat button snippet into your site.',
+        ],
+      },
+      {
+        heading: 'Know which link a lead came from',
+        paragraphs: ['Give each short link its own pre-filled message, such as "Hi, I saw your Diwali poster". When a new lead sends that message, they are credited to the link. Each link shows its opens and leads, and the dashboard shows where leads come from.'],
+      },
+    ],
+    links: [{ label: 'Open Links, QR & widget', href: '/settings?tab=links' }],
+  },
+  {
+    slug: 'templates',
+    title: 'Message templates',
+    category: 'Messaging',
+    summary: 'Templates are pre-approved messages you need for broadcasts and for writing first.',
+    sections: [
+      {
+        paragraphs: ['WhatsApp only lets businesses message freely within 24 hours of the customer\'s last message. Outside that window, and for broadcasts, you must use a template approved by Meta.'],
+      },
+      {
+        steps: [
+          'Go to Settings → Templates.',
+          'Start from the template library or write your own. The phone preview shows how it will look.',
+          'Add variables like {{1}} for a name or amount, then submit it to Meta.',
+          'Approval usually takes minutes to a few hours. Its status updates in Metawox.',
+        ],
+      },
+    ],
+    links: [{ label: 'Open Templates', href: '/settings?tab=templates' }],
+  },
+  {
+    slug: 'reopen-chat',
+    title: 'Reopen a chat after 24 hours',
+    category: 'Messaging',
+    summary: 'Restart a quiet conversation in one click.',
+    sections: [
+      {
+        steps: [
+          'Go to Settings → Inbox and pick your "reopen chat" template (an approved template, such as a friendly check-in).',
+          'In the inbox, when a chat has been quiet for more than 24 hours, a Reopen chat button appears above the message box.',
+          'Click it to send the template. When the customer replies, the 24-hour window opens again.',
+        ],
+      },
+    ],
+    links: [{ label: 'Open Inbox settings', href: '/settings?tab=inbox' }],
+  },
+  {
+    slug: 'broadcasts',
+    title: 'Send a broadcast',
+    category: 'Messaging',
+    summary: 'Send one approved template to many people, then follow up on the results.',
+    sections: [
+      {
+        steps: [
+          'Go to Broadcasts → New broadcast.',
+          'Choose the audience: all contacts, tags, a custom field, a CSV file or a saved segment. You can leave out tags and limit to a country.',
+          'Pick the template and fill its variables from contact details, custom fields, file columns or fixed text.',
+          'Send now or schedule it. Your daily sending limit is shown before you send.',
+        ],
+      },
+      {
+        heading: 'After sending',
+        paragraphs: ['The broadcast page shows delivered, read, replied and failed, with the reason for each failure. You can send a follow-up to any group, for example everyone who read but didn\'t reply.'],
+      },
+    ],
+    links: [{ label: 'New broadcast', href: '/broadcasts/new' }],
+  },
+  {
+    slug: 'automations-and-flows',
+    title: 'Automations, sequences and flows',
+    category: 'Automation',
+    summary: 'Reply, tag, assign and follow up automatically.',
+    sections: [
+      {
+        heading: 'Automations',
+        paragraphs: [
+          'An automation starts on an event (a new message, a keyword, a tag added and more) and runs steps such as sending a message or template, adding a tag, assigning the chat, updating a field or waiting.',
+          'Start from a ready-made automation, such as a welcome message or a lead follow-up sequence. Turn on "Stop when the contact replies" for follow-up sequences.',
+        ],
+      },
+      {
+        heading: 'Flows',
+        paragraphs: [
+          'A flow is a guided chat: questions, buttons and lists, with branches. Use it for lead qualification, booking or FAQs.',
+          'On a question, button or list step, choose "Save the answer to a lead field" to keep the customer\'s answer on their lead.',
+        ],
+      },
+    ],
+    links: [
+      { label: 'Open Automations', href: '/automations' },
+      { label: 'Open Flows', href: '/flows' },
+    ],
+  },
+  {
+    slug: 'lead-tracking',
+    title: 'Track leads: outcome, follow-ups and history',
+    category: 'Leads and contacts',
+    summary: 'See where every lead stands and never miss a follow-up.',
+    sections: [
+      {
+        heading: 'Outcome (disposition)',
+        paragraphs: ['Set each lead\'s outcome, such as Interested, Call back or Converted, from the inbox or the contact page. Edit the list in Settings → Fields & tags. Closed outcomes clear any planned follow-up.'],
+      },
+      {
+        heading: 'Touched and untouched',
+        paragraphs: ['A lead is touched once a teammate replies, adds a note or sets an outcome or follow-up. Filter Contacts by Untouched to find leads nobody has handled.'],
+      },
+      {
+        heading: 'Next follow-up',
+        paragraphs: ['Set a date and time with a short note. When it\'s due, the assigned agent gets a notification. Filter Contacts by overdue, later today or upcoming follow-ups.'],
+      },
+      {
+        heading: 'History',
+        paragraphs: ['Every lead has a timeline: where it came from, outcome and follow-up changes, notes, tags, assignments and the first reply.'],
+      },
+    ],
+    links: [{ label: 'Open Contacts', href: '/contacts' }],
+  },
+  {
+    slug: 'segments-and-companies',
+    title: 'Saved segments and companies',
+    category: 'Leads and contacts',
+    summary: 'Save filters you use often and group contacts by company.',
+    sections: [
+      {
+        heading: 'Saved segments',
+        steps: ['On Contacts, set filters such as Untouched + Interested or Budget at least ₹40,00,000.', 'Open Segments, name it and save. Share it with your team or keep it to yourself.', 'Apply it any time, or pick it as a broadcast audience.'],
+      },
+      {
+        heading: 'Companies',
+        paragraphs: ['Contacts join a company automatically from their Company field. The Companies page lists each company with its contacts, website, industry, city and your own company fields.'],
+      },
+    ],
+    links: [
+      { label: 'Open Contacts', href: '/contacts' },
+      { label: 'Open Companies', href: '/companies' },
+    ],
+  },
+  {
+    slug: 'inbox',
+    title: 'Work in the shared inbox',
+    category: 'Messaging',
+    summary: 'Assign chats, mention teammates, pin and save views.',
+    sections: [
+      {
+        paragraphs: [
+          'Filter chats by Mine, Unassigned, Pinned or Mentions, and save the filters you use as views.',
+          'Pin important chats to keep them on top. Type @ in a note to mention a teammate; they get a notification.',
+          'The panel next to the chat shows the lead\'s outcome, follow-up, details, tags, notes and history.',
+        ],
+      },
+    ],
+    links: [{ label: 'Open Inbox', href: '/inbox' }],
+  },
+  {
+    slug: 'pipelines',
+    title: 'Pipelines and deals',
+    category: 'Sales',
+    summary: 'Track each sale and its value through your stages.',
+    sections: [
+      {
+        steps: ['Open Pipelines. Create a pipeline with your stages, or use the one from your starter pack.', 'Add a deal for a contact with its value, stage, owner and expected close date, plus your own deal fields.', 'Drag deals between stages and mark them won or lost.'],
+      },
+    ],
+    links: [{ label: 'Open Pipelines', href: '/pipelines' }],
+  },
+  {
+    slug: 'team-and-roles',
+    title: 'Team, roles and auto-assign',
+    category: 'Team and account',
+    summary: 'Invite teammates, choose what they can do and share chats fairly.',
+    sections: [
+      {
+        heading: 'Roles',
+        paragraphs: ['Owner and admins manage settings, billing and fields. Agents handle chats and contacts. Viewers can look but not change anything.'],
+      },
+      {
+        heading: 'Invite',
+        steps: ['Go to Settings → Team members and invite by email with a role.', 'They sign up from the invite link and join your workspace.'],
+      },
+      {
+        heading: 'Teams and auto-assign',
+        paragraphs: ['In Settings → Teams & routing, create teams and turn on auto-assign. New chats go to agents in turn, optionally only to those online.'],
+      },
+    ],
+    links: [
+      { label: 'Open Team members', href: '/settings?tab=members' },
+      { label: 'Open Teams & routing', href: '/settings?tab=routing' },
+    ],
+  },
+  {
+    slug: 'wallets',
+    title: 'Wallets and charges',
+    category: 'Team and account',
+    summary: 'How the message wallet and AI wallet work.',
+    sections: [
+      {
+        heading: 'Message wallet',
+        paragraphs: ['Meta charges your WhatsApp Business account for each template message. Metawox takes a small fee on top for each delivered template, from the message wallet.'],
+      },
+      {
+        heading: 'AI wallet',
+        paragraphs: ['Pays for Metawox AI. 1 credit = 1,000 tokens. Your plan may include monthly credits, used before the wallet.'],
+      },
+      {
+        heading: 'Usage colours',
+        paragraphs: ['The usage bar turns yellow at 70% used, orange at 80%, amber at 90% and red at 100%, when that service pauses until you recharge. The minimum recharge is ₹500.'],
+      },
+    ],
+    links: [{ label: 'Open Wallets', href: '/settings?tab=wallets' }],
+  },
+];
+
+export function findArticle(slug: string): HelpArticle | undefined {
+  return HELP_ARTICLES.find((a) => a.slug === slug);
+}
+
+/** Articles whose title, summary or text contain every word of the query. */
+export function searchArticles(query: string): HelpArticle[] {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return HELP_ARTICLES;
+  return HELP_ARTICLES.filter((a) => {
+    const text = [a.title, a.summary, ...a.sections.flatMap((s) => [s.heading ?? '', ...(s.paragraphs ?? []), ...(s.steps ?? [])])]
+      .join(' ')
+      .toLowerCase();
+    return words.every((w) => text.includes(w));
+  });
+}

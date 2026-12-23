@@ -29,7 +29,8 @@ import { MessageVolumeCard } from '@/components/dashboard/message-volume-card'
 import { OverviewHeader } from '@/components/dashboard/overview-header'
 import { PipelineCard } from '@/components/dashboard/pipeline-card'
 import { ReplyQueueCard } from '@/components/dashboard/reply-queue-card'
-import { SetupChecklist } from '@/components/dashboard/setup-checklist'
+import { GetStartedCard } from '@/components/dashboard/get-started-card'
+import { WalletSummary } from '@/components/dashboard/wallet-summary'
 import { TeamCard } from '@/components/dashboard/team-card'
 
 const POLL_MS = 60_000
@@ -153,11 +154,15 @@ function DashboardPageInner() {
       />
 
       {data && needsSetup(data.setup) ? (
-        <SetupChecklist setup={data.setup} />
+        <>
+          <GetStartedCard always />
+          <WalletSummary />
+        </>
       ) : (
         <>
           <AttentionRow data={data} now={now} onlineCount={onlineCount} />
           <KpiRow data={data} currency={defaultCurrency} />
+          <GetStartedCard />
 
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
             <MessageVolumeCard data={data} />
@@ -169,6 +174,9 @@ function DashboardPageInner() {
             <TeamCard data={data} now={now} />
             <CampaignsCard data={data} />
             <LeadSourcesCard days={range} />
+            <div className="lg:col-span-2">
+              <WalletSummary />
+            </div>
           </div>
 
           <ActivityFeed items={activity} loading={activityLoading} />

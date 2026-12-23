@@ -1,0 +1,87 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import Link from 'next/link'
+import { MessageSquareText, Sparkles } from 'lucide-react'
+
+import { buttonVariants } from '@/components/ui/button'
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { UsageBar } from '@/components/wallets/usage-bar'
+import { DEFAULT_TOKENS_PER_CREDIT, formatCredits, formatMessageUnits, type WalletKind, type WalletRow } from '@/lib/wallets/levels'
+import { Skeleton } from './skeleton'
+
+interface WalletsSummaryResponse {
+  wallets: Record<WalletKind, WalletRow>
+  settings: { tokensPerCredit: number }
+  plan?: { planBalance: number; planAllowance: number }
+  internal?: boolean
+}
+
+/** The two wallets at a glance on the home screen, with a link to recharge. */
+export function WalletSummary() {
+  const [data, setData] = useState<WalletsSummaryResponse | null>(null)
+  const [failed, setFailed] = useState(false)
+
+  useEffect(() => {
+    let cancelled = false
+    fetch('/api/wallets', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((d) => {
+        if (!cancelled) setData(d as WalletsSummaryResponse)
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  if (failed) return null
+  const perCredit = data?.settings.tokensPerCredit || DEFAULT_TOKENS_PER_CREDIT
+  const ai = data?.wallets.ai
+  const msg = data?.wallets.message
+  const planLeft = data?.plan && data.plan.planAllowance > 0 ? data.plan.planBalance : 0
+
+  return (
+    <Card className="h-full">
+      <CardHeader>
+        <CardTitle>Wallets</CardTitle>
+        <CardDescription>Prepaid balances for Metawox AI and template message fees.</CardDescription>
+        <CardAction>
+          <Link href="/settings?tab=wallets" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
+            Recharge
+          </Link>
+        </CardAction>
+      </CardHeader>
+      <CardContent>
+        {!ai || !msg ? (
+          <Skeleton className="h-28 w-full" />
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="space-y-2 rounded-lg border border-border p-3">
+              <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                <Sparkles className="size-3.5 text-primary" aria-hidden />
+                AI wallet
+              </p>
+              <p className="text-lg font-semibold tabular-nums text-foreground">{formatCredits(ai.balance, perCredit)} credits</p>
+              {planLeft > 0 && (
+                <p className="text-xs text-muted-foreground">+ {formatCredits(planLeft, perCredit)} plan credits this month</p>
+              )}
+              <UsageBar balance={ai.balance} base={ai.cycle_base} />
+            </div>
+            <div className="space-y-2 rounded-lg border border-border p-3">
+              <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                <MessageSquareText className="size-3.5 text-primary" aria-hidden />
+                Message wallet
+              </p>
+              <p className="text-lg font-semibold tabular-nums text-foreground">{formatMessageUnits(msg.balance)}</p>
+              {data?.internal && <p className="text-xs text-muted-foreground">Team workspace: no fees are taken.</p>}
+              <UsageBar balance={msg.balance} base={msg.cycle_base} />
+            </div>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  )
+}
