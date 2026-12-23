@@ -56,7 +56,10 @@ export default function NewBroadcastPage() {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of the handoff after mount
     setAudience({ type: 'csv', csvContacts: handoff.rows, csvLabel: label });
     setName(`${handoff.fromBroadcast} - ${handoff.label}`.slice(0, 120));
-    setRetargetNote(`Retargeting ${handoff.rows.length.toLocaleString('en-IN')} people: ${label}. Pick a template to continue.`);
+    const count = handoff.rows.length;
+    setRetargetNote(
+      `Retargeting ${count.toLocaleString('en-IN')} ${count === 1 ? 'person' : 'people'}: ${label}. Pick a template to continue.`,
+    );
   }, []);
 
   async function handleSend() {
