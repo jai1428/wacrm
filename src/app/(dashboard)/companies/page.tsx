@@ -14,6 +14,10 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { GatedButton } from '@/components/ui/gated-button';
 import { DISPOSITION_DOT, useDispositions } from '@/components/leads/lead-panel';
 import { clearCompanyCache } from '@/components/companies/use-companies';
+import { CustomFieldsForm } from '@/components/custom-fields/custom-fields-form';
+import { useFieldDefs } from '@/components/custom-fields/use-field-defs';
+import { checkAll, defaultValues } from '@/lib/custom-fields/field-types';
+import { loadCustomValues, saveCustomValues } from '@/lib/custom-fields/values';
 import { useAuth } from '@/hooks/use-auth';
 import { useCan } from '@/hooks/use-can';
 import { createClient } from '@/lib/supabase/client';
@@ -198,14 +202,24 @@ function CompanySheet({
   const [contacts, setContacts] = useState<Pick<Contact, 'id' | 'name' | 'phone' | 'disposition_id'>[] | null>(null);
   const [saving, setSaving] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const fieldDefs = useFieldDefs('company');
+  const [fieldValues, setFieldValues] = useState<Record<string, string>>({});
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- resets the form when another company opens
     setDraft(existing ? { name: existing.name, website: existing.website ?? '', industry: existing.industry ?? '', size: existing.size ?? '', city: existing.city ?? '', notes: existing.notes ?? '' } : EMPTY);
     setConfirmDelete(false);
     setContacts(null);
+    setFieldErrors({});
+    setFieldValues({});
     if (!existing) return;
     let cancelled = false;
+    loadCustomValues(createClient(), 'company', existing.id)
+      .then((v) => {
+        if (!cancelled) setFieldValues(v);
+      })
+      .catch(() => undefined);
     createClient()
       .from('contacts')
       .select('id, name, phone, disposition_id')
@@ -220,11 +234,26 @@ function CompanySheet({
     };
   }, [existing]);
 
+  // A new company starts with each field's default.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- fills defaults when the add form opens
+    if (company === 'new' && fieldDefs) setFieldValues(defaultValues(fieldDefs));
+  }, [company, fieldDefs]);
+
   const set = (k: keyof CompanyDraft) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setDraft((d) => ({ ...d, [k]: e.target.value }));
 
   async function save() {
     if (!accountId || !draft.name.trim()) return;
+    const defs = fieldDefs ?? [];
+    const toCheck: Record<string, string> = {};
+    for (const f of defs) toCheck[f.id] = fieldValues[f.id] ?? '';
+    const checked = checkAll(defs, toCheck);
+    setFieldErrors(checked.errors);
+    if (Object.keys(checked.errors).length > 0) {
+      toast.error('Please fill in the required details.');
+      return;
+    }
     setSaving(true);
     const clean = (v: string | null) => (v ?? '').trim() || null;
     const fields = {
@@ -236,14 +265,23 @@ function CompanySheet({
       notes: clean(draft.notes),
     };
     const db = createClient();
-    const { error } = existing
-      ? await db.from('companies').update(fields).eq('id', existing.id)
-      : await db.from('companies').insert({ ...fields, account_id: accountId, created_by: user?.id ?? null });
-    setSaving(false);
-    if (error) {
-      toast.error(error.code === '23505' ? 'A company with this name already exists.' : "Couldn't save the company.");
+    const res = existing
+      ? await db.from('companies').update(fields).eq('id', existing.id).select('id').single()
+      : await db.from('companies').insert({ ...fields, account_id: accountId, created_by: user?.id ?? null }).select('id').single();
+    const error = res.error;
+    if (error || !res.data) {
+      setSaving(false);
+      toast.error(error?.code === '23505' ? 'A company with this name already exists.' : "Couldn't save the company.");
       return;
     }
+    if (defs.length > 0) {
+      try {
+        await saveCustomValues(db, 'company', res.data.id, checked.values);
+      } catch {
+        toast.error("The company was saved, but its custom details weren't.");
+      }
+    }
+    setSaving(false);
     toast.success(existing ? 'Company saved' : 'Company added');
     onChanged();
     onClose();
@@ -334,6 +372,27 @@ function CompanySheet({
                 <Label htmlFor="co-notes">Notes</Label>
                 <Textarea id="co-notes" value={draft.notes ?? ''} onChange={set('notes')} maxLength={2000} rows={3} />
               </div>
+              {fieldDefs && fieldDefs.length > 0 && (
+                <div className="rounded-lg border border-border p-3">
+                  <CustomFieldsForm
+                    fields={fieldDefs}
+                    values={fieldValues}
+                    errors={fieldErrors}
+                    idPrefix="co-cf"
+                    compact
+                    disabled={!canEdit}
+                    onChange={(id, v) => {
+                      setFieldValues((prev) => ({ ...prev, [id]: v }));
+                      setFieldErrors((prev) => {
+                        if (!prev[id]) return prev;
+                        const next = { ...prev };
+                        delete next[id];
+                        return next;
+                      });
+                    }}
+                  />
+                </div>
+              )}
             </fieldset>
 
             {canEdit && (

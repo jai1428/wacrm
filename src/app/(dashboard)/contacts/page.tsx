@@ -6,6 +6,8 @@ import { followUpBucket, LEAD_SOURCES, leadSourceLabel } from '@/lib/leads/leads
 import { applyContactFilters, filterRpcParams, normalizeFilters, type ContactFilters } from '@/lib/contacts/contact-filters';
 import { SegmentsMenu } from '@/components/contacts/segments-menu';
 import { useCompanies } from '@/components/companies/use-companies';
+import { useFieldDefs } from '@/components/custom-fields/use-field-defs';
+import { formatFieldValue } from '@/lib/custom-fields/field-types';
 import { createClient } from '@/lib/supabase/client';
 import { toast } from 'sonner';
 import type { Contact, Tag, ContactTag } from '@/types';
@@ -95,6 +97,10 @@ export default function ContactsPage() {
   const [companyFilter, setCompanyFilter] = useState<string>('');
   const dispositions = useDispositions();
   const companies = useCompanies();
+  // Lead fields shown as columns, and their values for the rows on screen.
+  const leadFields = useFieldDefs('contact');
+  const listFields = useMemo(() => (leadFields ?? []).filter((f) => f.show_in_list).slice(0, 4), [leadFields]);
+  const [listValues, setListValues] = useState<Record<string, Record<string, string>>>({});
   // Seeded by /contacts?company=<id> (the Companies page links here).
   useEffect(() => {
     const company = new URLSearchParams(window.location.search).get('company');
@@ -270,6 +276,30 @@ export default function ContactsPage() {
     setContacts(enriched);
     setLoading(false);
   }, [supabase, page, currentFilters, tagsMap, t]);
+
+  useEffect(() => {
+    const ids = contacts.map((c) => c.id);
+    if (listFields.length === 0 || ids.length === 0) return;
+    let cancelled = false;
+    supabase
+      .from('contact_custom_values')
+      .select('contact_id, custom_field_id, value')
+      .in('contact_id', ids)
+      .in('custom_field_id', listFields.map((f) => f.id))
+      .then(({ data }) => {
+        if (cancelled) return;
+        const map: Record<string, Record<string, string>> = {};
+        for (const row of (data ?? []) as { contact_id: string; custom_field_id: string; value: string | null }[]) {
+          const forContact = map[row.contact_id] ?? {};
+          forContact[row.custom_field_id] = row.value ?? '';
+          map[row.contact_id] = forContact;
+        }
+        setListValues(map);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [contacts, listFields, supabase]);
 
   // Load-once-on-mount-ish data fetches. Each setter inside runs
   // inside an async promise completion (Supabase await), not
@@ -692,6 +722,11 @@ export default function ContactsPage() {
               <TableHead className="text-muted-foreground hidden md:table-cell">{t('tableColumns.tags')}</TableHead>
               <TableHead className="text-muted-foreground">Disposition</TableHead>
               <TableHead className="text-muted-foreground hidden md:table-cell">Follow-up</TableHead>
+              {listFields.map((f) => (
+                <TableHead key={f.id} className="hidden text-muted-foreground xl:table-cell">
+                  {f.field_name}
+                </TableHead>
+              ))}
               <TableHead className="text-muted-foreground hidden lg:table-cell">{t('tableColumns.createdAt')}</TableHead>
               <TableHead className="text-muted-foreground w-12" />
             </TableRow>
@@ -699,7 +734,7 @@ export default function ContactsPage() {
           <TableBody>
             {loading ? (
               <TableRow className="border-border">
-                <TableCell colSpan={10} className="text-center py-12">
+                <TableCell colSpan={10 + listFields.length} className="text-center py-12">
                   <div className="flex flex-col items-center gap-2">
                     <Loader2 className="size-6 animate-spin text-primary" />
                     <p className="text-sm text-muted-foreground">{t('loading')}</p>
@@ -708,7 +743,7 @@ export default function ContactsPage() {
               </TableRow>
             ) : contacts.length === 0 ? (
               <TableRow className="border-border">
-                <TableCell colSpan={10} className="text-center py-12">
+                <TableCell colSpan={10 + listFields.length} className="text-center py-12">
                   <div className="flex flex-col items-center gap-2">
                     <Users className="size-8 text-muted-foreground" />
                     <p className="text-sm text-muted-foreground">
@@ -825,6 +860,11 @@ export default function ContactsPage() {
                       <span className="text-muted-foreground">-</span>
                     )}
                   </TableCell>
+                  {listFields.map((f) => (
+                    <TableCell key={f.id} className="hidden max-w-40 truncate text-xs text-foreground xl:table-cell">
+                      {formatFieldValue(f, listValues[contact.id]?.[f.id]) || <span className="text-muted-foreground">-</span>}
+                    </TableCell>
+                  ))}
                   <TableCell className="text-muted-foreground text-xs hidden lg:table-cell">
                     {new Date(contact.created_at).toLocaleDateString(locale, {
                       month: 'short',
