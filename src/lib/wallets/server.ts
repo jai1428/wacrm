@@ -52,19 +52,43 @@ export async function loadWallets(
   return out
 }
 
-/** True when the AI wallet has any tokens left. Needs the service-role client. */
+/**
+ * True when the AI wallet has tokens left: this month's plan credits
+ * or top-up credits. Starts a new month of plan credits when due.
+ * Needs the service-role client.
+ */
 export async function hasAiBalance(db: SupabaseClient, accountId: string): Promise<boolean> {
-  const { data, error } = await db
-    .from('wallets')
-    .select('balance')
-    .eq('account_id', accountId)
-    .eq('kind', 'ai')
-    .maybeSingle()
+  const { data, error } = await db.rpc('ai_wallet_available', { p_account_id: accountId })
   if (error) {
     console.error('[wallets] balance check failed:', error)
     return false
   }
-  return Number(data?.balance ?? 0) > 0
+  const row = (Array.isArray(data) ? data[0] : data) as
+    | { balance: number; plan_balance: number }
+    | undefined
+  return Number(row?.balance ?? 0) + Number(row?.plan_balance ?? 0) > 0
+}
+
+export interface AiPlanCredits {
+  planBalance: number
+  planAllowance: number
+  periodStart: string | null
+}
+
+/** This month's plan credits for the AI wallet (refreshed when due). */
+export async function loadAiPlanCredits(
+  db: SupabaseClient,
+  accountId: string,
+): Promise<AiPlanCredits> {
+  const { data } = await db.rpc('ai_wallet_available', { p_account_id: accountId })
+  const row = (Array.isArray(data) ? data[0] : data) as
+    | { plan_balance: number; plan_allowance: number; plan_period_start: string | null }
+    | undefined
+  return {
+    planBalance: Number(row?.plan_balance ?? 0),
+    planAllowance: Number(row?.plan_allowance ?? 0),
+    periodStart: row?.plan_period_start ?? null,
+  }
 }
 
 /** Rough token count when a provider does not report usage (~4 characters per token). */

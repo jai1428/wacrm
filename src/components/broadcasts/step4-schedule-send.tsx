@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/dialog';
 import { ArrowLeft, Send, Loader2, Users, Save } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
+import { CostEstimate } from './cost-estimate';
 
 interface Step4Props {
   name: string;
@@ -131,6 +132,11 @@ export function Step4ScheduleSend({
             <p className="text-foreground">{template.language ?? 'en_US'}</p>
           </div>
         </div>
+        <CostEstimate
+          category={template.category}
+          dial={audience.countryCode}
+          recipients={loadingReach ? null : estimatedReach}
+        />
       </div>
 
       {/* Processing overlay */}

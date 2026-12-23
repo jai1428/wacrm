@@ -7,17 +7,37 @@ export const DEFAULT_TOKENS_PER_CREDIT = 1000
 /** Smallest recharge, in rupees. Mirrors platform_settings.wallet_min_topup_inr. */
 export const DEFAULT_MIN_TOPUP_INR = 500
 
+/**
+ * The message wallet is kept in 1/100 paise so small fees (10% of
+ * Rs 0.115 is Rs 0.0115) are charged exactly: Rs 1 = 10,000 units.
+ */
+export const MESSAGE_UNITS_PER_RUPEE = 10000
+
+/** Rs amount of message-wallet units, e.g. "₹12.50" or "₹0.0863". */
+export function formatMessageUnits(units: number): string {
+  const rupees = units / MESSAGE_UNITS_PER_RUPEE
+  const digits = Math.abs(rupees) > 0 && Math.abs(rupees) < 1 ? 4 : 2
+  return `₹${rupees.toLocaleString('en-IN', {
+    minimumFractionDigits: Number.isInteger(rupees) ? 0 : 2,
+    maximumFractionDigits: digits,
+  })}`
+}
+
 /** 0 = fine, then 70 / 80 / 90 / 100 (stopped). */
 export type WalletLevel = 0 | 70 | 80 | 90 | 100
 
 export interface WalletRow {
   kind: WalletKind
-  /** message: paise. ai: tokens. */
+  /** message: 1/100 paise (see MESSAGE_UNITS_PER_RUPEE). ai: tokens. */
   balance: number
   /** Balance right after the last recharge. */
   cycle_base: number
   alert_level: number
   last_topup_at: string | null
+  /** AI wallet only: this month's plan credits, in tokens. */
+  plan_balance?: number
+  plan_allowance?: number
+  plan_period_start?: string | null
 }
 
 /** Share of the last recharge already used, 0–100. */
@@ -76,5 +96,5 @@ export function formatTokens(tokens: number): string {
 
 /** Display text for a wallet balance. */
 export function formatBalance(kind: WalletKind, amount: number, perCredit?: number): string {
-  return kind === 'ai' ? `${formatCredits(amount, perCredit)} credits` : formatPaise(amount)
+  return kind === 'ai' ? `${formatCredits(amount, perCredit)} credits` : formatMessageUnits(amount)
 }

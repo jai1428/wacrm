@@ -18,7 +18,7 @@ export const LIMIT_KEYS = [
   { key: 'broadcast_messages_per_month', label: 'Broadcast messages a month', help: 'Template messages sent from Metawox' },
   { key: 'automations', label: 'Automations', help: 'Active at the same time' },
   { key: 'flows', label: 'Chat flows', help: 'Published flows' },
-  { key: 'ai_replies_per_month', label: 'AI agent replies a month', help: "Uses the customer's own AI key" },
+  { key: 'ai_credits_per_month', label: 'AI credits a month', help: 'Included Metawox AI credits; reset monthly (1 credit = 1,000 tokens)' },
 ] as const
 
 export const FEATURE_KEYS = [

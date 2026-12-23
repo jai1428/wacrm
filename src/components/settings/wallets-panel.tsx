@@ -9,6 +9,7 @@ import {
   DEFAULT_MIN_TOPUP_INR,
   DEFAULT_TOKENS_PER_CREDIT,
   formatCredits,
+  formatMessageUnits,
   formatPaise,
   formatTokens,
   type WalletKind,
@@ -26,6 +27,11 @@ interface LedgerLine {
   details: {
     mode?: string;
     model?: string;
+    plan_tokens?: number;
+    category?: string;
+    country?: string;
+    meta_rate_inr?: number;
+    fee_pct?: number;
     input_tokens?: number;
     output_tokens?: number;
     estimated?: boolean;
@@ -43,6 +49,9 @@ interface WalletsResponse {
     creditPriceInr: number | null;
   };
   usesMetawoxAi: boolean;
+  plan?: { planBalance: number; planAllowance: number; periodStart: string | null };
+  messageWalletEnforced?: boolean;
+  internal?: boolean;
   ledger: LedgerLine[];
 }
 
@@ -125,7 +134,12 @@ export function WalletsPanel() {
             icon={<Sparkles className="h-4 w-4 text-primary" />}
             title="AI wallet"
             balance={`${formatCredits(ai.balance, perCredit)} credits`}
-            sub={`${formatTokens(ai.balance)} tokens left. 1 credit = ${formatTokens(perCredit)} tokens`}
+            sub={`${formatTokens(ai.balance)} tokens of top-up left. 1 credit = ${formatTokens(perCredit)} tokens`}
+            extra={
+              data.plan && data.plan.planAllowance > 0 ? (
+                <PlanCredits plan={data.plan} perCredit={perCredit} />
+              ) : null
+            }
             row={ai}
             href={rechargeLink('ai', minInr)}
             minInr={minInr}
@@ -138,12 +152,16 @@ export function WalletsPanel() {
           <WalletCard
             icon={<MessageSquareText className="h-4 w-4 text-primary" />}
             title="Message wallet"
-            balance={formatPaise(msg.balance)}
+            balance={formatMessageUnits(msg.balance)}
             sub={`Pays the Metawox fee of ${data.settings.messageFeePct}% of Meta's rate on each template message`}
             row={msg}
             href={rechargeLink('message', minInr)}
             minInr={minInr}
-            note="Meta bills your WhatsApp Business account for the message itself."
+            note={
+              data.internal
+                ? 'This is a Metawox team workspace, so no fees are taken.'
+                : 'Meta bills your WhatsApp Business account for the message itself. The fee is taken once per delivered template.'
+            }
           />
         </div>
 
@@ -192,7 +210,7 @@ export function WalletsPanel() {
               const output = l.details.output_tokens ?? 0;
               return {
                 what: `${MODE_LABEL[l.details.mode ?? ''] ?? 'AI'}${l.details.estimated ? ' (estimated)' : ''}`,
-                detail: `${formatTokens(input)} in + ${formatTokens(output)} out = ${formatTokens(-l.amount)} tokens`,
+                detail: `${formatTokens(input)} in + ${formatTokens(output)} out = ${formatTokens(-l.amount)} tokens${l.details.plan_tokens ? ` (${formatCredits(l.details.plan_tokens, perCredit)} from plan credits)` : ''}`,
                 change: `−${formatCredits(-l.charged, perCredit)} cr`,
                 after: `${formatCredits(l.balance_after, perCredit)} cr`,
               };
@@ -211,10 +229,18 @@ export function WalletsPanel() {
           empty="No message fees or recharges yet."
           lines={msgLines}
           render={(l) => ({
-            what: ENTRY_LABEL[l.entry],
-            detail: l.paid_paise ? `Paid ${formatPaise(l.paid_paise)}` : (l.details.note ?? ''),
-            change: `${l.charged >= 0 ? '+' : '−'}${formatPaise(Math.abs(l.charged))}`,
-            after: formatPaise(l.balance_after),
+            what:
+              l.entry === 'usage'
+                ? `Fee, ${l.details.category ?? 'template'}`
+                : ENTRY_LABEL[l.entry],
+            detail:
+              l.entry === 'usage'
+                ? `${l.details.country ?? ''} Meta rate ₹${l.details.meta_rate_inr ?? '?'} × ${l.details.fee_pct ?? '?'}%`
+                : l.paid_paise
+                  ? `Paid ${formatPaise(l.paid_paise)}`
+                  : (l.details.note ?? ''),
+            change: `${l.charged >= 0 ? '+' : '−'}${formatMessageUnits(Math.abs(l.charged))}`,
+            after: formatMessageUnits(l.balance_after),
           })}
         />
       </div>
@@ -231,7 +257,9 @@ function WalletCard({
   href,
   minInr,
   note,
+  extra,
 }: {
+  extra?: React.ReactNode;
   icon: React.ReactNode;
   title: string;
   balance: string;
@@ -255,6 +283,7 @@ function WalletCard({
           </p>
           <p className="mt-0.5 text-xs text-muted-foreground">{sub}</p>
         </div>
+        {extra}
         {row.cycle_base > 0 ? (
           <UsageBar balance={row.balance} base={row.cycle_base} />
         ) : (
@@ -336,5 +365,37 @@ function LedgerCard({
         )}
       </CardContent>
     </Card>
+  );
+}
+
+function PlanCredits({
+  plan,
+  perCredit,
+}: {
+  plan: { planBalance: number; planAllowance: number; periodStart: string | null };
+  perCredit: number;
+}) {
+  const resets = plan.periodStart
+    ? new Date(new Date(plan.periodStart).setMonth(new Date(plan.periodStart).getMonth() + 1))
+    : null;
+  const usedPct =
+    plan.planAllowance > 0 ? Math.round(((plan.planAllowance - plan.planBalance) / plan.planAllowance) * 100) : 0;
+  return (
+    <div className="rounded-md border border-border bg-muted/40 p-3 text-xs">
+      <div className="flex items-baseline justify-between gap-2">
+        <span className="font-medium text-foreground">Plan credits this month</span>
+        <span className="tabular-nums text-foreground">
+          {formatCredits(plan.planBalance, perCredit)} of {formatCredits(plan.planAllowance, perCredit)}
+        </span>
+      </div>
+      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-background">
+        <div className="h-full rounded-full bg-primary" style={{ width: `${100 - usedPct}%` }} />
+      </div>
+      <p className="mt-1.5 text-muted-foreground">
+        Used first, before top-up credits. They reset
+        {resets ? ` on ${resets.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}` : ' every month'} and
+        don&apos;t carry over.
+      </p>
+    </div>
   );
 }
