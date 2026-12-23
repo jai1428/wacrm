@@ -1,6 +1,10 @@
 'use client';
 
 import { CompanyDatalist } from '@/components/companies/company-datalist';
+import { CustomFieldsForm } from '@/components/custom-fields/custom-fields-form';
+import { useFieldDefs } from '@/components/custom-fields/use-field-defs';
+import { checkAll, defaultValues } from '@/lib/custom-fields/field-types';
+import { loadCustomValues, saveCustomValues } from '@/lib/custom-fields/values';
 import { useState, useEffect } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
@@ -71,6 +75,30 @@ export function ContactForm({
   const [tags, setTags] = useState<Tag[]>([]);
   const [selectedTagIds, setSelectedTagIds] = useState<string[]>([]);
   const [loadingTags, setLoadingTags] = useState(false);
+
+  // Custom lead fields: defaults for a new lead, saved values when editing.
+  const fieldDefs = useFieldDefs('contact');
+  const [fieldValues, setFieldValues] = useState<Record<string, string>>({});
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [valuesLoadedFor, setValuesLoadedFor] = useState<string | null>(null);
+  useEffect(() => {
+    if (!open) return;
+    const key = contact?.id ?? 'new';
+    if (!fieldDefs || valuesLoadedFor === key) return;
+    setValuesLoadedFor(key);
+    setFieldErrors({});
+    if (!contact) {
+      setFieldValues(defaultValues(fieldDefs));
+      return;
+    }
+    setFieldValues({});
+    loadCustomValues(supabase, 'contact', contact.id)
+      .then(setFieldValues)
+      .catch(() => setFieldValues({}));
+  }, [open, contact, fieldDefs, valuesLoadedFor, supabase]);
+  useEffect(() => {
+    if (!open) setValuesLoadedFor(null);
+  }, [open]);
 
   useEffect(() => {
     if (open) {
@@ -151,6 +179,17 @@ export function ContactForm({
       return;
     }
 
+    // Custom fields: check types and required ones before saving.
+    const fields = fieldDefs ?? [];
+    const toCheck: Record<string, string> = {};
+    for (const f of fields) toCheck[f.id] = fieldValues[f.id] ?? '';
+    const checked = checkAll(fields, toCheck);
+    setFieldErrors(checked.errors);
+    if (Object.keys(checked.errors).length > 0) {
+      toast.error('Please fill in the required details.');
+      return;
+    }
+
     setSaving(true);
 
     try {
@@ -207,6 +246,14 @@ export function ContactForm({
         }
       }
 
+      if (contactId && fields.length > 0) {
+        try {
+          await saveCustomValues(supabase, 'contact', contactId, checked.values);
+        } catch {
+          toast.error("The contact was saved, but its custom details weren't.");
+        }
+      }
+
       toast.success(isEdit ? t('toastSuccessEdit') : t('toastSuccessAdd'));
       onOpenChange(false);
       onSaved();
@@ -236,7 +283,7 @@ export function ContactForm({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="bg-popover border-border text-popover-foreground sm:max-w-md">
+      <DialogContent className="bg-popover border-border text-popover-foreground sm:max-w-md max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-popover-foreground">
             {isEdit ? t('editTitle') : t('addTitle')}
@@ -339,6 +386,27 @@ export function ContactForm({
             />
             <CompanyDatalist id="cf-company-options" />
           </div>
+
+          {fieldDefs && fieldDefs.length > 0 && (
+            <div className="space-y-3 rounded-lg border border-border p-3">
+              <CustomFieldsForm
+                fields={fieldDefs}
+                values={fieldValues}
+                errors={fieldErrors}
+                idPrefix="cf-new"
+                compact
+                onChange={(id, v) => {
+                  setFieldValues((prev) => ({ ...prev, [id]: v }));
+                  setFieldErrors((prev) => {
+                    if (!prev[id]) return prev;
+                    const next = { ...prev };
+                    delete next[id];
+                    return next;
+                  });
+                }}
+              />
+            </div>
+          )}
 
           <div className="space-y-2">
             <Label className="text-muted-foreground">{t('tagsLabel')}</Label>

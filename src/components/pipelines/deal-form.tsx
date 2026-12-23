@@ -1,5 +1,9 @@
 "use client";
 
+import { CustomFieldsForm } from "@/components/custom-fields/custom-fields-form";
+import { useFieldDefs } from "@/components/custom-fields/use-field-defs";
+import { checkAll, defaultValues } from "@/lib/custom-fields/field-types";
+import { loadCustomValues, saveCustomValues } from "@/lib/custom-fields/values";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
@@ -83,6 +87,33 @@ export function DealForm({
   const [statusAction, setStatusAction] = useState<DealStatus | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+
+  // Custom deal fields
+  const fieldDefs = useFieldDefs("deal");
+  const [fieldValues, setFieldValues] = useState<Record<string, string>>({});
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [valuesFor, setValuesFor] = useState<string | null>(null);
+  // Loads values once per opened deal (a prop-driven sync, like the reset above).
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    if (!open) {
+      setValuesFor(null);
+      return;
+    }
+    const key = deal?.id ?? "new";
+    if (!fieldDefs || valuesFor === key) return;
+    setValuesFor(key);
+    setFieldErrors({});
+    if (!deal) {
+      setFieldValues(defaultValues(fieldDefs));
+      return;
+    }
+    setFieldValues({});
+    loadCustomValues(supabase, "deal", deal.id)
+      .then(setFieldValues)
+      .catch(() => setFieldValues({}));
+  }, [open, deal, fieldDefs, valuesFor, supabase]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   // Reset the form fields every time the sheet opens or its input
   // props change. This is a legitimate prop-driven sync; the rule is
@@ -187,6 +218,15 @@ export function DealForm({
       toast.error(t("toastRequired"));
       return;
     }
+    const fields = fieldDefs ?? [];
+    const toCheck: Record<string, string> = {};
+    for (const f of fields) toCheck[f.id] = fieldValues[f.id] ?? "";
+    const checked = checkAll(fields, toCheck);
+    setFieldErrors(checked.errors);
+    if (Object.keys(checked.errors).length > 0) {
+      toast.error("Please fill in the required details.");
+      return;
+    }
     setSaving(true);
 
     const payload = {
@@ -201,6 +241,7 @@ export function DealForm({
       expected_close_date: expectedCloseDate || null,
     };
 
+    let savedId: string | null = deal?.id ?? null;
     if (deal) {
       const { error } = await supabase
         .from("deals")
@@ -226,13 +267,24 @@ export function DealForm({
         setSaving(false);
         return;
       }
-      const { error } = await supabase
+      const { data: created, error } = await supabase
         .from("deals")
-        .insert({ ...payload, user_id: user.id, account_id: accountId, status: "open" });
-      if (error) {
+        .insert({ ...payload, user_id: user.id, account_id: accountId, status: "open" })
+        .select("id")
+        .single();
+      if (error || !created) {
         toast.error(t("toastFailedCreate"));
         setSaving(false);
         return;
+      }
+      savedId = created.id;
+    }
+
+    if (savedId && fields.length > 0) {
+      try {
+        await saveCustomValues(supabase, "deal", savedId, checked.values);
+      } catch {
+        toast.error("The deal was saved, but its custom details weren't.");
       }
     }
 
@@ -417,6 +469,27 @@ export function DealForm({
                 className="min-h-[100px] border-border bg-muted text-foreground"
               />
             </div>
+
+            {fieldDefs && fieldDefs.length > 0 && (
+              <div className="rounded-lg border border-border p-3">
+                <CustomFieldsForm
+                  fields={fieldDefs}
+                  values={fieldValues}
+                  errors={fieldErrors}
+                  idPrefix="deal-cf"
+                  compact
+                  onChange={(id, v) => {
+                    setFieldValues((prev) => ({ ...prev, [id]: v }));
+                    setFieldErrors((prev) => {
+                      if (!prev[id]) return prev;
+                      const next = { ...prev };
+                      delete next[id];
+                      return next;
+                    });
+                  }}
+                />
+              </div>
+            )}
 
             {deal && (
               <div className="space-y-2 rounded-lg border border-border bg-muted/50 p-3">
