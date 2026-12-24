@@ -857,5 +857,136 @@
     "fieldsDialog": {
       "description": "Choose the details your team records on leads, deals and companies."
     }
+  },
+  "Settings": {
+    "sections": {
+      "privacy": "Privacy & security"
+    }
+  },
+  "TwoStep": {
+    "codeLabel": "6-digit code from your authenticator app",
+    "step1": "1. Install an authenticator app",
+    "step1Hint": "Google Authenticator, Microsoft Authenticator or Authy on your phone.",
+    "step2": "2. Scan this QR code with the app",
+    "qrAlt": "QR code to add Metawox to your authenticator app",
+    "preparing": "Preparing your QR code…",
+    "notStarted": "Setup didn't start",
+    "showKey": "Can't scan? Type a setup code instead",
+    "hideKey": "Hide setup code",
+    "step3": "3. Enter the code the app shows",
+    "startFailed": "Couldn't start 2-step setup. Reload the page to try again.",
+    "wrongCodeSetup": "That code didn't match. Check the time on your phone and try the newest code.",
+    "wrongCode": "That code didn't match. Use the newest code in your authenticator app.",
+    "checking": "Checking…",
+    "turnOn": "Turn on 2-step verification",
+    "turnOnContinue": "Turn on and continue",
+    "signOut": "Sign out",
+    "signingOut": "Signing out…",
+    "verifyTitle": "Enter your 2-step code",
+    "verifyDesc": "Open your authenticator app and enter the code for Metawox.",
+    "verify": "Verify and continue",
+    "lostPhone": "Lost your phone? Ask your workspace owner to contact Metawox support to reset your 2-step verification.",
+    "requiredTitle": "Your workspace requires 2-step verification",
+    "requiredDesc": "Set up an authenticator app to keep using Metawox. You'll enter a code from it each time you sign in.",
+    "blockedTitle": "This network isn't allowed",
+    "blockedDesc": "Your workspace only allows Metawox from certain internet connections.",
+    "yourIp": "Your IP address",
+    "unknownIp": "Unknown",
+    "blockedHint": "Connect from your office network, or ask your workspace owner to add this address in Settings → Privacy & security.",
+    "cardTitle": "2-step verification",
+    "cardDesc": "Ask for a code from an authenticator app each time you sign in, so a stolen password alone can't open your account.",
+    "on": "On",
+    "off": "Off",
+    "loading": "Loading",
+    "onSince": "On since {date}.",
+    "requiredByWorkspace": "Your workspace requires it, so it can't be turned off.",
+    "turnOff": "Turn off",
+    "turnOffFailed": "Couldn't turn off 2-step verification. Sign out and in again, then try again.",
+    "turnedOff": "2-step verification turned off",
+    "turnedOn": "2-step verification is on",
+    "dialogTitle": "Turn on 2-step verification",
+    "dialogDesc": "You'll need your phone each time you sign in to Metawox."
+  },
+  "Privacy": {
+    "title": "Privacy & security",
+    "description": "Who can sign in and from where, how long chats are kept, and your workspace's data.",
+    "adminsOnly": "Only owners and admins can change these settings.",
+    "loadFailed": "Couldn't load these settings. Refresh to try again.",
+    "loading": "Loading",
+    "saved": "Saved",
+    "errors": {
+      "invalid_ips": "These aren't valid IP addresses: {list}",
+      "too_many_ips": "Add at most {max} addresses or ranges.",
+      "ips_needed": "Add at least one IP address before turning this on.",
+      "two_step_first": "Turn on 2-step verification for yourself first, in Login & security.",
+      "owner_only": "Only the workspace owner can change this.",
+      "bad_retention": "Choose one of the offered periods.",
+      "confirm_mismatch": "The name you typed doesn't match the workspace name.",
+      "save_failed": "Couldn't save. Please try again."
+    },
+    "twoStep": {
+      "title": "2-step verification for everyone",
+      "desc": "Every member must use an authenticator app to sign in. Anyone who hasn't set it up is asked to before they can continue.",
+      "label": "Require 2-step verification"
+    },
+    "ips": {
+      "title": "Allowed IP addresses",
+      "desc": "Only allow Metawox from your office or VPN. Members on other networks see a 'network not allowed' page.",
+      "enabled": "Only allow these addresses",
+      "listLabel": "Addresses and ranges",
+      "listHint": "One per line. A single address (203.0.113.24) or a range (198.51.100.0/24). IPv6 works too.",
+      "yourIp": "Your current IP:",
+      "addMine": "Add it",
+      "forApi": "Also apply to API keys",
+      "ownerNote": "The owner can always sign in, so the workspace can't be locked out. Webhooks from Meta, stores and other apps are not affected.",
+      "ownerOnly": "Only the workspace owner can change allowed IP addresses.",
+      "save": "Save IP settings"
+    },
+    "retention": {
+      "title": "Keep chats for",
+      "desc": "Older messages and files are deleted automatically, about once an hour. Contacts, notes and deals are kept.",
+      "messages": "Messages",
+      "media": "Photos, videos and files",
+      "forever": "Forever",
+      "days": "{count, plural, =30 {30 days} =90 {90 days} =180 {6 months} =365 {1 year} =730 {2 years} other {# days}}",
+      "hint": "Deleted messages and files can't be brought back."
+    },
+    "export": {
+      "title": "Download your data",
+      "desc": "A ZIP of spreadsheet files (CSV): contacts with their fields and tags, all messages, notes, companies and deals.",
+      "button": "Download data",
+      "preparing": "Preparing…",
+      "failed": "Couldn't prepare the download. Please try again.",
+      "tooSoon": "You've downloaded several times just now. Try again in a few minutes."
+    },
+    "delete": {
+      "title": "Delete workspace",
+      "desc": "Deletes all contacts, chats, files, settings and every member's login. Download your data first if you need it. Wallet balances aren't refunded automatically; contact support.",
+      "button": "Delete workspace…",
+      "dialogTitle": "Delete this workspace?",
+      "dialogDesc": "It will be deleted for good in 14 days. Until then everyone sees a notice and you can cancel.",
+      "typeName": "Type the workspace name ({name}) to confirm",
+      "keep": "Keep workspace",
+      "confirm": "Delete in 14 days",
+      "scheduled": "This workspace will be deleted on {date}.",
+      "cancel": "Cancel deletion",
+      "scheduledToast": "Workspace scheduled for deletion",
+      "cancelledToast": "Deletion cancelled"
+    },
+    "banner": {
+      "text": "This workspace is scheduled to be deleted on {date}. Download anything you need before then.",
+      "cancel": "Cancel deletion"
+    },
+    "erase": {
+      "hint": "Asked to forget this person? Erasing removes them and everything about them.",
+      "button": "Erase all their data",
+      "title": "Erase this contact for good?",
+      "desc": "Deletes the contact, their chats, photos and files, notes, field values, form answers, orders and history. This can't be undone.",
+      "typeToConfirm": "Type {word} to confirm",
+      "cancel": "Cancel",
+      "confirm": "Erase",
+      "done": "Contact erased",
+      "failed": "Couldn't erase this contact. Please try again."
+    }
   }
 }
