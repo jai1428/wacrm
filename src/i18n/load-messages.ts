@@ -46,6 +46,7 @@ const SPLIT: Partial<Record<AppLocale, () => Promise<Parts>>> = {
   kn: async () => (await import('../../messages/kn/index')).PARTS,
   ml: async () => (await import('../../messages/ml/index')).PARTS,
   pa: async () => (await import('../../messages/pa/index')).PARTS,
+  ur: async () => (await import('../../messages/ur/index')).PARTS,
 }
 
 /**
