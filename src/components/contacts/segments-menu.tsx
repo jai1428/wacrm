@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useEffect, useMemo, useState } from 'react';
 import { Bookmark, Loader2, Trash2, Users } from 'lucide-react';
 import { toast } from 'sonner';
@@ -35,6 +36,7 @@ interface Props {
 /** Save the Contacts filters as a named segment, or apply a saved one. */
 export function SegmentsMenu({ filters, onApply, tags, dispositions, companies, fields = [] }: Props) {
   const { user, accountId, canEditSettings } = useAuth();
+  const t = useTranslations('Segments');
   const [open, setOpen] = useState(false);
   const [segments, setSegments] = useState<ContactSegment[] | null>(null);
   const [name, setName] = useState('');
@@ -76,22 +78,22 @@ export function SegmentsMenu({ filters, onApply, tags, dispositions, companies, 
       .single();
     setSaving(false);
     if (error || !data) {
-      toast.error("Couldn't save the segment.");
+      toast.error(t('saveFailed'));
       return;
     }
     setSegments((prev) => [...(prev ?? []), data as ContactSegment].sort((a, b) => a.name.localeCompare(b.name)));
     setName('');
-    toast.success(`Saved segment "${label}"`);
+    toast.success(t('saved', { name: label }));
   }
 
   async function remove(seg: ContactSegment) {
     const { error } = await createClient().from('contact_segments').delete().eq('id', seg.id);
     if (error) {
-      toast.error("Couldn't delete the segment.");
+      toast.error(t('deleteFailed'));
       return;
     }
     setSegments((prev) => (prev ?? []).filter((s) => s.id !== seg.id));
-    toast.success(`Deleted segment "${seg.name}"`);
+    toast.success(t('deleted', { name: seg.name }));
   }
 
   return (
@@ -100,12 +102,12 @@ export function SegmentsMenu({ filters, onApply, tags, dispositions, companies, 
         render={<Button variant="outline" className="shrink-0 border-border text-muted-foreground hover:bg-muted" />}
       >
         <Bookmark className="size-4" />
-        Segments
+        {t('button')}
       </PopoverTrigger>
       <PopoverContent align="end" className="w-80 p-0">
         <div className="border-b border-border px-3 py-2">
-          <p className="text-sm font-medium text-popover-foreground">Saved segments</p>
-          <p className="text-xs text-muted-foreground">Pick one to apply its filters. You can also send a broadcast to a segment.</p>
+          <p className="text-sm font-medium text-popover-foreground">{t('saved_title')}</p>
+          <p className="text-xs text-muted-foreground">{t('hint')}</p>
         </div>
         <div className="max-h-64 overflow-y-auto py-1">
           {segments === null ? (
@@ -113,7 +115,7 @@ export function SegmentsMenu({ filters, onApply, tags, dispositions, companies, 
               <Loader2 className="size-4 animate-spin text-primary" />
             </div>
           ) : segments.length === 0 ? (
-            <p className="px-3 py-3 text-sm text-muted-foreground">No segments yet.</p>
+            <p className="px-3 py-3 text-sm text-muted-foreground">{t('none')}</p>
           ) : (
             segments.map((seg) => {
               const segFilters = normalizeFilters(seg.filters);
@@ -130,17 +132,17 @@ export function SegmentsMenu({ filters, onApply, tags, dispositions, companies, 
                   >
                     <span className="flex items-center gap-1.5 text-sm text-popover-foreground">
                       {seg.name}
-                      {!seg.shared && <span className="text-[10px] text-muted-foreground">only you</span>}
+                      {!seg.shared && <span className="text-[10px] text-muted-foreground">{t('onlyYou')}</span>}
                     </span>
                     <span className="block truncate text-xs text-muted-foreground">
-                      {describeFilters(segFilters, names).join(' · ') || 'All contacts'}
+                      {describeFilters(segFilters, names).join(' · ') || t('allContacts')}
                     </span>
                   </button>
                   {(mine || canEditSettings) && (
                     <Button
                       size="icon-sm"
                       variant="ghost"
-                      aria-label={`Delete segment ${seg.name}`}
+                      aria-label={t('deleteAria', { name: seg.name })}
                       onClick={() => remove(seg)}
                       className="mt-1 opacity-60 hover:opacity-100"
                     >
@@ -156,7 +158,7 @@ export function SegmentsMenu({ filters, onApply, tags, dispositions, companies, 
           {canSave ? (
             <>
               <p className="text-xs text-muted-foreground">
-                <span className="font-medium text-popover-foreground">Current filters:</span> {summary.join(' · ')}
+                {t.rich('current', { summary: summary.join(' · '), b: (c) => <span className="font-medium text-popover-foreground">{c}</span> })}
               </p>
               <form
                 onSubmit={(e) => {
@@ -169,8 +171,8 @@ export function SegmentsMenu({ filters, onApply, tags, dispositions, companies, 
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   maxLength={60}
-                  placeholder="Segment name, e.g. Hot leads in Delhi"
-                  aria-label="Segment name"
+                  placeholder={t('namePlaceholder')}
+                  aria-label={t('nameLabel')}
                 />
                 <div className="flex items-center justify-between gap-2">
                   <label className="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -181,17 +183,17 @@ export function SegmentsMenu({ filters, onApply, tags, dispositions, companies, 
                       className="size-3.5 accent-[var(--primary)]"
                     />
                     <Users className="size-3.5" />
-                    Share with my team
+                    {t('share')}
                   </label>
                   <Button type="submit" size="sm" disabled={!name.trim() || saving}>
                     {saving && <Loader2 className="size-3.5 animate-spin" />}
-                    Save segment
+                    {t('save')}
                   </Button>
                 </div>
               </form>
             </>
           ) : (
-            <p className="text-xs text-muted-foreground">Set some filters, then save them here as a segment.</p>
+            <p className="text-xs text-muted-foreground">{t('setFilters')}</p>
           )}
         </div>
       </PopoverContent>

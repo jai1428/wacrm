@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { ChevronLeft, Copy, ExternalLink, FileText, Image as ImageIcon, List, Phone, Play, Reply } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { TemplateButton } from '@/types';
@@ -60,7 +61,7 @@ const BUTTON_ICON = {
  * highlighted so it's clear what each customer will see changed.
  */
 export function PhonePreview({
-  businessName = 'Your business',
+  businessName,
   headerFormat = 'none',
   headerText = '',
   headerSample = '',
@@ -71,15 +72,17 @@ export function PhonePreview({
   buttons = [],
   className,
 }: PhonePreviewProps) {
+  const t = useTranslations('PhonePreview');
+  const name = businessName ?? t('business');
   const filledHeader = fillVariables(headerText, [headerSample]);
   const filledBody = fillVariables(body, bodySamples);
   const named = buttons.filter((b) => b.text.trim());
   // WhatsApp shows up to three buttons; with more, two plus "See all options".
   const shown = named.length > 3 ? named.slice(0, 2) : named;
-  const initial = businessName.trim().charAt(0).toUpperCase() || 'B';
+  const initial = name.trim().charAt(0).toUpperCase() || 'B';
 
   return (
-    <div className={cn('mx-auto w-[270px] select-none', className)} aria-label="Phone preview of the template" role="img">
+    <div className={cn('mx-auto w-[270px] select-none', className)} aria-label={t('label')} role="img">
       <div className="rounded-[2.2rem] border-[6px] border-neutral-800 bg-neutral-800 shadow-xl">
         <div className="overflow-hidden rounded-[1.7rem] bg-[#efeae2]">
           {/* Status bar */}
@@ -95,14 +98,14 @@ export function PhonePreview({
               {initial}
             </span>
             <span className="min-w-0">
-              <span className="block truncate text-xs font-semibold">{businessName}</span>
-              <span className="block text-[9px] text-white/75">Business account</span>
+              <span className="block truncate text-xs font-semibold">{name}</span>
+              <span className="block text-[9px] text-white/75">{t('businessAccount')}</span>
             </span>
           </div>
 
           {/* Messages */}
           <div className="flex min-h-[360px] flex-col justify-end gap-1 px-2.5 py-3">
-            <span className="mx-auto mb-1 rounded-md bg-white/80 px-2 py-0.5 text-[9px] text-neutral-500 shadow-sm">Today</span>
+            <span className="mx-auto mb-1 rounded-md bg-white/80 px-2 py-0.5 text-[9px] text-neutral-500 shadow-sm">{t('today')}</span>
             <div className="max-w-[92%]">
               <div className="rounded-lg rounded-tl-none bg-white p-1.5 text-[12px] leading-snug text-neutral-900 shadow-sm">
                 {headerFormat === 'text' && filledHeader.trim() && (
@@ -127,14 +130,14 @@ export function PhonePreview({
                 {headerFormat === 'document' && (
                   <div className="mb-1 flex items-center gap-2 rounded-md bg-neutral-100 px-2 py-2 text-[11px] text-neutral-700">
                     <FileText className="h-6 w-6 shrink-0 text-rose-500" aria-hidden />
-                    <span className="truncate">Document.pdf</span>
+                    <span className="truncate">{t('document')}</span>
                   </div>
                 )}
                 <div className="px-1">
                   {filledBody.trim() ? (
                     <WaText text={filledBody} />
                   ) : (
-                    <p className="italic text-neutral-400">Your message text appears here.</p>
+                    <p className="italic text-neutral-400">{t('placeholder')}</p>
                   )}
                   {footer.trim() && <p className="mt-1 text-[10px] text-neutral-500">{footer}</p>}
                   <p className="mt-0.5 text-right text-[9px] text-neutral-400">12:30</p>
@@ -157,7 +160,7 @@ export function PhonePreview({
                   {named.length > 3 && (
                     <span className="flex items-center justify-center gap-1.5 rounded-lg bg-white px-2 py-1.5 text-[11px] font-medium text-sky-600 shadow-sm">
                       <List className="h-3 w-3" aria-hidden />
-                      See all options
+                      {t('seeAll')}
                     </span>
                   )}
                 </div>

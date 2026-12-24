@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Check, CircleHelp } from 'lucide-react'
@@ -29,6 +30,7 @@ function readHidden(accountId: string | null): boolean {
  */
 export function GetStartedCard({ always = false }: { always?: boolean }) {
   const { accountId } = useAuth()
+  const t = useTranslations('GetStarted')
   const [flags, setFlags] = useState<SetupFlags | null>(null)
   const [hidden, setHidden] = useState(false)
 
@@ -63,19 +65,19 @@ export function GetStartedCard({ always = false }: { always?: boolean }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Get started with Metawox</CardTitle>
+        <CardTitle>{t('title')}</CardTitle>
         <CardDescription>
-          {progress.done} of {progress.total} done.{' '}
-          {progress.next ? `Next: ${progress.next.title.charAt(0).toLowerCase()}${progress.next.title.slice(1)}.` : ''}
+          {t('progress', { done: progress.done, total: progress.total })}{' '}
+          {progress.next ? t('next', { step: t(`steps.${progress.next.id}.title`) }) : ''}
         </CardDescription>
         <CardAction className="flex items-center gap-1">
           <Link href="/help" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
             <CircleHelp className="size-4" />
-            Help
+            {t('help')}
           </Link>
           {!always && (
             <button type="button" onClick={hide} className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
-              Hide
+              {t('hide')}
             </button>
           )}
         </CardAction>
@@ -87,7 +89,7 @@ export function GetStartedCard({ always = false }: { always?: boolean }) {
           aria-valuemin={0}
           aria-valuemax={progress.total}
           aria-valuenow={progress.done}
-          aria-label={`${progress.done} of ${progress.total} setup steps done`}
+          aria-label={t('progressLabel', { done: progress.done, total: progress.total })}
         >
           <div className="h-full rounded-full bg-status-good" style={{ width: `${(progress.done / progress.total) * 100}%` }} />
         </div>
@@ -98,13 +100,13 @@ export function GetStartedCard({ always = false }: { always?: boolean }) {
               <section key={group.id} aria-labelledby={`gs-${group.id}`} className="rounded-lg border border-border p-3">
                 <div className="mb-2 flex items-baseline justify-between gap-2">
                   <h3 id={`gs-${group.id}`} className="text-sm font-semibold text-foreground">
-                    {group.title}
+                    {t(`groups.${group.id}.title`)}
                   </h3>
                   <span className="text-xs tabular-nums text-muted-foreground">
                     {gp.done}/{gp.total}
                   </span>
                 </div>
-                <p className="mb-2 text-xs text-muted-foreground">{group.summary}</p>
+                <p className="mb-2 text-xs text-muted-foreground">{t(`groups.${group.id}.summary`)}</p>
                 <ol className="space-y-2">
                   {group.steps.map((s) => {
                     const done = Boolean(flags[s.id])
@@ -121,21 +123,21 @@ export function GetStartedCard({ always = false }: { always?: boolean }) {
                         </span>
                         <div className="min-w-0 flex-1">
                           <p className={cn('text-sm', done ? 'text-muted-foreground line-through' : 'text-foreground')}>
-                            {s.title}
-                            <span className="sr-only">{done ? ' (done)' : ' (to do)'}</span>
+                            {t(`steps.${s.id}.title`)}
+                            <span className="sr-only">{done ? t('done') : t('todo')}</span>
                           </p>
                           {!done && (
                             <>
-                              <p className="text-xs text-muted-foreground">{s.why}</p>
+                              <p className="text-xs text-muted-foreground">{t(`steps.${s.id}.why`)}</p>
                               <div className="mt-1.5 flex items-center gap-3">
                                 <Link
                                   href={s.href}
                                   className={buttonVariants({ variant: isNext ? 'default' : 'outline', size: 'sm' })}
                                 >
-                                  {s.action}
+                                  {t(`steps.${s.id}.action`)}
                                 </Link>
                                 <Link href={`/help/${s.help}`} className="text-xs text-muted-foreground hover:text-foreground hover:underline">
-                                  How it works
+                                  {t('howItWorks')}
                                 </Link>
                               </div>
                             </>

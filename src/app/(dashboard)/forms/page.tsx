@@ -1,5 +1,6 @@
 'use client';
 
+import { useFormatter, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -23,13 +24,13 @@ interface Stats {
   last_response: string | null;
 }
 
-function statusOf(f: FormRow): { label: string; className: string } {
+function statusOf(f: FormRow): { key: 'published' | 'changed' | 'error' | 'draft'; className: string } {
   if (f.status === 'published' && !hasUnpublishedChanges(f)) {
-    return { label: 'Published', className: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400' };
+    return { key: 'published', className: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400' };
   }
-  if (f.status === 'published') return { label: 'Changes not published', className: 'bg-amber-500/10 text-amber-700 dark:text-amber-400' };
-  if (f.status === 'error') return { label: 'Needs a fix', className: 'bg-red-500/10 text-red-700 dark:text-red-400' };
-  return { label: 'Draft', className: 'bg-muted text-muted-foreground' };
+  if (f.status === 'published') return { key: 'changed', className: 'bg-amber-500/10 text-amber-700 dark:text-amber-400' };
+  if (f.status === 'error') return { key: 'error', className: 'bg-red-500/10 text-red-700 dark:text-red-400' };
+  return { key: 'draft', className: 'bg-muted text-muted-foreground' };
 }
 
 export default function FormsPage() {
@@ -39,6 +40,9 @@ export default function FormsPage() {
   const [forms, setForms] = useState<FormRow[] | null>(null);
   const [stats, setStats] = useState<Record<string, Stats>>({});
   const [creating, setCreating] = useState(false);
+  const t = useTranslations('FormsPage');
+  const tb = useTranslations('FormBuilder');
+  const format = useFormatter();
 
   useEffect(() => {
     if (!accountId) return;
@@ -59,12 +63,12 @@ export default function FormsPage() {
     setCreating(true);
     const { data, error } = await createClient()
       .from('wa_forms')
-      .insert({ account_id: accountId, name: 'New form', definition: starterForm() })
+      .insert({ account_id: accountId, name: t('newFormName'), definition: starterForm() })
       .select('id')
       .single();
     setCreating(false);
     if (error || !data) {
-      toast.error("Couldn't create the form. Please try again.");
+      toast.error(t('createFailed'));
       return;
     }
     router.push(`/forms/${data.id}`);
@@ -75,31 +79,28 @@ export default function FormsPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <PageHeader
           icon={ClipboardList}
-          title="Forms"
-          description="Booking, lead and feedback forms customers fill in inside WhatsApp. Answers are saved to the contact."
+          title={t('title')}
+          description={t('description')}
         />
         {isAdmin && (
           <Button onClick={create} disabled={creating} className="shrink-0">
             {creating ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Plus className="size-4" aria-hidden />}
-            New form
+            {t('newForm')}
           </Button>
         )}
       </div>
 
       {!forms ? (
-        <p className="py-8 text-center text-sm text-muted-foreground">Loading…</p>
+        <p className="py-8 text-center text-sm text-muted-foreground">{t('loading')}</p>
       ) : forms.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-border py-14 text-center">
           <ClipboardList className="size-7 text-muted-foreground" aria-hidden />
-          <p className="text-sm font-medium text-foreground">No forms yet</p>
-          <p className="max-w-md text-xs text-muted-foreground">
-            Make a form for site visits, demos, admissions or feedback. Publish it once, then send it from any chat. Customers fill it in
-            without leaving WhatsApp.
-          </p>
+          <p className="text-sm font-medium text-foreground">{t('empty')}</p>
+          <p className="max-w-md text-xs text-muted-foreground">{t('emptyHint')}</p>
           {isAdmin && (
             <Button size="sm" className="mt-2" onClick={create} disabled={creating}>
               <Plus className="size-3.5" aria-hidden />
-              Create your first form
+              {t('createFirst')}
             </Button>
           )}
         </div>
@@ -108,11 +109,11 @@ export default function FormsPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Form</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="text-right">Sent</TableHead>
-                <TableHead className="text-right">Responses</TableHead>
-                <TableHead className="text-right">Last response</TableHead>
+                <TableHead>{t('form')}</TableHead>
+                <TableHead>{t('statusCol')}</TableHead>
+                <TableHead className="text-right">{t('sent')}</TableHead>
+                <TableHead className="text-right">{t('responses')}</TableHead>
+                <TableHead className="text-right">{t('lastResponse')}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -126,16 +127,16 @@ export default function FormsPage() {
                         {f.name}
                       </Link>
                       <p className="text-xs text-muted-foreground">
-                        {FORM_CATEGORIES.find((c) => c.id === f.category)?.label ?? 'Form'} · {f.definition.fields?.length ?? 0} questions
+                        {FORM_CATEGORIES.some((c) => c.id === f.category) ? tb(`categories.${f.category}`) : t('form')} · {t('questions', { count: f.definition.fields?.length ?? 0 })}
                       </p>
                     </TableCell>
                     <TableCell>
-                      <span className={cn('rounded-full px-2 py-0.5 text-xs', st.className)}>{st.label}</span>
+                      <span className={cn('rounded-full px-2 py-0.5 text-xs', st.className)}>{t(`status.${st.key}`)}</span>
                     </TableCell>
                     <TableCell className="text-right tabular-nums">{s?.sends ?? 0}</TableCell>
                     <TableCell className="text-right tabular-nums">{s?.responses ?? 0}</TableCell>
                     <TableCell className="text-right text-xs text-muted-foreground">
-                      {s?.last_response ? new Date(s.last_response).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '—'}
+                      {s?.last_response ? format.dateTime(new Date(s.last_response), { day: 'numeric', month: 'short' }) : '—'}
                     </TableCell>
                   </TableRow>
                 );
