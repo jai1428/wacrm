@@ -338,6 +338,38 @@ export const HELP_ARTICLES: HelpArticle[] = [
     links: [{ label: 'Open Integrations', href: '/connections' }],
   },
   {
+    slug: 'chat-translation',
+    title: 'Chat in any language with translation',
+    category: 'Messaging',
+    summary: 'Read customer messages in your language and reply in theirs, in any WhatsApp language.',
+    sections: [
+      {
+        heading: 'Set your language',
+        steps: [
+          'Open Settings → Your profile → Chat translation and choose the language you read.',
+          'Tick "Translate customer messages automatically" if you want every message translated as it arrives. Otherwise tap "Translate" under a message.',
+        ],
+      },
+      {
+        heading: 'Reply in the customer\'s language',
+        steps: [
+          'Type your reply in your own language.',
+          'Tap the translate button (A文) next to the message box. The customer\'s language is shown first.',
+          'Check the translation in the box, then send. Tap Undo on the notice to go back to your text.',
+        ],
+      },
+      {
+        heading: 'Good to know',
+        paragraphs: [
+          'Works for all of WhatsApp\'s languages, including Hindi, Bengali, Marathi, Tamil, Telugu, Gujarati, Kannada, Malayalam, Punjabi and Urdu, and mixed text like Hinglish.',
+          'Translation uses your workspace\'s AI (AI Agents → Setup) and is charged like other AI features. A message is translated once per language and then kept.',
+          'Voice notes are not translated. Templates must still be created in the customer\'s language in Templates.',
+        ],
+      },
+    ],
+    links: [{ label: 'Open your profile settings', href: '/settings?tab=profile' }],
+  },
+  {
     slug: 'mobile-app',
     title: 'Metawox on your phone, with notifications',
     category: 'Getting started',
