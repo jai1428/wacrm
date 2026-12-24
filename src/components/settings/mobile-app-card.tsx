@@ -1,5 +1,6 @@
 'use client';
 
+import { useFormatter, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { BellRing, Download, Loader2, Share, Smartphone, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -40,6 +41,8 @@ export function MobileAppCard({ className }: { className?: string }) {
   const standalone = useSyncExternalStore(noop, isStandalone, () => false);
   const ios = useSyncExternalStore(noop, isIos, () => false);
   const support = useSyncExternalStore(noop, pushSupport, () => 'unsupported' as const);
+  const t = useTranslations('MobileApp');
+  const format = useFormatter();
   const [devices, setDevices] = useState<Device[]>([]);
   const [thisEndpoint, setThisEndpoint] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -71,7 +74,7 @@ export function MobileAppCard({ className }: { className?: string }) {
     try {
       const problem = await enablePush();
       if (problem) toast.error(problem);
-      else toast.success('Notifications are on for this device.');
+      else toast.success(t('on'));
       await load();
     } finally {
       setBusy(false);
@@ -82,7 +85,7 @@ export function MobileAppCard({ className }: { className?: string }) {
     setBusy(true);
     try {
       await disablePush();
-      toast.success('Notifications are off for this device.');
+      toast.success(t('off'));
       await load();
     } finally {
       setBusy(false);
@@ -92,22 +95,22 @@ export function MobileAppCard({ className }: { className?: string }) {
   async function test() {
     const res = await fetch('/api/push/test', { method: 'POST' });
     const body = (await res.json().catch(() => ({}))) as { error?: string; sent?: number };
-    if (!res.ok) toast.error(body.error ?? "Couldn't send a test.");
-    else toast.success(`Test sent to ${body.sent} device${body.sent === 1 ? '' : 's'}.`);
+    if (!res.ok) toast.error(body.error ?? t('testFailed'));
+    else toast.success(t('testSent', { count: body.sent ?? 0 }));
   }
 
   async function setMessages(d: Device, v: boolean) {
     setDevices((list) => list.map((x) => (x.id === d.id ? { ...x, new_messages: v } : x)));
     const { error } = await createClient().from('push_subscriptions').update({ new_messages: v }).eq('id', d.id);
     if (error) {
-      toast.error("Couldn't change it.");
+      toast.error(t('changeFailed'));
       load();
     }
   }
 
   async function remove(d: Device) {
     const { error } = await createClient().from('push_subscriptions').delete().eq('id', d.id);
-    if (error) toast.error("Couldn't remove it.");
+    if (error) toast.error(t('removeFailed'));
     else if (d.endpoint === thisEndpoint) await disablePush().catch(() => undefined);
     load();
   }
@@ -117,32 +120,29 @@ export function MobileAppCard({ className }: { className?: string }) {
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           <Smartphone className="size-4 text-primary" aria-hidden />
-          Metawox app and notifications
+          {t('title')}
         </CardTitle>
-        <CardDescription>
-          Install Metawox on your phone or computer like an app, and get a notification when a chat is assigned to you, someone mentions you, a
-          follow-up is due, or a customer writes in your chats.
-        </CardDescription>
+        <CardDescription>{t('description')}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Install */}
         <div className="flex flex-wrap items-start justify-between gap-3 rounded-lg border border-border p-3">
           <div className="min-w-0">
-            <p className="text-sm font-medium text-foreground">{standalone ? 'You are using the Metawox app' : 'Install the app'}</p>
+            <p className="text-sm font-medium text-foreground">{standalone ? t('usingApp') : t('install')}</p>
             <p className="text-xs text-muted-foreground">
               {standalone
-                ? 'Opened from your home screen. Notifications can be turned on below.'
+                ? t('standaloneHint')
                 : ios
-                  ? 'In Safari, tap Share, then "Add to Home Screen". Open Metawox from the new icon to turn on notifications.'
+                  ? t('iosHint')
                   : installable
-                    ? 'Adds Metawox to your home screen or dock, opening straight to your inbox.'
-                    : 'In Chrome or Edge, open the browser menu and choose "Install Metawox" or "Add to Home screen".'}
+                    ? t('installableHint')
+                    : t('browserHint')}
             </p>
           </div>
           {!standalone && installable && (
             <Button size="sm" onClick={() => promptInstall()}>
               <Download className="size-3.5" aria-hidden />
-              Install
+              {t('installButton')}
             </Button>
           )}
           {!standalone && ios && <Share className="size-5 shrink-0 text-muted-foreground" aria-hidden />}
@@ -151,15 +151,15 @@ export function MobileAppCard({ className }: { className?: string }) {
         {/* This device */}
         <div className="flex flex-wrap items-start justify-between gap-3 rounded-lg border border-border p-3">
           <div className="min-w-0">
-            <p className="text-sm font-medium text-foreground">Notifications on this device</p>
+            <p className="text-sm font-medium text-foreground">{t('thisDevice')}</p>
             <p className="text-xs text-muted-foreground">
               {support === 'needs-install'
-                ? 'On iPhone and iPad, install the app first (see above), then turn notifications on from inside it.'
+                ? t('needsInstall')
                 : support === 'unsupported'
-                  ? 'This browser cannot show notifications. Try Chrome, Edge, Firefox or Safari.'
+                  ? t('unsupported')
                   : thisDevice
-                    ? 'On. You will be notified even when Metawox is closed.'
-                    : 'Off. Your browser will ask for permission.'}
+                    ? t('isOn')
+                    : t('isOff')}
             </p>
           </div>
           {support === 'supported' &&
@@ -167,16 +167,16 @@ export function MobileAppCard({ className }: { className?: string }) {
               <div className="flex gap-2">
                 <Button size="sm" variant="outline" onClick={test}>
                   <BellRing className="size-3.5" aria-hidden />
-                  Send a test
+                  {t('test')}
                 </Button>
                 <Button size="sm" variant="ghost" onClick={turnOff} disabled={busy}>
-                  Turn off
+                  {t('turnOff')}
                 </Button>
               </div>
             ) : (
               <Button size="sm" onClick={turnOn} disabled={busy}>
                 {busy && <Loader2 className="size-3.5 animate-spin" aria-hidden />}
-                Turn on
+                {t('turnOn')}
               </Button>
             ))}
         </div>
@@ -184,27 +184,27 @@ export function MobileAppCard({ className }: { className?: string }) {
         {/* All devices */}
         {devices.length > 0 && (
           <div className="space-y-2">
-            <p className="text-sm font-medium text-foreground">Your devices</p>
+            <p className="text-sm font-medium text-foreground">{t('devices')}</p>
             <ul className="divide-y divide-border rounded-lg border border-border">
               {devices.map((d) => (
                 <li key={d.id} className="flex flex-wrap items-center justify-between gap-3 p-3">
                   <div className="min-w-0">
                     <p className={cn('truncate text-sm text-foreground')}>
-                      {d.device_label ?? 'Device'}
-                      {d.endpoint === thisEndpoint && <span className="ml-2 text-xs text-muted-foreground">(this one)</span>}
+                      {d.device_label ?? t('device')}
+                      {d.endpoint === thisEndpoint && <span className="ml-2 text-xs text-muted-foreground">{t('thisOne')}</span>}
                     </p>
                     <p className="text-xs text-muted-foreground">
                       {d.last_success_at
-                        ? `Last notified ${new Date(d.last_success_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}`
-                        : `Added ${new Date(d.created_at).toLocaleDateString('en-IN', { dateStyle: 'medium' })}`}
+                        ? t('lastNotified', { date: format.dateTime(new Date(d.last_success_at), { dateStyle: 'medium', timeStyle: 'short' }) })
+                        : t('added', { date: format.dateTime(new Date(d.created_at), { dateStyle: 'medium' }) })}
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
                     <label className="flex items-center gap-2 text-xs text-muted-foreground">
-                      New messages in my chats
-                      <Switch checked={d.new_messages} onCheckedChange={(v) => setMessages(d, v)} aria-label={`New messages on ${d.device_label ?? 'device'}`} />
+                      {t('newMessages')}
+                      <Switch checked={d.new_messages} onCheckedChange={(v) => setMessages(d, v)} aria-label={t('newMessagesOn', { device: d.device_label ?? t('device') })} />
                     </label>
-                    <Button variant="ghost" size="sm" className="size-8 p-0 text-muted-foreground hover:text-red-600" aria-label="Remove device" onClick={() => remove(d)}>
+                    <Button variant="ghost" size="sm" className="size-8 p-0 text-muted-foreground hover:text-red-600" aria-label={t('removeDevice')} onClick={() => remove(d)}>
                       <Trash2 className="size-3.5" aria-hidden />
                     </Button>
                   </div>

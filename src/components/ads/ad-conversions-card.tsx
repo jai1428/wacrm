@@ -1,5 +1,6 @@
 'use client';
 
+import { useFormatter, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 import { CheckCircle2, Loader2, Plug, TriangleAlert } from 'lucide-react';
 import { toast } from 'sonner';
@@ -53,6 +54,8 @@ export function AdConversionsCard() {
   const { accountId } = useAuth();
   const isAdmin = useCan('edit-settings');
   const dispositions = useDispositions();
+  const t = useTranslations('AdConversions');
+  const format = useFormatter();
   const [settings, setSettings] = useState<Settings | null>(null);
   const [events, setEvents] = useState<EventRow[]>([]);
   const [connecting, setConnecting] = useState(false);
@@ -94,7 +97,7 @@ export function AdConversionsCard() {
         { onConflict: 'account_id' },
       );
     if (error) {
-      toast.error("Couldn't save. Please try again.");
+      toast.error(t('saveFailed'));
       load();
     }
   }
@@ -104,8 +107,8 @@ export function AdConversionsCard() {
     try {
       const res = await fetch('/api/ads/conversions/connect', { method: 'POST' });
       const body = (await res.json().catch(() => ({}))) as { datasetId?: string; error?: string };
-      if (!res.ok) toast.error(body.error ?? "Couldn't connect to Meta.");
-      else toast.success('Connected to Meta.');
+      if (!res.ok) toast.error(body.error ?? t('connectFailed'));
+      else toast.success(t('connected'));
     } finally {
       setConnecting(false);
       load();
@@ -128,15 +131,12 @@ export function AdConversionsCard() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base">Send results back to Meta</CardTitle>
-        <CardDescription>
-          Tell Meta which ad chats became real leads and sales (Conversions API), so it can show your ads to more people like them.
-          Only chats that came from an ad in the last 28 days are sent.
-        </CardDescription>
+        <CardTitle className="text-base">{t('title')}</CardTitle>
+        <CardDescription>{t('description')}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-5">
         {!settings ? (
-          <Loader2 className="size-4 animate-spin text-muted-foreground" aria-label="Loading" />
+          <Loader2 className="size-4 animate-spin text-muted-foreground" aria-label={t('loading')} />
         ) : (
           <>
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border p-3">
@@ -144,20 +144,20 @@ export function AdConversionsCard() {
                 {connected ? (
                   <>
                     <CheckCircle2 className="size-4 text-emerald-600" aria-hidden />
-                    <span className="text-foreground">Connected to Meta</span>
-                    <span className="text-xs text-muted-foreground">Dataset {settings.dataset_id}</span>
+                    <span className="text-foreground">{t('connectedTo')}</span>
+                    <span className="text-xs text-muted-foreground">{t('dataset', { id: settings.dataset_id ?? '' })}</span>
                   </>
                 ) : (
                   <>
                     <Plug className="size-4 text-muted-foreground" aria-hidden />
-                    <span className="text-muted-foreground">Not connected. Uses your connected WhatsApp Business Account.</span>
+                    <span className="text-muted-foreground">{t('notConnected')}</span>
                   </>
                 )}
               </div>
               {isAdmin && (
                 <Button size="sm" variant={connected ? 'outline' : 'default'} onClick={connect} disabled={connecting}>
                   {connecting && <Loader2 className="size-3.5 animate-spin" aria-hidden />}
-                  {connected ? 'Reconnect' : 'Connect to Meta'}
+                  {connected ? t('reconnect') : t('connect')}
                 </Button>
               )}
             </div>
@@ -171,20 +171,20 @@ export function AdConversionsCard() {
 
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm font-medium text-foreground">Send conversions</p>
+                <p className="text-sm font-medium text-foreground">{t('send')}</p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
                   {settings.last_sent_at
-                    ? `Last sent ${new Date(settings.last_sent_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}.`
-                    : 'Nothing sent yet.'}{' '}
-                  {!isAdmin && 'Only an owner or admin can change this.'}
+                    ? t('lastSent', { date: format.dateTime(new Date(settings.last_sent_at), { dateStyle: 'medium', timeStyle: 'short' }) })
+                    : t('nothingSent')}{' '}
+                  {!isAdmin && t('adminsOnly')}
                 </p>
               </div>
-              <Switch checked={settings.enabled} onCheckedChange={(v) => save({ enabled: v })} disabled={locked} aria-label="Send conversions" />
+              <Switch checked={settings.enabled} onCheckedChange={(v) => save({ enabled: v })} disabled={locked} aria-label={t('send')} />
             </div>
 
             <div className="space-y-2 border-t border-border pt-4">
-              <p className="text-sm font-medium text-foreground">Qualified lead</p>
-              <p className="text-xs text-muted-foreground">Sent once per lead when you set one of these outcomes.</p>
+              <p className="text-sm font-medium text-foreground">{t('qualified')}</p>
+              <p className="text-xs text-muted-foreground">{t('qualifiedHint')}</p>
               <div className="flex flex-wrap gap-1.5">
                 {(dispositions ?? []).map((d) => {
                   const on = settings.qualified_disposition_ids.includes(d.id);
@@ -205,37 +205,37 @@ export function AdConversionsCard() {
                     </button>
                   );
                 })}
-                {dispositions && dispositions.length === 0 && <p className="text-xs text-muted-foreground">No outcomes set up yet.</p>}
+                {dispositions && dispositions.length === 0 && <p className="text-xs text-muted-foreground">{t('noOutcomes')}</p>}
               </div>
             </div>
 
             <div className="flex items-start justify-between gap-4 border-t border-border pt-4">
               <div>
-                <p className="text-sm font-medium text-foreground">Purchase</p>
-                <p className="mt-0.5 text-xs text-muted-foreground">Sent when a deal is won, with the deal value.</p>
+                <p className="text-sm font-medium text-foreground">{t('purchase')}</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">{t('purchaseHint')}</p>
               </div>
               <Switch
                 checked={settings.send_purchase}
                 onCheckedChange={(v) => save({ send_purchase: v })}
                 disabled={locked}
-                aria-label="Send purchases"
+                aria-label={t('sendPurchases')}
               />
             </div>
 
             {events.length > 0 && (
               <div className="space-y-2 border-t border-border pt-4">
-                <p className="text-sm font-medium text-foreground">Recent</p>
+                <p className="text-sm font-medium text-foreground">{t('recent')}</p>
                 <ul className="divide-y divide-border text-sm">
                   {events.map((e) => (
                     <li key={e.id} className="flex items-center justify-between gap-3 py-2">
                       <div className="min-w-0">
                         <p className="truncate text-foreground">
-                          {e.event_name === 'Purchase' ? 'Purchase' : 'Qualified lead'}
-                          <span className="text-muted-foreground"> · {e.contacts?.name || e.contacts?.phone || 'Contact'}</span>
+                          {e.event_name === 'Purchase' ? t('purchase') : t('qualified')}
+                          <span className="text-muted-foreground"> · {e.contacts?.name || e.contacts?.phone || t('contact')}</span>
                         </p>
                         {e.last_error && e.status !== 'sent' && <p className="truncate text-xs text-muted-foreground">{e.last_error}</p>}
                       </div>
-                      <span className={cn('shrink-0 rounded-full px-2 py-0.5 text-xs capitalize', STATUS_STYLE[e.status])}>{e.status}</span>
+                      <span className={cn('shrink-0 rounded-full px-2 py-0.5 text-xs capitalize', STATUS_STYLE[e.status])}>{t(`status.${e.status}`)}</span>
                     </li>
                   ))}
                 </ul>

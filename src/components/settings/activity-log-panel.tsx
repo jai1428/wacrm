@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Download, Loader2, Search } from 'lucide-react';
 import { toast } from 'sonner';
+import { useFormatter, useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -30,6 +31,8 @@ export function ActivityLogPanel() {
   const { accountId } = useAuth();
   const isAdmin = useCan('edit-settings');
   const areas = useMemo(() => activityAreaOptions(), []);
+  const t = useTranslations('ActivityLog');
+  const format = useFormatter();
   const [members, setMembers] = useState<{ user_id: string; name: string }[]>([]);
   const [filters, setFilters] = useState<Filters>(EMPTY);
   const [rows, setRows] = useState<ActivityRow[] | null>(null);
@@ -47,15 +50,15 @@ export function ActivityLogPanel() {
         setMembers(
           ((data ?? []) as { user_id: string; full_name: string | null; email: string | null }[]).map((m) => ({
             user_id: m.user_id,
-            name: m.full_name || m.email || 'A teammate',
+            name: m.full_name || m.email || t('teammate'),
           })),
         ),
       );
-  }, [accountId]);
+  }, [accountId, t]);
 
   const nameOf = useCallback(
-    (id: string | null) => (id ? (members.find((m) => m.user_id === id)?.name ?? 'A former teammate') : null),
-    [members],
+    (id: string | null) => (id ? (members.find((m) => m.user_id === id)?.name ?? t('formerTeammate')) : null),
+    [members, t],
   );
 
   const query = useCallback(
@@ -92,7 +95,7 @@ export function ActivityLogPanel() {
       .then(({ data, error }) => {
         if (cancelled) return;
         if (error) {
-          toast.error("Couldn't load the activity log.");
+          toast.error(t('loadFailed'));
           setRows([]);
           return;
         }
@@ -103,7 +106,7 @@ export function ActivityLogPanel() {
     return () => {
       cancelled = true;
     };
-  }, [accountId, isAdmin, filters, page, query]);
+  }, [accountId, isAdmin, filters, page, query, t]);
 
   function update(patch: Partial<Filters>) {
     setFilters((f) => ({ ...f, ...patch }));
@@ -118,7 +121,7 @@ export function ActivityLogPanel() {
       const { data, error } = await query(filters).range(from, Math.min(from + 999, EXPORT_MAX - 1));
       if (error) {
         setExporting(false);
-        toast.error("Couldn't export the activity log.");
+        toast.error(t('exportFailed'));
         return;
       }
       all.push(...((data ?? []) as ActivityRow[]));
@@ -132,7 +135,7 @@ export function ActivityLogPanel() {
     a.click();
     URL.revokeObjectURL(url);
     setExporting(false);
-    toast.success(`Exported ${all.length} ${all.length === 1 ? 'entry' : 'entries'}${all.length >= EXPORT_MAX ? ' (the latest 5,000)' : ''}.`);
+    toast.success(all.length >= EXPORT_MAX ? t('exportedLatest', { count: format.number(EXPORT_MAX) }) : t('exported', { count: all.length }));
   }
 
   const selectCls = 'h-9 rounded-md border border-border bg-background px-2 text-sm text-foreground';
@@ -141,12 +144,12 @@ export function ActivityLogPanel() {
   return (
     <section className="max-w-4xl animate-in fade-in-50 space-y-4 duration-200">
       <SettingsPanelHead
-        title="Activity log"
-        description="Who changed what in your workspace: fields, templates, automations, team, WhatsApp and more. Kept for one year. Secrets like tokens are never recorded."
+        title={t('title')}
+        description={t('description')}
       />
 
       {!isAdmin ? (
-        <p className="rounded-lg border border-border p-4 text-sm text-muted-foreground">Only owners and admins can see the activity log.</p>
+        <p className="rounded-lg border border-border p-4 text-sm text-muted-foreground">{t('adminsOnly')}</p>
       ) : (
         <>
           <div className="flex flex-wrap items-center gap-2">
@@ -155,22 +158,22 @@ export function ActivityLogPanel() {
               <Input
                 value={filters.search}
                 onChange={(e) => update({ search: e.target.value })}
-                placeholder="Search by item name"
-                aria-label="Search by item name"
+                placeholder={t('search')}
+                aria-label={t('search')}
                 className="border-border bg-card pl-8"
               />
             </div>
-            <select value={filters.person} onChange={(e) => update({ person: e.target.value })} aria-label="Person" className={selectCls}>
-              <option value="">Everyone</option>
+            <select value={filters.person} onChange={(e) => update({ person: e.target.value })} aria-label={t('person')} className={selectCls}>
+              <option value="">{t('everyone')}</option>
               {members.map((m) => (
                 <option key={m.user_id} value={m.user_id}>
                   {m.name}
                 </option>
               ))}
-              <option value="system">Metawox (automatic)</option>
+              <option value="system">{t('system')}</option>
             </select>
-            <select value={filters.area} onChange={(e) => update({ area: e.target.value })} aria-label="Area" className={selectCls}>
-              <option value="">All areas</option>
+            <select value={filters.area} onChange={(e) => update({ area: e.target.value })} aria-label={t('area')} className={selectCls}>
+              <option value="">{t('allAreas')}</option>
               {areas.map((a) => (
                 <option key={a.label} value={a.label}>
                   {a.label}
@@ -178,21 +181,21 @@ export function ActivityLogPanel() {
               ))}
             </select>
             <label className="flex items-center gap-1 text-xs text-muted-foreground">
-              From
+              {t('from')}
               <input type="date" value={filters.from} onChange={(e) => update({ from: e.target.value })} className={selectCls} />
             </label>
             <label className="flex items-center gap-1 text-xs text-muted-foreground">
-              To
+              {t('to')}
               <input type="date" value={filters.to} onChange={(e) => update({ to: e.target.value })} className={selectCls} />
             </label>
             {filtered && (
               <Button variant="ghost" size="sm" onClick={() => update(EMPTY)}>
-                Clear
+                {t('clear')}
               </Button>
             )}
             <Button variant="outline" size="sm" className="ml-auto border-border" onClick={exportCsv} disabled={exporting || !rows?.length}>
               {exporting ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />}
-              Export CSV
+              {t('export')}
             </Button>
           </div>
 
@@ -203,14 +206,14 @@ export function ActivityLogPanel() {
               </div>
             ) : rows.length === 0 ? (
               <p className="px-4 py-10 text-center text-sm text-muted-foreground">
-                {filtered ? 'Nothing matches these filters.' : 'No changes recorded yet. Changes to your setup will appear here.'}
+                {filtered ? t('noMatch') : t('empty')}
               </p>
             ) : (
               <ul className="divide-y divide-border">
                 {rows.map((r) => (
                   <li key={r.id} className="flex flex-col gap-0.5 px-4 py-2.5 sm:flex-row sm:items-baseline sm:gap-4">
                     <time dateTime={r.created_at} className="w-36 shrink-0 text-xs tabular-nums text-muted-foreground">
-                      {new Date(r.created_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}
+                      {format.dateTime(new Date(r.created_at), { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}
                     </time>
                     <span className="min-w-0 flex-1 text-sm text-foreground">{describeActivity(r, nameOf(r.actor_user_id))}</span>
                     <span className="shrink-0 text-xs text-muted-foreground">{ACTIVITY_AREAS[r.entity_type]?.area ?? r.entity_type}</span>
@@ -223,11 +226,11 @@ export function ActivityLogPanel() {
           {(page > 0 || hasMore) && (
             <div className="flex items-center justify-between">
               <Button variant="outline" size="sm" className="border-border" disabled={page === 0} onClick={() => { setPage((p) => p - 1); setRows(null); }}>
-                Newer
+                {t('newer')}
               </Button>
-              <span className="text-xs text-muted-foreground">Page {page + 1}</span>
+              <span className="text-xs text-muted-foreground">{t('page', { n: page + 1 })}</span>
               <Button variant="outline" size="sm" className="border-border" disabled={!hasMore} onClick={() => { setPage((p) => p + 1); setRows(null); }}>
-                Older
+                {t('older')}
               </Button>
             </div>
           )}

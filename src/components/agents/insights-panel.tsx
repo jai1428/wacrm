@@ -1,5 +1,6 @@
 'use client';
 
+import { useFormatter, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Loader2 } from 'lucide-react';
@@ -29,9 +30,9 @@ interface RecentInsight {
 }
 
 const SENTIMENT_STYLE = {
-  positive: { label: 'Positive', bar: 'bg-emerald-500', chip: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400' },
-  neutral: { label: 'Neutral', bar: 'bg-neutral-400', chip: 'bg-muted text-muted-foreground' },
-  negative: { label: 'Negative', bar: 'bg-red-500', chip: 'bg-red-500/10 text-red-700 dark:text-red-400' },
+  positive: { bar: 'bg-emerald-500', chip: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400' },
+  neutral: { bar: 'bg-neutral-400', chip: 'bg-muted text-muted-foreground' },
+  negative: { bar: 'bg-red-500', chip: 'bg-red-500/10 text-red-700 dark:text-red-400' },
 } as const;
 
 const RANGES = [7, 30, 90] as const;
@@ -43,6 +44,8 @@ function pct(n: number, d: number): string {
 /** AI Insights: resolution rate, how customers felt, what they asked about. */
 export function InsightsPanel() {
   const { accountId } = useAuth();
+  const t = useTranslations('Insights');
+  const format = useFormatter();
   const [days, setDays] = useState<(typeof RANGES)[number]>(30);
   const [data, setData] = useState<{ days: number; overview: Overview } | null>(null);
   const [recent, setRecent] = useState<RecentInsight[] | null>(null);
@@ -87,14 +90,13 @@ export function InsightsPanel() {
     <div className="space-y-4">
       {enabled === false && (
         <p className="rounded-lg border border-border bg-card px-4 py-3 text-sm text-muted-foreground">
-          AI Insights is off. An owner or admin can turn it on in the Setup tab under &quot;More AI help&quot;. Resolution numbers below work
-          either way.
+          {t('off')}
         </p>
       )}
 
       <div className="flex items-center justify-between gap-2">
-        <p className="text-sm text-muted-foreground">Chats in the last {days} days</p>
-        <div role="group" aria-label="Period" className="inline-flex rounded-lg border border-border p-0.5">
+        <p className="text-sm text-muted-foreground">{t('period', { days })}</p>
+        <div role="group" aria-label={t('periodLabel')} className="inline-flex rounded-lg border border-border p-0.5">
           {RANGES.map((r) => (
             <button
               key={r}
@@ -103,7 +105,7 @@ export function InsightsPanel() {
               onClick={() => setDays(r)}
               className={cn('rounded-md px-3 py-1 text-sm', days === r ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground')}
             >
-              {r} days
+              {t('days', { days: r })}
             </button>
           ))}
         </div>
@@ -116,25 +118,25 @@ export function InsightsPanel() {
           <div className="grid gap-3 sm:grid-cols-3">
             <Card>
               <CardContent className="py-4">
-                <p className="text-xs text-muted-foreground">Resolution rate</p>
+                <p className="text-xs text-muted-foreground">{t('resolution')}</p>
                 <p className="mt-1 text-2xl font-semibold tabular-nums text-foreground">{pct(o.resolved, o.conversations)}</p>
                 <p className="text-xs text-muted-foreground">
-                  {o.resolved} of {o.conversations} chats closed
+                  {t('resolvedOf', { resolved: o.resolved, total: o.conversations })}
                 </p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="py-4">
-                <p className="text-xs text-muted-foreground">Happy customers</p>
+                <p className="text-xs text-muted-foreground">{t('happy')}</p>
                 <p className="mt-1 text-2xl font-semibold tabular-nums text-foreground">{pct(o.sentiment.positive, totalSentiment)}</p>
-                <p className="text-xs text-muted-foreground">of {o.analysed} analysed chats ended positive</p>
+                <p className="text-xs text-muted-foreground">{t('happyHint', { count: o.analysed })}</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="py-4">
-                <p className="text-xs text-muted-foreground">Unhappy customers</p>
+                <p className="text-xs text-muted-foreground">{t('unhappy')}</p>
                 <p className="mt-1 text-2xl font-semibold tabular-nums text-foreground">{pct(o.sentiment.negative, totalSentiment)}</p>
-                <p className="text-xs text-muted-foreground">{o.sentiment.negative} chats ended negative</p>
+                <p className="text-xs text-muted-foreground">{t('unhappyHint', { count: o.sentiment.negative })}</p>
               </CardContent>
             </Card>
           </div>
@@ -142,12 +144,12 @@ export function InsightsPanel() {
           <div className="grid gap-4 lg:grid-cols-2">
             <Card>
               <CardHeader>
-                <CardTitle>How customers felt, by day</CardTitle>
-                <CardDescription>Closed chats analysed each day, split by sentiment.</CardDescription>
+                <CardTitle>{t('byDay')}</CardTitle>
+                <CardDescription>{t('byDayDesc')}</CardDescription>
               </CardHeader>
               <CardContent>
                 {o.by_day.length === 0 ? (
-                  <p className="py-6 text-center text-sm text-muted-foreground">No analysed chats yet.</p>
+                  <p className="py-6 text-center text-sm text-muted-foreground">{t('noAnalysed')}</p>
                 ) : (
                   <SentimentByDay rows={o.by_day} />
                 )}
@@ -155,12 +157,12 @@ export function InsightsPanel() {
             </Card>
             <Card>
               <CardHeader>
-                <CardTitle>What customers asked about</CardTitle>
-                <CardDescription>Main reason for each analysed chat.</CardDescription>
+                <CardTitle>{t('asked')}</CardTitle>
+                <CardDescription>{t('askedDesc')}</CardDescription>
               </CardHeader>
               <CardContent>
                 {o.intents.length === 0 ? (
-                  <p className="py-6 text-center text-sm text-muted-foreground">No analysed chats yet.</p>
+                  <p className="py-6 text-center text-sm text-muted-foreground">{t('noAnalysed')}</p>
                 ) : (
                   <ul className="space-y-2">
                     {o.intents.map((i) => (
@@ -184,28 +186,28 @@ export function InsightsPanel() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Recently closed chats</CardTitle>
-          <CardDescription>Written by AI when each chat was closed.</CardDescription>
+          <CardTitle>{t('recent')}</CardTitle>
+          <CardDescription>{t('recentDesc')}</CardDescription>
         </CardHeader>
         <CardContent>
           {recent === null ? (
             <Loader2 className="size-4 animate-spin text-primary" />
           ) : recent.length === 0 ? (
-            <p className="py-4 text-center text-sm text-muted-foreground">Nothing yet. Insights appear a few minutes after a chat is closed.</p>
+            <p className="py-4 text-center text-sm text-muted-foreground">{t('nothing')}</p>
           ) : (
             <ul className="divide-y divide-border">
               {recent.map((r) => (
                 <li key={r.id} className="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-center sm:gap-3">
                   <Link href={`/inbox?c=${r.conversation_id}`} className="w-40 shrink-0 truncate text-sm font-medium text-foreground hover:underline">
-                    {r.contacts?.name || r.contacts?.phone || 'Customer'}
+                    {r.contacts?.name || r.contacts?.phone || t('customer')}
                   </Link>
                   <span className={cn('w-fit shrink-0 rounded-full px-2 py-0.5 text-xs', SENTIMENT_STYLE[r.sentiment].chip)}>
-                    {SENTIMENT_STYLE[r.sentiment].label}
+                    {t(`sentiment.${r.sentiment}`)}
                   </span>
                   <span className="w-fit shrink-0 rounded-full border border-border px-2 py-0.5 text-xs text-muted-foreground">{r.intent}</span>
                   <span className="min-w-0 flex-1 text-sm text-muted-foreground">{r.summary}</span>
                   <time dateTime={r.closed_at} className="shrink-0 text-xs text-muted-foreground">
-                    {new Date(r.closed_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
+                    {format.dateTime(new Date(r.closed_at), { day: 'numeric', month: 'short' })}
                   </time>
                 </li>
               ))}
@@ -218,14 +220,15 @@ export function InsightsPanel() {
 }
 
 function SentimentByDay({ rows }: { rows: Overview['by_day'] }) {
+  const t = useTranslations('Insights');
   const max = Math.max(...rows.map((r) => r.positive + r.neutral + r.negative), 1);
   return (
     <div>
-      <div className="flex h-36 items-end gap-1" role="img" aria-label="Analysed chats per day by sentiment">
+      <div className="flex h-36 items-end gap-1" role="img" aria-label={t('chartLabel')}>
         {rows.map((r) => {
           const total = r.positive + r.neutral + r.negative;
           return (
-            <div key={r.day} className="flex h-full min-w-0 flex-1 flex-col justify-end" title={`${r.day}: ${r.positive} positive, ${r.neutral} neutral, ${r.negative} negative`}>
+            <div key={r.day} className="flex h-full min-w-0 flex-1 flex-col justify-end" title={t('dayTitle', { day: r.day, positive: r.positive, neutral: r.neutral, negative: r.negative })}>
               <div className="flex flex-col overflow-hidden rounded-sm" style={{ height: `${(total / max) * 100}%` }}>
                 <div className={SENTIMENT_STYLE.negative.bar} style={{ flex: r.negative }} />
                 <div className={SENTIMENT_STYLE.neutral.bar} style={{ flex: r.neutral }} />
@@ -241,7 +244,7 @@ function SentimentByDay({ rows }: { rows: Overview['by_day'] }) {
           {(['positive', 'neutral', 'negative'] as const).map((s) => (
             <span key={s} className="inline-flex items-center gap-1">
               <span className={cn('size-2 rounded-full', SENTIMENT_STYLE[s].bar)} />
-              {SENTIMENT_STYLE[s].label}
+              {t(`sentiment.${s}`)}
             </span>
           ))}
         </span>

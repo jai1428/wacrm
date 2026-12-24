@@ -1,5 +1,6 @@
 'use client';
 
+import { useFormatter, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { ExternalLink, Image as ImageIcon, Megaphone } from 'lucide-react';
 
@@ -38,6 +39,8 @@ function Thumb({ url }: { url: string | null }) {
 
 /** Click-to-WhatsApp ads: clicks, leads and sales per ad. */
 export function AdsReport() {
+  const tr = useTranslations('AdsReport');
+  const format = useFormatter();
   const [days, setDays] = useState<(typeof RANGES)[number]>(30);
   const [state, setState] = useState<{ days: number; rows: AdReportRow[]; error: boolean } | null>(null);
 
@@ -59,13 +62,13 @@ export function AdsReport() {
   }, [days]);
 
   const rows = state?.days === days ? state.rows : null;
-  const t = rows ? adTotals(rows) : null;
+  const totals = rows ? adTotals(rows) : null;
 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm text-muted-foreground">Chats from ads in the last {days} days</p>
-        <div className="flex gap-1" role="group" aria-label="Period">
+        <p className="text-sm text-muted-foreground">{tr('period', { days })}</p>
+        <div className="flex gap-1" role="group" aria-label={tr('periodLabel')}>
           {RANGES.map((r) => (
             <button
               key={r}
@@ -77,52 +80,46 @@ export function AdsReport() {
                 days === r ? 'border-primary bg-primary text-primary-foreground' : 'border-border text-muted-foreground hover:bg-muted',
               )}
             >
-              {r} days
+              {tr('days', { days: r })}
             </button>
           ))}
         </div>
       </div>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Ad clicks" value={t ? String(t.clicks) : '…'} hint="Chats opened from an ad" />
-        <Stat label="Leads" value={t ? String(t.leads) : '…'} hint={t ? `${t.newContacts} new to you` : undefined} />
-        <Stat label="Converted" value={t ? String(t.converted) : '…'} hint={t ? `${conversionRate(t.converted, t.leads)} of leads` : undefined} />
-        <Stat label="Won deal value" value={t ? formatRupees(t.wonValue) : '…'} hint="Deals won after the ad click" />
+        <Stat label={tr('clicks')} value={totals ? String(totals.clicks) : '…'} hint={tr('clicksHint')} />
+        <Stat label={tr('leads')} value={totals ? String(totals.leads) : '…'} hint={totals ? tr('newToYou', { count: totals.newContacts }) : undefined} />
+        <Stat label={tr('converted')} value={totals ? String(totals.converted) : '…'} hint={totals ? tr('ofLeads', { rate: conversionRate(totals.converted, totals.leads) }) : undefined} />
+        <Stat label={tr('wonValue')} value={totals ? formatRupees(totals.wonValue) : '…'} hint={tr('wonHint')} />
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Your ads</CardTitle>
-          <CardDescription>
-            Each click-to-WhatsApp ad that opened a chat. A lead counts as converted when it&apos;s marked Converted or a deal is
-            won.
-          </CardDescription>
+          <CardTitle className="text-base">{tr('yourAds')}</CardTitle>
+          <CardDescription>{tr('yourAdsDesc')}</CardDescription>
         </CardHeader>
         <CardContent>
           {!rows ? (
-            <p className="py-8 text-center text-sm text-muted-foreground">Loading…</p>
+            <p className="py-8 text-center text-sm text-muted-foreground">{tr('loading')}</p>
           ) : state?.error ? (
-            <p className="py-8 text-center text-sm text-muted-foreground">Couldn&apos;t load the ads report. Refresh to try again.</p>
+            <p className="py-8 text-center text-sm text-muted-foreground">{tr('loadFailed')}</p>
           ) : rows.length === 0 ? (
             <div className="flex flex-col items-center gap-2 py-10 text-center">
               <Megaphone className="size-6 text-muted-foreground" aria-hidden />
-              <p className="text-sm font-medium text-foreground">No ad chats in this period</p>
-              <p className="max-w-md text-xs text-muted-foreground">
-                Run a Facebook or Instagram ad with a &quot;Send WhatsApp message&quot; button to your connected number. Every chat it
-                opens shows up here with its ad.
-              </p>
+              <p className="text-sm font-medium text-foreground">{tr('empty')}</p>
+              <p className="max-w-md text-xs text-muted-foreground">{tr('emptyHint')}</p>
             </div>
           ) : (
             <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Ad</TableHead>
-                    <TableHead className="text-right">Clicks</TableHead>
-                    <TableHead className="text-right">Leads</TableHead>
-                    <TableHead className="text-right">Converted</TableHead>
-                    <TableHead className="text-right">Won value</TableHead>
-                    <TableHead className="text-right">Last chat</TableHead>
+                    <TableHead>{tr('ad')}</TableHead>
+                    <TableHead className="text-right">{tr('clicksCol')}</TableHead>
+                    <TableHead className="text-right">{tr('leads')}</TableHead>
+                    <TableHead className="text-right">{tr('converted')}</TableHead>
+                    <TableHead className="text-right">{tr('wonCol')}</TableHead>
+                    <TableHead className="text-right">{tr('lastChat')}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -136,10 +133,10 @@ export function AdsReport() {
                             <div className="min-w-0">
                               <p className="truncate font-medium text-foreground">{adName(r)}</p>
                               <p className="flex items-center gap-1 text-xs text-muted-foreground">
-                                {r.source_id ? `ID ${r.source_id}` : 'No ad ID'}
+                                {r.source_id ? tr('adId', { id: r.source_id }) : tr('noAdId')}
                                 {link && (
                                   <a href={link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 hover:text-foreground">
-                                    · View ad <ExternalLink className="size-3" aria-hidden />
+                                    · {tr('viewAd')} <ExternalLink className="size-3" aria-hidden />
                                   </a>
                                 )}
                               </p>
@@ -149,7 +146,7 @@ export function AdsReport() {
                         <TableCell className="text-right tabular-nums">{r.clicks}</TableCell>
                         <TableCell className="text-right tabular-nums">
                           {r.leads}
-                          {Number(r.new_contacts) > 0 && <span className="block text-xs text-muted-foreground">{r.new_contacts} new</span>}
+                          {Number(r.new_contacts) > 0 && <span className="block text-xs text-muted-foreground">{tr('newCount', { count: r.new_contacts })}</span>}
                         </TableCell>
                         <TableCell className="text-right tabular-nums">
                           {r.converted}
@@ -159,12 +156,12 @@ export function AdsReport() {
                           {Number(r.won_value) > 0 ? formatRupees(Number(r.won_value)) : '—'}
                           {Number(r.won_deals) > 0 && (
                             <span className="block text-xs text-muted-foreground">
-                              {r.won_deals} deal{Number(r.won_deals) === 1 ? '' : 's'}
+                              {tr('deals', { count: Number(r.won_deals) })}
                             </span>
                           )}
                         </TableCell>
                         <TableCell className="text-right text-xs text-muted-foreground">
-                          {new Date(r.last_click).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
+                          {format.dateTime(new Date(r.last_click), { day: 'numeric', month: 'short' })}
                         </TableCell>
                       </TableRow>
                     );
