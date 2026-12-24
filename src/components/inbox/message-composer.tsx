@@ -58,6 +58,7 @@ import { validateInteractivePayload } from "@/lib/whatsapp/interactive";
 import type { InteractiveMessagePayload, QuickReply } from "@/types";
 import { QuickReplyPicker } from "./quick-reply-picker";
 import { FormPicker } from "./form-picker";
+import { ComposerTranslateButton } from "./translate";
 
 /** Media content types an agent can send from the composer. */
 export type ComposerMediaKind = "image" | "video" | "document" | "audio";
@@ -773,6 +774,21 @@ export function MessageComposer({
               <Sparkles className="h-4 w-4" />
             )}
           </GatedButton>
+
+          {!readOnly && (
+            <ComposerTranslateButton
+              conversationId={conversationId}
+              text={text}
+              disabled={sessionExpired}
+              onTranslated={(translated) => {
+                setText(translated);
+                requestAnimationFrame(() => {
+                  adjustHeight();
+                  textareaRef.current?.focus();
+                });
+              }}
+            />
+          )}
           </div>
 
           <textarea
