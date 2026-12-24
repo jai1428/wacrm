@@ -1,0 +1,180 @@
+{
+  "Api": {
+    "common": {
+      "notFound": "ಕಂಡುಬಂದಿಲ್ಲ",
+      "invalidJson": "ಅಮಾನ್ಯ JSON",
+      "internalServerError": "ಆಂತರಿಕ ಸರ್ವರ್ ದೋಷ",
+      "profileNotLinked": "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಯಾವುದೇ ಖಾತೆಗೆ ಲಿಂಕ್ ಆಗಿಲ್ಲ.",
+      "conversationNotFound": "ಸಂಭಾಷಣೆ ಕಂಡುಬಂದಿಲ್ಲ",
+      "failedToLoadConversation": "ಸಂಭಾಷಣೆ ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ",
+      "whatsappNotConfigured": "WhatsApp ಕಾನ್ಫಿಗರ್ ಆಗಿಲ್ಲ",
+      "whatsappNotConfiguredDot": "WhatsApp ಕಾನ್ಫಿಗರ್ ಆಗಿಲ್ಲ.",
+      "whatsappNotConfiguredSetup": "WhatsApp ಕಾನ್ಫಿಗರ್ ಆಗಿಲ್ಲ. ಮೊದಲು ನಿಮ್ಮ WhatsApp ಇಂಟಿಗ್ರೇಶನ್ ಸೆಟಪ್ ಮಾಡಿ.",
+      "whatsappNotConfiguredConnect": "WhatsApp ಕಾನ್ಫಿಗರ್ ಆಗಿಲ್ಲ. ಮೊದಲು ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ನಿಮ್ಮ WhatsApp Business ಖಾತೆ ಸಂಪರ್ಕಿಸಿ.",
+      "wabaIdMissing": "WABA (WhatsApp Business Account) ID ಇಲ್ಲ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ನಿಮ್ಮ ಖಾತೆ ಮತ್ತೆ ಸಂಪರ್ಕಿಸಿ.",
+      "unknownError": "ಅಜ್ಞಾತ ದೋಷ",
+      "invalidRequestBody": "ಅಮಾನ್ಯ ವಿನಂತಿ ಬಾಡಿ",
+      "titleEmpty": "ಶೀರ್ಷಿಕೆ ಖಾಲಿ ಇರಬಾರದು",
+      "insertFailed": "ಸೇರಿಸಲು ವಿಫಲವಾಗಿದೆ"
+    },
+    "account": {
+      "invitations": {
+        "revokeFailed": "ಆಹ್ವಾನ ರದ್ದುಮಾಡಲು ವಿಫಲವಾಗಿದೆ",
+        "notFound": "ಆಹ್ವಾನ ಕಂಡುಬಂದಿಲ್ಲ",
+        "loadFailed": "ಆಹ್ವಾನಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ",
+        "roleInvalid": "'role' admin, agent, viewer ಇವುಗಳಲ್ಲಿ ಒಂದಾಗಿರಬೇಕು",
+        "labelTooLong": "ಲೇಬಲ್ {max} ಅಕ್ಷರಗಳು ಅಥವಾ ಕಡಿಮೆ ಇರಬೇಕು",
+        "createFailed": "ಆಹ್ವಾನ ರಚಿಸಲು ವಿಫಲವಾಗಿದೆ"
+      },
+      "members": {
+        "loadFailed": "ಸದಸ್ಯರನ್ನು ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ",
+        "updateFailed": "ಸದಸ್ಯರನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ",
+        "roleInvalid": "'role' owner, admin, agent, viewer ಇವುಗಳಲ್ಲಿ ಒಂದಾಗಿರಬೇಕು",
+        "useTransferOwnership": "ಸದಸ್ಯರನ್ನು ಮಾಲೀಕರನ್ನಾಗಿಸಲು POST /api/account/transfer-ownership ಬಳಸಿ"
+      },
+      "nameMustBeString": "'name' ಸ್ಟ್ರಿಂಗ್ ಆಗಿರಬೇಕು",
+      "nameEmpty": "ಖಾತೆ ಹೆಸರು ಖಾಲಿ ಇರಬಾರದು",
+      "nameTooLong": "ಖಾತೆ ಹೆಸರು {max} ಅಕ್ಷರಗಳು ಅಥವಾ ಕಡಿಮೆ ಇರಬೇಕು",
+      "updateFailed": "ಖಾತೆ ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ",
+      "transferFailed": "ಮಾಲೀಕತ್ವ ವರ್ಗಾಯಿಸಲು ವಿಫಲವಾಗಿದೆ",
+      "newOwnerInvalid": "'newOwnerUserId' ಮಾನ್ಯ UUID ಆಗಿರಬೇಕು",
+      "leave": {
+        "ownerCannotLeave": "ಖಾತೆ ಮಾಲೀಕರು ಹೊರಬರಲಾಗದು; ಮೊದಲು ಮಾಲೀಕತ್ವ ವರ್ಗಾಯಿಸಿ",
+        "failed": "ಖಾತೆಯಿಂದ ಹೊರಬರಲು ವಿಫಲವಾಗಿದೆ"
+      }
+    },
+    "invitations": {
+      "redeemFailed": "ಆಹ್ವಾನ ಸ್ವೀಕರಿಸಲು ವಿಫಲವಾಗಿದೆ"
+    },
+    "ai": {
+      "pausedRequired": "paused (boolean) ಕಡ್ಡಾಯ",
+      "updateConversationFailed": "ಸಂಭಾಷಣೆ ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ",
+      "loadConfigFailed": "AI ಕಾನ್ಫಿಗರೇಶನ್ ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ",
+      "providerInvalid": "provider \"openai\", \"anthropic\" ಅಥವಾ \"openai_compatible\" ಆಗಿರಬೇಕು",
+      "baseUrlRequired": "openai_compatible ಗೆ base_url ಕಡ್ಡಾಯ",
+      "baseUrlInvalid": "base_url ಮಾನ್ಯ http(s) URL ಆಗಿರಬೇಕು",
+      "modelRequired": "model ಕಡ್ಡಾಯ",
+      "handoffNotMember": "handoff_agent_id ಈ ಖಾತೆಯ ಸದಸ್ಯರಾಗಿರಬೇಕು",
+      "validateWithProviderFailed": "ಪ್ರೊವೈಡರ್‌ನೊಂದಿಗೆ API ಕೀ ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ.",
+      "validateEmbeddingsFailed": "ಎಂಬೆಡಿಂಗ್ ಕೀ ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ.",
+      "saveConfigFailed": "AI ಕಾನ್ಫಿಗರೇಶನ್ ಉಳಿಸಲು ವಿಫಲವಾಗಿದೆ",
+      "deleteConfigFailed": "AI ಕಾನ್ಫಿಗರೇಶನ್ ಅಳಿಸಲು ವಿಫಲವಾಗಿದೆ",
+      "conversationIdRequired": "conversation_id ಕಡ್ಡಾಯ",
+      "notConfigured": "AI ಸಹಾಯಕ ಸೆಟಪ್ ಆಗಿಲ್ಲ. ಅದನ್ನು Settings → AI Assistant ನಲ್ಲಿ ಸಕ್ರಿಯಗೊಳಿಸಿ.",
+      "noMessages": "ಡ್ರಾಫ್ಟ್ ಮಾಡಲು ಇನ್ನೂ ಸಂದೇಶಗಳಿಲ್ಲ.",
+      "messagesRequired": "messages ಕಡ್ಡಾಯ",
+      "sendMessageToTest": "ಏಜೆಂಟ್ ಪರೀಕ್ಷಿಸಲು ಸಂದೇಶ ಕಳುಹಿಸಿ.",
+      "noAgentConfigured": "ಇನ್ನೂ ಏಜೆಂಟ್ ಕಾನ್ಫಿಗರ್ ಆಗಿಲ್ಲ. ಸೆಟಪ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಪ್ರೊವೈಡರ್ ಕೀ ಸೇರಿಸಿ.",
+      "validateFailed": "API ಕೀ ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ.",
+      "loadUsageFailed": "ಬಳಕೆ ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ",
+      "knowledge": {
+        "loadDocFailed": "ದಾಖಲೆ ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ",
+        "nothingToUpdate": "ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ಏನೂ ಇಲ್ಲ",
+        "contentEmpty": "content ಖಾಲಿ ಇರಬಾರದು",
+        "updateDocFailed": "ದಾಖಲೆ ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ",
+        "indexingFailed": "ಸೂಚೀಕರಣ ವಿಫಲವಾಗಿದೆ",
+        "updatedIndexFailed": "ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ, ಆದರೆ ಅರ್ಥ-ಆಧಾರಿತ ಸೂಚೀಕರಣ ವಿಫಲವಾಗಿದೆ ({message}). ಕೀವರ್ಡ್ ಹುಡುಕಾಟ ಇನ್ನೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ; ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಮರು-ಸೂಚೀಕರಣ ಬಳಸಿ.",
+        "updatedNotIndexed": "ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ, ಆದರೆ ಸೂಚೀಕರಣ ವಿಫಲವಾಗಿದೆ ({message}). ದಾಖಲೆ ಇನ್ನೂ ಹುಡುಕಲಾಗದು; ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಮರು-ಸೂಚೀಕರಣ ಬಳಸಿ.",
+        "deleteDocFailed": "ದಾಖಲೆ ಅಳಿಸಲು ವಿಫಲವಾಗಿದೆ",
+        "loadDocsFailed": "ದಾಖಲೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ",
+        "loadKbFailed": "ಜ್ಞಾನ ಭಂಡಾರ ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ",
+        "titleContentRequired": "title ಮತ್ತು content ಕಡ್ಡಾಯ",
+        "saveDocFailed": "ದಾಖಲೆ ಉಳಿಸಲು ವಿಫಲವಾಗಿದೆ",
+        "savedIndexFailed": "ಉಳಿಸಲಾಗಿದೆ, ಆದರೆ ಅರ್ಥ-ಆಧಾರಿತ ಸೂಚೀಕರಣ ವಿಫಲವಾಗಿದೆ ({message}). ಕೀವರ್ಡ್ ಹುಡುಕಾಟ ಇನ್ನೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ; ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಮರು-ಸೂಚೀಕರಣ ಬಳಸಿ.",
+        "savedNotIndexed": "ಉಳಿಸಲಾಗಿದೆ, ಆದರೆ ಸೂಚೀಕರಣ ವಿಫಲವಾಗಿದೆ ({message}). ದಾಖಲೆ ಇನ್ನೂ ಹುಡುಕಲಾಗದು; ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಮರು-ಸೂಚೀಕರಣ ಬಳಸಿ."
+      }
+    },
+    "automations": {
+      "copyName": "{name} (ನಕಲು)",
+      "copyFailed": "ನಕಲು ವಿಫಲವಾಗಿದೆ",
+      "invalidActiveConfig": "ಅಮಾನ್ಯ ಕಾನ್ಫಿಗರೇಶನ್‌ನೊಂದಿಗೆ ಆಟೊಮೇಷನ್ ಸಕ್ರಿಯವಾಗಿ ಇಡಲಾಗದು",
+      "invalidActivateConfig": "ಅಮಾನ್ಯ ಕಾನ್ಫಿಗರೇಶನ್‌ನೊಂದಿಗೆ ಆಟೊಮೇಷನ್ ಸಕ್ರಿಯಗೊಳಿಸಲಾಗದು",
+      "nameTriggerRequired": "name ಮತ್ತು trigger_type ಕಡ್ಡಾಯ"
+    },
+    "contacts": {
+      "tagIdRequired": "tag_id ಕಡ್ಡಾಯ"
+    },
+    "flows": {
+      "statusInvalid": "status 'draft' | 'active' | 'archived' ಇವುಗಳಲ್ಲಿ ಒಂದಾಗಿರಬೇಕು",
+      "cannotActivate": "ಫ್ಲೋ ಸಕ್ರಿಯಗೊಳಿಸಲಾಗದು — ಮೊದಲು ಕೆಳಗಿನ ಸಮಸ್ಯೆಗಳನ್ನು ಸರಿಪಡಿಸಿ.",
+      "cannotSaveActive": "ಈ ಫ್ಲೋ ಲೈವ್ ಆಗಿದೆ, ಹಾಗಾಗಿ ಈ ಸಮಸ್ಯೆಗಳೊಂದಿಗೆ ಉಳಿಸಲಾಗದು. ಅವನ್ನು ಸರಿಪಡಿಸಿ ಅಥವಾ ಮೊದಲು ಫ್ಲೋ ವಿರಾಮಗೊಳಿಸಿ.",
+      "timeoutHoursInvalid": "on_timeout_hours 0 ಕ್ಕಿಂತ ಹೆಚ್ಚು ಮತ್ತು ಗರಿಷ್ಠ {max} ಸಂಖ್ಯೆ ಆಗಿರಬೇಕು.",
+      "nameEmpty": "name ಖಾಲಿ ಇರಬಾರದು",
+      "unknownTemplate": "ಅಜ್ಞಾತ template_slug \"{slug}\"",
+      "insertFailed": "ಫ್ಲೋ ಸೇರಿಸಲು ವಿಫಲವಾಗಿದೆ",
+      "nameRequired": "name ಕಡ್ಡಾಯ"
+    },
+    "quickReplies": {
+      "kindInvalid": "kind \"text\" ಅಥವಾ \"interactive\" ಆಗಿರಬೇಕು",
+      "contentTextRequired": "ಪಠ್ಯ ತ್ವರಿತ ಉತ್ತರಗಳಿಗೆ content_text ಕಡ್ಡಾಯ",
+      "titleRequired": "title ಕಡ್ಡಾಯ"
+    },
+    "broadcast": {
+      "alreadyRunning": "ಈ ಬ್ರಾಡ್‌ಕಾಸ್ಟ್‌ಗೆ ವಿತರಣೆ ಈಗಾಗಲೇ ನಡೆಯುತ್ತಿದೆ. ಮತ್ತೆ ಮುಂದುವರಿಸುವ ಮೊದಲು ಅದು ಮುಗಿಯುವವರೆಗೆ ಕಾಯಿರಿ.",
+      "recipientsRequired": "`recipients` (ಆದ್ಯತೆ) ಅಥವಾ `phone_numbers` ನೀಡಿ — ಖಾಲಿಯಲ್ಲದ array ಆಗಿರಬೇಕು",
+      "templateNameRequired": "template_name ಕಡ್ಡಾಯ",
+      "templateMalformed": "ಟೆಂಪ್ಲೇಟ್ ದಾಖಲೆ ಸ್ಥಳೀಯವಾಗಿ ತಪ್ಪಾಗಿದೆ — ಬ್ರಾಡ್‌ಕಾಸ್ಟ್ ಮಾಡುವ ಮೊದಲು ಸರಿಪಡಿಸಲು ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ \"Meta ನಿಂದ ಸಿಂಕ್\" ಚಲಾಯಿಸಿ.",
+      "invalidPhoneFormat": "ಅಮಾನ್ಯ ಫೋನ್ ಸಂಖ್ಯೆ ಸ್ವರೂಪ"
+    },
+    "whatsappConfig": {
+      "fetchFailed": "ಕಾನ್ಫಿಗರೇಶನ್ ಪಡೆಯಲು ವಿಫಲವಾಗಿದೆ",
+      "noConfig": "ಇನ್ನೂ ಯಾವುದೇ WhatsApp ಕಾನ್ಫಿಗರೇಶನ್ ಉಳಿಸಿಲ್ಲ. ಫಾರ್ಮ್ ಭರ್ತಿ ಮಾಡಿ ಕಾನ್ಫಿಗರೇಶನ್ ಉಳಿಸಿ ಕ್ಲಿಕ್ ಮಾಡಿ.",
+      "phoneIdDigits": "Phone Number ID ನಲ್ಲಿ ಅಂಕಿಗಳು ಮಾತ್ರ ಇರಬೇಕು — ಇದು Meta → WhatsApp → API Setup ನಲ್ಲಿ ಕಾಣುವ ಅಂಕಿಯ id, ಫೋನ್ ಸಂಖ್ಯೆ ಅಲ್ಲ.",
+      "wabaIdDigits": "WhatsApp Business Account ID ನಲ್ಲಿ ಅಂಕಿಗಳು ಮಾತ್ರ ಇರಬೇಕು — Meta → WhatsApp → API Setup ನಿಂದ ನಕಲಿಸಿ.",
+      "validateFailed": "ಕಾನ್ಫಿಗರೇಶನ್ ಪರಿಶೀಲಿಸಲು ವಿಫಲವಾಗಿದೆ",
+      "numberLinkedElsewhere": "ಈ WhatsApp ಫೋನ್ ಸಂಖ್ಯೆ ಈ ಇನ್‌ಸ್ಟೆನ್ಸ್‌ನಲ್ಲಿ ಇನ್ನೊಂದು ಖಾತೆಗೆ ಈಗಾಗಲೇ ಲಿಂಕ್ ಆಗಿದೆ. ಪ್ರತಿ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ಒಬ್ಬ Metawox ಬಳಕೆದಾರರಿಗೆ ಮಾತ್ರ ಸಂಪರ್ಕಿಸಬಹುದು.",
+      "updateFailed": "ಕಾನ್ಫಿಗರೇಶನ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ",
+      "saveFailed": "ಕಾನ್ಫಿಗರೇಶನ್ ಉಳಿಸಲು ವಿಫಲವಾಗಿದೆ",
+      "deleteFailed": "ಕಾನ್ಫಿಗರೇಶನ್ ಅಳಿಸಲು ವಿಫಲವಾಗಿದೆ",
+      "noConfigShort": "ಇನ್ನೂ ಯಾವುದೇ WhatsApp ಕಾನ್ಫಿಗರೇಶನ್ ಉಳಿಸಿಲ್ಲ.",
+      "phoneCheckFailed": "ಫೋನ್ ಮೆಟಾಡೇಟಾ ಪರಿಶೀಲನೆ ವಿಫಲವಾಗಿದೆ: {message}",
+      "wabaNoApps": "WABA ಗೆ ಯಾವುದೇ ಚಂದಾದಾರ ಆ್ಯಪ್ ಇಲ್ಲ. ಚಂದಾದಾರರಾಗಲು ಕಾನ್ಫಿಗರೇಶನ್ ಮತ್ತೆ ಉಳಿಸಿ.",
+      "wabaCheckFailed": "WABA ಚಂದಾದಾರಿಕೆ ಪರಿಶೀಲನೆ ವಿಫಲವಾಗಿದೆ: {message}",
+      "noWabaId": "ಯಾವುದೇ WABA ID ಉಳಿಸಿಲ್ಲ — ಅದಿಲ್ಲದೆ ವೆಬ್‌ಹುಕ್‌ಗಳನ್ನು ಸಂಪರ್ಕಿಸಲಾಗದು. ಫಾರ್ಮ್‌ನಲ್ಲಿ ಸೇರಿಸಿ ಮತ್ತೆ ಉಳಿಸಿ."
+    },
+    "media": {
+      "idRequired": "Media ID ಕಡ್ಡಾಯ",
+      "fetchFailed": "ಮೀಡಿಯಾ ಪಡೆಯಲು ವಿಫಲವಾಗಿದೆ",
+      "notFound": "ಮೀಡಿಯಾ ಕಂಡುಬಂದಿಲ್ಲ"
+    },
+    "react": {
+      "idEmojiRequired": "message_id ಮತ್ತು emoji ಕಡ್ಡಾಯ",
+      "messageNotFound": "ಸಂದೇಶ ಕಂಡುಬಂದಿಲ್ಲ",
+      "notSent": "WhatsApp ಗೆ ಕಳುಹಿಸದ ಸಂದೇಶಕ್ಕೆ ಪ್ರತಿಕ್ರಿಯಿಸಲಾಗದು",
+      "contactNoPhone": "ಸಂಪರ್ಕಕ್ಕೆ ಫೋನ್ ಸಂಖ್ಯೆ ಅಥವಾ WhatsApp user ID ಇಲ್ಲ",
+      "unknownMetaError": "ಅಜ್ಞಾತ Meta API ದೋಷ",
+      "metaError": "Meta API ದೋಷ: {message}",
+      "dbDeleteFailed": "ಪ್ರತಿಕ್ರಿಯೆ Meta ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ ಆದರೆ DB ಯಿಂದ ಅಳಿಸಲು ವಿಫಲವಾಗಿದೆ",
+      "dbUpsertFailed": "ಪ್ರತಿಕ್ರಿಯೆ Meta ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ ಆದರೆ DB ಯಲ್ಲಿ ಉಳಿಸಲು ವಿಫಲವಾಗಿದೆ"
+    },
+    "send": {
+      "idsRequired": "conversation_id ಅಥವಾ contact_id, ಜೊತೆಗೆ message_type, ಕಡ್ಡಾಯ",
+      "contactNotFound": "ಸಂಪರ್ಕ ಕಂಡುಬಂದಿಲ್ಲ",
+      "openConversationFailed": "ಈ ಸಂಪರ್ಕಕ್ಕೆ ಸಂಭಾಷಣೆ ತೆರೆಯಲು ವಿಫಲವಾಗಿದೆ"
+    },
+    "templates": {
+      "invalidId": "ಅಮಾನ್ಯ ಟೆಂಪ್ಲೇಟ್ id.",
+      "invalidJsonBody": "ಅಮಾನ್ಯ JSON ಬಾಡಿ.",
+      "notFound": "ಟೆಂಪ್ಲೇಟ್ ಕಂಡುಬಂದಿಲ್ಲ.",
+      "neverSubmitted": "ಈ ಟೆಂಪ್ಲೇಟ್ ಅನ್ನು ಎಂದೂ Meta ಗೆ ಸಲ್ಲಿಸಿಲ್ಲ — ಸಲ್ಲಿಸಲು ಹೊಸ ಟೆಂಪ್ಲೇಟ್ ಬಳಸಿ.",
+      "statusNotEditable": "{status} ಸ್ಥಿತಿಯ ಟೆಂಪ್ಲೇಟ್‌ಗಳನ್ನು ಸಂಪಾದಿಸಲಾಗದು. ಅನುಮತಿ: APPROVED, REJECTED, PAUSED.",
+      "categoryLockedApproved": "ಅನುಮೋದಿತ ಟೆಂಪ್ಲೇಟ್‌ನ ವರ್ಗ ಬದಲಿಸಲು Meta ಅನುಮತಿಸುವುದಿಲ್ಲ. ಬದಲಿಗೆ ಹೊಸ ಟೆಂಪ್ಲೇಟ್ ರಚಿಸಿ.",
+      "validationFailed": "ಪರಿಶೀಲನೆ ವಿಫಲವಾಗಿದೆ.",
+      "headerUploadFailed": "ಹೆಡರ್ ಮೀಡಿಯಾ ಅಪ್‌ಲೋಡ್ ವಿಫಲವಾಗಿದೆ.",
+      "metaEditFailed": "Meta ಸಂಪಾದನೆ ವಿಫಲವಾಗಿದೆ.",
+      "editedSaveFailed": "Meta ನಲ್ಲಿ ಸಂಪಾದಿಸಲಾಗಿದೆ ಆದರೆ ಸ್ಥಳೀಯವಾಗಿ ಉಳಿಸಲು ವಿಫಲವಾಗಿದೆ: {message}. ಸರಿಪಡಿಸಲು \"Meta ನಿಂದ ಸಿಂಕ್\" ಚಲಾಯಿಸಿ.",
+      "editFailed": "ಟೆಂಪ್ಲೇಟ್ ಸಂಪಾದಿಸಲು ವಿಫಲವಾಗಿದೆ.",
+      "notConfiguredDelete": "WhatsApp ಕಾನ್ಫಿಗರ್ ಆಗಿಲ್ಲ — Meta ನಲ್ಲಿ ಅಳಿಸಲಾಗದು.",
+      "metaDeleteFailed": "Meta ಅಳಿಸುವಿಕೆ ವಿಫಲವಾಗಿದೆ.",
+      "deletedLocalFailed": "Meta ನಲ್ಲಿ ಅಳಿಸಲಾಗಿದೆ ಆದರೆ ಸ್ಥಳೀಯವಾಗಿ ಅಳಿಸಲು ವಿಫಲವಾಗಿದೆ: {message}.",
+      "deleteFailed": "ಟೆಂಪ್ಲೇಟ್ ಅಳಿಸಲು ವಿಫಲವಾಗಿದೆ.",
+      "metaSubmitFailed": "Meta ಸಲ್ಲಿಕೆ ವಿಫಲವಾಗಿದೆ.",
+      "rateLimit": "Meta ದರ ಮಿತಿ ತಲುಪಿದೆ (ಗಂಟೆಗೆ 100 ಟೆಂಪ್ಲೇಟ್ ರಚನೆಗಳು). ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "submittedSaveFailed": "Meta ಗೆ ಸಲ್ಲಿಸಲಾಗಿದೆ ಆದರೆ ಸ್ಥಳೀಯವಾಗಿ ಉಳಿಸಲು ವಿಫಲವಾಗಿದೆ: {message}. ಸರಿಪಡಿಸಲು \"Meta ನಿಂದ ಸಿಂಕ್\" ಚಲಾಯಿಸಿ.",
+      "alreadyExists": "{name} ({language}) ಹೆಸರಿನ ಟೆಂಪ್ಲೇಟ್ ಈ ಖಾತೆಯಲ್ಲಿ ಈಗಾಗಲೇ ಇದೆ. ಹೊಸದನ್ನು ರಚಿಸುವ ಬದಲು ಆ ಟೆಂಪ್ಲೇಟ್ ಸಂಪಾದಿಸಿ ಅಥವಾ ಮತ್ತೆ ಸಲ್ಲಿಸಿ.",
+      "submitFailed": "ಟೆಂಪ್ಲೇಟ್ ಸಲ್ಲಿಸಲು ವಿಫಲವಾಗಿದೆ.",
+      "metaApiStatus": "Meta API ದೋಷ: {status}",
+      "syncFailed": "ಟೆಂಪ್ಲೇಟ್‌ಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ"
+    }
+  }
+}
