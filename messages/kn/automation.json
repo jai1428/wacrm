@@ -1,0 +1,543 @@
+{
+  "Automations": {
+    "list": {
+      "title": "ಆಟೊಮೇಷನ್‌ಗಳು",
+      "subtitle": "WhatsApp® ಘಟನೆಗಳಿಗೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪ್ರತಿಕ್ರಿಯಿಸುವ ವರ್ಕ್‌ಫ್ಲೋಗಳನ್ನು ರಚಿಸಿ.",
+      "create": "ಆಟೊಮೇಷನ್ ರಚಿಸಿ",
+      "retry": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+      "templatesTitle": "ತ್ವರಿತ-ಪ್ರಾರಂಭ ಟೆಂಪ್ಲೇಟ್‌ಗಳು",
+      "emptyTitle": "ಇನ್ನೂ ಆಟೊಮೇಷನ್‌ಗಳಿಲ್ಲ",
+      "emptyDesc": "ಮೇಲಿನ ಟೆಂಪ್ಲೇಟ್ ಆರಿಸಿ ಅಥವಾ ಹೊಸದಾಗಿ ರಚಿಸಿ.",
+      "runs": "{count} ರನ್",
+      "runsPlural": "{count} ರನ್‌ಗಳು",
+      "lastRun": "ಕೊನೆಯದು {time}",
+      "activate": "ಸಕ್ರಿಯಗೊಳಿಸಿ",
+      "deactivate": "ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ",
+      "edit": "ಸಂಪಾದಿಸಿ",
+      "duplicate": "ನಕಲು ಮಾಡಿ",
+      "viewLogs": "ಲಾಗ್‌ಗಳನ್ನು ನೋಡಿ",
+      "delete": "ಅಳಿಸಿ",
+      "cancel": "ರದ್ದುಮಾಡಿ",
+      "deleteTitle": "ಆಟೊಮೇಷನ್ ಅಳಿಸಿ",
+      "deleteDesc": "ಇದು {name} ಮತ್ತು ಅದರ ಕಾರ್ಯಗತ ಇತಿಹಾಸವನ್ನು ಶಾಶ್ವತವಾಗಿ ತೆಗೆದುಹಾಕುತ್ತದೆ. ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗದು.",
+      "activeIndicator": "ಸಕ್ರಿಯ",
+      "openMenu": "ಮೆನು ತೆರೆಯಿರಿ",
+      "toasts": {
+        "activated": "ಆಟೊಮೇಷನ್ ಸಕ್ರಿಯಗೊಂಡಿದೆ",
+        "paused": "ಆಟೊಮೇಷನ್ ವಿರಾಮಗೊಂಡಿದೆ",
+        "duplicated": "ಆಟೊಮೇಷನ್ ನಕಲು ಮಾಡಲಾಗಿದೆ",
+        "deleted": "ಆಟೊಮೇಷನ್ ಅಳಿಸಲಾಗಿದೆ",
+        "updateError": "ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ",
+        "duplicateError": "ನಕಲು ಮಾಡಲು ವಿಫಲವಾಗಿದೆ",
+        "deleteError": "ಅಳಿಸಲು ವಿಫಲವಾಗಿದೆ"
+      },
+      "loadFailed": "ಆಟೊಮೇಷನ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ"
+    },
+    "edit": {
+      "loading": "ಲೋಡ್ ಆಗುತ್ತಿದೆ...",
+      "loadError": "ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ ({status})",
+      "back": "ಆಟೊಮೇಷನ್‌ಗಳಿಗೆ ಹಿಂತಿರುಗಿ"
+    },
+    "logs": {
+      "title": "ಕಾರ್ಯಗತ ಲಾಗ್‌ಗಳು",
+      "loadError": "ಲಾಗ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ",
+      "emptyTitle": "ಇನ್ನೂ ಕಾರ್ಯಗತಗೊಂಡಿಲ್ಲ",
+      "emptyDesc": "ಇಲ್ಲಿ ರನ್‌ಗಳನ್ನು ನೋಡಲು ಈ ಆಟೊಮೇಷನ್ ಅನ್ನು ಪ್ರಚೋದಿಸಿ.",
+      "unknownContact": "ಅಜ್ಞಾತ ಸಂಪರ್ಕ",
+      "step": "{count} ಹಂತ",
+      "stepPlural": "{count} ಹಂತಗಳು",
+      "noSteps": "ಯಾವುದೇ ಹಂತ ದಾಖಲಾಗಿಲ್ಲ.",
+      "status": {
+        "success": "ಯಶಸ್ವಿ",
+        "partial": "ಭಾಗಶಃ",
+        "failed": "ವಿಫಲ"
+      },
+      "back": "ಹಿಂದೆ",
+      "backAria": "ಹಿಂದೆ"
+    },
+    "relative": {
+      "never": "ಎಂದೂ ಇಲ್ಲ",
+      "justNow": "ಈಗಷ್ಟೇ",
+      "minutesAgo": "{n} ನಿ ಹಿಂದೆ",
+      "hoursAgo": "{n} ಗಂ ಹಿಂದೆ",
+      "daysAgo": "{n} ದಿ ಹಿಂದೆ"
+    },
+    "builder": {
+      "steps": {
+        "send_message": "ಸಂದೇಶ ಕಳುಹಿಸಿ",
+        "send_buttons": "ಬಟನ್‌ಗಳನ್ನು ಕಳುಹಿಸಿ",
+        "send_list": "ಪಟ್ಟಿ ಕಳುಹಿಸಿ",
+        "send_template": "ಟೆಂಪ್ಲೇಟ್ ಕಳುಹಿಸಿ",
+        "add_tag": "ಟ್ಯಾಗ್ ಸೇರಿಸಿ",
+        "remove_tag": "ಟ್ಯಾಗ್ ತೆಗೆಯಿರಿ",
+        "assign_conversation": "ಸಂಭಾಷಣೆ ನಿಯೋಜಿಸಿ",
+        "update_contact_field": "ಸಂಪರ್ಕ ಫೀಲ್ಡ್ ಅಪ್‌ಡೇಟ್",
+        "create_deal": "ಡೀಲ್ ರಚಿಸಿ",
+        "wait": "ಕಾಯಿರಿ",
+        "condition": "ಷರತ್ತು (ಇದ್ದರೆ/ಇಲ್ಲದಿದ್ದರೆ)",
+        "send_webhook": "ವೆಬ್‌ಹುಕ್ ಕಳುಹಿಸಿ",
+        "close_conversation": "ಸಂಭಾಷಣೆ ಮುಚ್ಚಿ"
+      },
+      "triggers": {
+        "new_message_received": {
+          "label": "ಹೊಸ ಸಂದೇಶ ಸ್ವೀಕರಿಸಲಾಗಿದೆ",
+          "hint": "ಯಾವುದೇ ಒಳಬರುವ ಸಂದೇಶ"
+        },
+        "first_inbound_message": {
+          "label": "ಸಂಪರ್ಕದಿಂದ ಮೊದಲ ಸಂದೇಶ",
+          "hint": "ಈ ಸಂಪರ್ಕ ನಿಮಗೆ ಮೊದಲ ಬಾರಿ ಸಂದೇಶ ಕಳುಹಿಸಿದಾಗ (ಕೈಯಾರೆ ಸೇರಿಸಿದ ಸಂಪರ್ಕಗಳಿಗೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ)"
+        },
+        "interactive_reply": {
+          "label": "ಬಟನ್ / ಪಟ್ಟಿ ಉತ್ತರ",
+          "hint": "ಗ್ರಾಹಕರು id ಹೊಂದುವ ಬಟನ್ ಅಥವಾ ಪಟ್ಟಿ ಸಾಲು ಟ್ಯಾಪ್ ಮಾಡಿದಾಗ — ಆಟೊಮೇಷನ್‌ಗಳಾದ್ಯಂತ ಮೆನುಗಳನ್ನು ಜೋಡಿಸಿ"
+        },
+        "new_contact_created": {
+          "label": "ಹೊಸ ಸಂಪರ್ಕ ರಚಿಸಲಾಗಿದೆ",
+          "hint": "ಒಳಬರುವ ಸಂದೇಶದಿಂದ ಸಂಪರ್ಕ ಸ್ವಯಂ-ರಚನೆಯಾದಾಗ"
+        },
+        "conversation_assigned": {
+          "label": "ಸಂಭಾಷಣೆ ನಿಯೋಜಿಸಲಾಗಿದೆ",
+          "hint": "ಏಜೆಂಟ್‌ಗೆ ನಿಯೋಜಿಸಿದಾಗ"
+        },
+        "tag_added": {
+          "label": "ಟ್ಯಾಗ್ ಸೇರಿಸಲಾಗಿದೆ",
+          "hint": "ಸಂಪರ್ಕಕ್ಕೆ ಟ್ಯಾಗ್ ಸೇರಿಸಿದಾಗ"
+        },
+        "time_based": {
+          "label": "ಸಮಯ-ಆಧಾರಿತ",
+          "hint": "ಪುನರಾವರ್ತಿತ ವೇಳಾಪಟ್ಟಿಯಲ್ಲಿ"
+        }
+      },
+      "trigger": "ಟ್ರಿಗರ್",
+      "triggerType": "ಟ್ರಿಗರ್ ಪ್ರಕಾರ",
+      "replyIds": "ಉತ್ತರ ID ಗಳು",
+      "replyIdsHint": "yes, no, more_info",
+      "replyIdsHelp": "ಹೊಂದಿಸಬೇಕಾದ ಬಟನ್/ಪಟ್ಟಿ-ಸಾಲು id ಗಳು, ಅಲ್ಪವಿರಾಮದಿಂದ ಬೇರ್ಪಡಿಸಿ, ನಿಖರವಾಗಿ. ಬಟನ್ ಕಳುಹಿಸಿ / ಪಟ್ಟಿ ಕಳುಹಿಸಿ ಹಂತದಲ್ಲಿ ಹೊಂದಿಸಿದ ಅದೇ id ಗಳನ್ನು ಬಳಸಿ.",
+      "schedule": "ವೇಳಾಪಟ್ಟಿ",
+      "scheduleHint": "Cron ಅಭಿವ್ಯಕ್ತಿ (ಉದಾ. 0 9 * * 1-5)",
+      "schedulePlaceholder": "Cron ಅಭಿವ್ಯಕ್ತಿ ಅಥವಾ HH:mm",
+      "active": "ಸಕ್ರಿಯ",
+      "activeAria": "ಸಕ್ರಿಯ",
+      "save": "ಉಳಿಸಿ",
+      "saveDraft": "ಡ್ರಾಫ್ಟ್ ಉಳಿಸಿ",
+      "untitled": "ಶೀರ್ಷಿಕೆರಹಿತ ಆಟೊಮೇಷನ್",
+      "backToAutomations": "ಆಟೊಮೇಷನ್‌ಗಳಿಗೆ ಹಿಂತಿರುಗಿ",
+      "toasts": {
+        "saved": "ಆಟೊಮೇಷನ್ ಉಳಿಸಲಾಗಿದೆ",
+        "created": "ಆಟೊಮೇಷನ್ ರಚಿಸಲಾಗಿದೆ",
+        "saveFailed": "ಉಳಿಸಲು ವಿಫಲವಾಗಿದೆ",
+        "issueAt": "{path} ನಲ್ಲಿ"
+      },
+      "tags": {
+        "select": "ಟ್ಯಾಗ್ ಆಯ್ಕೆಮಾಡಿ…",
+        "placeholder": "ಟ್ಯಾಗ್ id",
+        "unknown": "{id} (ಅಜ್ಞಾತ ಟ್ಯಾಗ್)"
+      },
+      "fields": {
+        "name": "ಹೆಸರು",
+        "email": "ಇಮೇಲ್",
+        "company": "ಕಂಪನಿ",
+        "customFields": "ಕಸ್ಟಮ್ ಫೀಲ್ಡ್‌ಗಳು",
+        "unknown": "{id} (ಅಜ್ಞಾತ ಫೀಲ್ಡ್)"
+      },
+      "agents": {
+        "select": "ಏಜೆಂಟ್ ಆಯ್ಕೆಮಾಡಿ…",
+        "placeholder": "ಏಜೆಂಟ್ id",
+        "unknown": "{id} (ಅಜ್ಞಾತ ಏಜೆಂಟ್)"
+      },
+      "pipelines": {
+        "pipelineLabel": "ಪೈಪ್‌ಲೈನ್",
+        "pipelineIdLabel": "ಪೈಪ್‌ಲೈನ್ id",
+        "stageLabel": "ಹಂತ",
+        "stageIdLabel": "ಹಂತ id",
+        "selectPipeline": "ಪೈಪ್‌ಲೈನ್ ಆಯ್ಕೆಮಾಡಿ…",
+        "selectStage": "ಹಂತ ಆಯ್ಕೆಮಾಡಿ…",
+        "selectPipelineFirst": "ಮೊದಲು ಪೈಪ್‌ಲೈನ್ ಆಯ್ಕೆಮಾಡಿ…",
+        "unknownPipeline": "{id} (ಅಜ್ಞಾತ ಪೈಪ್‌ಲೈನ್)",
+        "unknownStage": "{id} (ಅಜ್ಞಾತ ಹಂತ)"
+      },
+      "templates": {
+        "templateLabel": "ಟೆಂಪ್ಲೇಟ್",
+        "templateNameLabel": "ಟೆಂಪ್ಲೇಟ್ ಹೆಸರು",
+        "languageLabel": "ಭಾಷೆ",
+        "select": "ಟೆಂಪ್ಲೇಟ್ ಆಯ್ಕೆಮಾಡಿ…",
+        "unknown": "{name} ({lang}) — ಅನುಮೋದಿತ ಪಟ್ಟಿಯಲ್ಲಿಲ್ಲ",
+        "unknownLang": "ಅಜ್ಞಾತ"
+      },
+      "branches": {
+        "yes": "ಹೌದು",
+        "no": "ಇಲ್ಲ"
+      },
+      "addStep": "ಹಂತ ಸೇರಿಸಿ",
+      "moveUp": "ಮೇಲೆ ಸರಿಸಿ",
+      "moveDown": "ಕೆಳಗೆ ಸರಿಸಿ",
+      "kindCondition": "ಷರತ್ತು",
+      "kindWait": "ಕಾಯಿರಿ",
+      "kindAction": "ಕ್ರಿಯೆ",
+      "delete": "ಅಳಿಸಿ",
+      "config": {
+        "messageText": "ಸಂದೇಶ ಪಠ್ಯ",
+        "placeholderMessageText": "ನಮಸ್ಕಾರ! ಸಂಪರ್ಕಿಸಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು…",
+        "tagLabel": "ಟ್ಯಾಗ್",
+        "modeLabel": "ಮೋಡ್",
+        "modes": {
+          "round_robin": "ರೌಂಡ್-ರಾಬಿನ್",
+          "specific": "ನಿರ್ದಿಷ್ಟ ಏಜೆಂಟ್"
+        },
+        "agentLabel": "ಏಜೆಂಟ್",
+        "fieldLabel": "ಫೀಲ್ಡ್",
+        "valueLabel": "ಮೌಲ್ಯ",
+        "placeholderValue": "ಪಠ್ಯ ಅಥವಾ {{ vars.x }} / {{ message.text }}",
+        "titleLabel": "ಶೀರ್ಷಿಕೆ",
+        "amountLabel": "ಪ್ರಮಾಣ",
+        "unitLabel": "ಘಟಕ",
+        "units": {
+          "minutes": "ನಿಮಿಷಗಳು",
+          "hours": "ಗಂಟೆಗಳು",
+          "days": "ದಿನಗಳು"
+        },
+        "subjectLabel": "ವಿಷಯ",
+        "subjects": {
+          "tag_presence": "ಟ್ಯಾಗ್ ಇರುವಿಕೆ",
+          "contact_field": "ಸಂಪರ್ಕ ಫೀಲ್ಡ್",
+          "message_content": "ಸಂದೇಶದ ವಿಷಯ",
+          "time_of_day": "ದಿನದ ಸಮಯ"
+        },
+        "operandLabel": "ಆಪರಾಂಡ್",
+        "placeholderTime": "HH:mm-HH:mm",
+        "timezoneLabel": "ಸಮಯ ವಲಯ",
+        "placeholderContact": "name / email / company",
+        "placeholderTag": "ಟ್ಯಾಗ್ id",
+        "urlLabel": "URL",
+        "headersLabel": "ಹೆಡರ್‌ಗಳು",
+        "bodyTemplateLabel": "ಬಾಡಿ ಟೆಂಪ್ಲೇಟ್",
+        "placeholderBody": "{\"id\": \"{{ contact.id }}\"}",
+        "matchType": "ಹೊಂದಿಕೆ ಪ್ರಕಾರ",
+        "matchContains": "ಒಳಗೊಂಡಿದೆ",
+        "matchWord": "ಪೂರ್ಣ ಪದ",
+        "matchWordHint": "ಕೀವರ್ಡ್ ಸ್ವತಂತ್ರ ಪದವಾಗಿ ಇದ್ದಾಗ ಮಾತ್ರ ಹೊಂದುತ್ತದೆ, ಹಾಗಾಗಿ \"k\" ಇನ್ನು \"thanks\" ನಲ್ಲಿ ಪ್ರಚೋದಿಸುವುದಿಲ್ಲ. ಸ್ಪೇಸ್‌ನಿಂದ ಬೇರ್ಪಡುವ ಭಾಷೆಗಳ ಸಣ್ಣ ಕೀವರ್ಡ್‌ಗಳಿಗೆ ಉತ್ತಮ; ಸ್ಪೇಸ್ ಇಲ್ಲದೆ ಬರೆಯುವ ಭಾಷೆಗಳಿಗೆ ಒಳಗೊಂಡಿದೆ ಬಳಸಿ.",
+        "matchExact": "ನಿಖರ",
+        "waitForReply": "ಮುಂದುವರಿಯುವ ಮೊದಲು ಉತ್ತರಕ್ಕಾಗಿ ಕಾಯಿರಿ",
+        "waitForReplyHint": "ಗ್ರಾಹಕರು ಬಟನ್ ಟ್ಯಾಪ್ ಮಾಡುವವರೆಗೆ ಅಥವಾ ಉತ್ತರಿಸುವವರೆಗೆ (24 ಗಂಟೆಗಳವರೆಗೆ) ಇಲ್ಲಿ ವಿರಾಮ. ನಂತರದ ಹಂತಗಳು, ಸಂದೇಶ ವಿಷಯದ ಮೇಲಿನ ಇದ್ದರೆ/ಇಲ್ಲದಿದ್ದರೆ ಸೇರಿ, ಅವರ ಉತ್ತರವನ್ನು ಬಳಸುತ್ತವೆ.",
+        "closeConversationHint": "ಸಂಭಾಷಣೆಯ ಸ್ಥಿತಿಯನ್ನು \"closed\" ಗೆ ಹೊಂದಿಸುತ್ತದೆ. ಯಾವುದೇ ಕಾನ್ಫಿಗರೇಶನ್ ಬೇಕಿಲ್ಲ."
+      },
+      "preview": {
+        "noText": "ಇನ್ನೂ ಪಠ್ಯವಿಲ್ಲ",
+        "noBody": "ಇನ್ನೂ ಬಾಡಿ ಇಲ್ಲ",
+        "withWaitForReply": "{preview} · ಉತ್ತರಕ್ಕಾಗಿ ಕಾಯುತ್ತದೆ",
+        "pickTemplate": "ಟೆಂಪ್ಲೇಟ್ ಆರಿಸಿ",
+        "wait": "{amount} {unit}",
+        "units": {
+          "minutes": "ನಿಮಿಷಗಳು",
+          "hours": "ಗಂಟೆಗಳು",
+          "days": "ದಿನಗಳು"
+        },
+        "when": "{subject} ಆದಾಗ",
+        "noUrl": "url ಇಲ್ಲ"
+      }
+    }
+  },
+  "Flows": {
+    "list": {
+      "title": "ಫ್ಲೋಗಳು",
+      "beta": "ಬೀಟಾ",
+      "description": "ಶಾಖೆಗಳಿರುವ, ಬಟನ್-ಆಧಾರಿತ WhatsApp ಸಂಭಾಷಣೆಗಳನ್ನು ರಚಿಸಿ. ಮೆನುಗಳು, FAQ ಮತ್ತು ಮನುಷ್ಯರು ಬರುವ ಮೊದಲಿನ ವಿಂಗಡಣೆಗೆ ಉಪಯುಕ್ತ.",
+      "newFlow": "ಹೊಸ ಫ್ಲೋ",
+      "statusDraft": "ಡ್ರಾಫ್ಟ್",
+      "statusActive": "ಸಕ್ರಿಯ",
+      "statusArchived": "ಆರ್ಕೈವ್",
+      "loadError": "ಫ್ಲೋಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ.",
+      "createError": "ಫ್ಲೋ ರಚಿಸಲಾಗಲಿಲ್ಲ.",
+      "cloneError": "ನಕಲು ವಿಫಲವಾಗಿದೆ",
+      "deleteConfirm": "\"{name}\" ಅಳಿಸಬೇಕೇ? ಸಕ್ರಿಯ ರನ್‌ಗಳು ತಕ್ಷಣ ಕೊನೆಗೊಳ್ಳುತ್ತವೆ.",
+      "deleteSuccess": "ಫ್ಲೋ ಅಳಿಸಲಾಗಿದೆ.",
+      "deleteError": "ಫ್ಲೋ ಅಳಿಸಲಾಗಲಿಲ್ಲ.",
+      "emptyTitle": "ಇನ್ನೂ ಫ್ಲೋಗಳಿಲ್ಲ",
+      "emptyDesc": "ನಿಮ್ಮ ಮೊದಲ ಸಂಭಾಷಣೆ ರಚಿಸಿ — ಸ್ವಾಗತ ಮೆನು, ಆರ್ಡರ್ ಹುಡುಕಾಟ, FAQ ಬಾಟ್. ಗ್ರಾಹಕರು ಬಟನ್ ಟ್ಯಾಪ್ ಮಾಡುತ್ತಾರೆ; ಬಾಟ್ ಅವರನ್ನು ಸರಿಯಾದ ಉತ್ತರಕ್ಕೆ (ಅಥವಾ ಸರಿಯಾದ ಏಜೆಂಟ್‌ಗೆ) ಕಳುಹಿಸುತ್ತದೆ.",
+      "createFirst": "ನಿಮ್ಮ ಮೊದಲ ಫ್ಲೋ ರಚಿಸಿ",
+      "createTitle": "ಹೊಸ ಫ್ಲೋ ರಚಿಸಿ",
+      "createDesc": "ಟೆಂಪ್ಲೇಟ್‌ನಿಂದ ಪ್ರಾರಂಭಿಸಿ ಅಥವಾ ಹೊಸದಾಗಿ ರಚಿಸಿ.",
+      "startTemplate": "ಟೆಂಪ್ಲೇಟ್‌ನಿಂದ ಪ್ರಾರಂಭಿಸಿ",
+      "nodeCount": "{count} {count, plural, =1 {ನೋಡ್} other {ನೋಡ್‌ಗಳು}}",
+      "startBlank": "ಅಥವಾ ಖಾಲಿಯಿಂದ ಪ್ರಾರಂಭಿಸಿ",
+      "placeholderName": "ಉದಾ. ಸ್ವಾಗತ ಮೆನು",
+      "cancel": "ರದ್ದುಮಾಡಿ",
+      "createBlank": "ಖಾಲಿ ಫ್ಲೋ ರಚಿಸಿ",
+      "runCount": "{count} {count, plural, =1 {ರನ್} other {ರನ್‌ಗಳು}}",
+      "edit": "ಸಂಪಾದಿಸಿ",
+      "delete": "ಅಳಿಸಿ",
+      "triggerFirstInbound": "ಸಂಪರ್ಕದ ಮೊದಲ ಒಳಬರುವ ಸಂದೇಶದಿಂದ ಪ್ರಾರಂಭ",
+      "triggerManual": "ಕೈಯಾರೆ ಟ್ರಿಗರ್",
+      "cloneFailedStatus": "ನಕಲು ವಿಫಲವಾಗಿದೆ: {status}"
+    },
+    "edit": {
+      "notFound": "ಫ್ಲೋ ಕಂಡುಬಂದಿಲ್ಲ.",
+      "backToFlows": "← ಫ್ಲೋಗಳಿಗೆ ಹಿಂತಿರುಗಿ",
+      "loadError": "ಫ್ಲೋ ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ."
+    },
+    "logs": {
+      "title": "ರನ್‌ಗಳು",
+      "description": "ಈ ಫ್ಲೋ ಇತ್ತೀಚೆಗೆ ನಡೆದ 50 ಬಾರಿ. ಎಂಜಿನ್‌ನ ಪ್ರತಿ-ಹಂತದ ಲಾಗ್ ನೋಡಲು ಸಾಲು ವಿಸ್ತರಿಸಿ.",
+      "emptyState": "ಇನ್ನೂ ರನ್‌ಗಳಿಲ್ಲ. ಇಲ್ಲಿ ಕಾಣಿಸಲು ವೈಯಕ್ತಿಕ WhatsApp ಸಂಖ್ಯೆಯಿಂದ ಫ್ಲೋ ಪ್ರಚೋದಿಸಿ.",
+      "loadError": "ರನ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ.",
+      "unknownContact": "ಅಜ್ಞಾತ ಸಂಪರ್ಕ",
+      "atNode": "{node} ನಲ್ಲಿ",
+      "started": "{time} ಪ್ರಾರಂಭವಾಯಿತು",
+      "reprompts": "{count} ಮರು-ಪ್ರಶ್ನೆಗಳು",
+      "ranFor": "{duration} ನಡೆಯಿತು",
+      "capturedVars": "ಸಂಗ್ರಹಿಸಿದ ವೇರಿಯಬಲ್‌ಗಳು ({count})",
+      "noEvents": "ಈ ರನ್‌ಗೆ ಯಾವುದೇ ಘಟನೆ ದಾಖಲಾಗಿಲ್ಲ.",
+      "statusActive": "ಸಕ್ರಿಯ",
+      "statusCompleted": "ಪೂರ್ಣಗೊಂಡಿದೆ",
+      "statusHandedOff": "ಹಸ್ತಾಂತರಿಸಲಾಗಿದೆ",
+      "statusTimedOut": "ಸಮಯ ಮೀರಿದೆ",
+      "statusPaused": "ಏಜೆಂಟ್ ವಿರಾಮಗೊಳಿಸಿದ್ದಾರೆ",
+      "statusCancelled": "ರದ್ದುಗೊಂಡಿದೆ",
+      "statusFailed": "ವಿಫಲ"
+    },
+    "builder": {
+      "triggerTitle": "ಟ್ರಿಗರ್",
+      "whenLabel": "ಯಾವಾಗ…",
+      "triggerFirstInboundTitle": "ಗ್ರಾಹಕರ ಮೊದಲ ಒಳಬರುವ ಸಂದೇಶ",
+      "triggerManualTitle": "ಕೈಯಾರೆ ಮಾತ್ರ (ಸ್ವಯಂ-ಟ್ರಿಗರ್ ಇಲ್ಲ)",
+      "entryNodeTitle": "ಪ್ರವೇಶ ನೋಡ್:",
+      "entryNodePlaceholder": "ಮೊದಲ ನೋಡ್ ಆರಿಸಿ…",
+      "nodesTitle": "ನೋಡ್‌ಗಳು ({count})",
+      "nodesEmpty": "<strong>Start</strong> ನೋಡ್ ಸೇರಿಸಿ, ನಂತರ <strong>ಬಟನ್ ಕಳುಹಿಸಿ</strong> ನೋಡ್, ನಂತರ <strong>ಹಸ್ತಾಂತರ</strong> — ಇದೇ ಸ್ವಾಗತ-ಮೆನುವಿನ ರೂಪ.",
+      "addNode": "ನೋಡ್ ಸೇರಿಸಿ",
+      "setAsEntry": "ಪ್ರವೇಶವಾಗಿ ಹೊಂದಿಸಿ",
+      "removeNode": "ನೋಡ್ ತೆಗೆಯಿರಿ",
+      "showAdvanced": "ಸುಧಾರಿತ ತೋರಿಸಿ",
+      "hideAdvanced": "ಸುಧಾರಿತ ಮರೆಮಾಡಿ",
+      "replyIdsHint": "ಪ್ರತಿ ಆಯ್ಕೆಯ ಉತ್ತರ ID ಮೇಲೆ ತೋರಿಸಲಾಗಿದೆ. ಗ್ರಾಹಕರು ಟ್ಯಾಪ್ ಮಾಡಿದಾಗ WhatsApp ಅವನ್ನು ಹಿಂದಿರುಗಿಸುತ್ತದೆ; ಸಾಮಾನ್ಯವಾಗಿ ಅವನ್ನು ಮುಟ್ಟುವ ಅಗತ್ಯವಿಲ್ಲ.",
+      "badgeEntry": "ಪ್ರವೇಶ",
+      "noNodesYet": "ಇನ್ನೂ ನೋಡ್‌ಗಳಿಲ್ಲ.",
+      "deleteNode": "ನೋಡ್ ಅಳಿಸಿ",
+      "canvasView": "ಕ್ಯಾನ್ವಾಸ್",
+      "listView": "ಪಟ್ಟಿ",
+      "noNodeSelected": "ಯಾವುದೇ ನೋಡ್ ಆಯ್ಕೆಯಾಗಿಲ್ಲ",
+      "noNodeDesc": "ಕಾನ್ಫಿಗರೇಶನ್ ಸಂಪಾದಿಸಲು ಕ್ಯಾನ್ವಾಸ್‌ನಲ್ಲಿ ನೋಡ್ ಆಯ್ಕೆಮಾಡಿ.",
+      "editorView": "ಸಂಪಾದಕ ನೋಟ",
+      "form": {
+        "advancesTo": "ಇಲ್ಲಿಗೆ ಮುಂದುವರಿಯುತ್ತದೆ",
+        "textToCustomer": "ಗ್ರಾಹಕರಿಗೆ ಕಳುಹಿಸುವ ಪಠ್ಯ",
+        "promptToCustomer": "ಗ್ರಾಹಕರಿಗೆ ಕಳುಹಿಸುವ ಪ್ರಶ್ನೆ",
+        "advanceAfterCapture": "ಸಂಗ್ರಹಿಸಿದ ನಂತರ, ಇಲ್ಲಿಗೆ ಮುಂದುವರಿಯಿರಿ",
+        "internalNote": "ಆಂತರಿಕ ಟಿಪ್ಪಣಿ (ವಹಿಸಿಕೊಳ್ಳುವ ಏಜೆಂಟ್‌ಗೆ)",
+        "endNodeHelp": "ಅಂತಿಮ ನೋಡ್. ರನ್ನರ್ ಈ ನೋಡ್ ತಲುಪಿದಾಗ ರನ್ ಪೂರ್ಣ ಎಂದು ಗುರುತಿಸಲಾಗುತ್ತದೆ. ಯಾವುದೇ ಕಾನ್ಫಿಗರೇಶನ್ ಬೇಕಿಲ್ಲ.",
+        "bodyText": "ಮುಖ್ಯ ಪಠ್ಯ",
+        "footerText": "ಫೂಟರ್ (ಐಚ್ಛಿಕ, 60 ಅಕ್ಷರ)",
+        "buttonsHelp": "ಬಟನ್‌ಗಳು (1–3) — ಪ್ರತಿಯೊಂದೂ ಬೇರೆ ಮುಂದಿನ ನೋಡ್‌ಗೆ ಕಳುಹಿಸುತ್ತದೆ",
+        "optionTitlePlaceholder": "ಕಾಣುವ ಶೀರ್ಷಿಕೆ (≤20 ಅಕ್ಷರ)",
+        "nextNodePlaceholder": "ಮುಂದಿನ ನೋಡ್…",
+        "addButton": "ಬಟನ್ ಸೇರಿಸಿ",
+        "buttonLabel": "ಟ್ಯಾಪ್ ಮಾಡಿ ವಿಸ್ತರಿಸುವ ಬಟನ್ ಲೇಬಲ್ (≤20 ಅಕ್ಷರ)",
+        "rowsHelp": "ಸಾಲುಗಳು (ಎಲ್ಲಾ ವಿಭಾಗಗಳಲ್ಲಿ ಒಟ್ಟು 1–10)",
+        "sectionTitlePlaceholder": "ವಿಭಾಗ {count} ಶೀರ್ಷಿಕೆ (ಐಚ್ಛಿಕ)",
+        "rowTitlePlaceholder": "ಸಾಲಿನ ಶೀರ್ಷಿಕೆ (≤24)",
+        "addRow": "ಸಾಲು ಸೇರಿಸಿ",
+        "addSection": "ವಿಭಾಗ ಸೇರಿಸಿ",
+        "ifLabel": "ಇದ್ದರೆ",
+        "capturedVariable": "ಸಂಗ್ರಹಿಸಿದ ವೇರಿಯಬಲ್",
+        "contactHasTag": "ಸಂಪರ್ಕಕ್ಕೆ ಟ್ಯಾಗ್ ಇದೆ",
+        "contactField": "ಸಂಪರ್ಕ ಫೀಲ್ಡ್",
+        "varName": "var ಹೆಸರು",
+        "tagLabel": "ಟ್ಯಾಗ್",
+        "fieldLabel": "ಫೀಲ್ಡ್",
+        "pickTag": "ಟ್ಯಾಗ್ ಆರಿಸಿ…",
+        "pickField": "ಫೀಲ್ಡ್ ಆರಿಸಿ…",
+        "operatorLabel": "ಆಪರೇಟರ್",
+        "isPresent": "ಇದೆ",
+        "isAbsent": "ಇಲ್ಲ",
+        "equals": "ಸಮಾನ",
+        "contains": "ಒಳಗೊಂಡಿದೆ",
+        "valueLabel": "ಮೌಲ್ಯ",
+        "ifTrueAdvance": "ನಿಜವಾದರೆ → ಇಲ್ಲಿಗೆ ಮುಂದುವರಿಯಿರಿ",
+        "ifFalseAdvance": "ಸುಳ್ಳಾದರೆ → ಇಲ್ಲಿಗೆ ಮುಂದುವರಿಯಿರಿ",
+        "actionLabel": "ಕ್ರಿಯೆ",
+        "addTag": "ಟ್ಯಾಗ್ ಸೇರಿಸಿ",
+        "removeTag": "ಟ್ಯಾಗ್ ತೆಗೆಯಿರಿ",
+        "tagUuidPlaceholder": "ಟ್ಯಾಗ್ UUID",
+        "thenAdvanceTo": "ನಂತರ ಇಲ್ಲಿಗೆ ಮುಂದುವರಿಯಿರಿ",
+        "mediaTypeLabel": "ಮೀಡಿಯಾ ಪ್ರಕಾರ",
+        "imageLabel": "ಚಿತ್ರ (PNG, JPEG, WebP)",
+        "videoLabel": "ವೀಡಿಯೊ (MP4, 3GP)",
+        "documentLabel": "ದಾಖಲೆ (PDF, Word, Excel, PowerPoint, TXT)",
+        "fileLabel": "ಫೈಲ್",
+        "removeFile": "ಫೈಲ್ ತೆಗೆಯಿರಿ",
+        "uploading": "ಅಪ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ…",
+        "clickToUpload": "ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ (ಗರಿಷ್ಠ 16 MB)",
+        "captionLabel": "ಶೀರ್ಷಿಕೆ (ಐಚ್ಛಿಕ, ಮೀಡಿಯಾ ಕೆಳಗೆ ಕಾಣುತ್ತದೆ)",
+        "filenameLabel": "ಗ್ರಾಹಕರಿಗೆ ಕಾಣುವ ಫೈಲ್ ಹೆಸರು (ದಾಖಲೆಗಳಿಗೆ ಮಾತ್ರ)",
+        "filenamePlaceholder": "invoice.pdf",
+        "advanceAfterSending": "ಕಳುಹಿಸಿದ ನಂತರ, ಇಲ್ಲಿಗೆ ಮುಂದುವರಿಯಿರಿ",
+        "pickNextNode": "ಮುಂದಿನ ನೋಡ್ ಆರಿಸಿ…",
+        "none": "— ಯಾವುದೂ ಇಲ್ಲ —",
+        "removeSection": "ವಿಭಾಗ ತೆಗೆಯಿರಿ",
+        "fileUploaded": "ಫೈಲ್ ಅಪ್‌ಲೋಡ್ ಆಗಿದೆ.",
+        "uploadFailed": "ಅಪ್‌ಲೋಡ್ ವಿಫಲವಾಗಿದೆ.",
+        "fileTooLarge": "ಫೈಲ್ {size} MB ಇದೆ — ಮಿತಿ 16 MB.",
+        "defaultOptionTitle": "ಆಯ್ಕೆ",
+        "optionN": "ಆಯ್ಕೆ {n}"
+      },
+      "categories": {
+        "messaging": "ಸಂದೇಶ",
+        "logic": "ತರ್ಕ ಮತ್ತು ಡೇಟಾ",
+        "flow": "ಫ್ಲೋ ನಿಯಂತ್ರಣ"
+      },
+      "nodes": {
+        "start": {
+          "label": "ಪ್ರಾರಂಭ",
+          "blurb": "ಫ್ಲೋದ ಪ್ರವೇಶ ಬಿಂದು"
+        },
+        "send_message": {
+          "label": "ಸಂದೇಶ ಕಳುಹಿಸಿ",
+          "blurb": "WhatsApp ಪಠ್ಯ ಸಂದೇಶ ಕಳುಹಿಸುತ್ತದೆ"
+        },
+        "send_buttons": {
+          "label": "ಬಟನ್ ಕಳುಹಿಸಿ",
+          "blurb": "ತ್ವರಿತ-ಉತ್ತರ ಬಟನ್‌ಗಳನ್ನು ಕಳುಹಿಸುತ್ತದೆ"
+        },
+        "send_list": {
+          "label": "ಪಟ್ಟಿ ಕಳುಹಿಸಿ",
+          "blurb": "ಟ್ಯಾಪ್ ಮಾಡಬಹುದಾದ ಆಯ್ಕೆಗಳ ಪಟ್ಟಿ ಕಳುಹಿಸುತ್ತದೆ"
+        },
+        "send_media": {
+          "label": "ಮೀಡಿಯಾ ಕಳುಹಿಸಿ",
+          "blurb": "ಚಿತ್ರ, ವೀಡಿಯೊ ಅಥವಾ ದಾಖಲೆ ಕಳುಹಿಸುತ್ತದೆ"
+        },
+        "collect_input": {
+          "label": "ಮಾಹಿತಿ ಸಂಗ್ರಹಿಸಿ",
+          "blurb": "ಪ್ರಶ್ನೆ ಕೇಳಿ, ಉತ್ತರ ಉಳಿಸುತ್ತದೆ"
+        },
+        "condition": {
+          "label": "ಇದ್ದರೆ / ಇಲ್ಲದಿದ್ದರೆ",
+          "blurb": "ನಿಯಮದ ಆಧಾರದಲ್ಲಿ ಶಾಖೆ ಮಾಡುತ್ತದೆ"
+        },
+        "set_tag": {
+          "label": "ಸಂಪರ್ಕಕ್ಕೆ ಟ್ಯಾಗ್",
+          "blurb": "ಸಂಪರ್ಕ ಟ್ಯಾಗ್ ಸೇರಿಸುತ್ತದೆ ಅಥವಾ ತೆಗೆಯುತ್ತದೆ"
+        },
+        "handoff": {
+          "label": "ಏಜೆಂಟ್‌ಗೆ ಹಸ್ತಾಂತರ",
+          "blurb": "ಸಂಭಾಷಣೆಯನ್ನು ಮನುಷ್ಯರಿಗೆ ಒಪ್ಪಿಸುತ್ತದೆ"
+        },
+        "end": {
+          "label": "ಅಂತ್ಯ",
+          "blurb": "ಫ್ಲೋ ಕೊನೆಗೊಳಿಸುತ್ತದೆ"
+        }
+      }
+    },
+    "validation": {
+      "noIssues": "ಯಾವುದೇ ಸಮಸ್ಯೆ ಇಲ್ಲ. ಸಕ್ರಿಯಗೊಳಿಸಲು ಸಿದ್ಧ.",
+      "summary": "{errorCount} {errorCount, plural, =1 {ದೋಷ} other {ದೋಷಗಳು}}, {warningCount} {warningCount, plural, =1 {ಎಚ್ಚರಿಕೆ} other {ಎಚ್ಚರಿಕೆಗಳು}}"
+    },
+    "editorState": {
+      "saved": "ಉಳಿಸಲಾಗಿದೆ.",
+      "fixIssues": "ಸಕ್ರಿಯಗೊಳಿಸುವ ಮೊದಲು ಕೆಳಗಿನ ಸಮಸ್ಯೆಗಳನ್ನು ಸರಿಪಡಿಸಿ.",
+      "statusActivated": "ಫ್ಲೋ ಸಕ್ರಿಯಗೊಂಡಿದೆ.",
+      "statusArchived": "ಆರ್ಕೈವ್ ಮಾಡಲಾಗಿದೆ.",
+      "statusDraft": "ಡ್ರಾಫ್ಟ್ ಆಗಿ ಉಳಿಸಲಾಗಿದೆ.",
+      "deleteConfirm": "\"{name}\" ಅಳಿಸಬೇಕೇ? ಸಕ್ರಿಯ ರನ್‌ಗಳು ತಕ್ಷಣ ಕೊನೆಗೊಳ್ಳುತ್ತವೆ. ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗದು.",
+      "defaultYes": "ಹೌದು",
+      "defaultListButton": "ಆಯ್ಕೆಗಳನ್ನು ನೋಡಿ",
+      "saveFailedStatus": "ಉಳಿಸಲು ವಿಫಲವಾಗಿದೆ: {status}",
+      "saveFailed": "ಉಳಿಸಲು ವಿಫಲವಾಗಿದೆ",
+      "statusUpdateFailedStatus": "ಸ್ಥಿತಿ ಅಪ್‌ಡೇಟ್ ವಿಫಲವಾಗಿದೆ: {status}",
+      "statusUpdateFailed": "ಸ್ಥಿತಿ ಅಪ್‌ಡೇಟ್ ವಿಫಲವಾಗಿದೆ",
+      "deleteFailedStatus": "ಅಳಿಸಲು ವಿಫಲವಾಗಿದೆ: {status}",
+      "deleteFailed": "ಅಳಿಸಲು ವಿಫಲವಾಗಿದೆ"
+    },
+    "summary": {
+      "options": "{count} {count, plural, =1 {ಆಯ್ಕೆ} other {ಆಯ್ಕೆಗಳು}}",
+      "optionsAcrossSections": "{sectionCount} {sectionCount, plural, =1 {ವಿಭಾಗದಲ್ಲಿ} other {ವಿಭಾಗಗಳಲ್ಲಿ}} {rowCount} {rowCount, plural, =1 {ಆಯ್ಕೆ} other {ಆಯ್ಕೆಗಳು}}",
+      "noFile": "{label} (ಯಾವುದೇ ಫೈಲ್ ಅಪ್‌ಲೋಡ್ ಆಗಿಲ್ಲ)",
+      "media": "ಮೀಡಿಯಾ",
+      "image": "ಚಿತ್ರ",
+      "video": "ವೀಡಿಯೊ",
+      "document": "ದಾಖಲೆ",
+      "audio": "ಆಡಿಯೊ",
+      "hasTag": "{tag} ಟ್ಯಾಗ್ ಇದೆ",
+      "opContains": "ಒಳಗೊಂಡಿದೆ",
+      "opExists": "ಇದೆ",
+      "opMissing": "ಇಲ್ಲ",
+      "modeAdd": "ಸೇರಿಸಿ",
+      "modeRemove": "ತೆಗೆಯಿರಿ",
+      "tagPicked": "{mode} ಟ್ಯಾಗ್ {tag}…",
+      "tagNone": "{mode} ಟ್ಯಾಗ್ (ಯಾವುದೂ ಆರಿಸಿಲ್ಲ)"
+    },
+    "header": {
+      "backToFlows": "ಫ್ಲೋಗಳಿಗೆ ಹಿಂತಿರುಗಿ",
+      "namePlaceholder": "ಫ್ಲೋ ಹೆಸರು",
+      "unsavedHint": "ಉಳಿಸದ ಬದಲಾವಣೆಗಳು — ಉಳಿಸಲು ಉಳಿಸಿ ಒತ್ತಿರಿ",
+      "edited": "ಸಂಪಾದಿಸಲಾಗಿದೆ",
+      "runs": "ರನ್‌ಗಳು",
+      "delete": "ಅಳಿಸಿ",
+      "pause": "ವಿರಾಮ",
+      "activate": "ಸಕ್ರಿಯಗೊಳಿಸಿ",
+      "fixIssues": "ಸಕ್ರಿಯಗೊಳಿಸುವ ಮೊದಲು ಕೆಳಗಿನ ಸಮಸ್ಯೆಗಳನ್ನು ಸರಿಪಡಿಸಿ",
+      "save": "ಉಳಿಸಿ",
+      "descriptionPlaceholder": "ಸಣ್ಣ ವಿವರಣೆ ಸೇರಿಸಿ (ಆಂತರಿಕ — ಗ್ರಾಹಕರಿಗೆ ಕಾಣುವುದಿಲ್ಲ)",
+      "descriptionLabel": "ಫ್ಲೋ ವಿವರಣೆ"
+    }
+  },
+  "StarterAutomations": {
+    "welcome_message": {
+      "name": "ಸ್ವಾಗತ ಸಂದೇಶ",
+      "description": "ಮೊದಲ ಬಾರಿಯ ಸಂಪರ್ಕಗಳಿಗೆ ಶುಭಾಶಯದೊಂದಿಗೆ ಸ್ವಯಂ-ಉತ್ತರ.",
+      "text": "ನಮಸ್ಕಾರ! 👋 ಸಂಪರ್ಕಿಸಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು. ನಾವು ಶೀಘ್ರದಲ್ಲೇ ನಿಮಗೆ ಉತ್ತರಿಸುತ್ತೇವೆ."
+    },
+    "out_of_office": {
+      "name": "ಕಚೇರಿ ಸಮಯದ ಹೊರಗೆ",
+      "description": "ಕೆಲಸದ ಸಮಯದ ಹೊರಗೆ ಸ್ವಯಂ-ಉತ್ತರ, ಯಾರೂ ಕಾಯಬೇಕಿಲ್ಲ.",
+      "text": "ನಿಮ್ಮ ಸಂದೇಶಕ್ಕೆ ಧನ್ಯವಾದಗಳು! ನಮ್ಮ ತಂಡ ಈಗ ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿದೆ (ಬೆಳಿಗ್ಗೆ 9–ಸಂಜೆ 6) ಮತ್ತು ನಾಳೆ ಬೆಳಿಗ್ಗೆ ಮೊದಲು ಉತ್ತರಿಸುತ್ತದೆ."
+    },
+    "lead_qualifier": {
+      "name": "ಲೀಡ್ ಅರ್ಹತೆ",
+      "description": "ಒಳಬರುವ ಲೀಡ್‌ಗಳನ್ನು ಫಿಲ್ಟರ್ ಮಾಡಲು ಅರ್ಹತಾ ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳಿ.",
+      "text": "ಅದ್ಭುತ — ಬೆಲೆಯ ಬಗ್ಗೆ ಸಹಾಯ ಮಾಡಲು ಸಂತೋಷ! ಒಂದು ಪ್ರಶ್ನೆ: ನಿಮಗೆ ಸುಮಾರು ಎಷ್ಟು ಸೀಟ್‌ಗಳು ಬೇಕು?"
+    },
+    "follow_up_reminder": {
+      "name": "ಫಾಲೋ-ಅಪ್ ಜ್ಞಾಪನೆ",
+      "description": "ಸಂಪರ್ಕ 24 ಗಂಟೆಗಳಲ್ಲಿ ಉತ್ತರಿಸದಿದ್ದರೆ ಜ್ಞಾಪನೆ ಕಳುಹಿಸಿ.",
+      "text": "ಮತ್ತೊಮ್ಮೆ ಕೇಳುತ್ತಿದ್ದೇವೆ — ನಿಮಗೆ ಬೇರೆ ಯಾವುದಾದರೂ ಪ್ರಶ್ನೆ ಇದೆಯೇ? ಸಹಾಯ ಮಾಡಲು ಸಂತೋಷ!"
+    }
+  },
+  "StarterFlows": {
+    "welcome_menu": {
+      "name": "ಸ್ವಾಗತ ಮೆನು",
+      "description": "ಕೀವರ್ಡ್ ಟೈಪ್ ಮಾಡುವ ಗ್ರಾಹಕರನ್ನು ಸ್ವಾಗತಿಸಿ, ಅವರು ಹೊಸಬರೇ ಅಥವಾ ಹಳೆಯವರೇ ಎಂಬುದರ ಆಧಾರದಲ್ಲಿ ಸರಿಯಾದ ಏಜೆಂಟ್‌ಗೆ ಕಳುಹಿಸಿ.",
+      "text": "ನಮಸ್ಕಾರ! 👋 ಸಹಾಯ ವಿಭಾಗಕ್ಕೆ ಸ್ವಾಗತ. ನೀವು ಈಗಿನ ಗ್ರಾಹಕರೇ ಅಥವಾ ಹೊಸಬರೇ?",
+      "footer": "ಮುಂದುವರಿಯಲು ಕೆಳಗಿನ ಬಟನ್ ಟ್ಯಾಪ್ ಮಾಡಿ.",
+      "existingButton": "ಈಗಿನ ಗ್ರಾಹಕ",
+      "newButton": "ಹೊಸ ಗ್ರಾಹಕ",
+      "existingNote": "ಈಗಿನ ಗ್ರಾಹಕರಿಗೆ ಸಹಾಯ ಬೇಕು — ಉತ್ತರಿಸುವ ಮೊದಲು ಖಾತೆ ಇತಿಹಾಸ ಪರಿಶೀಲಿಸಿ.",
+      "newNote": "ಹೊಸ ಗ್ರಾಹಕ — ಬೆಲೆ + ಆನ್‌ಬೋರ್ಡಿಂಗ್ ಲಿಂಕ್ ಹಂಚಿಕೊಳ್ಳಿ."
+    },
+    "faq_bot": {
+      "name": "FAQ ಬಾಟ್",
+      "description": "ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳಿಗೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಉತ್ತರಿಸಿ. ಗ್ರಾಹಕರು ಪಟ್ಟಿಯಿಂದ ವಿಷಯ ಆರಿಸುತ್ತಾರೆ; ಬಾಟ್ ಉತ್ತರ ನೀಡಿ ಕೊನೆಗೊಳಿಸುತ್ತದೆ.",
+      "text": "ನಾನು ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?",
+      "buttonLabel": "ವಿಷಯಗಳನ್ನು ನೋಡಿ",
+      "commonSection": "ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳು",
+      "hoursRow": "ತೆರೆದಿರುವ ಸಮಯ",
+      "pricingRow": "ಬೆಲೆ",
+      "refundsRow": "ಮರುಪಾವತಿ ನೀತಿ",
+      "otherSection": "ಇತರೆ",
+      "humanRow": "ಮನುಷ್ಯರೊಂದಿಗೆ ಮಾತನಾಡಿ",
+      "hoursAnswer": "ನಾವು ಸೋಮ–ಶುಕ್ರ, ಸ್ಥಳೀಯ ಸಮಯ ಬೆಳಿಗ್ಗೆ 9–ಸಂಜೆ 6 ತೆರೆದಿರುತ್ತೇವೆ. ವಾರಾಂತ್ಯದ ಸಹಾಯ ತುರ್ತು ವಿಷಯಗಳಿಗೆ ಮಾತ್ರ.",
+      "pricingAnswer": "ನಮ್ಮ ಬೆಲೆ $9/ತಿಂಗಳಿನಿಂದ ಪ್ರಾರಂಭ. ಪೂರ್ಣ ವಿವರಕ್ಕೆ https://example.com/pricing ನೋಡಿ.",
+      "refundsAnswer": "ಖರೀದಿಯ 30 ದಿನಗಳ ಒಳಗೆ ಮರುಪಾವತಿ ಮಾಡಲಾಗುತ್ತದೆ. ನಿಮ್ಮ ಆರ್ಡರ್ ಸಂಖ್ಯೆಯೊಂದಿಗೆ ಉತ್ತರಿಸಿ, ನಾವು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸುತ್ತೇವೆ.",
+      "humanNote": "ಗ್ರಾಹಕರು FAQ ಬಾಟ್‌ನಿಂದ ಮನುಷ್ಯರೊಂದಿಗೆ ಮಾತನಾಡಲು ಕೇಳಿದ್ದಾರೆ."
+    },
+    "lead_capture": {
+      "name": "ಲೀಡ್ ಸಂಗ್ರಹ",
+      "description": "ಮೊದಲ ಬಾರಿ ಬರುವವರನ್ನು ಸ್ವಾಗತಿಸಿ, ಹೆಸರು + ಇಮೇಲ್ + ಕಂಪನಿ ಸಂಗ್ರಹಿಸಿ, ನಂತರ ಉತ್ತರಗಳನ್ನು ಟಿಪ್ಪಣಿಯಲ್ಲಿಟ್ಟು ಮಾರಾಟ ತಂಡಕ್ಕೆ ಹಸ್ತಾಂತರಿಸಿ.",
+      "intro": "ಸ್ವಾಗತ! 👋 ನಿಮ್ಮನ್ನು ಸರಿಯಾದ ವ್ಯಕ್ತಿಗೆ ತಲುಪಿಸಲು ಕೆಲವು ತ್ವರಿತ ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳುತ್ತೇನೆ.",
+      "askName": "ನಿಮ್ಮ ಹೆಸರೇನು?",
+      "askEmail": "ಧನ್ಯವಾದ {name}! ನಿಮ್ಮ ಕೆಲಸದ ಇಮೇಲ್ ಯಾವುದು?",
+      "askCompany": "ಬಹುತೇಕ ಮುಗಿದಿದೆ — ನಿಮ್ಮ ಕಂಪನಿಯ ಹೆಸರೇನು?",
+      "handoffNote": "ಹೊಸ ಲೀಡ್ — ಹೆಸರು={name}, ಇಮೇಲ್={email}, ಕಂಪನಿ={company}."
+    }
+  }
+}
