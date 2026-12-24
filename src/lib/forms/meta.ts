@@ -71,19 +71,21 @@ export async function deprecateFlow(flowId: string, token: string): Promise<void
 }
 
 /** Sends the form as an interactive Flow message. Throws with Meta's message on failure. */
-export async function sendFlowMessage(args: {
+export async function sendFlowMessage(
+  auth: string,
+  args: {
   phoneNumberId: string
-  token: string
   to: string
   flowId: string
   flowToken: string
   buttonLabel: string
   body: string
-}): Promise<string> {
+},
+): Promise<string> {
   const recipient = isBusinessScopedUserId(args.to)
     ? { recipient: args.to.trim() }
     : { recipient_type: 'individual', to: args.to }
-  const res = await graph(`${encodeURIComponent(args.phoneNumberId)}/messages`, args.token, {
+  const res = await graph(`${encodeURIComponent(args.phoneNumberId)}/messages`, auth, {
     messaging_product: 'whatsapp',
     ...recipient,
     type: 'interactive',
