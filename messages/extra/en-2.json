@@ -1,0 +1,861 @@
+{
+  "RoutingPanel": {
+    "saveFailed": "Couldn't save routing: {error}",
+    "on": "Automatic assignment is on",
+    "off": "Automatic assignment is off",
+    "teamExists": "A team with that name already exists.",
+    "createFailed": "Couldn't create the team.",
+    "deleteFailed": "Couldn't delete the team.",
+    "updateFailed": "Couldn't update the team.",
+    "title": "Teams & routing",
+    "description": "Share new chats fairly across your team. Each new or unassigned chat goes to the agent who got a chat least recently.",
+    "adminsOnly": "Only owners and admins can change these settings.",
+    "auto": "Automatic assignment",
+    "autoDesc": "When a customer messages and the chat has no agent, Metawox assigns one and notifies them. Chats keep their agent, so returning customers reach the same person.",
+    "assign": "Assign new chats automatically",
+    "sendTo": "Send chats to",
+    "allAgents": "All agents and admins",
+    "team": "Team: {name}",
+    "onlineOnly": "Only agents who are online",
+    "onlineOnlyHint": "If nobody is online, the chat stays unassigned and shows under Unassigned.",
+    "nobody": "Nobody can receive chats yet. Add agents to the team, or send chats to all agents.",
+    "rotation": "{count, plural, =1 {# person in rotation} other {# people in rotation}}",
+    "onlineNow": ", {count} online now",
+    "viewersNever": ". Viewers never receive chats.",
+    "save": "Save routing",
+    "presence": {
+      "online": "online",
+      "away": "away",
+      "offline": "offline"
+    },
+    "lastRouted": "Last routed chat {date}",
+    "nextInLine": "Next in line",
+    "teams": "Teams",
+    "teamsDesc": "Group agents, for example Sales and Support, then send new chats to one team. A person can be in more than one team.",
+    "teamPlaceholder": "Team name, e.g. Sales",
+    "addTeam": "Add team",
+    "noTeams": "No teams yet. Without teams, chats go to all agents and admins.",
+    "members": "{count, plural, =1 {# member} other {# members}}",
+    "keep": "Keep",
+    "deleteTeam": "Delete team",
+    "deleteAria": "Delete team {name}"
+  },
+  "WalletsPanel": {
+    "mode": {
+      "auto_reply": "Auto-reply",
+      "draft": "Reply draft",
+      "playground": "Test chat",
+      "insight": "Chat insight",
+      "follow_up": "Follow-up",
+      "help": "Ask Metawox",
+      "web_chat": "Website chat",
+      "translate": "Translation",
+      "other": "AI"
+    },
+    "entry": {
+      "topup": "Recharge",
+      "usage": "Used",
+      "adjustment": "Adjustment",
+      "refund": "Refund"
+    },
+    "loadFailed": "Could not load your wallets.",
+    "loading": "Loading wallets",
+    "title": "Wallets",
+    "description": "Two prepaid wallets, kept apart. The message wallet pays the Metawox fee on template messages. The AI wallet pays for Metawox AI. Neither uses the other's balance.",
+    "aiWallet": "AI wallet",
+    "credits": "{value} credits",
+    "aiPauses": "Metawox AI pauses when this wallet is empty.",
+    "msgWallet": "Message wallet",
+    "msgSub": "Pays the Metawox fee of {pct}% of Meta's rate on each template message",
+    "teamWorkspace": "This is a Metawox team workspace, so no fees are taken.",
+    "metaBills": "Meta bills your WhatsApp Business account for the message itself. The fee is taken once per delivered template.",
+    "aiActivity": "AI wallet activity",
+    "aiEmpty": "No AI usage or recharges yet.",
+    "estimated": " (estimated)",
+    "fromPlan": " ({credits} from plan credits)",
+    "cr": "{value} cr",
+    "paid": "Paid {amount}",
+    "msgActivity": "Message wallet activity",
+    "msgEmpty": "No message fees or recharges yet.",
+    "fee": "Fee, {category}",
+    "template": "template",
+    "feeDetail": "{country} Meta rate ₹{rate} × {pct}%",
+    "notRecharged": "Not recharged yet.",
+    "recharge": "Recharge",
+    "minimum": "Minimum ₹{min}. Online payment is coming soon; for now we recharge it for you on WhatsApp.",
+    "when": "When",
+    "what": "What",
+    "detail": "Detail",
+    "change": "Change",
+    "balance": "Balance",
+    "planCredits": "Plan credits this month",
+    "of": "{left} of {total}",
+    "resetsOn": "Used first, before top-up credits. They reset on {date} and don't carry over.",
+    "resetsMonthly": "Used first, before top-up credits. They reset every month and don't carry over."
+  },
+  "ActivityLog": {
+    "teammate": "A teammate",
+    "formerTeammate": "A former teammate",
+    "loadFailed": "Couldn't load the activity log.",
+    "exportFailed": "Couldn't export the activity log.",
+    "exported": "{count, plural, =1 {Exported # entry.} other {Exported # entries.}}",
+    "exportedLatest": "Exported the latest {count} entries.",
+    "title": "Activity log",
+    "adminsOnly": "Only owners and admins can see the activity log.",
+    "search": "Search by item name",
+    "person": "Person",
+    "everyone": "Everyone",
+    "system": "Metawox (automatic)",
+    "area": "Area",
+    "allAreas": "All areas",
+    "from": "From",
+    "to": "To",
+    "clear": "Clear",
+    "export": "Export CSV",
+    "noMatch": "Nothing matches these filters.",
+    "empty": "No changes recorded yet. Changes to your setup will appear here.",
+    "newer": "Newer",
+    "page": "Page {n}",
+    "older": "Older"
+  },
+  "AdsReport": {
+    "period": "Chats from ads in the last {days} days",
+    "periodLabel": "Period",
+    "days": "{days} days",
+    "clicks": "Ad clicks",
+    "clicksHint": "Chats opened from an ad",
+    "leads": "Leads",
+    "newToYou": "{count} new to you",
+    "converted": "Converted",
+    "ofLeads": "{rate} of leads",
+    "wonValue": "Won deal value",
+    "wonHint": "Deals won after the ad click",
+    "yourAds": "Your ads",
+    "yourAdsDesc": "Each click-to-WhatsApp ad that opened a chat. A lead counts as converted when it's marked Converted or a deal is won.",
+    "loading": "Loading…",
+    "loadFailed": "Couldn't load the ads report. Refresh to try again.",
+    "empty": "No ad chats in this period",
+    "emptyHint": "Run a Facebook or Instagram ad with a \"Send WhatsApp message\" button to your connected number. Every chat it opens shows up here with its ad.",
+    "ad": "Ad",
+    "clicksCol": "Clicks",
+    "wonCol": "Won value",
+    "lastChat": "Last chat",
+    "adId": "ID {id}",
+    "noAdId": "No ad ID",
+    "viewAd": "View ad",
+    "newCount": "{count} new",
+    "deals": "{count, plural, =1 {# deal} other {# deals}}"
+  },
+  "AdConversions": {
+    "saveFailed": "Couldn't save. Please try again.",
+    "connectFailed": "Couldn't connect to Meta.",
+    "connected": "Connected to Meta.",
+    "title": "Send results back to Meta",
+    "description": "Tell Meta which ad chats became real leads and sales (Conversions API), so it can show your ads to more people like them. Only chats that came from an ad in the last 28 days are sent.",
+    "loading": "Loading",
+    "connectedTo": "Connected to Meta",
+    "dataset": "Dataset {id}",
+    "notConnected": "Not connected. Uses your connected WhatsApp Business Account.",
+    "reconnect": "Reconnect",
+    "connect": "Connect to Meta",
+    "send": "Send conversions",
+    "lastSent": "Last sent {date}.",
+    "nothingSent": "Nothing sent yet.",
+    "adminsOnly": "Only an owner or admin can change this.",
+    "qualified": "Qualified lead",
+    "qualifiedHint": "Sent once per lead when you set one of these outcomes.",
+    "noOutcomes": "No outcomes set up yet.",
+    "purchase": "Purchase",
+    "purchaseHint": "Sent when a deal is won, with the deal value.",
+    "sendPurchases": "Send purchases",
+    "recent": "Recent",
+    "contact": "Contact",
+    "status": {
+      "pending": "pending",
+      "sent": "sent",
+      "failed": "failed",
+      "skipped": "skipped"
+    }
+  },
+  "ChatTranslate": {
+    "failed": "Translation failed.",
+    "autoStopped": "Automatic translation stopped: {error}",
+    "failedShort": "failed",
+    "translatedFrom": "Translated from {language} · Hide",
+    "translated": "Translated · Hide",
+    "translating": "Translating…",
+    "translateTo": "Translate to {language}",
+    "search": "Search languages",
+    "languages": "Languages",
+    "customerLanguage": "Customer's language",
+    "noMatch": "No language matches.",
+    "typeFirst": "Type your reply first, then translate it.",
+    "done": "Translated to {language}. Check it, then send.",
+    "undo": "Undo",
+    "translateReply": "Translate your reply",
+    "translateInto": "Translate your reply into",
+    "title": "Chat translation",
+    "description": "Customers can write in any of WhatsApp's languages. Their messages are translated into your language, and the translate button in the message box turns your reply into theirs. Uses your workspace's AI, charged like other AI features. Saved on this device.",
+    "iRead": "I read",
+    "auto": "Translate customer messages automatically"
+  },
+  "Insights": {
+    "sentiment": {
+      "positive": "Positive",
+      "neutral": "Neutral",
+      "negative": "Negative"
+    },
+    "off": "AI Insights is off. An owner or admin can turn it on in the Setup tab under \"More AI help\". Resolution numbers below work either way.",
+    "period": "Chats in the last {days} days",
+    "periodLabel": "Period",
+    "days": "{days} days",
+    "resolution": "Resolution rate",
+    "resolvedOf": "{resolved} of {total} chats closed",
+    "happy": "Happy customers",
+    "happyHint": "of {count} analysed chats ended positive",
+    "unhappy": "Unhappy customers",
+    "unhappyHint": "{count, plural, =1 {# chat ended negative} other {# chats ended negative}}",
+    "byDay": "How customers felt, by day",
+    "byDayDesc": "Closed chats analysed each day, split by sentiment.",
+    "noAnalysed": "No analysed chats yet.",
+    "asked": "What customers asked about",
+    "askedDesc": "Main reason for each analysed chat.",
+    "recent": "Recently closed chats",
+    "recentDesc": "Written by AI when each chat was closed.",
+    "nothing": "Nothing yet. Insights appear a few minutes after a chat is closed.",
+    "customer": "Customer",
+    "chartLabel": "Analysed chats per day by sentiment",
+    "dayTitle": "{day}: {positive} positive, {neutral} neutral, {negative} negative"
+  },
+  "Segments": {
+    "saveFailed": "Couldn't save the segment.",
+    "saved": "Saved segment \"{name}\"",
+    "deleteFailed": "Couldn't delete the segment.",
+    "deleted": "Deleted segment \"{name}\"",
+    "button": "Segments",
+    "saved_title": "Saved segments",
+    "hint": "Pick one to apply its filters. You can also send a broadcast to a segment.",
+    "none": "No segments yet.",
+    "onlyYou": "only you",
+    "allContacts": "All contacts",
+    "deleteAria": "Delete segment {name}",
+    "current": "<b>Current filters:</b> {summary}",
+    "namePlaceholder": "Segment name, e.g. Hot leads in Delhi",
+    "nameLabel": "Segment name",
+    "share": "Share with my team",
+    "save": "Save segment",
+    "setFilters": "Set some filters, then save them here as a segment."
+  },
+  "AiFeatures": {
+    "badHours": "The end of sending hours must be after the start.",
+    "saveFailed": "Couldn't save. Please try again.",
+    "title": "More AI help",
+    "description": "Uses your AI setup above. With Metawox AI, each use is paid from the AI wallet; both stop when it runs out.",
+    "setupFirst": "Set up AI above first. These features switch on as soon as AI is ready.",
+    "adminsOnly": "Only owners and admins can change these.",
+    "insights": "AI Insights",
+    "insightsHint": "When a chat is closed, AI notes what it was about, how the customer felt, and a one-line summary. See trends in the Insights tab.",
+    "followUp": "AI follow-up",
+    "followUpHint": "When a lead goes quiet after your reply, AI sends one short, polite nudge in their language, while WhatsApp's 24-hour window is still open. Never for closed chats, closed outcomes, or anyone who asked you to stop.",
+    "wait": "Wait",
+    "hours": "{count, plural, =1 {# hour} other {# hours}}",
+    "afterReply": "after the last reply",
+    "between": "Send between",
+    "and": "and",
+    "indiaTime": "(India time)"
+  },
+  "MobileApp": {
+    "on": "Notifications are on for this device.",
+    "off": "Notifications are off for this device.",
+    "testFailed": "Couldn't send a test.",
+    "testSent": "{count, plural, =1 {Test sent to # device.} other {Test sent to # devices.}}",
+    "changeFailed": "Couldn't change it.",
+    "removeFailed": "Couldn't remove it.",
+    "title": "Metawox app and notifications",
+    "description": "Install Metawox on your phone or computer like an app, and get a notification when a chat is assigned to you, someone mentions you, a follow-up is due, or a customer writes in your chats.",
+    "usingApp": "You are using the Metawox app",
+    "install": "Install the app",
+    "standaloneHint": "Opened from your home screen. Notifications can be turned on below.",
+    "iosHint": "In Safari, tap Share, then \"Add to Home Screen\". Open Metawox from the new icon to turn on notifications.",
+    "installableHint": "Adds Metawox to your home screen or dock, opening straight to your inbox.",
+    "browserHint": "In Chrome or Edge, open the browser menu and choose \"Install Metawox\" or \"Add to Home screen\".",
+    "installButton": "Install",
+    "thisDevice": "Notifications on this device",
+    "needsInstall": "On iPhone and iPad, install the app first (see above), then turn notifications on from inside it.",
+    "unsupported": "This browser cannot show notifications. Try Chrome, Edge, Firefox or Safari.",
+    "isOn": "On. You will be notified even when Metawox is closed.",
+    "isOff": "Off. Your browser will ask for permission.",
+    "test": "Send a test",
+    "turnOff": "Turn off",
+    "turnOn": "Turn on",
+    "devices": "Your devices",
+    "device": "Device",
+    "thisOne": "(this one)",
+    "lastNotified": "Last notified {date}",
+    "added": "Added {date}",
+    "newMessages": "New messages in my chats",
+    "newMessagesOn": "New messages on {device}",
+    "removeDevice": "Remove device"
+  },
+  "Leads": {
+    "presets": {
+      "inHours": "In 2 hours",
+      "tomorrow": "Tomorrow 10 AM",
+      "inDays": "In 3 days",
+      "nextMonday": "Next Monday"
+    },
+    "sources": {
+      "whatsapp": "WhatsApp message",
+      "whatsapp_ad": "Click-to-WhatsApp ad",
+      "link": "Short link or QR code",
+      "manual": "Added by a teammate",
+      "import": "Imported",
+      "api": "API",
+      "integration": "Integration (webhook)",
+      "website_chat": "Website chat",
+      "unknown": "Unknown",
+      "broadcast_csv": "Broadcast file"
+    },
+    "bucket": {
+      "overdue": "Overdue",
+      "today": "Today",
+      "upcoming": "Upcoming"
+    }
+  },
+  "Industries": {
+    "real_estate": {
+      "label": "Real estate",
+      "example": "Budget, property type, site visit"
+    },
+    "education": {
+      "label": "Education and coaching",
+      "example": "Course, batch, demo class"
+    },
+    "healthcare": {
+      "label": "Clinics and healthcare",
+      "example": "Treatment, doctor, appointment"
+    },
+    "finance": {
+      "label": "Loans and insurance",
+      "example": "Product, amount, documents"
+    },
+    "travel": {
+      "label": "Travel and tours",
+      "example": "Destination, dates, travellers"
+    },
+    "ecommerce": {
+      "label": "E-commerce and retail"
+    },
+    "automobile": {
+      "label": "Automobile dealers",
+      "example": "Model, test drive, exchange"
+    },
+    "agency": {
+      "label": "Agencies and services",
+      "example": "Service, budget, proposal"
+    },
+    "other": {
+      "label": "Other",
+      "example": "Start blank and add your own fields"
+    }
+  },
+  "LeadPanel": {
+    "saveFailed": "Couldn't save. Please try again.",
+    "followUpSet": "Follow-up set for {date}",
+    "followUpCleared": "Follow-up cleared",
+    "firstTouched": "First touched {date}",
+    "neverTouched": "No teammate has replied, added a note or set a disposition yet",
+    "touched": "Touched {ago}",
+    "untouched": "Untouched for {ago}",
+    "source": "Source: {source}",
+    "disposition": "Disposition",
+    "notSet": "Not set",
+    "noDispositions": "No dispositions yet. Add them in <link>Settings</link>.",
+    "nextFollowUp": "Next follow-up",
+    "change": "Change",
+    "set": "Set",
+    "clear": "Clear follow-up",
+    "none": "No follow-up planned.",
+    "dateTime": "Follow-up date and time",
+    "notePlaceholder": "What to do, e.g. send price list",
+    "note": "Follow-up note",
+    "save": "Save follow-up",
+    "cancel": "Cancel",
+    "dueHint": "The assigned agent gets a notification when it's due."
+  },
+  "StarterPack": {
+    "applyFailed": "Couldn't apply the starter pack.",
+    "fields": "{count, plural, =1 {# field} other {# fields}}",
+    "outcomes": "{count, plural, =1 {# lead outcome} other {# lead outcomes}}",
+    "pipeline": "the \"{name}\" pipeline",
+    "added": "Added {list}.",
+    "title": "Industry starter pack",
+    "description": "Ready-made fields, lead outcomes and a sales pipeline for your kind of business. Applying adds what's missing and never changes or removes what you already have.",
+    "industry": "Industry",
+    "choose": "Choose an industry",
+    "leadFields": "Lead fields",
+    "dealFields": "Deal fields",
+    "companyFields": "Company fields",
+    "outcomesLabel": "<b>Lead outcomes:</b> {list}",
+    "pipelineLabel": "<b>Pipeline \"{name}\":</b> {stages}",
+    "confirm": "Add these to your workspace?",
+    "cancel": "Cancel",
+    "yes": "Yes, add them",
+    "apply": "Apply {name} pack"
+  },
+  "Dispositions": {
+    "addFailed": "Could not add it. The name may already exist.",
+    "saveFailed": "Couldn't save the change.",
+    "reorderFailed": "Couldn't reorder.",
+    "deleteFailed": "Couldn't delete it.",
+    "title": "Lead dispositions",
+    "description": "The outcome of each lead, set from the inbox or the contact page and used to filter contacts. Closed outcomes (like Converted or Not interested) clear any planned follow-up.",
+    "nameOf": "Name of {name}",
+    "colourOf": "Colour of {name}",
+    "colors": {
+      "blue": "blue",
+      "green": "green",
+      "emerald": "emerald",
+      "amber": "amber",
+      "red": "red",
+      "purple": "purple",
+      "gray": "gray"
+    },
+    "closedOutcome": "Closed outcome",
+    "moveUp": "Move {name} up",
+    "moveDown": "Move {name} down",
+    "keep": "Keep",
+    "delete": "Delete",
+    "deleteAria": "Delete {name}",
+    "closed": "closed",
+    "none": "No dispositions yet.",
+    "deleteHint": "Leads with this disposition will show as Not set.",
+    "placeholder": "New disposition, e.g. Site visit done",
+    "add": "Add"
+  },
+  "HelpPage": {
+    "title": "Help",
+    "subtitle": "Short guides to everything in Metawox.",
+    "search": "Search help, e.g. templates, import, follow-up",
+    "searchLabel": "Search help",
+    "noMatch": "Nothing matches \"{query}\". Try a shorter word, or message us on WhatsApp from the Wallets page.",
+    "error": "Something went wrong. Please try again.",
+    "ask": "Ask Metawox",
+    "askPlaceholder": "For example: How do I message a customer after 24 hours?",
+    "yourQuestion": "Your question",
+    "askButton": "Ask",
+    "comingSoon": "AI answers are coming soon.",
+    "cantAnswer": "I couldn't answer that right now.",
+    "matching": "These guides match your question:",
+    "tryGuides": "Try the guides below.",
+    "from": "From:",
+    "aiNote": "Answers are written by AI from these guides and can be wrong."
+  },
+  "TemplateLibrary": {
+    "title": "Template library",
+    "industry": "Industry",
+    "all": "All",
+    "search": "Search templates",
+    "noMatch": "No templates match.",
+    "categoryTemplate": "{category} template",
+    "samples": "Shown with sample values. {first}, {second} and so on are filled in for each customer when you send.",
+    "changeLinks": " Change the example.com links to your own before submitting.",
+    "marketing": " Meta charges more for marketing templates than utility ones.",
+    "utility": " Utility templates must be about something the customer did or asked for, with no offers.",
+    "use": "Use this template"
+  },
+  "PhonePreview": {
+    "business": "Your business",
+    "label": "Phone preview of the template",
+    "businessAccount": "Business account",
+    "today": "Today",
+    "document": "Document.pdf",
+    "placeholder": "Your message text appears here.",
+    "seeAll": "See all options"
+  },
+  "FieldFilter": {
+    "ops": {
+      "isFilledIn": "is filled in",
+      "isEmpty": "is empty",
+      "isAtLeast": "is at least",
+      "isAtMost": "is at most",
+      "equals": "equals",
+      "isOnOrAfter": "is on or after",
+      "isOnOrBefore": "is on or before",
+      "is": "is",
+      "isNot": "is not",
+      "includes": "includes",
+      "contains": "contains",
+      "isExactly": "is exactly"
+    },
+    "fields": "Fields",
+    "title": "Filter by lead fields",
+    "remove": "Remove this filter",
+    "field": "Field",
+    "choose": "Choose a field",
+    "condition": "Condition",
+    "add": "Add filter"
+  },
+  "BroadcastResults": {
+    "fail": {
+      "not_on_whatsapp": {
+        "label": "Not on WhatsApp",
+        "hint": "The number isn't on WhatsApp, or the person hasn't accepted WhatsApp's latest terms."
+      },
+      "frequency_limit": {
+        "label": "Meta frequency limit",
+        "hint": "Meta held it back because this person got many marketing messages recently. Try again in a few days."
+      },
+      "opted_out": {
+        "label": "Stopped marketing messages",
+        "hint": "The person has turned off marketing messages from businesses."
+      },
+      "rate_limit": {
+        "label": "Sending limit reached",
+        "hint": "Your number hit Meta's daily or speed limit. Send again once the limit resets."
+      },
+      "template": {
+        "label": "Template problem",
+        "hint": "The template was paused, rejected, changed, or its variables did not match. Check it on the Templates page."
+      },
+      "payment": {
+        "label": "Meta payment issue",
+        "hint": "Meta could not charge your WhatsApp Business account. Add or fix the payment method in Meta Business Settings."
+      },
+      "invalid_number": {
+        "label": "Invalid number",
+        "hint": "The contact has no valid phone number. Fix it on the contact."
+      },
+      "wallet_empty": {
+        "label": "Message wallet empty",
+        "hint": "Sending paused because the message wallet ran out. Recharge in Settings, then send again."
+      },
+      "other": {
+        "label": "Other errors",
+        "hint": "See the error column in the table below for details."
+      }
+    },
+    "seg": {
+      "replied": {
+        "label": "Replied",
+        "hint": "Replied within 7 days of the broadcast."
+      },
+      "read_no_reply": {
+        "label": "Read, no reply",
+        "hint": "Opened the message but did not reply."
+      },
+      "delivered_not_read": {
+        "label": "Delivered, not read",
+        "hint": "Got the message but hasn't opened it. People who turned off read receipts show here too."
+      },
+      "pending": {
+        "label": "Not sent yet",
+        "hint": "Still waiting to be sent."
+      }
+    },
+    "noPhone": "None of these contacts has a phone number to send to.",
+    "prepareFailed": "Couldn't prepare the new broadcast in this browser.",
+    "engaged": "Who engaged",
+    "engagedCount": "{count} engaged ({pct}%)",
+    "retarget": "Retarget",
+    "failed": "Why messages failed",
+    "failedCount": "{count} failed ({pct}%)",
+    "noFailed": "No failed messages.",
+    "failedLabel": "Failed: {reason}"
+  },
+  "WalletSummary": {
+    "title": "Wallets",
+    "description": "Prepaid balances for Metawox AI and template message fees.",
+    "recharge": "Recharge",
+    "ai": "AI wallet",
+    "credits": "{value} credits",
+    "plan": "+ {value} plan credits this month",
+    "message": "Message wallet",
+    "team": "Team workspace: no fees are taken."
+  },
+  "SendingLimit": {
+    "quality": {
+      "GREEN": "High quality",
+      "YELLOW": "Medium quality",
+      "RED": "Low quality",
+      "UNKNOWN": "Not rated yet"
+    },
+    "note": {
+      "YELLOW": "Some people are blocking or reporting your messages. Send only to people who expect to hear from you, or Meta may lower your limit.",
+      "RED": "Meta has rated this number low. Pause marketing broadcasts until the rating recovers, or Meta may cut your limit or restrict the number."
+    },
+    "disconnected": "WhatsApp isn't connected, so this broadcast can't be sent.",
+    "connect": "Connect WhatsApp",
+    "unavailable": "Couldn't check your number's quality and daily limit with Meta just now. You can still send.",
+    "number": "Sending number {phone}",
+    "numberNoPhone": "Sending number",
+    "unlimited": "No daily limit on how many people you can message.",
+    "noLimit": "Meta hasn't shared this number's daily limit yet.",
+    "limit": "Today's limit: {count} people in 24 hours",
+    "usageUnknown": "usage unknown",
+    "usage": "about {used} used, {left} left",
+    "meter": "Daily limit used",
+    "over": "This broadcast is {count} over today's limit. Meta will refuse messages past the limit, and those recipients will show as failed. Send to a smaller audience now and the rest tomorrow.",
+    "counts": "Meta counts each person once per 24 hours. Templates sent from outside Metawox aren't included."
+  },
+  "ReopenTemplate": {
+    "saveFailed": "Couldn't save the reopen template.",
+    "saved": "Reopen template saved",
+    "off": "Reopen button turned off",
+    "title": "Reopen chats after 24 hours",
+    "description": "WhatsApp only allows free replies for 24 hours after the customer's last message. After that, the chat shows a Reopen chat button that sends this template with the customer's first name. Once they reply, you can chat freely again.",
+    "none": "No approved template fits yet. It needs Meta approval, no image or video header, and at most one variable (the name). Add \"Reopen chat\" from the <link>template library</link> and submit it to Meta.",
+    "template": "Template",
+    "noButton": "None (no Reopen chat button)",
+    "save": "Save"
+  },
+  "FieldInput": {
+    "notSet": "Not set",
+    "yes": "Yes",
+    "no": "No",
+    "noOptions": "No options set up yet."
+  },
+  "LeadSourcesCard": {
+    "won": " · {count} won",
+    "title": "Where leads come from",
+    "description": "New contacts in the last {days, plural, =1 {day} other {# days}}, by source. \"Won\" counts leads set to Converted.",
+    "contacts": "Contacts",
+    "empty": "No new leads in this period.",
+    "topLinks": "Top short links",
+    "noLinks": "No leads from short links yet.",
+    "topAds": "Top ads",
+    "noAds": "No leads from ads yet."
+  },
+  "GetStarted": {
+    "steps": {
+      "whatsapp": {
+        "title": "Connect your WhatsApp number",
+        "why": "Every chat, broadcast and automation runs through it.",
+        "action": "Connect"
+      },
+      "contacts": {
+        "title": "Add or import your contacts",
+        "why": "Bring in the leads and customers you already have.",
+        "action": "Add contacts"
+      },
+      "fields": {
+        "title": "Set up the details you track",
+        "why": "Budget, course, appointment: the fields your business needs.",
+        "action": "Set up fields"
+      },
+      "link": {
+        "title": "Create a WhatsApp link or QR code",
+        "why": "Put it on your ads, posters and website so people message you.",
+        "action": "Create a link"
+      },
+      "template": {
+        "title": "Get a message template approved",
+        "why": "Needed to message people first, or after 24 hours of silence.",
+        "action": "Create a template"
+      },
+      "reopen": {
+        "title": "Choose your \"reopen chat\" template",
+        "why": "Restart a quiet chat in one click from the inbox.",
+        "action": "Choose template"
+      },
+      "broadcast": {
+        "title": "Send your first broadcast",
+        "why": "Reach a whole segment with one approved template.",
+        "action": "New broadcast"
+      },
+      "automation": {
+        "title": "Turn on an automation or flow",
+        "why": "Greet new leads and follow up automatically.",
+        "action": "Open automations"
+      },
+      "outcome": {
+        "title": "Mark a lead's outcome",
+        "why": "Interested, Call back, Converted: see where each lead stands.",
+        "action": "Open contacts"
+      },
+      "pipeline": {
+        "title": "Add your first deal",
+        "why": "Track what each sale is worth as it moves through stages.",
+        "action": "Open pipelines"
+      },
+      "teammate": {
+        "title": "Invite a teammate",
+        "why": "Share the inbox and hand chats to the right person.",
+        "action": "Invite"
+      },
+      "routing": {
+        "title": "Turn on auto-assign",
+        "why": "New chats go to your agents in turn, so no lead waits.",
+        "action": "Set up routing"
+      }
+    },
+    "groups": {
+      "capture": {
+        "title": "Capture",
+        "summary": "Get leads coming in on WhatsApp"
+      },
+      "nurture": {
+        "title": "Nurture"
+      },
+      "convert": {
+        "title": "Convert",
+        "summary": "Turn conversations into sales"
+      }
+    },
+    "title": "Get started with Metawox",
+    "progress": "{done} of {total} done.",
+    "next": "Next: {step}.",
+    "help": "Help",
+    "hide": "Hide",
+    "progressLabel": "{done} of {total} setup steps done",
+    "done": " (done)",
+    "todo": " (to do)",
+    "howItWorks": "How it works"
+  },
+  "Pages": {
+    "templates": {
+      "title": "Templates",
+      "description": "WhatsApp templates for broadcasts and messages after 24 hours, and quick replies your team types in the inbox.",
+      "whatsapp": "WhatsApp templates",
+      "quickReplies": "Quick replies"
+    },
+    "links": {
+      "title": "Links & QR",
+      "description": "WhatsApp links, QR codes, a WhatsApp button and an AI chat agent for your website."
+    },
+    "ads": {
+      "title": "Ads",
+      "description": "See which Facebook and Instagram click-to-WhatsApp ads bring chats, leads and sales."
+    },
+    "wallet": {
+      "title": "Wallet",
+      "description": "Balances for WhatsApp messages and Metawox AI, top-ups and every charge."
+    }
+  },
+  "RecordFields": {
+    "fixFields": "Please fix the highlighted fields.",
+    "saved": "Details saved",
+    "saveFailed": "Couldn't save the details.",
+    "save": "Save details",
+    "cancel": "Cancel"
+  },
+  "QrCode": {
+    "tooLong": "This message is too long for a QR code. Shorten it.",
+    "download": "Download PNG"
+  },
+  "CostEstimate": {
+    "noRate": "Cost estimate: no Meta rate is on file for this country yet, so Metawox takes no fee. Meta still bills your WhatsApp Business account at its own rate.",
+    "title": "Estimated cost for {count} {category} messages",
+    "titleCountry": "Estimated cost for {count} {category} messages to {country}",
+    "meta": "Meta charge (billed by Meta to your WhatsApp account)",
+    "about": "about {amount}",
+    "feeTeam": "Metawox fee (team workspace, none)",
+    "fee": "Metawox fee ({pct}% of Meta's rate, from message wallet)",
+    "rate": "Meta's rate is ₹{rate} a message before GST. Only delivered messages are charged. Message wallet balance: {balance}.",
+    "short": "Your message wallet won't cover this broadcast; sending stops when it runs out.",
+    "recharge": "Recharge"
+  },
+  "WalletAlert": {
+    "aiEmpty": "Your AI wallet is empty. Metawox AI replies have stopped.",
+    "messageEmpty": "Your message wallet is empty. Template messages have stopped.",
+    "aiLevel": "AI wallet is {level}% used. Recharge early so it does not stop.",
+    "messageLevel": "Message wallet is {level}% used. Recharge early so it does not stop.",
+    "hide": "Hide until the next level"
+  },
+  "LeadHistory": {
+    "empty": "No history yet. Changes from now on are recorded here."
+  },
+  "Announcement": {
+    "dismiss": "Dismiss announcement"
+  },
+  "More": {
+    "contacts": {
+      "byDisposition": "Filter by disposition",
+      "allDispositions": "All dispositions",
+      "byTouched": "Filter by touched or untouched",
+      "anyTouched": "Touched and untouched",
+      "untouched": "Untouched",
+      "touched": "Touched",
+      "byFollowUp": "Filter by follow-up",
+      "anyFollowUp": "Any follow-up",
+      "overdue": "Follow-up overdue",
+      "today": "Follow-up later today",
+      "upcoming": "Follow-up upcoming",
+      "noFollowUp": "No follow-up",
+      "bySource": "Filter by lead source",
+      "allSources": "All sources",
+      "byCompany": "Filter by company",
+      "allCompanies": "All companies"
+    },
+    "views": {
+      "saveFailed": "Couldn't save this view.",
+      "saved": "Saved view \"{name}\"",
+      "deleteFailed": "Couldn't delete this view.",
+      "label": "Saved views",
+      "show": "Show \"{name}\"",
+      "delete": "Delete view {name}",
+      "namePlaceholder": "Name this view",
+      "nameLabel": "View name",
+      "save": "Save",
+      "saveView": "Save view"
+    },
+    "templates": {
+      "preview": "Preview on a phone"
+    },
+    "ai": {
+      "wallet": "See your AI wallet"
+    },
+    "importer": {
+      "fieldsWarn": "Contacts were imported, but some custom field values weren't saved.",
+      "otherColumns": "Other columns in your file",
+      "otherColumnsHint": "Choose which lead field each column fills. Columns named like a field are matched for you."
+    },
+    "audience": {
+      "chooseSegment": "Choose a segment",
+      "noSegments": "No saved segments yet. On the Contacts page, set some filters and use Segments to save them.",
+      "savedSegments": "Saved segments",
+      "csvExtra": "Add more columns, such as order_id or amount, to put each person's own details in the message. Excel files: save as CSV first."
+    },
+    "records": {
+      "required": "Please fill in the required details.",
+      "dealFields": "The deal was saved, but its custom details weren't.",
+      "contactFields": "The contact was saved, but its custom details weren't.",
+      "fixFields": "Please fix the highlighted fields."
+    },
+    "notes": {
+      "notifyFailed": "Note saved, but teammates couldn't be notified.",
+      "notified": "{count, plural, one {Teammate notified} other {# teammates notified}}",
+      "mention": "Mention a teammate"
+    },
+    "personalize": {
+      "csvColumn": "Column from your file",
+      "column": "Column",
+      "pickColumn": "Pick a column"
+    },
+    "sequence": {
+      "stopOnReply": "Stop when the contact replies",
+      "stopOnReplyHint": "Makes this a sequence: if the customer sends any message, their remaining waiting steps are cancelled. Messages sent more than 24 hours after their last message must be templates."
+    },
+    "composer": {
+      "reopenHint": "Send your reopen template so the customer can reply and continue the chat",
+      "reopen": "Reopen chat",
+      "form": "WhatsApp form"
+    },
+    "signup": {
+      "industry": "Your industry",
+      "chooseIndustry": "Choose your industry",
+      "otherHint": "You'll start with a blank setup and can add your own fields.",
+      "exampleHint": "We'll set up fields like {example}. You can change everything later.",
+      "defaultHint": "We'll set up lead fields, outcomes and a sales pipeline for your business. You can change everything later."
+    },
+    "flowField": {
+      "saveTo": "Save {what, select, choice {the tapped choice} other {the answer}} to a lead field (optional)",
+      "dontSave": "Don't save",
+      "deleted": "A field that was deleted",
+      "hint": "Shows on the lead's details. For a dropdown field, the answer must match one of its options."
+    },
+    "fieldsDialog": {
+      "description": "Choose the details your team records on leads, deals and companies."
+    }
+  }
+}
