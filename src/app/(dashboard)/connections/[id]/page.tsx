@@ -7,7 +7,9 @@ import { ArrowLeft, Check, Copy, Loader2, Plus, RefreshCw, Save, Trash2, Webhook
 import { toast } from 'sonner';
 
 import { useFieldDefs } from '@/components/custom-fields/use-field-defs';
+import { BookingSettings } from '@/components/integrations/booking-settings';
 import { SourceGuides } from '@/components/integrations/source-guides';
+import { missingParams, PathSelect, TemplateChoiceEditor, toChoice, type TemplateRow } from '@/components/integrations/template-choice';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -20,9 +22,9 @@ import {
   flattenPayload,
   guessMapping,
   resolveRequest,
-  templateVarCount,
+  formatBookingTime,
+  resolveBooking,
   type HookMapping,
-  type ParamSource,
 } from '@/lib/integrations/inbound';
 import { createClient } from '@/lib/supabase/client';
 import { cn } from '@/lib/utils';
@@ -41,6 +43,16 @@ interface Hook {
   last_error: string | null;
 }
 
+interface BookingRow {
+  id: string;
+  title: string | null;
+  start_at: string;
+  time_zone: string;
+  status: 'booked' | 'canceled';
+  contacts: { name: string | null; phone: string } | null;
+  booking_reminders: { status: string; minutes_before: number }[];
+}
+
 interface HookEvent {
   id: string;
   status: 'sample' | 'ok' | 'partial' | 'error' | 'off';
@@ -50,12 +62,6 @@ interface HookEvent {
   received_at: string;
 }
 
-interface TemplateRow {
-  id: string;
-  name: string;
-  language: string | null;
-  body_text: string;
-}
 
 const selectCls =
   'h-9 w-full rounded-md border border-input bg-background px-2.5 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60';
@@ -68,19 +74,6 @@ const EVENT_STYLE: Record<HookEvent['status'], { label: string; className: strin
   off: { label: 'Turned off', className: 'bg-muted text-muted-foreground' },
 };
 
-function PathSelect({ id, value, paths, onChange, placeholder }: { id: string; value?: string; paths: { path: string; value: string }[]; onChange: (v: string | undefined) => void; placeholder: string }) {
-  return (
-    <select id={id} className={selectCls} value={value ?? ''} onChange={(e) => onChange(e.target.value || undefined)}>
-      <option value="">{placeholder}</option>
-      {paths.map((p) => (
-        <option key={p.path} value={p.path}>
-          {p.path} — {p.value.slice(0, 40)}
-        </option>
-      ))}
-      {value && !paths.some((p) => p.path === value) && <option value={value}>{value} (not in this sample)</option>}
-    </select>
-  );
-}
 
 export default function HookPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -90,6 +83,7 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
   const fieldDefs = useFieldDefs('contact', { all: true });
   const [hook, setHook] = useState<Hook | null | undefined>(undefined);
   const [events, setEvents] = useState<HookEvent[]>([]);
+  const [bookings, setBookings] = useState<BookingRow[]>([]);
   const [templates, setTemplates] = useState<TemplateRow[]>([]);
   const [mapping, setMapping] = useState<HookMapping | null>(null);
   const [name, setName] = useState('');
@@ -102,7 +96,7 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
   const load = useCallback(async () => {
     if (!accountId) return;
     const db = createClient();
-    const [{ data: h }, { data: ev }] = await Promise.all([
+    const [{ data: h }, { data: ev }, { data: bk }] = await Promise.all([
       db
         .from('inbound_hooks')
         .select('id, name, path_id, enabled, mapping, sample_payload, sample_at, listening_until, received_count, last_received_at, last_error')
@@ -110,11 +104,19 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
         .eq('account_id', accountId)
         .maybeSingle(),
       db.from('inbound_hook_events').select('id, status, message, payload, contact_id, received_at').eq('hook_id', id).order('received_at', { ascending: false }).limit(20),
+      db
+        .from('bookings')
+        .select('id, title, start_at, time_zone, status, contacts(name, phone), booking_reminders(status, minutes_before)')
+        .eq('hook_id', id)
+        .gte('start_at', new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString())
+        .order('start_at')
+        .limit(10),
     ]);
     const row = (h as Hook | null) ?? null;
     setHook(row);
     setListening(!!row?.listening_until && new Date(row.listening_until).getTime() > Date.now());
     setEvents((ev ?? []) as HookEvent[]);
+    setBookings((bk ?? []) as unknown as BookingRow[]);
     return (h as Hook | null) ?? null;
   }, [accountId, id]);
 
@@ -160,10 +162,13 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
   }, [waitingForSample, load]);
 
   const paths = flattenPayload(hook?.sample_payload ?? {});
-  const preview = mapping && hook?.sample_payload ? resolveRequest(hook.sample_payload, mapping) : null;
+  const previewBooking = mapping?.booking && hook?.sample_payload ? resolveBooking(hook.sample_payload, mapping.booking, 'sample') : null;
+  const bookingCtx =
+    previewBooking && !previewBooking.problem && mapping?.booking
+      ? { time: formatBookingTime(previewBooking.startAt, mapping.booking.time_zone), title: previewBooking.title, link: previewBooking.link }
+      : undefined;
+  const preview = mapping && hook?.sample_payload ? resolveRequest(hook.sample_payload, mapping, bookingCtx) : null;
   const url = hook ? `${typeof window !== 'undefined' ? window.location.origin : 'https://metawox.com'}/api/hooks/${hook.path_id}` : '';
-  const selectedTemplate = templates.find((t) => t.id === mapping?.template?.id);
-  const varCount = templateVarCount(selectedTemplate?.body_text);
 
   if (!isAdmin) {
     return <p className="py-8 text-center text-sm text-muted-foreground">Only owners and admins can manage webhooks.</p>;
@@ -181,18 +186,22 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
   }
 
   const setM = (patch: Partial<HookMapping>) => setMapping({ ...mapping, ...patch });
-  const setParam = (i: number, p: ParamSource) => {
-    if (!mapping.template) return;
-    const params = [...mapping.template.params];
-    params[i] = p;
-    setM({ template: { ...mapping.template, params } });
-  };
 
   async function save() {
     if (!hook || !mapping) return;
-    if (mapping.template && mapping.template.params.length < varCount) {
-      toast.error('Fill in every template variable.');
+    if (mapping.template && missingParams(mapping.template, templates) > 0) {
+      toast.error('Fill in every variable of the welcome template.');
       return;
+    }
+    if (mapping.booking) {
+      if (!mapping.booking.start_path) {
+        toast.error('Choose which field holds the booking date and time.');
+        return;
+      }
+      if (mapping.booking.reminders.some((r) => missingParams(r.template, templates) > 0)) {
+        toast.error('Fill in every variable of the reminder templates.');
+        return;
+      }
     }
     setSaving(true);
     const tag_names = tagsText.split(',').map((t) => t.trim()).filter(Boolean);
@@ -297,7 +306,7 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
         </CardContent>
       </Card>
 
-      <SourceGuides url={url} />
+      <SourceGuides url={url} hookId={hook.id} onConnected={() => window.location.reload()} />
 
       <Card>
         <CardHeader>
@@ -421,60 +430,42 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
                 checked={!!mapping.template}
                 onCheckedChange={(v) => {
                   const t = templates[0];
-                  setM({ template: v && t ? { id: t.id, name: t.name, language: t.language ?? 'en_US', params: [] } : null });
+                  setM({ template: v && t ? toChoice(t) : null });
                   if (v && !t) toast.error('You have no approved templates yet. Create one in Templates.');
                 }}
                 aria-label="Send a template"
               />
             </div>
             {mapping.template && (
-              <div className="space-y-3">
-                <select
-                  aria-label="Template"
-                  className={selectCls}
-                  value={mapping.template.id}
-                  onChange={(e) => {
-                    const t = templates.find((x) => x.id === e.target.value);
-                    if (t) setM({ template: { id: t.id, name: t.name, language: t.language ?? 'en_US', params: [] } });
-                  }}
-                >
-                  {templates.map((t) => (
-                    <option key={t.id} value={t.id}>
-                      {t.name} ({t.language})
-                    </option>
-                  ))}
-                </select>
-                {selectedTemplate && <p className="whitespace-pre-wrap rounded-md bg-muted p-3 text-xs text-foreground">{selectedTemplate.body_text}</p>}
-                {Array.from({ length: varCount }, (_, i) => {
-                  const p = mapping.template?.params[i];
-                  const mode = p?.kind ?? '';
-                  return (
-                    <div key={i} className="grid gap-2 sm:grid-cols-[60px_160px_minmax(0,1fr)] sm:items-center">
-                      <span className="font-mono text-xs text-muted-foreground">{`{{${i + 1}}}`}</span>
-                      <select
-                        aria-label={`Variable ${i + 1} source`}
-                        className={selectCls}
-                        value={mode}
-                        onChange={(e) => {
-                          const k = e.target.value;
-                          setParam(i, k === 'name' ? { kind: 'name' } : k === 'text' ? { kind: 'text', text: '' } : { kind: 'path', path: paths[0]?.path ?? '' });
-                        }}
-                      >
-                        <option value="" disabled>
-                          Choose
-                        </option>
-                        <option value="name">First name</option>
-                        <option value="path">A field</option>
-                        <option value="text">Fixed text</option>
-                      </select>
-                      {p?.kind === 'path' && (
-                        <PathSelect id={`var-${i}`} value={p.path} paths={paths} onChange={(v) => setParam(i, { kind: 'path', path: v ?? '' })} placeholder="Choose a field" />
-                      )}
-                      {p?.kind === 'text' && <Input aria-label={`Variable ${i + 1} text`} value={p.text} onChange={(e) => setParam(i, { kind: 'text', text: e.target.value })} />}
-                    </div>
-                  );
-                })}
+              <TemplateChoiceEditor
+                idPrefix="welcome"
+                value={mapping.template}
+                templates={templates}
+                paths={paths}
+                bookingFields={!!mapping.booking}
+                onChange={(t) => setM({ template: t })}
+              />
+            )}
+          </div>
+
+          <div className="space-y-3 border-t border-border pt-4">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-sm font-medium text-foreground">These are bookings</p>
+                <p className="text-xs text-muted-foreground">
+                  For Calendly, Cal.com or a booking form: keep each booking and send WhatsApp reminders before it. Cancellations stop the reminders.
+                </p>
               </div>
+              <Switch
+                checked={!!mapping.booking}
+                onCheckedChange={(v) =>
+                  setM({ booking: v ? { cancel_values: [], time_zone: 'Asia/Kolkata', reminders: [] } : undefined })
+                }
+                aria-label="These are bookings"
+              />
+            </div>
+            {mapping.booking && (
+              <BookingSettings value={mapping.booking} paths={paths} templates={templates} onChange={(b) => setM({ booking: b })} />
             )}
           </div>
 
@@ -487,6 +478,9 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
                   With this sample: contact <strong>{preview.phone}</strong>
                   {preview.name && ` (${preview.name})`}
                   {preview.fields.length > 0 && `, ${preview.fields.length} field${preview.fields.length === 1 ? '' : 's'} filled`}
+                  {previewBooking?.canceled && ', a cancellation (reminders for it stop)'}
+                  {previewBooking && !previewBooking.canceled && previewBooking.problem && `. Booking: ${previewBooking.problem}`}
+                  {bookingCtx && `, booking ${bookingCtx.time}${bookingCtx.title ? ` (${bookingCtx.title})` : ''}`}
                   {mapping.template && `, template "${mapping.template.name}" with ${preview.params.length ? preview.params.join(' · ') : 'no variables'}`}.
                 </>
               )}
@@ -501,6 +495,44 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
           </div>
         </CardContent>
       </Card>
+
+      {mapping.booking && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Upcoming bookings</CardTitle>
+            <CardDescription>The next 10 from this webhook, with their reminders.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {bookings.length === 0 ? (
+              <p className="text-sm text-muted-foreground">No upcoming bookings yet.</p>
+            ) : (
+              <ul className="divide-y divide-border">
+                {bookings.map((b) => {
+                  const sent = b.booking_reminders.filter((r) => r.status === 'sent').length;
+                  const pending = b.booking_reminders.filter((r) => r.status === 'pending').length;
+                  const failed = b.booking_reminders.filter((r) => r.status === 'failed').length;
+                  return (
+                    <li key={b.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
+                      <div className="min-w-0">
+                        <p className={cn('truncate text-foreground', b.status === 'canceled' && 'text-muted-foreground line-through')}>
+                          {formatBookingTime(b.start_at, b.time_zone)}
+                          {b.title ? ` · ${b.title}` : ''}
+                        </p>
+                        <p className="truncate text-xs text-muted-foreground">{b.contacts?.name || b.contacts?.phone || 'Contact'}</p>
+                      </div>
+                      <p className="text-xs text-muted-foreground">
+                        {b.status === 'canceled'
+                          ? 'Cancelled'
+                          : [pending && `${pending} reminder${pending === 1 ? '' : 's'} to send`, sent && `${sent} sent`, failed && `${failed} failed`].filter(Boolean).join(' · ') || 'No reminders'}
+                      </p>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </CardContent>
+        </Card>
+      )}
 
       <Card>
         <CardHeader>
