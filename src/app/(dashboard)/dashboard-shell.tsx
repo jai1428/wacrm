@@ -9,6 +9,7 @@ import { Header } from "@/components/layout/header";
 import { AccountAccessAlert } from "@/components/layout/account-access-alert";
 import { AnnouncementBanner } from "@/components/layout/announcement-banner";
 import { WalletAlertBanner } from "@/components/layout/wallet-alert-banner";
+import { DeletionBanner } from "@/components/layout/deletion-banner";
 import { PresenceHeartbeat } from "@/components/presence/presence-heartbeat";
 import { BrowserNotificationsListener } from "@/components/notifications/browser-notifications-listener";
 import { AppInstallBanner, AppServiceWorker } from "@/components/layout/app-install";
@@ -64,6 +65,8 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
           {/* Above every page: writes are being rejected and here's why.
               Renders nothing unless the account/role failed to resolve. */}
           <AccountAccessAlert />
+          {/* The owner scheduled this workspace for deletion. */}
+          <DeletionBanner />
           {/* Notices from the Metawox team, sent from /admin. */}
           <AnnouncementBanner />
           {/* Wallet usage at 70% or more. */}

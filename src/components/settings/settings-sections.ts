@@ -8,6 +8,7 @@ import {
   PlugZap,
   Shuffle,
   Shield,
+  ShieldCheck,
   Tags,
   User,
   UsersRound,
@@ -34,6 +35,7 @@ export const SETTINGS_SECTIONS = [
   'members',
   'routing',
   'api',
+  'privacy',
   'activity',
 ] as const;
 
@@ -61,6 +63,7 @@ export const SECTION_META: Record<SettingsSection, SectionMeta> = {
   members: { id: 'members', label: 'Team members', icon: UsersRound, group: 'workspace' },
   routing: { id: 'routing', label: 'Teams & routing', icon: Shuffle, group: 'workspace' },
   api: { id: 'api', label: 'API keys', icon: KeyRound, group: 'workspace' },
+  privacy: { id: 'privacy', label: 'Privacy & security', icon: ShieldCheck, group: 'workspace' },
   activity: { id: 'activity', label: 'Activity log', icon: History, group: 'workspace' },
 };
 

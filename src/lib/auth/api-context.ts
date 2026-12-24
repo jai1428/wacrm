@@ -35,6 +35,7 @@ import { hashApiKey, looksLikeApiKey } from '@/lib/api-keys/keys';
 import { hasScope, type ApiScope } from '@/lib/api-keys/scopes';
 import { forbidden, rateLimited, unauthorized } from '@/lib/api/v1/respond';
 import { checkRateLimit, RATE_LIMITS } from '@/lib/rate-limit';
+import { clientIpFromHeaders, ipAllowed } from '@/lib/security/ip';
 
 export interface ApiKeyContext {
   /** Discriminant — lets shared logic tell key auth from cookie auth. */
@@ -103,11 +104,26 @@ export async function requireApiKey(
     throw forbidden(`This API key is missing the '${scope}' scope`);
   }
 
+  // Allowed IPs (roadmap #38), when the owner applied them to API keys.
+  const db = supabaseAdmin();
+  const { data: security } = await db
+    .from('account_security')
+    .select('ip_rules_enabled, ip_rules, ip_rules_for_api_keys')
+    .eq('account_id', row.account_id)
+    .maybeSingle();
+  if (
+    security?.ip_rules_enabled &&
+    security.ip_rules_for_api_keys &&
+    !ipAllowed(clientIpFromHeaders(request.headers), (security.ip_rules as string[]) ?? [])
+  ) {
+    throw forbidden('Requests from this IP address are not allowed for this workspace');
+  }
+
   touchLastUsed(row.id);
 
   return {
     authType: 'api_key',
-    supabase: supabaseAdmin(),
+    supabase: db,
     accountId: row.account_id,
     keyId: row.id,
     scopes: row.scopes,

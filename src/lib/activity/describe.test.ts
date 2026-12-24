@@ -19,6 +19,17 @@ function row(extra: Partial<ActivityRow>): ActivityRow {
 }
 
 describe('describeActivity', () => {
+  it('describes privacy actions (#38)', () => {
+    expect(describeActivity(row({ action: 'exported', entity_type: 'workspace', entity_label: 'Acme' }), 'Jai')).toBe('Jai downloaded a copy of the workspace data');
+    expect(describeActivity(row({ action: 'erased', entity_type: 'contact', entity_label: null }), 'Asha')).toBe('Asha erased a contact and all their data');
+    expect(
+      describeActivity(
+        row({ action: 'updated', entity_type: 'security', entity_label: null, details: { changed: ['require_two_step'], changes: { require_two_step: { from: false, to: true } } } }),
+        'Jai',
+      ),
+    ).toBe('Jai changed privacy & security settings: 2-step required for everyone no → yes');
+  });
+
   it('describes adds, deletes and system changes', () => {
     expect(describeActivity(row({}), 'Jai')).toBe('Jai added field "Budget"');
     expect(describeActivity(row({ action: 'deleted', entity_type: 'tag', entity_label: 'VIP' }), 'Asha')).toBe('Asha deleted tag "VIP"');

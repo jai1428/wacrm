@@ -19,6 +19,7 @@ import { MembersTab } from '@/components/settings/members-tab';
 import { ActivityLogPanel } from '@/components/settings/activity-log-panel';
 import { ApiKeysSettings } from '@/components/settings/api-keys-settings';
 import { RoutingPanel } from '@/components/settings/routing-panel';
+import { PrivacyPanel } from '@/components/settings/privacy-panel';
 import {
   MOVED_SECTIONS,
   resolveSection,
@@ -90,6 +91,7 @@ function SettingsPageInner() {
     members: <MembersTab />,
     routing: <RoutingPanel />,
     api: <ApiKeysSettings />,
+    privacy: <PrivacyPanel />,
     activity: <ActivityLogPanel />,
   };
 
