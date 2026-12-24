@@ -147,6 +147,7 @@ function emptyButton(type: TemplateButton['type']): TemplateButton {
 
 export function TemplateManager() {
   const t = useTranslations('Settings.templates');
+  const tm = useTranslations('More.templates');
   // Meta's category ids (stored as-is) → display label in the UI language.
   const categoryLabel = (category: string) =>
     t.has(`categoryLabels.${category}`) ? t(`categoryLabels.${category}`) : category;
@@ -1148,7 +1149,7 @@ export function TemplateManager() {
 
           <aside>
             <div className="lg:sticky lg:top-0">
-              <p className="mb-2 text-center text-xs font-medium text-muted-foreground">Preview on a phone</p>
+              <p className="mb-2 text-center text-xs font-medium text-muted-foreground">{tm('preview')}</p>
               <PhonePreview
                 headerFormat={form.header_format}
                 headerText={form.header_content}
