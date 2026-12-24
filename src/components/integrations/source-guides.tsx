@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CalendarClock, Check, Copy, FileSpreadsheet, Loader2, Megaphone } from 'lucide-react';
+import { CalendarClock, Check, Copy, FileSpreadsheet, Loader2, Megaphone, Truck } from 'lucide-react';
 import { toast } from 'sonner';
 
 import { Button } from '@/components/ui/button';
@@ -12,7 +12,52 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { sheetsScript } from '@/lib/integrations/sheets-script';
 
 /** Step-by-step setups for common lead sources (roadmap #28). */
-export function SourceGuides({ url, hookId, onConnected }: { url: string; hookId: string; onConnected: () => void }) {
+export function SourceGuides({
+  url,
+  hookId,
+  onConnected,
+  onApplyShipping,
+  shiprocketEmail,
+}: {
+  url: string;
+  hookId: string;
+  onConnected: () => void;
+  /** Fills in shipping settings for Shiprocket or a generic courier tool. */
+  onApplyShipping: (kind: 'shiprocket' | 'generic') => void;
+  shiprocketEmail: string | null;
+}) {
+  const [srEmail, setSrEmail] = useState('');
+  const [srAccess, setSrAccess] = useState('');
+  const [srSaving, setSrSaving] = useState(false);
+
+  async function saveShiprocket() {
+    setSrSaving(true);
+    try {
+      const res = await fetch('/api/connections/shiprocket', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: srEmail, access: srAccess }),
+      });
+      const body = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) {
+        toast.error(body.error ?? "Couldn't connect the Shiprocket API user.");
+        return;
+      }
+      setSrAccess('');
+      toast.success('Shiprocket API user connected.');
+      onConnected();
+    } finally {
+      setSrSaving(false);
+    }
+  }
+
+  async function removeShiprocket() {
+    if (!window.confirm('Disconnect the Shiprocket API user? Phone numbers will no longer be looked up.')) return;
+    const res = await fetch('/api/connections/shiprocket', { method: 'DELETE' });
+    if (!res.ok) toast.error("Couldn't disconnect it.");
+    else onConnected();
+  }
+
   const [sheetName, setSheetName] = useState('');
   const [copied, setCopied] = useState(false);
   const [access, setAccess] = useState('');
@@ -61,6 +106,12 @@ export function SourceGuides({ url, hookId, onConnected }: { url: string; hookId
             <TabsTrigger value="facebook">
               <Megaphone className="mr-1.5 h-4 w-4" aria-hidden /> Facebook Lead Ads
             </TabsTrigger>
+            <TabsTrigger value="shiprocket">
+              <Truck className="mr-1.5 h-4 w-4" aria-hidden /> Shiprocket
+            </TabsTrigger>
+            <TabsTrigger value="shipway">
+              <Truck className="mr-1.5 h-4 w-4" aria-hidden /> Shipway
+            </TabsTrigger>
             <TabsTrigger value="calendly">
               <CalendarClock className="mr-1.5 h-4 w-4" aria-hidden /> Calendly
             </TabsTrigger>
@@ -104,6 +155,57 @@ export function SourceGuides({ url, hookId, onConnected }: { url: string; hookId
               Tip: ask for the phone number in your lead form and keep &quot;WhatsApp number&quot; as the question, so leads expect your message.
             </p>
           </TabsContent>
+          <TabsContent value="shiprocket" className="mt-4 space-y-4">
+            <p className="text-sm text-muted-foreground">
+              Send customers shipped, out for delivery and delivered updates on WhatsApp, once per stage.
+            </p>
+            <ol className="list-decimal space-y-1.5 pl-5 text-sm text-foreground">
+              <li>
+                Click <button type="button" className="font-medium text-primary hover:underline" onClick={() => onApplyShipping('shiprocket')}>Use Shiprocket settings</button>, then pick a template for each stage in step 3 and Save.
+              </li>
+              <li>In Shiprocket, open Settings → API → Webhooks, paste the URL above, turn the toggle on and save. Leave the security token empty.</li>
+              <li>Shiprocket&apos;s updates don&apos;t include the customer&apos;s phone, so connect an API user below (Settings → API → Configure → create an API user).</li>
+            </ol>
+            {shiprocketEmail ? (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border p-3 text-sm">
+                <span className="text-foreground">API user connected: {shiprocketEmail}</span>
+                <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={removeShiprocket}>
+                  Disconnect
+                </Button>
+              </div>
+            ) : (
+              <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-end">
+                <div className="space-y-1.5">
+                  <Label htmlFor="sr-email">API user email</Label>
+                  <Input id="sr-email" type="email" autoComplete="off" value={srEmail} onChange={(e) => setSrEmail(e.target.value)} />
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="sr-access">API user password</Label>
+                  <Input id="sr-access" type="password" autoComplete="new-password" value={srAccess} onChange={(e) => setSrAccess(e.target.value)} />
+                </div>
+                <Button onClick={saveShiprocket} disabled={srSaving || !srEmail.trim() || !srAccess}>
+                  {srSaving && <Loader2 className="size-4 animate-spin" aria-hidden />}
+                  Connect
+                </Button>
+              </div>
+            )}
+            <p className="text-xs text-muted-foreground">Checked with Shiprocket, then stored encrypted. Only Metawox&apos;s server uses it, to read the phone number of an order.</p>
+          </TabsContent>
+
+          <TabsContent value="shipway" className="mt-4 space-y-4">
+            <p className="text-sm text-muted-foreground">Works with Shipway and any courier tool that can post tracking updates to a URL.</p>
+            <ol className="list-decimal space-y-1.5 pl-5 text-sm text-foreground">
+              <li>
+                Click <button type="button" className="font-medium text-primary hover:underline" onClick={() => onApplyShipping('generic')}>Use shipping settings</button>.
+              </li>
+              <li>In Shipway, add the URL above as your webhook for order status updates (or ask Shipway support to set it), then trigger one update.</li>
+              <li>In step 3, choose the status, AWB, order number and phone fields from the sample, pick a template per stage and Save.</li>
+            </ol>
+            <p className="text-xs text-muted-foreground">
+              If the updates carry no phone number, Metawox uses the number from an earlier update of the same order, so send order details first (for example from your store).
+            </p>
+          </TabsContent>
+
           <TabsContent value="calendly" className="mt-4 space-y-4">
             <p className="text-sm text-muted-foreground">
               New and cancelled Calendly bookings arrive here, with the fields already matched. Then add WhatsApp reminders under &quot;These are bookings&quot;. Needs a paid Calendly plan (Standard or above).

@@ -338,6 +338,40 @@ export const HELP_ARTICLES: HelpArticle[] = [
     links: [{ label: 'Open Integrations', href: '/connections' }],
   },
   {
+    slug: 'shipping-updates',
+    title: 'Shipping updates from Shiprocket and Shipway',
+    category: 'Automation',
+    summary: 'Tell customers on WhatsApp when their order ships, is out for delivery and is delivered.',
+    sections: [
+      {
+        heading: 'Shiprocket',
+        steps: [
+          'Open Integrations and create a webhook, for example "Shiprocket updates".',
+          'Under Connect a source, pick Shiprocket and click Use Shiprocket settings.',
+          'In Shiprocket, open Settings → API → Webhooks, paste the URL, turn it on and save.',
+          'Create an API user in Shiprocket (Settings → API → Configure) and connect it here, so Metawox can find each customer\'s phone number.',
+          'In step 3, turn on the stages you want (Shipped, Out for delivery, Delivered, Delivery failed), pick an approved template for each and Save.',
+        ],
+      },
+      {
+        heading: 'Shipway and other courier tools',
+        steps: [
+          'Create a webhook, pick Shipway under Connect a source and click Use shipping settings.',
+          'Add the URL as the order status webhook in your tool and trigger one update.',
+          'Choose the status, AWB, order number and phone fields, pick templates per stage and Save.',
+        ],
+      },
+      {
+        heading: 'Good to know',
+        paragraphs: [
+          'Each stage is messaged once per shipment, even if the courier sends the same status many times. Template variables can include the order number, AWB, courier, status, expected delivery and tracking link.',
+          'Recent shipments on the webhook page shows what was sent. Messages are templates, charged from the message wallet.',
+        ],
+      },
+    ],
+    links: [{ label: 'Open Integrations', href: '/connections' }],
+  },
+  {
     slug: 'booking-reminders',
     title: 'Booking confirmations and reminders (Calendly)',
     category: 'Automation',
