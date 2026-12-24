@@ -47,6 +47,8 @@ const tablesWithoutDomainData = new Set([
   // Form sends and responses (089) only exist for forms, which are checked.
   "wa_form_sends",
   "wa_form_responses",
+  // Incoming webhook request log (090) only exists for hooks, which are checked.
+  "inbound_hook_events",
 ]);
 
 function accountScopedTables(): Set<string> {

@@ -61,10 +61,11 @@ const SOURCE_LABELS: Record<string, string> = {
   import: 'Imported',
   api: 'API',
   broadcast_csv: 'Broadcast file',
+  integration: 'Integration (webhook)',
 };
 
 /** Sources people can filter by, in the order they are listed. */
-export const LEAD_SOURCES = ['whatsapp', 'whatsapp_ad', 'link', 'manual', 'import', 'api'] as const;
+export const LEAD_SOURCES = ['whatsapp', 'whatsapp_ad', 'link', 'manual', 'import', 'api', 'integration'] as const;
 
 export function leadSourceLabel(source: string | null | undefined): string {
   if (!source) return 'Unknown';
