@@ -1,0 +1,543 @@
+{
+  "Automations": {
+    "list": {
+      "title": "ਆਟੋਮੇਸ਼ਨ",
+      "subtitle": "ਅਜਿਹੇ ਵਰਕਫ਼ਲੋ ਬਣਾਓ ਜੋ WhatsApp® ਘਟਨਾਵਾਂ 'ਤੇ ਆਪਣੇ-ਆਪ ਪ੍ਰਤੀਕਿਰਿਆ ਦੇਣ।",
+      "create": "ਆਟੋਮੇਸ਼ਨ ਬਣਾਓ",
+      "retry": "ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
+      "templatesTitle": "ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ ਟੈਂਪਲੇਟ",
+      "emptyTitle": "ਅਜੇ ਕੋਈ ਆਟੋਮੇਸ਼ਨ ਨਹੀਂ",
+      "emptyDesc": "ਉੱਪਰੋਂ ਕੋਈ ਟੈਂਪਲੇਟ ਚੁਣੋ ਜਾਂ ਸ਼ੁਰੂ ਤੋਂ ਬਣਾਓ।",
+      "runs": "{count} ਰਨ",
+      "runsPlural": "{count} ਰਨ",
+      "lastRun": "ਆਖਰੀ {time}",
+      "activate": "ਚਾਲੂ ਕਰੋ",
+      "deactivate": "ਬੰਦ ਕਰੋ",
+      "edit": "ਸੋਧੋ",
+      "duplicate": "ਨਕਲ ਬਣਾਓ",
+      "viewLogs": "ਲੌਗ ਦੇਖੋ",
+      "delete": "ਮਿਟਾਓ",
+      "cancel": "ਰੱਦ ਕਰੋ",
+      "deleteTitle": "ਆਟੋਮੇਸ਼ਨ ਮਿਟਾਓ",
+      "deleteDesc": "ਇਹ {name} ਅਤੇ ਇਸਦਾ ਚੱਲਣ ਦਾ ਇਤਿਹਾਸ ਹਮੇਸ਼ਾ ਲਈ ਹਟਾ ਦੇਵੇਗਾ। ਇਹ ਵਾਪਸ ਨਹੀਂ ਹੋ ਸਕਦਾ।",
+      "activeIndicator": "ਚਾਲੂ",
+      "openMenu": "ਮੀਨੂ ਖੋਲ੍ਹੋ",
+      "toasts": {
+        "activated": "ਆਟੋਮੇਸ਼ਨ ਚਾਲੂ ਹੋਈ",
+        "paused": "ਆਟੋਮੇਸ਼ਨ ਰੋਕੀ ਗਈ",
+        "duplicated": "ਆਟੋਮੇਸ਼ਨ ਦੀ ਨਕਲ ਬਣੀ",
+        "deleted": "ਆਟੋਮੇਸ਼ਨ ਮਿਟਾਈ ਗਈ",
+        "updateError": "ਅੱਪਡੇਟ ਨਹੀਂ ਹੋ ਸਕਿਆ",
+        "duplicateError": "ਨਕਲ ਨਹੀਂ ਬਣ ਸਕੀ",
+        "deleteError": "ਮਿਟਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ"
+      },
+      "loadFailed": "ਆਟੋਮੇਸ਼ਨ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀਆਂ"
+    },
+    "edit": {
+      "loading": "ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ...",
+      "loadError": "ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ ({status})",
+      "back": "ਆਟੋਮੇਸ਼ਨਾਂ 'ਤੇ ਵਾਪਸ"
+    },
+    "logs": {
+      "title": "ਚੱਲਣ ਦੇ ਲੌਗ",
+      "loadError": "ਲੌਗ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੇ",
+      "emptyTitle": "ਅਜੇ ਕੋਈ ਰਨ ਨਹੀਂ",
+      "emptyDesc": "ਇੱਥੇ ਰਨ ਦੇਖਣ ਲਈ ਇਹ ਆਟੋਮੇਸ਼ਨ ਚਲਾਓ।",
+      "unknownContact": "ਅਣਜਾਣ ਸੰਪਰਕ",
+      "step": "{count} ਕਦਮ",
+      "stepPlural": "{count} ਕਦਮ",
+      "noSteps": "ਕੋਈ ਕਦਮ ਦਰਜ ਨਹੀਂ।",
+      "status": {
+        "success": "ਸਫਲ",
+        "partial": "ਅੰਸ਼ਕ",
+        "failed": "ਅਸਫਲ"
+      },
+      "back": "ਪਿੱਛੇ",
+      "backAria": "ਪਿੱਛੇ"
+    },
+    "relative": {
+      "never": "ਕਦੇ ਨਹੀਂ",
+      "justNow": "ਹੁਣੇ",
+      "minutesAgo": "{n} ਮਿੰਟ ਪਹਿਲਾਂ",
+      "hoursAgo": "{n} ਘੰਟੇ ਪਹਿਲਾਂ",
+      "daysAgo": "{n} ਦਿਨ ਪਹਿਲਾਂ"
+    },
+    "builder": {
+      "steps": {
+        "send_message": "ਸੁਨੇਹਾ ਭੇਜੋ",
+        "send_buttons": "ਬਟਨ ਭੇਜੋ",
+        "send_list": "ਸੂਚੀ ਭੇਜੋ",
+        "send_template": "ਟੈਂਪਲੇਟ ਭੇਜੋ",
+        "add_tag": "ਟੈਗ ਜੋੜੋ",
+        "remove_tag": "ਟੈਗ ਹਟਾਓ",
+        "assign_conversation": "ਗੱਲਬਾਤ ਸੌਂਪੋ",
+        "update_contact_field": "ਸੰਪਰਕ ਖੇਤਰ ਅੱਪਡੇਟ ਕਰੋ",
+        "create_deal": "ਡੀਲ ਬਣਾਓ",
+        "wait": "ਉਡੀਕ ਕਰੋ",
+        "condition": "ਸ਼ਰਤ (ਜੇ/ਨਹੀਂ ਤਾਂ)",
+        "send_webhook": "ਵੈੱਬਹੁੱਕ ਭੇਜੋ",
+        "close_conversation": "ਗੱਲਬਾਤ ਬੰਦ ਕਰੋ"
+      },
+      "triggers": {
+        "new_message_received": {
+          "label": "ਨਵਾਂ ਸੁਨੇਹਾ ਮਿਲਿਆ",
+          "hint": "ਕੋਈ ਵੀ ਆਉਣ ਵਾਲਾ ਸੁਨੇਹਾ"
+        },
+        "first_inbound_message": {
+          "label": "ਸੰਪਰਕ ਦਾ ਪਹਿਲਾ ਸੁਨੇਹਾ",
+          "hint": "ਜਦੋਂ ਇਹ ਸੰਪਰਕ ਤੁਹਾਨੂੰ ਪਹਿਲੀ ਵਾਰ ਸੁਨੇਹਾ ਭੇਜੇ (ਹੱਥੀਂ ਜੋੜੇ ਸੰਪਰਕਾਂ ਲਈ ਵੀ ਕੰਮ ਕਰਦਾ ਹੈ)"
+        },
+        "interactive_reply": {
+          "label": "ਬਟਨ / ਸੂਚੀ ਜਵਾਬ",
+          "hint": "ਗਾਹਕ ਅਜਿਹਾ ਬਟਨ ਜਾਂ ਸੂਚੀ ਕਤਾਰ ਟੈਪ ਕਰੇ ਜਿਸਦੀ id ਮੇਲ ਖਾਂਦੀ ਹੋਵੇ — ਆਟੋਮੇਸ਼ਨਾਂ ਵਿੱਚ ਮੀਨੂ ਜੋੜੋ"
+        },
+        "new_contact_created": {
+          "label": "ਨਵਾਂ ਸੰਪਰਕ ਬਣਿਆ",
+          "hint": "ਜਦੋਂ ਆਉਣ ਵਾਲੇ ਸੁਨੇਹੇ ਤੋਂ ਸੰਪਰਕ ਆਪਣੇ-ਆਪ ਬਣੇ"
+        },
+        "conversation_assigned": {
+          "label": "ਗੱਲਬਾਤ ਸੌਂਪੀ ਗਈ",
+          "hint": "ਜਦੋਂ ਕਿਸੇ ਏਜੰਟ ਨੂੰ ਸੌਂਪੀ ਜਾਵੇ"
+        },
+        "tag_added": {
+          "label": "ਟੈਗ ਜੋੜਿਆ ਗਿਆ",
+          "hint": "ਜਦੋਂ ਸੰਪਰਕ 'ਤੇ ਟੈਗ ਜੋੜਿਆ ਜਾਵੇ"
+        },
+        "time_based": {
+          "label": "ਸਮੇਂ ਅਨੁਸਾਰ",
+          "hint": "ਦੁਹਰਾਉਣ ਵਾਲੇ ਸ਼ਡਿਊਲ 'ਤੇ"
+        }
+      },
+      "trigger": "ਟ੍ਰਿਗਰ",
+      "triggerType": "ਟ੍ਰਿਗਰ ਕਿਸਮ",
+      "replyIds": "ਜਵਾਬ IDs",
+      "replyIdsHint": "yes, no, more_info",
+      "replyIdsHelp": "ਮੇਲ ਕਰਨ ਲਈ ਕਾਮੇ ਨਾਲ ਵੱਖ ਕੀਤੀਆਂ ਬਟਨ/ਸੂਚੀ-ਕਤਾਰ ids, ਹੂਬਹੂ। ਉਹੀ ids ਵਰਤੋ ਜੋ ਤੁਸੀਂ ਬਟਨ ਭੇਜੋ / ਸੂਚੀ ਭੇਜੋ ਕਦਮ 'ਤੇ ਰੱਖੀਆਂ ਹਨ।",
+      "schedule": "ਸ਼ਡਿਊਲ",
+      "scheduleHint": "Cron ਐਕਸਪ੍ਰੈਸ਼ਨ (ਜਿਵੇਂ 0 9 * * 1-5)",
+      "schedulePlaceholder": "Cron ਐਕਸਪ੍ਰੈਸ਼ਨ ਜਾਂ HH:mm",
+      "active": "ਚਾਲੂ",
+      "activeAria": "ਚਾਲੂ",
+      "save": "ਸੇਵ ਕਰੋ",
+      "saveDraft": "ਡਰਾਫਟ ਸੇਵ ਕਰੋ",
+      "untitled": "ਬਿਨਾਂ ਸਿਰਲੇਖ ਆਟੋਮੇਸ਼ਨ",
+      "backToAutomations": "ਆਟੋਮੇਸ਼ਨਾਂ 'ਤੇ ਵਾਪਸ",
+      "toasts": {
+        "saved": "ਆਟੋਮੇਸ਼ਨ ਸੇਵ ਹੋਈ",
+        "created": "ਆਟੋਮੇਸ਼ਨ ਬਣੀ",
+        "saveFailed": "ਸੇਵ ਨਹੀਂ ਹੋ ਸਕਿਆ",
+        "issueAt": "{path} 'ਤੇ"
+      },
+      "tags": {
+        "select": "ਟੈਗ ਚੁਣੋ…",
+        "placeholder": "ਟੈਗ id",
+        "unknown": "{id} (ਅਣਜਾਣ ਟੈਗ)"
+      },
+      "fields": {
+        "name": "ਨਾਮ",
+        "email": "ਈਮੇਲ",
+        "company": "ਕੰਪਨੀ",
+        "customFields": "ਕਸਟਮ ਖੇਤਰ",
+        "unknown": "{id} (ਅਣਜਾਣ ਖੇਤਰ)"
+      },
+      "agents": {
+        "select": "ਏਜੰਟ ਚੁਣੋ…",
+        "placeholder": "ਏਜੰਟ id",
+        "unknown": "{id} (ਅਣਜਾਣ ਏਜੰਟ)"
+      },
+      "pipelines": {
+        "pipelineLabel": "ਪਾਈਪਲਾਈਨ",
+        "pipelineIdLabel": "ਪਾਈਪਲਾਈਨ id",
+        "stageLabel": "ਪੜਾਅ",
+        "stageIdLabel": "ਪੜਾਅ id",
+        "selectPipeline": "ਪਾਈਪਲਾਈਨ ਚੁਣੋ…",
+        "selectStage": "ਪੜਾਅ ਚੁਣੋ…",
+        "selectPipelineFirst": "ਪਹਿਲਾਂ ਪਾਈਪਲਾਈਨ ਚੁਣੋ…",
+        "unknownPipeline": "{id} (ਅਣਜਾਣ ਪਾਈਪਲਾਈਨ)",
+        "unknownStage": "{id} (ਅਣਜਾਣ ਪੜਾਅ)"
+      },
+      "templates": {
+        "templateLabel": "ਟੈਂਪਲੇਟ",
+        "templateNameLabel": "ਟੈਂਪਲੇਟ ਦਾ ਨਾਮ",
+        "languageLabel": "ਭਾਸ਼ਾ",
+        "select": "ਟੈਂਪਲੇਟ ਚੁਣੋ…",
+        "unknown": "{name} ({lang}) — ਮਨਜ਼ੂਰਸ਼ੁਦਾ ਸੂਚੀ ਵਿੱਚ ਨਹੀਂ",
+        "unknownLang": "ਅਣਜਾਣ"
+      },
+      "branches": {
+        "yes": "ਹਾਂ",
+        "no": "ਨਹੀਂ"
+      },
+      "addStep": "ਕਦਮ ਜੋੜੋ",
+      "moveUp": "ਉੱਪਰ ਲਿਜਾਓ",
+      "moveDown": "ਹੇਠਾਂ ਲਿਜਾਓ",
+      "kindCondition": "ਸ਼ਰਤ",
+      "kindWait": "ਉਡੀਕ",
+      "kindAction": "ਕਾਰਵਾਈ",
+      "delete": "ਮਿਟਾਓ",
+      "config": {
+        "messageText": "ਸੁਨੇਹੇ ਦਾ ਟੈਕਸਟ",
+        "placeholderMessageText": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਸੰਪਰਕ ਕਰਨ ਲਈ ਧੰਨਵਾਦ…",
+        "tagLabel": "ਟੈਗ",
+        "modeLabel": "ਮੋਡ",
+        "modes": {
+          "round_robin": "ਵਾਰੀ-ਵਾਰੀ (Round-robin)",
+          "specific": "ਖਾਸ ਏਜੰਟ"
+        },
+        "agentLabel": "ਏਜੰਟ",
+        "fieldLabel": "ਖੇਤਰ",
+        "valueLabel": "ਮੁੱਲ",
+        "placeholderValue": "ਟੈਕਸਟ ਜਾਂ {{ vars.x }} / {{ message.text }}",
+        "titleLabel": "ਸਿਰਲੇਖ",
+        "amountLabel": "ਮਾਤਰਾ",
+        "unitLabel": "ਇਕਾਈ",
+        "units": {
+          "minutes": "ਮਿੰਟ",
+          "hours": "ਘੰਟੇ",
+          "days": "ਦਿਨ"
+        },
+        "subjectLabel": "ਵਿਸ਼ਾ",
+        "subjects": {
+          "tag_presence": "ਟੈਗ ਦੀ ਮੌਜੂਦਗੀ",
+          "contact_field": "ਸੰਪਰਕ ਖੇਤਰ",
+          "message_content": "ਸੁਨੇਹੇ ਦੀ ਸਮੱਗਰੀ",
+          "time_of_day": "ਦਿਨ ਦਾ ਸਮਾਂ"
+        },
+        "operandLabel": "ਓਪਰੈਂਡ",
+        "placeholderTime": "HH:mm-HH:mm",
+        "timezoneLabel": "ਸਮਾਂ ਖੇਤਰ",
+        "placeholderContact": "name / email / company",
+        "placeholderTag": "ਟੈਗ id",
+        "urlLabel": "URL",
+        "headersLabel": "ਹੈਡਰ",
+        "bodyTemplateLabel": "ਬਾਡੀ ਟੈਂਪਲੇਟ",
+        "placeholderBody": "{\"id\": \"{{ contact.id }}\"}",
+        "matchType": "ਮੇਲ ਦੀ ਕਿਸਮ",
+        "matchContains": "ਸ਼ਾਮਲ ਹੈ",
+        "matchWord": "ਪੂਰਾ ਸ਼ਬਦ",
+        "matchWordHint": "ਕੀਵਰਡ ਨੂੰ ਸਿਰਫ਼ ਵੱਖਰੇ ਸ਼ਬਦ ਵਜੋਂ ਮੇਲਦਾ ਹੈ, ਇਸ ਲਈ \"k\" ਹੁਣ \"thanks\" 'ਤੇ ਨਹੀਂ ਚੱਲੇਗਾ। ਖਾਲੀ ਥਾਂ ਨਾਲ ਲਿਖੀਆਂ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਛੋਟੇ ਕੀਵਰਡਾਂ ਲਈ ਵਧੀਆ; ਬਿਨਾਂ ਖਾਲੀ ਥਾਂ ਲਿਖੀਆਂ ਭਾਸ਼ਾਵਾਂ ਲਈ ਸ਼ਾਮਲ ਹੈ ਵਰਤੋ।",
+        "matchExact": "ਹੂਬਹੂ",
+        "waitForReply": "ਅੱਗੇ ਵਧਣ ਤੋਂ ਪਹਿਲਾਂ ਜਵਾਬ ਦੀ ਉਡੀਕ ਕਰੋ",
+        "waitForReplyHint": "ਗਾਹਕ ਦੇ ਬਟਨ ਟੈਪ ਕਰਨ ਜਾਂ ਜਵਾਬ ਦੇਣ ਤੱਕ (24 ਘੰਟੇ ਤੱਕ) ਇੱਥੇ ਰੁਕਦਾ ਹੈ। ਇਸ ਤੋਂ ਬਾਅਦ ਦੇ ਕਦਮ, ਸੁਨੇਹੇ ਦੀ ਸਮੱਗਰੀ 'ਤੇ ਜੇ/ਨਹੀਂ ਤਾਂ ਸਮੇਤ, ਫਿਰ ਉਹਨਾਂ ਦਾ ਜਵਾਬ ਵਰਤਦੇ ਹਨ।",
+        "closeConversationHint": "ਗੱਲਬਾਤ ਦੀ ਸਥਿਤੀ \"ਬੰਦ\" ਕਰ ਦਿੰਦਾ ਹੈ। ਕੋਈ ਸੈਟਿੰਗ ਲੋੜੀਂਦੀ ਨਹੀਂ।"
+      },
+      "preview": {
+        "noText": "ਅਜੇ ਕੋਈ ਟੈਕਸਟ ਨਹੀਂ",
+        "noBody": "ਅਜੇ ਕੋਈ ਬਾਡੀ ਨਹੀਂ",
+        "withWaitForReply": "{preview} · ਜਵਾਬ ਦੀ ਉਡੀਕ ਕਰਦਾ ਹੈ",
+        "pickTemplate": "ਟੈਂਪਲੇਟ ਚੁਣੋ",
+        "wait": "{amount} {unit}",
+        "units": {
+          "minutes": "ਮਿੰਟ",
+          "hours": "ਘੰਟੇ",
+          "days": "ਦਿਨ"
+        },
+        "when": "ਜਦੋਂ {subject}",
+        "noUrl": "ਕੋਈ url ਨਹੀਂ"
+      }
+    }
+  },
+  "Flows": {
+    "list": {
+      "title": "ਫ਼ਲੋ",
+      "beta": "ਬੀਟਾ",
+      "description": "ਸ਼ਾਖਾਵਾਂ ਵਾਲੀਆਂ, ਬਟਨਾਂ ਨਾਲ ਚੱਲਣ ਵਾਲੀਆਂ WhatsApp ਗੱਲਬਾਤਾਂ ਬਣਾਓ। ਮੀਨੂ, FAQ ਅਤੇ ਕਿਸੇ ਇਨਸਾਨ ਦੇ ਆਉਣ ਤੋਂ ਪਹਿਲਾਂ ਛਾਂਟੀ ਲਈ ਲਾਭਦਾਇਕ।",
+      "newFlow": "ਨਵਾਂ ਫ਼ਲੋ",
+      "statusDraft": "ਡਰਾਫਟ",
+      "statusActive": "ਚਾਲੂ",
+      "statusArchived": "ਆਰਕਾਈਵ",
+      "loadError": "ਫ਼ਲੋ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੇ।",
+      "createError": "ਫ਼ਲੋ ਨਹੀਂ ਬਣ ਸਕਿਆ।",
+      "cloneError": "ਨਕਲ ਨਹੀਂ ਬਣ ਸਕੀ",
+      "deleteConfirm": "\"{name}\" ਮਿਟਾਉਣਾ ਹੈ? ਕੋਈ ਵੀ ਚੱਲ ਰਹੇ ਰਨ ਤੁਰੰਤ ਖਤਮ ਹੋ ਜਾਣਗੇ।",
+      "deleteSuccess": "ਫ਼ਲੋ ਮਿਟਾਇਆ ਗਿਆ।",
+      "deleteError": "ਫ਼ਲੋ ਮਿਟਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।",
+      "emptyTitle": "ਅਜੇ ਕੋਈ ਫ਼ਲੋ ਨਹੀਂ",
+      "emptyDesc": "ਆਪਣੀ ਪਹਿਲੀ ਗੱਲਬਾਤ ਬਣਾਓ — ਸੁਆਗਤ ਮੀਨੂ, ਆਰਡਰ ਖੋਜ, FAQ ਬੋਟ। ਗਾਹਕ ਬਟਨ ਟੈਪ ਕਰਦੇ ਹਨ; ਬੋਟ ਉਹਨਾਂ ਨੂੰ ਸਹੀ ਜਵਾਬ (ਜਾਂ ਸਹੀ ਏਜੰਟ) ਤੱਕ ਪਹੁੰਚਾਉਂਦਾ ਹੈ।",
+      "createFirst": "ਆਪਣਾ ਪਹਿਲਾ ਫ਼ਲੋ ਬਣਾਓ",
+      "createTitle": "ਨਵਾਂ ਫ਼ਲੋ ਬਣਾਓ",
+      "createDesc": "ਟੈਂਪਲੇਟ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ ਜਾਂ ਸ਼ੁਰੂ ਤੋਂ ਬਣਾਓ।",
+      "startTemplate": "ਟੈਂਪਲੇਟ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ",
+      "nodeCount": "{count} {count, plural, =1 {ਨੋਡ} other {ਨੋਡ}}",
+      "startBlank": "ਜਾਂ ਖਾਲੀ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ",
+      "placeholderName": "ਜਿਵੇਂ, ਸੁਆਗਤ ਮੀਨੂ",
+      "cancel": "ਰੱਦ ਕਰੋ",
+      "createBlank": "ਖਾਲੀ ਫ਼ਲੋ ਬਣਾਓ",
+      "runCount": "{count} {count, plural, =1 {ਰਨ} other {ਰਨ}}",
+      "edit": "ਸੋਧੋ",
+      "delete": "ਮਿਟਾਓ",
+      "triggerFirstInbound": "ਸੰਪਰਕ ਦੇ ਪਹਿਲੇ ਆਉਣ ਵਾਲੇ ਸੁਨੇਹੇ 'ਤੇ ਚੱਲਦਾ ਹੈ",
+      "triggerManual": "ਹੱਥੀਂ ਟ੍ਰਿਗਰ",
+      "cloneFailedStatus": "ਨਕਲ ਨਹੀਂ ਬਣ ਸਕੀ: {status}"
+    },
+    "edit": {
+      "notFound": "ਫ਼ਲੋ ਨਹੀਂ ਮਿਲਿਆ।",
+      "backToFlows": "← ਫ਼ਲੋ 'ਤੇ ਵਾਪਸ",
+      "loadError": "ਫ਼ਲੋ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ।"
+    },
+    "logs": {
+      "title": "ਰਨ",
+      "description": "ਇਹ ਫ਼ਲੋ ਚੱਲਣ ਦੀਆਂ 50 ਸਭ ਤੋਂ ਤਾਜ਼ਾ ਵਾਰੀਆਂ। ਇੰਜਣ ਦਾ ਹਰ-ਕਦਮ ਲੌਗ ਦੇਖਣ ਲਈ ਕਤਾਰ ਖੋਲ੍ਹੋ।",
+      "emptyState": "ਅਜੇ ਕੋਈ ਰਨ ਨਹੀਂ। ਇਸਨੂੰ ਇੱਥੇ ਦੇਖਣ ਲਈ ਕਿਸੇ ਨਿੱਜੀ WhatsApp ਨੰਬਰ ਤੋਂ ਫ਼ਲੋ ਚਲਾਓ।",
+      "loadError": "ਰਨ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੇ।",
+      "unknownContact": "ਅਣਜਾਣ ਸੰਪਰਕ",
+      "atNode": "{node} 'ਤੇ",
+      "started": "{time} ਸ਼ੁਰੂ ਹੋਇਆ",
+      "reprompts": "{count} ਮੁੜ-ਪੁੱਛ",
+      "ranFor": "{duration} ਚੱਲਿਆ",
+      "capturedVars": "ਇਕੱਠੇ ਕੀਤੇ ਵੇਰੀਏਬਲ ({count})",
+      "noEvents": "ਇਸ ਰਨ ਲਈ ਕੋਈ ਘਟਨਾ ਦਰਜ ਨਹੀਂ।",
+      "statusActive": "ਚਾਲੂ",
+      "statusCompleted": "ਪੂਰਾ",
+      "statusHandedOff": "ਸੌਂਪਿਆ ਗਿਆ",
+      "statusTimedOut": "ਸਮਾਂ ਖਤਮ",
+      "statusPaused": "ਏਜੰਟ ਵੱਲੋਂ ਰੋਕਿਆ",
+      "statusCancelled": "ਰੱਦ",
+      "statusFailed": "ਅਸਫਲ"
+    },
+    "builder": {
+      "triggerTitle": "ਟ੍ਰਿਗਰ",
+      "whenLabel": "ਜਦੋਂ…",
+      "triggerFirstInboundTitle": "ਗਾਹਕ ਦਾ ਪਹਿਲਾ ਆਉਣ ਵਾਲਾ ਸੁਨੇਹਾ",
+      "triggerManualTitle": "ਸਿਰਫ਼ ਹੱਥੀਂ (ਕੋਈ ਆਟੋ-ਟ੍ਰਿਗਰ ਨਹੀਂ)",
+      "entryNodeTitle": "ਸ਼ੁਰੂਆਤੀ ਨੋਡ:",
+      "entryNodePlaceholder": "ਪਹਿਲਾ ਨੋਡ ਚੁਣੋ…",
+      "nodesTitle": "ਨੋਡ ({count})",
+      "nodesEmpty": "ਇੱਕ <strong>Start</strong> ਨੋਡ, ਫਿਰ <strong>Send buttons</strong> ਨੋਡ, ਫਿਰ <strong>Handoff</strong> ਜੋੜੋ — ਇਹੀ ਸੁਆਗਤ-ਮੀਨੂ ਦੀ ਬਣਤਰ ਹੈ।",
+      "addNode": "ਨੋਡ ਜੋੜੋ",
+      "setAsEntry": "ਸ਼ੁਰੂਆਤ ਵਜੋਂ ਸੈੱਟ ਕਰੋ",
+      "removeNode": "ਨੋਡ ਹਟਾਓ",
+      "showAdvanced": "ਉੱਨਤ ਦਿਖਾਓ",
+      "hideAdvanced": "ਉੱਨਤ ਲੁਕਾਓ",
+      "replyIdsHint": "ਹਰ ਵਿਕਲਪ ਦੀਆਂ ਜਵਾਬ IDs ਉੱਪਰ ਦਿਖਾਈਆਂ ਗਈਆਂ ਹਨ। ਗਾਹਕ ਦੇ ਟੈਪ ਕਰਨ 'ਤੇ WhatsApp ਇਹ ਵਾਪਸ ਭੇਜਦਾ ਹੈ; ਆਮ ਤੌਰ 'ਤੇ ਇਹਨਾਂ ਨੂੰ ਛੇੜਨ ਦੀ ਲੋੜ ਨਹੀਂ।",
+      "badgeEntry": "ਸ਼ੁਰੂਆਤ",
+      "noNodesYet": "ਅਜੇ ਕੋਈ ਨੋਡ ਨਹੀਂ।",
+      "deleteNode": "ਨੋਡ ਮਿਟਾਓ",
+      "canvasView": "ਕੈਨਵਸ",
+      "listView": "ਸੂਚੀ",
+      "noNodeSelected": "ਕੋਈ ਨੋਡ ਨਹੀਂ ਚੁਣਿਆ",
+      "noNodeDesc": "ਸੈਟਿੰਗ ਸੋਧਣ ਲਈ ਕੈਨਵਸ 'ਤੇ ਕੋਈ ਨੋਡ ਚੁਣੋ।",
+      "editorView": "ਐਡੀਟਰ ਦ੍ਰਿਸ਼",
+      "form": {
+        "advancesTo": "ਅੱਗੇ ਜਾਂਦਾ ਹੈ",
+        "textToCustomer": "ਗਾਹਕ ਨੂੰ ਭੇਜਿਆ ਟੈਕਸਟ",
+        "promptToCustomer": "ਗਾਹਕ ਨੂੰ ਭੇਜਿਆ ਸਵਾਲ",
+        "advanceAfterCapture": "ਇਕੱਠਾ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਇੱਥੇ ਜਾਓ",
+        "internalNote": "ਅੰਦਰੂਨੀ ਨੋਟ (ਗੱਲਬਾਤ ਸੰਭਾਲਣ ਵਾਲੇ ਏਜੰਟ ਲਈ)",
+        "endNodeHelp": "ਆਖਰੀ ਨੋਡ। ਇੱਥੇ ਪਹੁੰਚਣ 'ਤੇ ਰਨ ਪੂਰਾ ਮਾਰਕ ਹੋ ਜਾਂਦਾ ਹੈ। ਕੋਈ ਸੈਟਿੰਗ ਲੋੜੀਂਦੀ ਨਹੀਂ।",
+        "bodyText": "ਬਾਡੀ ਟੈਕਸਟ",
+        "footerText": "ਫੁੱਟਰ (ਵਿਕਲਪਿਕ, 60 ਅੱਖਰ)",
+        "buttonsHelp": "ਬਟਨ (1–3) — ਹਰ ਇੱਕ ਵੱਖਰੇ ਅਗਲੇ ਨੋਡ ਵੱਲ ਲੈ ਜਾਂਦਾ ਹੈ",
+        "optionTitlePlaceholder": "ਦਿਖਣ ਵਾਲਾ ਸਿਰਲੇਖ (≤20 ਅੱਖਰ)",
+        "nextNodePlaceholder": "ਅਗਲਾ ਨੋਡ…",
+        "addButton": "ਬਟਨ ਜੋੜੋ",
+        "buttonLabel": "ਖੋਲ੍ਹਣ ਵਾਲੇ ਬਟਨ ਦਾ ਲੇਬਲ (≤20 ਅੱਖਰ)",
+        "rowsHelp": "ਕਤਾਰਾਂ (ਸਾਰੇ ਭਾਗਾਂ ਵਿੱਚ ਕੁੱਲ 1–10)",
+        "sectionTitlePlaceholder": "ਭਾਗ {count} ਦਾ ਸਿਰਲੇਖ (ਵਿਕਲਪਿਕ)",
+        "rowTitlePlaceholder": "ਕਤਾਰ ਸਿਰਲੇਖ (≤24)",
+        "addRow": "ਕਤਾਰ ਜੋੜੋ",
+        "addSection": "ਭਾਗ ਜੋੜੋ",
+        "ifLabel": "ਜੇ",
+        "capturedVariable": "ਇਕੱਠਾ ਕੀਤਾ ਵੇਰੀਏਬਲ",
+        "contactHasTag": "ਸੰਪਰਕ 'ਤੇ ਟੈਗ ਹੈ",
+        "contactField": "ਸੰਪਰਕ ਖੇਤਰ",
+        "varName": "ਵੇਰੀਏਬਲ ਨਾਮ",
+        "tagLabel": "ਟੈਗ",
+        "fieldLabel": "ਖੇਤਰ",
+        "pickTag": "ਟੈਗ ਚੁਣੋ…",
+        "pickField": "ਖੇਤਰ ਚੁਣੋ…",
+        "operatorLabel": "ਓਪਰੇਟਰ",
+        "isPresent": "ਮੌਜੂਦ ਹੈ",
+        "isAbsent": "ਮੌਜੂਦ ਨਹੀਂ",
+        "equals": "ਬਰਾਬਰ ਹੈ",
+        "contains": "ਸ਼ਾਮਲ ਹੈ",
+        "valueLabel": "ਮੁੱਲ",
+        "ifTrueAdvance": "ਜੇ ਸੱਚ → ਇੱਥੇ ਜਾਓ",
+        "ifFalseAdvance": "ਜੇ ਝੂਠ → ਇੱਥੇ ਜਾਓ",
+        "actionLabel": "ਕਾਰਵਾਈ",
+        "addTag": "ਟੈਗ ਜੋੜੋ",
+        "removeTag": "ਟੈਗ ਹਟਾਓ",
+        "tagUuidPlaceholder": "ਟੈਗ UUID",
+        "thenAdvanceTo": "ਫਿਰ ਇੱਥੇ ਜਾਓ",
+        "mediaTypeLabel": "ਮੀਡੀਆ ਕਿਸਮ",
+        "imageLabel": "ਤਸਵੀਰ (PNG, JPEG, WebP)",
+        "videoLabel": "ਵੀਡੀਓ (MP4, 3GP)",
+        "documentLabel": "ਦਸਤਾਵੇਜ਼ (PDF, Word, Excel, PowerPoint, TXT)",
+        "fileLabel": "ਫ਼ਾਈਲ",
+        "removeFile": "ਫ਼ਾਈਲ ਹਟਾਓ",
+        "uploading": "ਅੱਪਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…",
+        "clickToUpload": "ਅੱਪਲੋਡ ਕਰਨ ਲਈ ਕਲਿੱਕ ਕਰੋ (ਵੱਧ ਤੋਂ ਵੱਧ 16 MB)",
+        "captionLabel": "ਕੈਪਸ਼ਨ (ਵਿਕਲਪਿਕ, ਮੀਡੀਆ ਹੇਠਾਂ ਦਿਖਦਾ ਹੈ)",
+        "filenameLabel": "ਗਾਹਕ ਨੂੰ ਦਿਖਣ ਵਾਲਾ ਫ਼ਾਈਲ ਨਾਮ (ਸਿਰਫ਼ ਦਸਤਾਵੇਜ਼)",
+        "filenamePlaceholder": "invoice.pdf",
+        "advanceAfterSending": "ਭੇਜਣ ਤੋਂ ਬਾਅਦ, ਇੱਥੇ ਜਾਓ",
+        "pickNextNode": "ਅਗਲਾ ਨੋਡ ਚੁਣੋ…",
+        "none": "— ਕੋਈ ਨਹੀਂ —",
+        "removeSection": "ਭਾਗ ਹਟਾਓ",
+        "fileUploaded": "ਫ਼ਾਈਲ ਅੱਪਲੋਡ ਹੋਈ।",
+        "uploadFailed": "ਅੱਪਲੋਡ ਅਸਫਲ।",
+        "fileTooLarge": "ਫ਼ਾਈਲ {size} MB ਹੈ — ਸੀਮਾ 16 MB ਹੈ।",
+        "defaultOptionTitle": "ਵਿਕਲਪ",
+        "optionN": "ਵਿਕਲਪ {n}"
+      },
+      "categories": {
+        "messaging": "ਸੁਨੇਹੇ",
+        "logic": "ਤਰਕ ਅਤੇ ਡਾਟਾ",
+        "flow": "ਫ਼ਲੋ ਕੰਟਰੋਲ"
+      },
+      "nodes": {
+        "start": {
+          "label": "ਸ਼ੁਰੂ",
+          "blurb": "ਫ਼ਲੋ ਦਾ ਸ਼ੁਰੂਆਤੀ ਬਿੰਦੂ"
+        },
+        "send_message": {
+          "label": "ਸੁਨੇਹਾ ਭੇਜੋ",
+          "blurb": "WhatsApp ਟੈਕਸਟ ਸੁਨੇਹਾ ਭੇਜਦਾ ਹੈ"
+        },
+        "send_buttons": {
+          "label": "ਬਟਨ ਭੇਜੋ",
+          "blurb": "ਤੁਰੰਤ-ਜਵਾਬ ਬਟਨ ਭੇਜਦਾ ਹੈ"
+        },
+        "send_list": {
+          "label": "ਸੂਚੀ ਭੇਜੋ",
+          "blurb": "ਟੈਪ ਕਰਨ ਯੋਗ ਵਿਕਲਪਾਂ ਦੀ ਸੂਚੀ ਭੇਜਦਾ ਹੈ"
+        },
+        "send_media": {
+          "label": "ਮੀਡੀਆ ਭੇਜੋ",
+          "blurb": "ਤਸਵੀਰ, ਵੀਡੀਓ ਜਾਂ ਦਸਤਾਵੇਜ਼ ਭੇਜਦਾ ਹੈ"
+        },
+        "collect_input": {
+          "label": "ਜਾਣਕਾਰੀ ਲਓ",
+          "blurb": "ਸਵਾਲ ਪੁੱਛਦਾ ਹੈ, ਜਵਾਬ ਸੰਭਾਲਦਾ ਹੈ"
+        },
+        "condition": {
+          "label": "ਜੇ / ਨਹੀਂ ਤਾਂ",
+          "blurb": "ਨਿਯਮ ਅਨੁਸਾਰ ਸ਼ਾਖਾ ਬਣਾਉਂਦਾ ਹੈ"
+        },
+        "set_tag": {
+          "label": "ਸੰਪਰਕ ਟੈਗ ਕਰੋ",
+          "blurb": "ਸੰਪਰਕ ਟੈਗ ਜੋੜਦਾ ਜਾਂ ਹਟਾਉਂਦਾ ਹੈ"
+        },
+        "handoff": {
+          "label": "ਏਜੰਟ ਨੂੰ ਸੌਂਪੋ",
+          "blurb": "ਗੱਲਬਾਤ ਕਿਸੇ ਇਨਸਾਨ ਨੂੰ ਸੌਂਪਦਾ ਹੈ"
+        },
+        "end": {
+          "label": "ਅੰਤ",
+          "blurb": "ਫ਼ਲੋ ਖਤਮ ਕਰਦਾ ਹੈ"
+        }
+      }
+    },
+    "validation": {
+      "noIssues": "ਕੋਈ ਸਮੱਸਿਆ ਨਹੀਂ। ਚਾਲੂ ਕਰਨ ਲਈ ਤਿਆਰ।",
+      "summary": "{errorCount} {errorCount, plural, =1 {ਗਲਤੀ} other {ਗਲਤੀਆਂ}}, {warningCount} {warningCount, plural, =1 {ਚੇਤਾਵਨੀ} other {ਚੇਤਾਵਨੀਆਂ}}"
+    },
+    "editorState": {
+      "saved": "ਸੇਵ ਹੋਇਆ।",
+      "fixIssues": "ਚਾਲੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਹੇਠਲੀਆਂ ਸਮੱਸਿਆਵਾਂ ਠੀਕ ਕਰੋ।",
+      "statusActivated": "ਫ਼ਲੋ ਚਾਲੂ ਹੋਇਆ।",
+      "statusArchived": "ਆਰਕਾਈਵ ਹੋਇਆ।",
+      "statusDraft": "ਡਰਾਫਟ ਵਜੋਂ ਸੇਵ ਹੋਇਆ।",
+      "deleteConfirm": "\"{name}\" ਮਿਟਾਉਣਾ ਹੈ? ਚੱਲ ਰਹੇ ਰਨ ਤੁਰੰਤ ਖਤਮ ਹੋ ਜਾਣਗੇ। ਇਹ ਵਾਪਸ ਨਹੀਂ ਹੋ ਸਕਦਾ।",
+      "defaultYes": "ਹਾਂ",
+      "defaultListButton": "ਵਿਕਲਪ ਦੇਖੋ",
+      "saveFailedStatus": "ਸੇਵ ਨਹੀਂ ਹੋ ਸਕਿਆ: {status}",
+      "saveFailed": "ਸੇਵ ਨਹੀਂ ਹੋ ਸਕਿਆ",
+      "statusUpdateFailedStatus": "ਸਥਿਤੀ ਅੱਪਡੇਟ ਨਹੀਂ ਹੋ ਸਕੀ: {status}",
+      "statusUpdateFailed": "ਸਥਿਤੀ ਅੱਪਡੇਟ ਨਹੀਂ ਹੋ ਸਕੀ",
+      "deleteFailedStatus": "ਮਿਟਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ: {status}",
+      "deleteFailed": "ਮਿਟਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ"
+    },
+    "summary": {
+      "options": "{count} {count, plural, =1 {ਵਿਕਲਪ} other {ਵਿਕਲਪ}}",
+      "optionsAcrossSections": "{sectionCount} {sectionCount, plural, =1 {ਭਾਗ} other {ਭਾਗਾਂ}} ਵਿੱਚ {rowCount} {rowCount, plural, =1 {ਵਿਕਲਪ} other {ਵਿਕਲਪ}}",
+      "noFile": "{label} (ਕੋਈ ਫ਼ਾਈਲ ਅੱਪਲੋਡ ਨਹੀਂ)",
+      "media": "ਮੀਡੀਆ",
+      "image": "ਤਸਵੀਰ",
+      "video": "ਵੀਡੀਓ",
+      "document": "ਦਸਤਾਵੇਜ਼",
+      "audio": "ਆਡੀਓ",
+      "hasTag": "ਟੈਗ {tag} ਹੈ",
+      "opContains": "ਸ਼ਾਮਲ ਹੈ",
+      "opExists": "ਮੌਜੂਦ ਹੈ",
+      "opMissing": "ਗੁੰਮ ਹੈ",
+      "modeAdd": "ਜੋੜੋ",
+      "modeRemove": "ਹਟਾਓ",
+      "tagPicked": "{mode} ਟੈਗ {tag}…",
+      "tagNone": "{mode} ਟੈਗ (ਕੋਈ ਨਹੀਂ ਚੁਣਿਆ)"
+    },
+    "header": {
+      "backToFlows": "ਫ਼ਲੋ 'ਤੇ ਵਾਪਸ",
+      "namePlaceholder": "ਫ਼ਲੋ ਦਾ ਨਾਮ",
+      "unsavedHint": "ਬਿਨਾਂ ਸੇਵ ਤਬਦੀਲੀਆਂ — ਸੰਭਾਲਣ ਲਈ ਸੇਵ ਦਬਾਓ",
+      "edited": "ਸੋਧਿਆ",
+      "runs": "ਰਨ",
+      "delete": "ਮਿਟਾਓ",
+      "pause": "ਰੋਕੋ",
+      "activate": "ਚਾਲੂ ਕਰੋ",
+      "fixIssues": "ਚਾਲੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਹੇਠਲੀਆਂ ਸਮੱਸਿਆਵਾਂ ਠੀਕ ਕਰੋ",
+      "save": "ਸੇਵ ਕਰੋ",
+      "descriptionPlaceholder": "ਛੋਟਾ ਵੇਰਵਾ ਜੋੜੋ (ਅੰਦਰੂਨੀ — ਗਾਹਕ ਇਹ ਨਹੀਂ ਦੇਖਦੇ)",
+      "descriptionLabel": "ਫ਼ਲੋ ਵੇਰਵਾ"
+    }
+  },
+  "StarterAutomations": {
+    "welcome_message": {
+      "name": "ਸੁਆਗਤ ਸੁਨੇਹਾ",
+      "description": "ਪਹਿਲੀ ਵਾਰ ਆਉਣ ਵਾਲੇ ਸੰਪਰਕਾਂ ਨੂੰ ਨਮਸਕਾਰ ਨਾਲ ਆਟੋ-ਜਵਾਬ।",
+      "text": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! 👋 ਸੰਪਰਕ ਕਰਨ ਲਈ ਧੰਨਵਾਦ। ਅਸੀਂ ਜਲਦੀ ਹੀ ਤੁਹਾਨੂੰ ਜਵਾਬ ਦੇਵਾਂਗੇ।"
+    },
+    "out_of_office": {
+      "name": "ਦਫ਼ਤਰ ਤੋਂ ਬਾਹਰ",
+      "description": "ਛੁੱਟੀ ਦੇ ਸਮੇਂ ਆਟੋ-ਜਵਾਬ ਤਾਂ ਜੋ ਕੋਈ ਉਡੀਕਦਾ ਨਾ ਰਹੇ।",
+      "text": "ਤੁਹਾਡੇ ਸੁਨੇਹੇ ਲਈ ਧੰਨਵਾਦ! ਸਾਡੀ ਟੀਮ ਇਸ ਵੇਲੇ ਔਫਲਾਈਨ ਹੈ (ਸਵੇਰੇ 9–ਸ਼ਾਮ 6) ਅਤੇ ਕੱਲ੍ਹ ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਜਵਾਬ ਦੇਵੇਗੀ।"
+    },
+    "lead_qualifier": {
+      "name": "ਲੀਡ ਯੋਗਤਾ",
+      "description": "ਆਉਣ ਵਾਲੀਆਂ ਲੀਡਾਂ ਛਾਂਟਣ ਲਈ ਯੋਗਤਾ ਸਵਾਲ ਪੁੱਛੋ।",
+      "text": "ਬਹੁਤ ਵਧੀਆ — ਕੀਮਤ ਬਾਰੇ ਮਦਦ ਕਰਕੇ ਖੁਸ਼ੀ ਹੋਵੇਗੀ! ਇੱਕ ਛੋਟਾ ਸਵਾਲ: ਤੁਹਾਨੂੰ ਲਗਭਗ ਕਿੰਨੀਆਂ ਸੀਟਾਂ ਚਾਹੀਦੀਆਂ ਹਨ?"
+    },
+    "follow_up_reminder": {
+      "name": "ਫਾਲੋ-ਅੱਪ ਯਾਦ-ਦਹਾਨੀ",
+      "description": "ਜੇ ਸੰਪਰਕ ਨੇ 24 ਘੰਟਿਆਂ ਵਿੱਚ ਜਵਾਬ ਨਹੀਂ ਦਿੱਤਾ ਤਾਂ ਯਾਦ ਦਿਵਾਓ।",
+      "text": "ਬਸ ਮੁੜ ਪੁੱਛ ਰਹੇ ਹਾਂ — ਕੀ ਤੁਹਾਡੇ ਕੋਈ ਹੋਰ ਸਵਾਲ ਹਨ? ਮਦਦ ਕਰਕੇ ਖੁਸ਼ੀ ਹੋਵੇਗੀ!"
+    }
+  },
+  "StarterFlows": {
+    "welcome_menu": {
+      "name": "ਸੁਆਗਤ ਮੀਨੂ",
+      "description": "ਕੀਵਰਡ ਲਿਖਣ ਵਾਲੇ ਗਾਹਕਾਂ ਦਾ ਸੁਆਗਤ ਕਰੋ ਅਤੇ ਉਹ ਨਵੇਂ ਹਨ ਜਾਂ ਪੁਰਾਣੇ, ਇਸ ਅਨੁਸਾਰ ਸਹੀ ਏਜੰਟ ਕੋਲ ਭੇਜੋ।",
+      "text": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! 👋 ਸਹਾਇਤਾ ਵਿੱਚ ਤੁਹਾਡਾ ਸੁਆਗਤ ਹੈ। ਕੀ ਤੁਸੀਂ ਮੌਜੂਦਾ ਗਾਹਕ ਹੋ ਜਾਂ ਇੱਥੇ ਨਵੇਂ ਹੋ?",
+      "footer": "ਜਾਰੀ ਰੱਖਣ ਲਈ ਹੇਠਾਂ ਬਟਨ ਟੈਪ ਕਰੋ।",
+      "existingButton": "ਮੌਜੂਦਾ ਗਾਹਕ",
+      "newButton": "ਨਵਾਂ ਗਾਹਕ",
+      "existingNote": "ਮੌਜੂਦਾ ਗਾਹਕ ਨੂੰ ਮਦਦ ਚਾਹੀਦੀ ਹੈ — ਜਵਾਬ ਦੇਣ ਤੋਂ ਪਹਿਲਾਂ ਖਾਤੇ ਦਾ ਇਤਿਹਾਸ ਦੇਖੋ।",
+      "newNote": "ਨਵਾਂ ਗਾਹਕ — ਕੀਮਤ + ਔਨਬੋਰਡਿੰਗ ਲਿੰਕ ਸਾਂਝਾ ਕਰੋ।"
+    },
+    "faq_bot": {
+      "name": "FAQ ਬੋਟ",
+      "description": "ਆਮ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਆਪਣੇ-ਆਪ ਦਿਓ। ਗਾਹਕ ਸੂਚੀ ਵਿੱਚੋਂ ਵਿਸ਼ਾ ਚੁਣਦਾ ਹੈ; ਬੋਟ ਜਵਾਬ ਦੇ ਕੇ ਖਤਮ ਕਰਦਾ ਹੈ।",
+      "text": "ਮੈਂ ਤੁਹਾਡੀ ਕੀ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ?",
+      "buttonLabel": "ਵਿਸ਼ੇ ਦੇਖੋ",
+      "commonSection": "ਆਮ ਸਵਾਲ",
+      "hoursRow": "ਖੁੱਲ੍ਹਣ ਦਾ ਸਮਾਂ",
+      "pricingRow": "ਕੀਮਤ",
+      "refundsRow": "ਰਿਫੰਡ ਨੀਤੀ",
+      "otherSection": "ਹੋਰ",
+      "humanRow": "ਕਿਸੇ ਇਨਸਾਨ ਨਾਲ ਗੱਲ ਕਰੋ",
+      "hoursAnswer": "ਅਸੀਂ ਸੋਮ–ਸ਼ੁੱਕਰ, ਸਥਾਨਕ ਸਮੇਂ ਅਨੁਸਾਰ ਸਵੇਰੇ 9–ਸ਼ਾਮ 6 ਖੁੱਲ੍ਹੇ ਹਾਂ। ਹਫ਼ਤੇ ਦੇ ਅੰਤ ਵਿੱਚ ਸਹਾਇਤਾ ਸਿਰਫ਼ ਜ਼ਰੂਰੀ ਮਾਮਲਿਆਂ ਲਈ ਹੈ।",
+      "pricingAnswer": "ਸਾਡੀ ਕੀਮਤ $9/ਮਹੀਨਾ ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ। ਪੂਰੇ ਵੇਰਵੇ ਲਈ https://example.com/pricing ਦੇਖੋ।",
+      "refundsAnswer": "ਖਰੀਦ ਦੇ 30 ਦਿਨਾਂ ਅੰਦਰ ਰਿਫੰਡ ਮਿਲਦਾ ਹੈ। ਆਪਣਾ ਆਰਡਰ ਨੰਬਰ ਭੇਜੋ, ਅਸੀਂ ਇਸਨੂੰ ਪ੍ਰੋਸੈਸ ਕਰਾਂਗੇ।",
+      "humanNote": "ਗਾਹਕ ਨੇ FAQ ਬੋਟ ਤੋਂ ਕਿਸੇ ਇਨਸਾਨ ਨਾਲ ਗੱਲ ਕਰਨ ਲਈ ਕਿਹਾ।"
+    },
+    "lead_capture": {
+      "name": "ਲੀਡ ਕੈਪਚਰ",
+      "description": "ਪਹਿਲੀ ਵਾਰ ਆਉਣ ਵਾਲਿਆਂ ਦਾ ਸੁਆਗਤ ਕਰੋ, ਨਾਮ + ਈਮੇਲ + ਕੰਪਨੀ ਲਓ, ਫਿਰ ਨੋਟ ਵਿੱਚ ਜਵਾਬਾਂ ਨਾਲ ਸੇਲਜ਼ ਨੂੰ ਸੌਂਪੋ।",
+      "intro": "ਜੀ ਆਇਆਂ ਨੂੰ! 👋 ਮੈਂ ਕੁਝ ਛੋਟੇ ਸਵਾਲ ਪੁੱਛਾਂਗਾ ਤਾਂ ਜੋ ਤੁਹਾਨੂੰ ਸਹੀ ਵਿਅਕਤੀ ਤੱਕ ਪਹੁੰਚਾ ਸਕੀਏ।",
+      "askName": "ਤੁਹਾਡਾ ਨਾਮ ਕੀ ਹੈ?",
+      "askEmail": "ਧੰਨਵਾਦ {name}! ਤੁਹਾਡੀ ਕੰਮ ਵਾਲੀ ਈਮੇਲ ਕੀ ਹੈ?",
+      "askCompany": "ਬਸ ਹੋ ਗਿਆ — ਤੁਹਾਡੀ ਕੰਪਨੀ ਦਾ ਨਾਮ ਕੀ ਹੈ?",
+      "handoffNote": "ਨਵੀਂ ਲੀਡ — name={name}, email={email}, company={company}."
+    }
+  }
+}
