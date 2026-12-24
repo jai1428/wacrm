@@ -151,6 +151,7 @@ export function MessageComposer({
   onClearReply,
 }: MessageComposerProps) {
   const t = useTranslations("Inbox.composer");
+  const tm = useTranslations("More.composer");
   const tGate = useTranslations("GatedButton");
 
   const [text, setText] = useState("");
@@ -585,10 +586,10 @@ export function MessageComposer({
                 className="h-7 text-xs"
                 onClick={onReopen}
                 disabled={reopening}
-                title="Send your reopen template so the customer can reply and continue the chat"
+                title={tm("reopenHint")}
               >
                 {reopening ? <Loader2 className="mr-1 h-3 w-3 animate-spin" /> : <MessageCircleReply className="mr-1 h-3 w-3" />}
-                Reopen chat
+                {tm("reopen")}
               </Button>
             )}
             <Button
@@ -741,7 +742,7 @@ export function MessageComposer({
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => setFormPickerOpen(true)}>
                 <ClipboardList className="mr-2 h-4 w-4" />
-                WhatsApp form
+                {tm("form")}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
