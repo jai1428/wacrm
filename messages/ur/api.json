@@ -1,0 +1,180 @@
+{
+  "Api": {
+    "common": {
+      "notFound": "نہیں ملا",
+      "invalidJson": "غلط JSON",
+      "internalServerError": "اندرونی سرور خرابی",
+      "profileNotLinked": "آپ کا پروفائل کسی اکاؤنٹ سے منسلک نہیں۔",
+      "conversationNotFound": "گفتگو نہیں ملی",
+      "failedToLoadConversation": "گفتگو لوڈ نہیں ہو سکی",
+      "whatsappNotConfigured": "WhatsApp سیٹ نہیں",
+      "whatsappNotConfiguredDot": "WhatsApp سیٹ نہیں۔",
+      "whatsappNotConfiguredSetup": "WhatsApp سیٹ نہیں۔ براہ کرم پہلے اپنا WhatsApp انٹیگریشن سیٹ کریں۔",
+      "whatsappNotConfiguredConnect": "WhatsApp سیٹ نہیں۔ پہلے ترتیبات میں اپنا WhatsApp Business اکاؤنٹ منسلک کریں۔",
+      "wabaIdMissing": "WABA (WhatsApp Business Account) ID غائب ہے۔ ترتیبات میں اپنا اکاؤنٹ دوبارہ منسلک کریں۔",
+      "unknownError": "نامعلوم خرابی",
+      "invalidRequestBody": "غلط درخواست باڈی",
+      "titleEmpty": "عنوان خالی نہیں ہو سکتا",
+      "insertFailed": "درج کرنا ناکام"
+    },
+    "account": {
+      "invitations": {
+        "revokeFailed": "دعوت منسوخ نہیں ہو سکی",
+        "notFound": "دعوت نہیں ملی",
+        "loadFailed": "دعوتیں لوڈ نہیں ہو سکیں",
+        "roleInvalid": "'role' admin، agent، viewer میں سے ایک ہونا چاہیے",
+        "labelTooLong": "لیبل {max} حروف یا کم کا ہونا چاہیے",
+        "createFailed": "دعوت نہیں بن سکی"
+      },
+      "members": {
+        "loadFailed": "اراکین لوڈ نہیں ہو سکے",
+        "updateFailed": "رکن اپ ڈیٹ نہیں ہو سکا",
+        "roleInvalid": "'role' owner، admin، agent، viewer میں سے ایک ہونا چاہیے",
+        "useTransferOwnership": "کسی رکن کو مالک بنانے کے لیے POST /api/account/transfer-ownership استعمال کریں"
+      },
+      "nameMustBeString": "'name' اسٹرنگ ہونا چاہیے",
+      "nameEmpty": "اکاؤنٹ کا نام خالی نہیں ہو سکتا",
+      "nameTooLong": "اکاؤنٹ کا نام {max} حروف یا کم کا ہونا چاہیے",
+      "updateFailed": "اکاؤنٹ اپ ڈیٹ نہیں ہو سکا",
+      "transferFailed": "ملکیت منتقل نہیں ہو سکی",
+      "newOwnerInvalid": "'newOwnerUserId' درست UUID ہونا چاہیے",
+      "leave": {
+        "ownerCannotLeave": "اکاؤنٹ کا مالک نہیں چھوڑ سکتا؛ پہلے ملکیت منتقل کریں",
+        "failed": "اکاؤنٹ چھوڑا نہیں جا سکا"
+      }
+    },
+    "invitations": {
+      "redeemFailed": "دعوت استعمال نہیں ہو سکی"
+    },
+    "ai": {
+      "pausedRequired": "paused (boolean) ضروری ہے",
+      "updateConversationFailed": "گفتگو اپ ڈیٹ نہیں ہو سکی",
+      "loadConfigFailed": "AI ترتیب لوڈ نہیں ہو سکی",
+      "providerInvalid": "provider \"openai\"، \"anthropic\" یا \"openai_compatible\" ہونا چاہیے",
+      "baseUrlRequired": "openai_compatible کے لیے base_url ضروری ہے",
+      "baseUrlInvalid": "base_url درست http(s) URL ہونا چاہیے",
+      "modelRequired": "ماڈل ضروری ہے",
+      "handoffNotMember": "handoff_agent_id اس اکاؤنٹ کا رکن ہونا چاہیے",
+      "validateWithProviderFailed": "فراہم کنندہ کے ساتھ API کلید کی تصدیق نہیں ہو سکی۔",
+      "validateEmbeddingsFailed": "ایمبیڈنگز کلید کی تصدیق نہیں ہو سکی۔",
+      "saveConfigFailed": "AI ترتیب محفوظ نہیں ہو سکی",
+      "deleteConfigFailed": "AI ترتیب حذف نہیں ہو سکی",
+      "conversationIdRequired": "conversation_id ضروری ہے",
+      "notConfigured": "AI معاون سیٹ نہیں۔ اسے ترتیبات → AI معاون میں فعال کریں۔",
+      "noMessages": "ڈرافٹ بنانے کے لیے ابھی کوئی پیغام نہیں۔",
+      "messagesRequired": "messages ضروری ہے",
+      "sendMessageToTest": "ایجنٹ ٹیسٹ کرنے کے لیے پیغام بھیجیں۔",
+      "noAgentConfigured": "ابھی کوئی ایجنٹ سیٹ نہیں۔ سیٹ اپ میں اپنی فراہم کنندہ کلید شامل کریں۔",
+      "validateFailed": "API کلید کی تصدیق نہیں ہو سکی۔",
+      "loadUsageFailed": "استعمال لوڈ نہیں ہو سکا",
+      "knowledge": {
+        "loadDocFailed": "دستاویز لوڈ نہیں ہو سکی",
+        "nothingToUpdate": "اپ ڈیٹ کرنے کو کچھ نہیں",
+        "contentEmpty": "مواد خالی نہیں ہو سکتا",
+        "updateDocFailed": "دستاویز اپ ڈیٹ نہیں ہو سکی",
+        "indexingFailed": "انڈیکسنگ ناکام",
+        "updatedIndexFailed": "اپ ڈیٹ ہو گیا، مگر معنوی انڈیکسنگ ناکام رہی ({message})۔ لفظی تلاش اب بھی کام کرتی ہے؛ دوبارہ کوشش کے لیے دوبارہ انڈیکس استعمال کریں۔",
+        "updatedNotIndexed": "اپ ڈیٹ ہو گیا، مگر انڈیکسنگ ناکام رہی ({message})۔ دستاویز ابھی تلاش کے قابل نہیں؛ دوبارہ کوشش کے لیے دوبارہ انڈیکس استعمال کریں۔",
+        "deleteDocFailed": "دستاویز حذف نہیں ہو سکی",
+        "loadDocsFailed": "دستاویزات لوڈ نہیں ہو سکیں",
+        "loadKbFailed": "نالج بیس لوڈ نہیں ہو سکا",
+        "titleContentRequired": "عنوان اور مواد ضروری ہیں",
+        "saveDocFailed": "دستاویز محفوظ نہیں ہو سکی",
+        "savedIndexFailed": "محفوظ ہو گیا، مگر معنوی انڈیکسنگ ناکام رہی ({message})۔ لفظی تلاش اب بھی کام کرتی ہے؛ دوبارہ کوشش کے لیے دوبارہ انڈیکس استعمال کریں۔",
+        "savedNotIndexed": "محفوظ ہو گیا، مگر انڈیکسنگ ناکام رہی ({message})۔ دستاویز ابھی تلاش کے قابل نہیں؛ دوبارہ کوشش کے لیے دوبارہ انڈیکس استعمال کریں۔"
+      }
+    },
+    "automations": {
+      "copyName": "{name} (کاپی)",
+      "copyFailed": "کاپی ناکام",
+      "invalidActiveConfig": "غلط ترتیب کے ساتھ آٹومیشن فعال نہیں رکھی جا سکتی",
+      "invalidActivateConfig": "غلط ترتیب کے ساتھ آٹومیشن فعال نہیں کی جا سکتی",
+      "nameTriggerRequired": "name اور trigger_type ضروری ہیں"
+    },
+    "contacts": {
+      "tagIdRequired": "tag_id ضروری ہے"
+    },
+    "flows": {
+      "statusInvalid": "status 'draft' | 'active' | 'archived' میں سے ایک ہونا چاہیے",
+      "cannotActivate": "فلو فعال نہیں ہو سکتا — پہلے نیچے دیے گئے مسائل ٹھیک کریں۔",
+      "cannotSaveActive": "یہ فلو لائیو ہے، اس لیے ان مسائل کے ساتھ محفوظ نہیں ہو سکتا۔ انہیں ٹھیک کریں یا پہلے فلو روکیں۔",
+      "timeoutHoursInvalid": "on_timeout_hours 0 سے زیادہ اور زیادہ سے زیادہ {max} عدد ہونا چاہیے۔",
+      "nameEmpty": "نام خالی نہیں ہو سکتا",
+      "unknownTemplate": "نامعلوم template_slug \"{slug}\"",
+      "insertFailed": "فلو درج کرنا ناکام",
+      "nameRequired": "نام ضروری ہے"
+    },
+    "quickReplies": {
+      "kindInvalid": "kind \"text\" یا \"interactive\" ہونا چاہیے",
+      "contentTextRequired": "متنی فوری جوابات کے لیے content_text ضروری ہے",
+      "titleRequired": "عنوان ضروری ہے"
+    },
+    "broadcast": {
+      "alreadyRunning": "اس براڈکاسٹ کے لیے ایک ڈیلیوری پہلے ہی چل رہی ہے۔ دوبارہ شروع کرنے سے پہلے اس کے مکمل ہونے کا انتظار کریں۔",
+      "recipientsRequired": "`recipients` (ترجیحی) یا `phone_numbers` دیں — غیر خالی فہرست ہونی چاہیے",
+      "templateNameRequired": "template_name ضروری ہے",
+      "templateMalformed": "ٹیمپلیٹ قطار یہاں خراب ہے — براڈکاسٹ سے پہلے درست کرنے کے لیے ترتیبات میں \"Meta سے سنک کریں\" چلائیں۔",
+      "invalidPhoneFormat": "غلط فون نمبر فارمیٹ"
+    },
+    "whatsappConfig": {
+      "fetchFailed": "ترتیب حاصل نہیں ہو سکی",
+      "noConfig": "ابھی کوئی WhatsApp ترتیب محفوظ نہیں۔ فارم بھریں اور ترتیب محفوظ کریں پر کلک کریں۔",
+      "phoneIdDigits": "Phone Number ID میں صرف ہندسے ہونے چاہئیں — یہ Meta → WhatsApp → API Setup کے تحت دکھائی جانے والی ہندسوں والی id ہے، فون نمبر نہیں۔",
+      "wabaIdDigits": "WhatsApp Business Account ID میں صرف ہندسے ہونے چاہئیں — اسے Meta → WhatsApp → API Setup سے کاپی کریں۔",
+      "validateFailed": "ترتیب کی تصدیق نہیں ہو سکی",
+      "numberLinkedElsewhere": "یہ WhatsApp فون نمبر اس انسٹینس پر پہلے ہی کسی اور اکاؤنٹ سے منسلک ہے۔ ہر فون نمبر صرف ایک Metawox صارف سے منسلک ہو سکتا ہے۔",
+      "updateFailed": "ترتیب اپ ڈیٹ نہیں ہو سکی",
+      "saveFailed": "ترتیب محفوظ نہیں ہو سکی",
+      "deleteFailed": "ترتیب حذف نہیں ہو سکی",
+      "noConfigShort": "ابھی کوئی WhatsApp ترتیب محفوظ نہیں۔",
+      "phoneCheckFailed": "فون میٹا ڈیٹا کی جانچ ناکام: {message}",
+      "wabaNoApps": "WABA سے کوئی ایپ سبسکرائب نہیں۔ سبسکرائب کرنے کے لیے ترتیب دوبارہ محفوظ کریں۔",
+      "wabaCheckFailed": "WABA سبسکرپشن کی جانچ ناکام: {message}",
+      "noWabaId": "کوئی WABA ID درج نہیں — اس کے بغیر ویب ہکس منسلک نہیں ہو سکتے۔ فارم میں شامل کریں اور دوبارہ محفوظ کریں۔"
+    },
+    "media": {
+      "idRequired": "میڈیا ID ضروری ہے",
+      "fetchFailed": "میڈیا حاصل نہیں ہو سکا",
+      "notFound": "میڈیا نہیں ملا"
+    },
+    "react": {
+      "idEmojiRequired": "message_id اور emoji ضروری ہیں",
+      "messageNotFound": "پیغام نہیں ملا",
+      "notSent": "جو پیغام WhatsApp کو نہیں بھیجا گیا اس پر ردِعمل نہیں دیا جا سکتا",
+      "contactNoPhone": "رابطے کا کوئی فون نمبر یا WhatsApp صارف ID نہیں",
+      "unknownMetaError": "نامعلوم Meta API خرابی",
+      "metaError": "Meta API خرابی: {message}",
+      "dbDeleteFailed": "ردِعمل Meta کو بھیجا گیا مگر DB سے حذف ناکام",
+      "dbUpsertFailed": "ردِعمل Meta کو بھیجا گیا مگر DB میں درج کرنا ناکام"
+    },
+    "send": {
+      "idsRequired": "conversation_id یا contact_id، ساتھ message_type، ضروری ہیں",
+      "contactNotFound": "رابطہ نہیں ملا",
+      "openConversationFailed": "اس رابطے کے لیے گفتگو نہیں کھل سکی"
+    },
+    "templates": {
+      "invalidId": "غلط ٹیمپلیٹ id۔",
+      "invalidJsonBody": "غلط JSON باڈی۔",
+      "notFound": "ٹیمپلیٹ نہیں ملا۔",
+      "neverSubmitted": "یہ ٹیمپلیٹ کبھی Meta کو نہیں بھیجا گیا — اس کے بجائے بھیجنے کے لیے نیا ٹیمپلیٹ استعمال کریں۔",
+      "statusNotEditable": "{status} حیثیت والے ٹیمپلیٹس میں ترمیم نہیں ہو سکتی۔ اجازت: APPROVED، REJECTED، PAUSED۔",
+      "categoryLockedApproved": "Meta منظور شدہ ٹیمپلیٹ کا زمرہ بدلنے کی اجازت نہیں دیتا۔ اس کے بجائے نیا ٹیمپلیٹ بنائیں۔",
+      "validationFailed": "تصدیق ناکام۔",
+      "headerUploadFailed": "ہیڈر میڈیا اپ لوڈ ناکام۔",
+      "metaEditFailed": "Meta پر ترمیم ناکام۔",
+      "editedSaveFailed": "Meta پر ترمیم ہو گئی مگر یہاں محفوظ نہیں ہو سکا: {message}۔ درست کرنے کے لیے \"Meta سے سنک کریں\" چلائیں۔",
+      "editFailed": "ٹیمپلیٹ میں ترمیم نہیں ہو سکی۔",
+      "notConfiguredDelete": "WhatsApp سیٹ نہیں — Meta پر حذف نہیں ہو سکتا۔",
+      "metaDeleteFailed": "Meta سے حذف ناکام۔",
+      "deletedLocalFailed": "Meta سے حذف ہو گیا مگر یہاں سے حذف نہیں ہو سکا: {message}۔",
+      "deleteFailed": "ٹیمپلیٹ حذف نہیں ہو سکا۔",
+      "metaSubmitFailed": "Meta کو بھیجنا ناکام۔",
+      "rateLimit": "Meta کی شرح کی حد پوری ہو گئی (فی گھنٹہ 100 ٹیمپلیٹس)۔ بعد میں دوبارہ کوشش کریں۔",
+      "submittedSaveFailed": "Meta کو بھیج دیا گیا مگر یہاں محفوظ نہیں ہو سکا: {message}۔ درست کرنے کے لیے \"Meta سے سنک کریں\" چلائیں۔",
+      "alreadyExists": "{name} ({language}) نام کا ٹیمپلیٹ اس اکاؤنٹ میں پہلے سے موجود ہے۔ نیا بنانے کے بجائے اس ٹیمپلیٹ میں ترمیم کریں یا دوبارہ بھیجیں۔",
+      "submitFailed": "ٹیمپلیٹ بھیجا نہیں جا سکا۔",
+      "metaApiStatus": "Meta API خرابی: {status}",
+      "syncFailed": "ٹیمپلیٹس سنک نہیں ہو سکے"
+    }
+  }
+}
