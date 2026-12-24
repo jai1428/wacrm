@@ -1,26 +1,53 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { createTranslator } from 'next-intl';
-import { HI_PARTS } from '../../messages/hi/index';
+import { PARTS as HI_PARTS } from '../../messages/hi/index';
 import { mergeParts } from './load-messages';
+import { APP_LOCALES, SPLIT_LOCALES } from './locales';
 
 // Locale dictionaries are hand-maintained. English is the source of
-// truth (src/i18n/request.ts falls back to en.json only when a whole
-// locale file is missing — there is no per-key fallback), so a key
-// that lands in en.json and not in a translation renders as a raw
-// keypath for users on that locale. This guards the parity.
+// truth and sits underneath every language at load time
+// (src/i18n/load-messages.ts), so a missing key shows in English. The
+// Indian-language catalogues must still cover every key; the older
+// upstream ones (ko, pt, es) must cover messages/en.json, while text
+// moved out of newer screens (messages/extra/*.json) may fall back.
 
 const MESSAGES_DIR = join(process.cwd(), 'messages');
 const SOURCE_LOCALE = 'en';
-const TRANSLATED_LOCALES = ['ko', 'pt', 'es', 'hi'];
+const TRANSLATED_LOCALES = APP_LOCALES.filter((l) => l !== SOURCE_LOCALE);
+const SPLIT_PARTS: Record<string, Record<string, unknown>[]> = { hi: HI_PARTS };
 
 type Catalogue = Record<string, unknown>;
 
 function loadCatalogue(locale: string): Catalogue {
-  // Hindi is split into parts (messages/hi/*.json); merge them.
-  if (locale === 'hi') return mergeParts(HI_PARTS) as Catalogue;
-  return JSON.parse(readFileSync(join(MESSAGES_DIR, `${locale}.json`), 'utf8'));
+  if (locale === SOURCE_LOCALE) return mergeParts([readJson('en.json'), readJson('extra/en.json'), readJson('extra/en-2.json'), readJson('extra/en-x.json')]);
+  // Split catalogues live in messages/<code>/*.json; merge them.
+  if ((SPLIT_LOCALES as readonly string[]).includes(locale)) {
+    const parts = SPLIT_PARTS[locale];
+    if (!parts) throw new Error(`add messages/${locale}/index.ts to SPLIT_PARTS in this test`);
+    return mergeParts(parts);
+  }
+  return readJson(`${locale}.json`);
+}
+
+function readJson(file: string): Catalogue {
+  return JSON.parse(readFileSync(join(MESSAGES_DIR, file), 'utf8'));
+}
+
+/** Keys a locale must have: all of them, or the base catalogue for ko/pt/es. */
+function requiredKeys(locale: string, all: Set<string>): string[] {
+  if ((SPLIT_LOCALES as readonly string[]).includes(locale) || !existsSync(join(MESSAGES_DIR, `${locale}.json`))) {
+    return [...all];
+  }
+  const base = new Set<string>();
+  const walk = (node: unknown, path: string) => {
+    if (node && typeof node === 'object' && !Array.isArray(node)) {
+      for (const [k, v] of Object.entries(node)) walk(v, path ? `${path}.${k}` : k);
+    } else base.add(path);
+  };
+  walk(readJson('en.json'), '');
+  return [...base];
 }
 
 function loadLeaves(locale: string): Map<string, string> {
@@ -263,7 +290,7 @@ describe('message catalogue parity', () => {
 
   it.each(TRANSLATED_LOCALES)('%s.json covers every en.json key', (locale) => {
     const translated = loadKeys(locale);
-    const missing = [...source].filter((k) => !translated.has(k)).sort();
+    const missing = requiredKeys(locale, source).filter((k) => !translated.has(k)).sort();
     expect(missing, `${locale}.json is missing these keys`).toEqual([]);
   });
 

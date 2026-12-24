@@ -1,6 +1,7 @@
 import type { AppLocale } from './locales'
 
 type Catalogue = Record<string, unknown>
+type Parts = Record<string, unknown>[]
 
 function merge(target: Catalogue, source: Catalogue): Catalogue {
   for (const [k, v] of Object.entries(source)) {
@@ -14,19 +15,42 @@ function merge(target: Catalogue, source: Catalogue): Catalogue {
   return target
 }
 
-/** Deep-merges catalogue parts into one. */
-export function mergeParts(parts: Record<string, unknown>[]): Catalogue {
+/** Deep-merges catalogue parts into one; later parts win. */
+export function mergeParts(parts: Parts): Catalogue {
   return parts.reduce<Catalogue>((acc, p) => merge(acc, structuredClone(p) as Catalogue), {})
 }
 
+/** English: the original catalogue plus text moved out of newer screens. */
+export async function englishParts(): Promise<Parts> {
+  const [base, extra, extra2, extraX] = await Promise.all([
+    import('../../messages/en.json'),
+    import('../../messages/extra/en.json'),
+    import('../../messages/extra/en-2.json'),
+    import('../../messages/extra/en-x.json'),
+  ])
+  return [base.default, extra.default, extra2.default, extraX.default]
+}
+
 /**
- * The message catalogue for a language. Hindi is kept in several files
- * (messages/hi/*.json) so each stays small; they are merged here.
+ * Catalogues kept as several files (messages/<code>/*.json, listed in
+ * messages/<code>/index.ts). Each import is spelled out so the bundler
+ * can find it.
+ */
+const SPLIT: Partial<Record<AppLocale, () => Promise<Parts>>> = {
+  hi: async () => (await import('../../messages/hi/index')).PARTS,
+}
+
+/**
+ * The message catalogue for a language. English sits underneath every
+ * other language, so a string not translated yet shows in English
+ * instead of as a raw key.
  */
 export async function loadMessages(locale: AppLocale): Promise<Catalogue> {
-  if (locale === 'hi') {
-    const { HI_PARTS } = await import('../../messages/hi/index')
-    return mergeParts(HI_PARTS)
-  }
-  return (await import(`../../messages/${locale}.json`)).default as Catalogue
+  const en = await englishParts()
+  if (locale === 'en') return mergeParts(en)
+  const split = SPLIT[locale]
+  const own: Parts = split
+    ? await split()
+    : [(await import(`../../messages/${locale}.json`)).default as Catalogue]
+  return mergeParts([...en, ...own])
 }
