@@ -44,7 +44,7 @@ export const CHECKLIST: ChecklistGroup[] = [
       { id: 'whatsapp', title: 'Connect your WhatsApp number', why: 'Every chat, broadcast and automation runs through it.', action: 'Connect', href: '/settings?tab=whatsapp', help: 'connect-whatsapp' },
       { id: 'contacts', title: 'Add or import your contacts', why: 'Bring in the leads and customers you already have.', action: 'Add contacts', href: '/contacts', help: 'import-contacts' },
       { id: 'fields', title: 'Set up the details you track', why: 'Budget, course, appointment: the fields your business needs.', action: 'Set up fields', href: '/settings?tab=fields', help: 'custom-fields' },
-      { id: 'link', title: 'Create a WhatsApp link or QR code', why: 'Put it on your ads, posters and website so people message you.', action: 'Create a link', href: '/settings?tab=links', help: 'links-and-qr' },
+      { id: 'link', title: 'Create a WhatsApp link or QR code', why: 'Put it on your ads, posters and website so people message you.', action: 'Create a link', href: '/links', help: 'links-and-qr' },
     ],
   },
   {
@@ -52,7 +52,7 @@ export const CHECKLIST: ChecklistGroup[] = [
     title: 'Nurture',
     summary: 'Stay in touch without typing every message',
     steps: [
-      { id: 'template', title: 'Get a message template approved', why: 'Needed to message people first, or after 24 hours of silence.', action: 'Create a template', href: '/settings?tab=templates', help: 'templates' },
+      { id: 'template', title: 'Get a message template approved', why: 'Needed to message people first, or after 24 hours of silence.', action: 'Create a template', href: '/templates', help: 'templates' },
       { id: 'reopen', title: 'Choose your "reopen chat" template', why: 'Restart a quiet chat in one click from the inbox.', action: 'Choose template', href: '/settings?tab=inbox', help: 'reopen-chat' },
       { id: 'broadcast', title: 'Send your first broadcast', why: 'Reach a whole segment with one approved template.', action: 'New broadcast', href: '/broadcasts/new', help: 'broadcasts' },
       { id: 'automation', title: 'Turn on an automation or flow', why: 'Greet new leads and follow up automatically.', action: 'Open automations', href: '/automations', help: 'automations-and-flows' },

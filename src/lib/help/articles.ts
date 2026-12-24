@@ -120,7 +120,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
     sections: [
       {
         steps: [
-          'Go to Settings → Links, QR & widget.',
+          'Open Links & QR in the menu.',
           'Write the message people will send, then copy the link or download the QR code.',
           'Create short links (metawox.com/l/your-name) to count opens per poster, ad or campaign.',
           'Copy the website chat button snippet into your site.',
@@ -131,7 +131,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
         paragraphs: ['Give each short link its own pre-filled message, such as "Hi, I saw your Diwali poster". When a new lead sends that message, they are credited to the link. Each link shows its opens and leads, and the dashboard shows where leads come from.'],
       },
     ],
-    links: [{ label: 'Open Links, QR & widget', href: '/settings?tab=links' }],
+    links: [{ label: 'Open Links & QR', href: '/links' }],
   },
   {
     slug: 'templates',
@@ -144,14 +144,14 @@ export const HELP_ARTICLES: HelpArticle[] = [
       },
       {
         steps: [
-          'Go to Settings → Templates.',
+          'Open Templates in the menu.',
           'Start from the template library or write your own. The phone preview shows how it will look.',
           'Add variables like {{1}} for a name or amount, then submit it to Meta.',
           'Approval usually takes minutes to a few hours. Its status updates in Metawox.',
         ],
       },
     ],
-    links: [{ label: 'Open Templates', href: '/settings?tab=templates' }],
+    links: [{ label: 'Open Templates', href: '/templates' }],
   },
   {
     slug: 'reopen-chat',
@@ -393,7 +393,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
         paragraphs: ['The usage bar turns yellow at 70% used, orange at 80%, amber at 90% and red at 100%, when that service pauses until you recharge. The minimum recharge is ₹500.'],
       },
     ],
-    links: [{ label: 'Open Wallets', href: '/settings?tab=wallets' }],
+    links: [{ label: 'Open Wallet', href: '/wallet' }],
   },
 ];
 
