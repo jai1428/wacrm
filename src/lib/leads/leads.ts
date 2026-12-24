@@ -102,6 +102,10 @@ export function describeEvent(e: Pick<ContactEvent, 'kind' | 'detail'>, actor?: 
       return by('sent the first reply');
     case 'link':
       return `Came from the short link ${str('label') || str('slug')}`;
+    case 'form_sent':
+      return `${by('sent the form')} ${str('form')}`;
+    case 'form_submitted':
+      return `Filled in the form ${str('form')}`;
     case 'ad_click':
       return `Came back from an ad${str('ad') ? `: ${str('ad')}` : ''}`;
     default:

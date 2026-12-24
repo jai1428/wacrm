@@ -44,6 +44,9 @@ const tablesWithoutDomainData = new Set([
   "ad_clicks",
   "ad_conversion_settings",
   "ad_conversion_events",
+  // Form sends and responses (089) only exist for forms, which are checked.
+  "wa_form_sends",
+  "wa_form_responses",
 ]);
 
 function accountScopedTables(): Set<string> {

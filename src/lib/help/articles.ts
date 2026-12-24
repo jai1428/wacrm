@@ -278,6 +278,37 @@ export const HELP_ARTICLES: HelpArticle[] = [
     links: [{ label: 'Open Ads', href: '/ads' }],
   },
   {
+    slug: 'whatsapp-forms',
+    title: 'WhatsApp forms',
+    category: 'Leads and contacts',
+    summary: 'Booking, lead and feedback forms customers fill in inside WhatsApp, with answers saved to the contact.',
+    sections: [
+      {
+        heading: 'Make a form',
+        steps: [
+          'Open Forms in the menu and click New form.',
+          'Add questions: short or long text, email, phone, number, date, dropdown, single choice, checkboxes or a consent tick.',
+          'For each question, choose where the answer is saved: the contact name, email, or one of your fields.',
+          'Write the chat message and button that carry the form, and choose what happens after someone submits (tag, lead outcome, thank-you reply).',
+          'Check the phone preview, then click Publish. WhatsApp checks the form and it is ready in a few seconds.',
+        ],
+      },
+      {
+        heading: 'Send it',
+        steps: ['Open a chat in the Inbox.', 'Click + in the message box, then WhatsApp form, and pick the form.'],
+        paragraphs: [
+          'Like any free-form message, a form can only be sent while the chat\'s 24-hour window is open.',
+          'When the customer submits, the answers appear in the chat, on the contact and under the form\'s Responses tab, where you can download them as a CSV file.',
+        ],
+      },
+      {
+        heading: 'Changing a form',
+        paragraphs: ['Edit and click Publish changes. Forms already sent keep working, and their answers are still read correctly.'],
+      },
+    ],
+    links: [{ label: 'Open Forms', href: '/forms' }],
+  },
+  {
     slug: 'lead-tracking',
     title: 'Track leads: outcome, follow-ups and history',
     category: 'Leads and contacts',
