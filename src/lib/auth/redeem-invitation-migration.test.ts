@@ -62,6 +62,9 @@ const tablesWithoutDomainData = new Set([
   // CRM sync (094): integration settings and links for contacts, which are checked.
   "crm_connections",
   "crm_links",
+  // Website chat (095): settings and anonymous visitor chats.
+  "web_chat_settings",
+  "web_chat_sessions",
 ]);
 
 function accountScopedTables(): Set<string> {
