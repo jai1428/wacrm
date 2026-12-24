@@ -1,0 +1,180 @@
+{
+  "Api": {
+    "common": {
+      "notFound": "ਨਹੀਂ ਮਿਲਿਆ",
+      "invalidJson": "ਗਲਤ JSON",
+      "internalServerError": "ਅੰਦਰੂਨੀ ਸਰਵਰ ਗਲਤੀ",
+      "profileNotLinked": "ਤੁਹਾਡਾ ਪ੍ਰੋਫਾਈਲ ਕਿਸੇ ਖਾਤੇ ਨਾਲ ਜੁੜਿਆ ਨਹੀਂ ਹੈ।",
+      "conversationNotFound": "ਗੱਲਬਾਤ ਨਹੀਂ ਮਿਲੀ",
+      "failedToLoadConversation": "ਗੱਲਬਾਤ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ",
+      "whatsappNotConfigured": "WhatsApp ਸੈੱਟ ਨਹੀਂ",
+      "whatsappNotConfiguredDot": "WhatsApp ਸੈੱਟ ਨਹੀਂ।",
+      "whatsappNotConfiguredSetup": "WhatsApp ਸੈੱਟ ਨਹੀਂ। ਕਿਰਪਾ ਕਰਕੇ ਪਹਿਲਾਂ ਆਪਣਾ WhatsApp ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਸੈੱਟ ਕਰੋ।",
+      "whatsappNotConfiguredConnect": "WhatsApp ਸੈੱਟ ਨਹੀਂ। ਪਹਿਲਾਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਆਪਣਾ WhatsApp Business ਖਾਤਾ ਜੋੜੋ।",
+      "wabaIdMissing": "WABA (WhatsApp Business Account) ID ਗੁੰਮ ਹੈ। ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਆਪਣਾ ਖਾਤਾ ਮੁੜ ਜੋੜੋ।",
+      "unknownError": "ਅਣਜਾਣ ਗਲਤੀ",
+      "invalidRequestBody": "ਗਲਤ ਬੇਨਤੀ ਬਾਡੀ",
+      "titleEmpty": "ਸਿਰਲੇਖ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ",
+      "insertFailed": "ਦਰਜ ਕਰਨਾ ਅਸਫਲ"
+    },
+    "account": {
+      "invitations": {
+        "revokeFailed": "ਸੱਦਾ ਰੱਦ ਨਹੀਂ ਹੋ ਸਕਿਆ",
+        "notFound": "ਸੱਦਾ ਨਹੀਂ ਮਿਲਿਆ",
+        "loadFailed": "ਸੱਦੇ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੇ",
+        "roleInvalid": "'role' admin, agent, viewer ਵਿੱਚੋਂ ਇੱਕ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ",
+        "labelTooLong": "ਲੇਬਲ {max} ਅੱਖਰਾਂ ਜਾਂ ਘੱਟ ਦਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ",
+        "createFailed": "ਸੱਦਾ ਨਹੀਂ ਬਣ ਸਕਿਆ"
+      },
+      "members": {
+        "loadFailed": "ਮੈਂਬਰ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੇ",
+        "updateFailed": "ਮੈਂਬਰ ਅੱਪਡੇਟ ਨਹੀਂ ਹੋ ਸਕਿਆ",
+        "roleInvalid": "'role' owner, admin, agent, viewer ਵਿੱਚੋਂ ਇੱਕ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ",
+        "useTransferOwnership": "ਕਿਸੇ ਮੈਂਬਰ ਨੂੰ ਮਾਲਕ ਬਣਾਉਣ ਲਈ POST /api/account/transfer-ownership ਵਰਤੋ"
+      },
+      "nameMustBeString": "'name' ਸਟ੍ਰਿੰਗ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ",
+      "nameEmpty": "ਖਾਤੇ ਦਾ ਨਾਮ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ",
+      "nameTooLong": "ਖਾਤੇ ਦਾ ਨਾਮ {max} ਅੱਖਰਾਂ ਜਾਂ ਘੱਟ ਦਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ",
+      "updateFailed": "ਖਾਤਾ ਅੱਪਡੇਟ ਨਹੀਂ ਹੋ ਸਕਿਆ",
+      "transferFailed": "ਮਾਲਕੀ ਤਬਦੀਲ ਨਹੀਂ ਹੋ ਸਕੀ",
+      "newOwnerInvalid": "'newOwnerUserId' ਵੈਧ UUID ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ",
+      "leave": {
+        "ownerCannotLeave": "ਖਾਤੇ ਦਾ ਮਾਲਕ ਛੱਡ ਨਹੀਂ ਸਕਦਾ; ਪਹਿਲਾਂ ਮਾਲਕੀ ਤਬਦੀਲ ਕਰੋ",
+        "failed": "ਖਾਤਾ ਛੱਡਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ"
+      }
+    },
+    "invitations": {
+      "redeemFailed": "ਸੱਦਾ ਵਰਤਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ"
+    },
+    "ai": {
+      "pausedRequired": "paused (boolean) ਲਾਜ਼ਮੀ ਹੈ",
+      "updateConversationFailed": "ਗੱਲਬਾਤ ਅੱਪਡੇਟ ਨਹੀਂ ਹੋ ਸਕੀ",
+      "loadConfigFailed": "AI ਸੈਟਿੰਗ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ",
+      "providerInvalid": "provider \"openai\", \"anthropic\" ਜਾਂ \"openai_compatible\" ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ",
+      "baseUrlRequired": "openai_compatible ਲਈ base_url ਲਾਜ਼ਮੀ ਹੈ",
+      "baseUrlInvalid": "base_url ਵੈਧ http(s) URL ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ",
+      "modelRequired": "ਮਾਡਲ ਲਾਜ਼ਮੀ ਹੈ",
+      "handoffNotMember": "handoff_agent_id ਇਸ ਖਾਤੇ ਦਾ ਮੈਂਬਰ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ",
+      "validateWithProviderFailed": "ਪ੍ਰਦਾਤਾ ਨਾਲ API ਕੁੰਜੀ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਹੋ ਸਕੀ।",
+      "validateEmbeddingsFailed": "ਐਂਬੈਡਿੰਗ ਕੁੰਜੀ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਹੋ ਸਕੀ।",
+      "saveConfigFailed": "AI ਸੈਟਿੰਗ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕੀ",
+      "deleteConfigFailed": "AI ਸੈਟਿੰਗ ਮਿਟਾਈ ਨਹੀਂ ਜਾ ਸਕੀ",
+      "conversationIdRequired": "conversation_id ਲਾਜ਼ਮੀ ਹੈ",
+      "notConfigured": "AI ਸਹਾਇਕ ਸੈੱਟ ਨਹੀਂ ਹੈ। ਇਸਨੂੰ ਸੈਟਿੰਗਾਂ → AI ਸਹਾਇਕ ਵਿੱਚ ਚਾਲੂ ਕਰੋ।",
+      "noMessages": "ਡਰਾਫਟ ਬਣਾਉਣ ਲਈ ਅਜੇ ਕੋਈ ਸੁਨੇਹਾ ਨਹੀਂ।",
+      "messagesRequired": "messages ਲਾਜ਼ਮੀ ਹੈ",
+      "sendMessageToTest": "ਏਜੰਟ ਟੈਸਟ ਕਰਨ ਲਈ ਸੁਨੇਹਾ ਭੇਜੋ।",
+      "noAgentConfigured": "ਅਜੇ ਕੋਈ ਏਜੰਟ ਸੈੱਟ ਨਹੀਂ। ਸੈੱਟਅੱਪ ਵਿੱਚ ਆਪਣੀ ਪ੍ਰਦਾਤਾ ਕੁੰਜੀ ਜੋੜੋ।",
+      "validateFailed": "API ਕੁੰਜੀ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਹੋ ਸਕੀ।",
+      "loadUsageFailed": "ਵਰਤੋਂ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ",
+      "knowledge": {
+        "loadDocFailed": "ਦਸਤਾਵੇਜ਼ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ",
+        "nothingToUpdate": "ਅੱਪਡੇਟ ਕਰਨ ਲਈ ਕੁਝ ਨਹੀਂ",
+        "contentEmpty": "ਸਮੱਗਰੀ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦੀ",
+        "updateDocFailed": "ਦਸਤਾਵੇਜ਼ ਅੱਪਡੇਟ ਨਹੀਂ ਹੋ ਸਕਿਆ",
+        "indexingFailed": "ਇੰਡੈਕਸਿੰਗ ਅਸਫਲ",
+        "updatedIndexFailed": "ਅੱਪਡੇਟ ਹੋਇਆ, ਪਰ ਅਰਥ-ਅਧਾਰਿਤ ਇੰਡੈਕਸਿੰਗ ਅਸਫਲ ਰਹੀ ({message})। ਸ਼ਬਦ ਖੋਜ ਅਜੇ ਵੀ ਕੰਮ ਕਰਦੀ ਹੈ; ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਲਈ ਮੁੜ-ਇੰਡੈਕਸ ਵਰਤੋ।",
+        "updatedNotIndexed": "ਅੱਪਡੇਟ ਹੋਇਆ, ਪਰ ਇੰਡੈਕਸਿੰਗ ਅਸਫਲ ਰਹੀ ({message})। ਦਸਤਾਵੇਜ਼ ਅਜੇ ਖੋਜਣਯੋਗ ਨਹੀਂ; ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਲਈ ਮੁੜ-ਇੰਡੈਕਸ ਵਰਤੋ।",
+        "deleteDocFailed": "ਦਸਤਾਵੇਜ਼ ਮਿਟਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ",
+        "loadDocsFailed": "ਦਸਤਾਵੇਜ਼ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੇ",
+        "loadKbFailed": "ਗਿਆਨ-ਕੋਸ਼ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ",
+        "titleContentRequired": "ਸਿਰਲੇਖ ਅਤੇ ਸਮੱਗਰੀ ਲਾਜ਼ਮੀ ਹਨ",
+        "saveDocFailed": "ਦਸਤਾਵੇਜ਼ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕਿਆ",
+        "savedIndexFailed": "ਸੇਵ ਹੋਇਆ, ਪਰ ਅਰਥ-ਅਧਾਰਿਤ ਇੰਡੈਕਸਿੰਗ ਅਸਫਲ ਰਹੀ ({message})। ਸ਼ਬਦ ਖੋਜ ਅਜੇ ਵੀ ਕੰਮ ਕਰਦੀ ਹੈ; ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਲਈ ਮੁੜ-ਇੰਡੈਕਸ ਵਰਤੋ।",
+        "savedNotIndexed": "ਸੇਵ ਹੋਇਆ, ਪਰ ਇੰਡੈਕਸਿੰਗ ਅਸਫਲ ਰਹੀ ({message})। ਦਸਤਾਵੇਜ਼ ਅਜੇ ਖੋਜਣਯੋਗ ਨਹੀਂ; ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਲਈ ਮੁੜ-ਇੰਡੈਕਸ ਵਰਤੋ।"
+      }
+    },
+    "automations": {
+      "copyName": "{name} (ਕਾਪੀ)",
+      "copyFailed": "ਕਾਪੀ ਅਸਫਲ",
+      "invalidActiveConfig": "ਗਲਤ ਸੈਟਿੰਗ ਨਾਲ ਆਟੋਮੇਸ਼ਨ ਚਾਲੂ ਨਹੀਂ ਰੱਖੀ ਜਾ ਸਕਦੀ",
+      "invalidActivateConfig": "ਗਲਤ ਸੈਟਿੰਗ ਨਾਲ ਆਟੋਮੇਸ਼ਨ ਚਾਲੂ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ",
+      "nameTriggerRequired": "name ਅਤੇ trigger_type ਲਾਜ਼ਮੀ ਹਨ"
+    },
+    "contacts": {
+      "tagIdRequired": "tag_id ਲਾਜ਼ਮੀ ਹੈ"
+    },
+    "flows": {
+      "statusInvalid": "status 'draft' | 'active' | 'archived' ਵਿੱਚੋਂ ਇੱਕ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ",
+      "cannotActivate": "ਫ਼ਲੋ ਚਾਲੂ ਨਹੀਂ ਹੋ ਸਕਦਾ — ਪਹਿਲਾਂ ਹੇਠਲੀਆਂ ਸਮੱਸਿਆਵਾਂ ਠੀਕ ਕਰੋ।",
+      "cannotSaveActive": "ਇਹ ਫ਼ਲੋ ਲਾਈਵ ਹੈ, ਇਸ ਲਈ ਇਹਨਾਂ ਸਮੱਸਿਆਵਾਂ ਨਾਲ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਇਹਨਾਂ ਨੂੰ ਠੀਕ ਕਰੋ ਜਾਂ ਪਹਿਲਾਂ ਫ਼ਲੋ ਰੋਕੋ।",
+      "timeoutHoursInvalid": "on_timeout_hours 0 ਤੋਂ ਵੱਧ ਅਤੇ ਵੱਧ ਤੋਂ ਵੱਧ {max} ਅੰਕ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।",
+      "nameEmpty": "ਨਾਮ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ",
+      "unknownTemplate": "ਅਣਜਾਣ template_slug \"{slug}\"",
+      "insertFailed": "ਫ਼ਲੋ ਦਰਜ ਕਰਨਾ ਅਸਫਲ",
+      "nameRequired": "ਨਾਮ ਲਾਜ਼ਮੀ ਹੈ"
+    },
+    "quickReplies": {
+      "kindInvalid": "kind \"text\" ਜਾਂ \"interactive\" ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ",
+      "contentTextRequired": "ਟੈਕਸਟ ਤੁਰੰਤ ਜਵਾਬਾਂ ਲਈ content_text ਲਾਜ਼ਮੀ ਹੈ",
+      "titleRequired": "ਸਿਰਲੇਖ ਲਾਜ਼ਮੀ ਹੈ"
+    },
+    "broadcast": {
+      "alreadyRunning": "ਇਸ ਬ੍ਰੌਡਕਾਸਟ ਲਈ ਇੱਕ ਡਿਲੀਵਰੀ ਪਹਿਲਾਂ ਹੀ ਚੱਲ ਰਹੀ ਹੈ। ਮੁੜ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਉਸਦੇ ਪੂਰਾ ਹੋਣ ਦੀ ਉਡੀਕ ਕਰੋ।",
+      "recipientsRequired": "`recipients` (ਤਰਜੀਹੀ) ਜਾਂ `phone_numbers` ਦਿਓ — ਖਾਲੀ ਨਾ ਹੋਣ ਵਾਲੀ ਲੜੀ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ",
+      "templateNameRequired": "template_name ਲਾਜ਼ਮੀ ਹੈ",
+      "templateMalformed": "ਟੈਂਪਲੇਟ ਕਤਾਰ ਇੱਥੇ ਖਰਾਬ ਹੈ — ਬ੍ਰੌਡਕਾਸਟ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਠੀਕ ਕਰਨ ਲਈ ਸੈਟਿੰਗਾਂ ਵਿੱਚ \"Meta ਤੋਂ ਸਿੰਕ ਕਰੋ\" ਚਲਾਓ।",
+      "invalidPhoneFormat": "ਗਲਤ ਫ਼ੋਨ ਨੰਬਰ ਫਾਰਮੈਟ"
+    },
+    "whatsappConfig": {
+      "fetchFailed": "ਸੈਟਿੰਗ ਪ੍ਰਾਪਤ ਨਹੀਂ ਹੋ ਸਕੀ",
+      "noConfig": "ਅਜੇ ਕੋਈ WhatsApp ਸੈਟਿੰਗ ਸੇਵ ਨਹੀਂ। ਫਾਰਮ ਭਰੋ ਅਤੇ ਸੈਟਿੰਗ ਸੇਵ ਕਰੋ 'ਤੇ ਕਲਿੱਕ ਕਰੋ।",
+      "phoneIdDigits": "Phone Number ID ਵਿੱਚ ਸਿਰਫ਼ ਅੰਕ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ — ਇਹ Meta → WhatsApp → API Setup ਹੇਠ ਦਿਖਣ ਵਾਲੀ ਅੰਕਾਂ ਵਾਲੀ id ਹੈ, ਫ਼ੋਨ ਨੰਬਰ ਨਹੀਂ।",
+      "wabaIdDigits": "WhatsApp Business Account ID ਵਿੱਚ ਸਿਰਫ਼ ਅੰਕ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ — ਇਸਨੂੰ Meta → WhatsApp → API Setup ਤੋਂ ਕਾਪੀ ਕਰੋ।",
+      "validateFailed": "ਸੈਟਿੰਗ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਹੋ ਸਕੀ",
+      "numberLinkedElsewhere": "ਇਹ WhatsApp ਫ਼ੋਨ ਨੰਬਰ ਪਹਿਲਾਂ ਹੀ ਇਸ ਇੰਸਟੈਂਸ 'ਤੇ ਕਿਸੇ ਹੋਰ ਖਾਤੇ ਨਾਲ ਜੁੜਿਆ ਹੈ। ਹਰ ਫ਼ੋਨ ਨੰਬਰ ਸਿਰਫ਼ ਇੱਕ Metawox ਯੂਜ਼ਰ ਨਾਲ ਜੁੜ ਸਕਦਾ ਹੈ।",
+      "updateFailed": "ਸੈਟਿੰਗ ਅੱਪਡੇਟ ਨਹੀਂ ਹੋ ਸਕੀ",
+      "saveFailed": "ਸੈਟਿੰਗ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕੀ",
+      "deleteFailed": "ਸੈਟਿੰਗ ਮਿਟਾਈ ਨਹੀਂ ਜਾ ਸਕੀ",
+      "noConfigShort": "ਅਜੇ ਕੋਈ WhatsApp ਸੈਟਿੰਗ ਸੇਵ ਨਹੀਂ।",
+      "phoneCheckFailed": "ਫ਼ੋਨ ਮੈਟਾਡਾਟਾ ਜਾਂਚ ਅਸਫਲ: {message}",
+      "wabaNoApps": "WABA ਨਾਲ ਕੋਈ ਐਪ ਸਬਸਕ੍ਰਾਈਬ ਨਹੀਂ। ਸਬਸਕ੍ਰਾਈਬ ਕਰਨ ਲਈ ਸੈਟਿੰਗ ਦੁਬਾਰਾ ਸੇਵ ਕਰੋ।",
+      "wabaCheckFailed": "WABA ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਜਾਂਚ ਅਸਫਲ: {message}",
+      "noWabaId": "ਕੋਈ WABA ID ਦਰਜ ਨਹੀਂ — ਇਸ ਤੋਂ ਬਿਨਾਂ ਵੈੱਬਹੁੱਕ ਨਹੀਂ ਜੁੜ ਸਕਦੇ। ਫਾਰਮ ਵਿੱਚ ਜੋੜੋ ਅਤੇ ਦੁਬਾਰਾ ਸੇਵ ਕਰੋ।"
+    },
+    "media": {
+      "idRequired": "ਮੀਡੀਆ ID ਲਾਜ਼ਮੀ ਹੈ",
+      "fetchFailed": "ਮੀਡੀਆ ਪ੍ਰਾਪਤ ਨਹੀਂ ਹੋ ਸਕਿਆ",
+      "notFound": "ਮੀਡੀਆ ਨਹੀਂ ਮਿਲਿਆ"
+    },
+    "react": {
+      "idEmojiRequired": "message_id ਅਤੇ emoji ਲਾਜ਼ਮੀ ਹਨ",
+      "messageNotFound": "ਸੁਨੇਹਾ ਨਹੀਂ ਮਿਲਿਆ",
+      "notSent": "ਜੋ ਸੁਨੇਹਾ WhatsApp ਨੂੰ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ ਉਸ 'ਤੇ ਪ੍ਰਤੀਕਿਰਿਆ ਨਹੀਂ ਦਿੱਤੀ ਜਾ ਸਕਦੀ",
+      "contactNoPhone": "ਸੰਪਰਕ ਦਾ ਕੋਈ ਫ਼ੋਨ ਨੰਬਰ ਜਾਂ WhatsApp ਯੂਜ਼ਰ ID ਨਹੀਂ",
+      "unknownMetaError": "ਅਣਜਾਣ Meta API ਗਲਤੀ",
+      "metaError": "Meta API ਗਲਤੀ: {message}",
+      "dbDeleteFailed": "ਪ੍ਰਤੀਕਿਰਿਆ Meta ਨੂੰ ਭੇਜੀ ਗਈ ਪਰ DB ਤੋਂ ਮਿਟਾਉਣਾ ਅਸਫਲ",
+      "dbUpsertFailed": "ਪ੍ਰਤੀਕਿਰਿਆ Meta ਨੂੰ ਭੇਜੀ ਗਈ ਪਰ DB ਵਿੱਚ ਦਰਜ ਕਰਨਾ ਅਸਫਲ"
+    },
+    "send": {
+      "idsRequired": "conversation_id ਜਾਂ contact_id, ਨਾਲ message_type, ਲਾਜ਼ਮੀ ਹਨ",
+      "contactNotFound": "ਸੰਪਰਕ ਨਹੀਂ ਮਿਲਿਆ",
+      "openConversationFailed": "ਇਸ ਸੰਪਰਕ ਲਈ ਗੱਲਬਾਤ ਖੋਲ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ"
+    },
+    "templates": {
+      "invalidId": "ਗਲਤ ਟੈਂਪਲੇਟ id।",
+      "invalidJsonBody": "ਗਲਤ JSON ਬਾਡੀ।",
+      "notFound": "ਟੈਂਪਲੇਟ ਨਹੀਂ ਮਿਲਿਆ।",
+      "neverSubmitted": "ਇਹ ਟੈਂਪਲੇਟ ਕਦੇ Meta ਨੂੰ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ — ਇਸਦੀ ਥਾਂ ਭੇਜਣ ਲਈ ਨਵਾਂ ਟੈਂਪਲੇਟ ਵਰਤੋ।",
+      "statusNotEditable": "{status} ਸਥਿਤੀ ਵਾਲੇ ਟੈਂਪਲੇਟ ਸੋਧੇ ਨਹੀਂ ਜਾ ਸਕਦੇ। ਇਜਾਜ਼ਤ: APPROVED, REJECTED, PAUSED।",
+      "categoryLockedApproved": "Meta ਮਨਜ਼ੂਰਸ਼ੁਦਾ ਟੈਂਪਲੇਟ ਦੀ ਸ਼੍ਰੇਣੀ ਬਦਲਣ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਦਿੰਦਾ। ਇਸਦੀ ਥਾਂ ਨਵਾਂ ਟੈਂਪਲੇਟ ਬਣਾਓ।",
+      "validationFailed": "ਪੁਸ਼ਟੀ ਅਸਫਲ।",
+      "headerUploadFailed": "ਹੈਡਰ ਮੀਡੀਆ ਅੱਪਲੋਡ ਅਸਫਲ।",
+      "metaEditFailed": "Meta ਸੋਧ ਅਸਫਲ।",
+      "editedSaveFailed": "Meta 'ਤੇ ਸੋਧਿਆ ਗਿਆ ਪਰ ਇੱਥੇ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕਿਆ: {message}। ਠੀਕ ਕਰਨ ਲਈ \"Meta ਤੋਂ ਸਿੰਕ ਕਰੋ\" ਚਲਾਓ।",
+      "editFailed": "ਟੈਂਪਲੇਟ ਸੋਧਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।",
+      "notConfiguredDelete": "WhatsApp ਸੈੱਟ ਨਹੀਂ — Meta 'ਤੇ ਮਿਟਾਇਆ ਨਹੀਂ ਜਾ ਸਕਦਾ।",
+      "metaDeleteFailed": "Meta ਤੋਂ ਮਿਟਾਉਣਾ ਅਸਫਲ।",
+      "deletedLocalFailed": "Meta ਤੋਂ ਮਿਟਾਇਆ ਗਿਆ ਪਰ ਇੱਥੋਂ ਮਿਟਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ: {message}।",
+      "deleteFailed": "ਟੈਂਪਲੇਟ ਮਿਟਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।",
+      "metaSubmitFailed": "Meta ਨੂੰ ਭੇਜਣਾ ਅਸਫਲ।",
+      "rateLimit": "Meta ਦਰ ਸੀਮਾ ਪੂਰੀ ਹੋਈ (ਪ੍ਰਤੀ ਘੰਟਾ 100 ਟੈਂਪਲੇਟ)। ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+      "submittedSaveFailed": "Meta ਨੂੰ ਭੇਜਿਆ ਗਿਆ ਪਰ ਇੱਥੇ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕਿਆ: {message}। ਠੀਕ ਕਰਨ ਲਈ \"Meta ਤੋਂ ਸਿੰਕ ਕਰੋ\" ਚਲਾਓ।",
+      "alreadyExists": "{name} ({language}) ਨਾਮ ਦਾ ਟੈਂਪਲੇਟ ਇਸ ਖਾਤੇ ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ। ਨਵਾਂ ਬਣਾਉਣ ਦੀ ਥਾਂ ਉਸ ਟੈਂਪਲੇਟ ਨੂੰ ਸੋਧੋ ਜਾਂ ਦੁਬਾਰਾ ਭੇਜੋ।",
+      "submitFailed": "ਟੈਂਪਲੇਟ ਭੇਜਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।",
+      "metaApiStatus": "Meta API ਗਲਤੀ: {status}",
+      "syncFailed": "ਟੈਂਪਲੇਟ ਸਿੰਕ ਨਹੀਂ ਹੋ ਸਕੇ"
+    }
+  }
+}
