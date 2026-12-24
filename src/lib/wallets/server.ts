@@ -101,7 +101,7 @@ export interface ChargeAiArgs {
   usage: AiUsage | null
   /** Used when the provider returned no usage. */
   fallbackText: string
-  mode: 'auto_reply' | 'draft' | 'playground' | 'insight' | 'follow_up' | 'help' | 'web_chat'
+  mode: 'auto_reply' | 'draft' | 'playground' | 'insight' | 'follow_up' | 'help' | 'web_chat' | 'translate'
   model: string
   conversationId?: string | null
   actorUserId?: string | null
