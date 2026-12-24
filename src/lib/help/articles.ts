@@ -338,6 +338,40 @@ export const HELP_ARTICLES: HelpArticle[] = [
     links: [{ label: 'Open Integrations', href: '/connections' }],
   },
   {
+    slug: 'crm-sync',
+    title: 'Sync contacts and chats to HubSpot, Zoho CRM or LeadSquared',
+    category: 'Automation',
+    summary: 'Add WhatsApp contacts to your CRM and save each chat as a note on the record.',
+    sections: [
+      {
+        heading: 'Connect your CRM',
+        steps: [
+          'Open Integrations and find CRM sync. Only owners and admins can see it.',
+          'HubSpot: create a private app with the contacts read and write scopes, then paste its access key.',
+          'Zoho CRM: add a Self Client in the Zoho API console, generate a code with the scope ZohoCRM.modules.ALL, then paste the client ID, client secret and code within 10 minutes. Choose whether contacts go in as Leads or Contacts.',
+          'LeadSquared: paste the API host, access key and secret key from Settings → API and Webhooks.',
+          'Click Connect. Metawox checks the keys with your CRM before saving them.',
+        ],
+      },
+      {
+        heading: 'What gets synced',
+        paragraphs: [
+          'Every 10 minutes, contacts added or changed in Metawox are sent to the CRM with their name, phone and email. They are matched by phone number, so an existing record is updated rather than duplicated.',
+          'New WhatsApp messages are saved as one note per contact each run, with the time and who sent each message. Templates show their name.',
+          'Only contacts changed after connecting are sent. Click "Send existing contacts too" to send everyone, 40 contacts every 10 minutes.',
+        ],
+      },
+      {
+        heading: 'Good to know',
+        paragraphs: [
+          'Keys are stored encrypted and only the Metawox server uses them. Disconnecting deletes them; records already in your CRM stay.',
+          'If the CRM stops accepting the keys, the error shows on the card. Connect again with new keys to resume.',
+        ],
+      },
+    ],
+    links: [{ label: 'Open Integrations', href: '/connections' }],
+  },
+  {
     slug: 'shopify-and-woocommerce',
     title: 'Shopify and WooCommerce orders and abandoned carts',
     category: 'Automation',

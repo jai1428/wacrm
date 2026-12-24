@@ -59,6 +59,9 @@ const tablesWithoutDomainData = new Set([
   // Store orders and abandoned carts (093) only exist for webhooks and contacts, which are checked.
   "store_orders",
   "store_carts",
+  // CRM sync (094): integration settings and links for contacts, which are checked.
+  "crm_connections",
+  "crm_links",
 ]);
 
 function accountScopedTables(): Set<string> {
