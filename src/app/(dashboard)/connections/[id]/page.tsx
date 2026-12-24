@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, Check, Copy, Loader2, Plus, RefreshCw, Save, Trash2, Webhook, X } from 'lucide-react';
 import { toast } from 'sonner';
+import { useFormatter, useTranslations } from 'next-intl';
 
 import { useFieldDefs } from '@/components/custom-fields/use-field-defs';
 import { BookingSettings } from '@/components/integrations/booking-settings';
@@ -88,13 +89,6 @@ interface StoreCartRow {
   contacts: { name: string | null; phone: string } | null;
 }
 
-const CART_STATUS: Record<StoreCartRow['status'], string> = {
-  open: 'Waiting',
-  sent: 'Reminder sent',
-  recovered: 'Ordered',
-  skipped: 'No reminder',
-  failed: 'Not sent',
-};
 
 interface HookEvent {
   id: string;
@@ -109,12 +103,12 @@ interface HookEvent {
 const selectCls =
   'h-9 w-full rounded-md border border-input bg-background px-2.5 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60';
 
-const EVENT_STYLE: Record<HookEvent['status'], { label: string; className: string }> = {
-  ok: { label: 'Done', className: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400' },
-  partial: { label: 'Partly done', className: 'bg-amber-500/10 text-amber-700 dark:text-amber-400' },
-  error: { label: 'Problem', className: 'bg-red-500/10 text-red-700 dark:text-red-400' },
-  sample: { label: 'Sample', className: 'bg-sky-500/10 text-sky-700 dark:text-sky-400' },
-  off: { label: 'Turned off', className: 'bg-muted text-muted-foreground' },
+const EVENT_STYLE: Record<HookEvent['status'], string> = {
+  ok: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
+  partial: 'bg-amber-500/10 text-amber-700 dark:text-amber-400',
+  error: 'bg-red-500/10 text-red-700 dark:text-red-400',
+  sample: 'bg-sky-500/10 text-sky-700 dark:text-sky-400',
+  off: 'bg-muted text-muted-foreground',
 };
 
 
@@ -139,6 +133,10 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
   const [copied, setCopied] = useState(false);
   const [openEvent, setOpenEvent] = useState<string | null>(null);
   const [listening, setListening] = useState(false);
+  const t = useTranslations('WebhookPage');
+  const ti = useTranslations('Integrations');
+  const format = useFormatter();
+  const when = (iso: string) => format.dateTime(new Date(iso), { dateStyle: 'medium', timeStyle: 'short' });
 
   const load = useCallback(async () => {
     if (!accountId) return;
@@ -221,7 +219,7 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
   // While waiting for a sample, check every few seconds.
   useEffect(() => {
     if (!waitingForSample) return;
-    const t = setInterval(async () => {
+    const timer = setInterval(async () => {
       const h = await load();
       if (h?.sample_payload && !(h.listening_until && new Date(h.listening_until).getTime() > Date.now())) {
         setMapping((m) => {
@@ -229,11 +227,11 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
           const guess = guessMapping(h.sample_payload);
           return { ...base, phone: base.phone ?? guess.phone, name: base.name ?? guess.name, email: base.email ?? guess.email };
         });
-        toast.success('Sample received. Check the fields below.');
+        toast.success(t('sampleReceived'));
       }
     }, 3000);
-    return () => clearInterval(t);
-  }, [waitingForSample, load]);
+    return () => clearInterval(timer);
+  }, [waitingForSample, load, t]);
 
   const paths = flattenPayload(hook?.sample_payload ?? {});
   const shipCfg = asShipping(mapping?.shipping);
@@ -248,15 +246,15 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
   const url = hook ? `${typeof window !== 'undefined' ? window.location.origin : 'https://metawox.com'}/api/hooks/${hook.path_id}` : '';
 
   if (!isAdmin) {
-    return <p className="py-8 text-center text-sm text-muted-foreground">Only owners and admins can manage webhooks.</p>;
+    return <p className="py-8 text-center text-sm text-muted-foreground">{t('adminsOnly')}</p>;
   }
-  if (hook === undefined || (hook && !mapping)) return <p className="py-8 text-center text-sm text-muted-foreground">Loading…</p>;
+  if (hook === undefined || (hook && !mapping)) return <p className="py-8 text-center text-sm text-muted-foreground">{t('loading')}</p>;
   if (hook === null || !mapping) {
     return (
       <div className="py-12 text-center">
-        <p className="text-sm text-muted-foreground">This webhook doesn&apos;t exist or was deleted.</p>
+        <p className="text-sm text-muted-foreground">{t('notFound')}</p>
         <Link href="/connections" className="mt-2 inline-block text-sm text-primary hover:underline">
-          Back to Integrations
+          {t('backToIntegrations')}
         </Link>
       </div>
     );
@@ -267,43 +265,43 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
   async function save() {
     if (!hook || !mapping) return;
     if (mapping.template && missingParams(mapping.template, templates) > 0) {
-      toast.error('Fill in every variable of the welcome template.');
+      toast.error(t('fillWelcome'));
       return;
     }
     if (storeCfg && storeCfg.events.some((e) => e.template && missingParams(e.template, templates) > 0)) {
-      toast.error('Fill in every variable of the store messages.');
+      toast.error(t('fillStore'));
       return;
     }
     if (shipCfg) {
       if (!shipCfg.status_path) {
-        toast.error('Choose which field holds the shipment status.');
+        toast.error(t('chooseStatus'));
         return;
       }
       if (shipCfg.stages.some((st) => st.template && missingParams(st.template, templates) > 0)) {
-        toast.error('Fill in every variable of the shipping templates.');
+        toast.error(t('fillShipping'));
         return;
       }
     }
     if (mapping.booking) {
       if (!mapping.booking.start_path) {
-        toast.error('Choose which field holds the booking date and time.');
+        toast.error(t('chooseBookingTime'));
         return;
       }
       if (mapping.booking.reminders.some((r) => missingParams(r.template, templates) > 0)) {
-        toast.error('Fill in every variable of the reminder templates.');
+        toast.error(t('fillReminders'));
         return;
       }
     }
     setSaving(true);
-    const tag_names = tagsText.split(',').map((t) => t.trim()).filter(Boolean);
+    const tag_names = tagsText.split(',').map((x) => x.trim()).filter(Boolean);
     const { error } = await createClient()
       .from('inbound_hooks')
-      .update({ name: name.trim() || 'Webhook', mapping: { ...mapping, tag_names } })
+      .update({ name: name.trim() || t('defaultName'), mapping: { ...mapping, tag_names } })
       .eq('id', hook.id);
     setSaving(false);
-    if (error) toast.error("Couldn't save. Please try again.");
+    if (error) toast.error(t('saveFailed'));
     else {
-      toast.success(mapping.phone ? 'Saved. New requests will be processed with these settings.' : 'Saved.');
+      toast.success(mapping.phone ? t('savedProcessing') : t('saved'));
       load();
     }
   }
@@ -313,7 +311,7 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
     setHook({ ...hook, enabled: v });
     const { error } = await createClient().from('inbound_hooks').update({ enabled: v }).eq('id', hook.id);
     if (error) {
-      toast.error("Couldn't change it.");
+      toast.error(t('changeFailed'));
       load();
     }
   }
@@ -322,27 +320,27 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
     if (!hook) return;
     const until = new Date(Date.now() + 15 * 60 * 1000).toISOString();
     const { error } = await createClient().from('inbound_hooks').update({ listening_until: until }).eq('id', hook.id);
-    if (error) toast.error("Couldn't start listening.");
+    if (error) toast.error(t('listenFailed'));
     else {
-      toast.success('Listening for 15 minutes. The next request is kept as a sample and not processed.');
+      toast.success(t('listening'));
       load();
     }
   }
 
   async function regenerate() {
-    if (!hook || !window.confirm('Make a new URL? The current one stops working straight away, so you must update it in your other tools.')) return;
+    if (!hook || !window.confirm(t('newUrlConfirm'))) return;
     const { error } = await createClient().rpc('new_inbound_hook_url', { p_hook_id: hook.id });
-    if (error) toast.error("Couldn't make a new URL.");
+    if (error) toast.error(t('newUrlFailed'));
     else {
-      toast.success('New URL ready. Update it in your other tools.');
+      toast.success(t('newUrlReady'));
       load();
     }
   }
 
   async function remove() {
-    if (!hook || !window.confirm('Delete this webhook? Tools still sending to it will get an error. Contacts it created stay.')) return;
+    if (!hook || !window.confirm(t('deleteConfirm'))) return;
     const { error } = await createClient().from('inbound_hooks').delete().eq('id', hook.id);
-    if (error) toast.error("Couldn't delete it.");
+    if (error) toast.error(t('deleteFailed'));
     else router.push('/connections');
   }
 
@@ -351,7 +349,7 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <Link href="/connections" className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="size-3.5" aria-hidden /> Integrations
+            <ArrowLeft className="size-3.5" aria-hidden /> {t('integrations')}
           </Link>
           <h1 className="mt-1 flex items-center gap-2 text-2xl font-bold tracking-tight text-foreground">
             <Webhook className="h-6 w-6 text-primary" aria-hidden />
@@ -360,24 +358,24 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
         </div>
         <div className="flex items-center gap-3">
           <label className="flex items-center gap-2 text-sm text-muted-foreground">
-            {hook.enabled ? 'On' : 'Off'}
-            <Switch checked={hook.enabled} onCheckedChange={setEnabled} aria-label="Webhook on" />
+            {hook.enabled ? t('on') : t('off')}
+            <Switch checked={hook.enabled} onCheckedChange={setEnabled} aria-label={t('webhookOn')} />
           </label>
           <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-red-600" onClick={remove}>
             <Trash2 className="size-3.5" aria-hidden />
-            Delete
+            {t('delete')}
           </Button>
         </div>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">1. Your webhook URL</CardTitle>
-          <CardDescription>Paste it into your tool as a POST request with JSON. Keep it private: anyone with it can add contacts.</CardDescription>
+          <CardTitle className="text-base">{t('urlTitle')}</CardTitle>
+          <CardDescription>{t('urlDesc')}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
           <div className="flex gap-2">
-            <Input readOnly value={url} className="font-mono text-xs" onFocus={(e) => e.currentTarget.select()} aria-label="Webhook URL" />
+            <Input readOnly value={url} className="font-mono text-xs" onFocus={(e) => e.currentTarget.select()} aria-label={t('urlLabel')} />
             <Button
               variant="outline"
               onClick={() => {
@@ -388,11 +386,11 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
               }}
             >
               {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
-              {copied ? 'Copied' : 'Copy'}
+              {copied ? t('copied') : t('copy')}
             </Button>
           </div>
           <button type="button" onClick={regenerate} className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">
-            <RefreshCw className="size-3" aria-hidden /> Make a new URL
+            <RefreshCw className="size-3" aria-hidden /> {t('newUrl')}
           </button>
         </CardContent>
       </Card>
@@ -404,11 +402,11 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
         shiprocketEmail={shiprocketEmail}
         onApplyStore={(platform) => {
           setM({ store: newStoreConfig(platform), shipping: undefined, booking: undefined, template: null });
-          toast.success(`${platform === 'shopify' ? 'Shopify' : 'WooCommerce'} settings filled in. Pick a template for each message, then Save.`);
+          toast.success(t('storeApplied', { platform: platform === 'shopify' ? 'Shopify' : 'WooCommerce' }));
         }}
         onApplyShipping={(kind) => {
           setM({ shipping: structuredClone(kind === 'shiprocket' ? SHIPROCKET_PRESET : GENERIC_SHIPPING), booking: undefined, store: undefined });
-          toast.success('Shipping settings filled in. Pick a template for each stage in step 3, then Save.');
+          toast.success(t('shippingApplied'));
         }}
       />
 
@@ -432,28 +430,28 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
         <>
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">2. Send a test</CardTitle>
-          <CardDescription>Send one request from your tool so Metawox can see which fields it sends.</CardDescription>
+          <CardTitle className="text-base">{t('testTitle')}</CardTitle>
+          <CardDescription>{t('testDesc')}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
           {waitingForSample ? (
             <div className="space-y-3">
               <p className="flex items-center gap-2 text-sm text-foreground">
                 <Loader2 className="size-4 animate-spin text-primary" aria-hidden />
-                Waiting for a request…
+                {t('waiting')}
               </p>
-              <p className="text-xs text-muted-foreground">To try it yourself, run this in a terminal:</p>
+              <p className="text-xs text-muted-foreground">{t('tryCurl')}</p>
               <pre className="overflow-x-auto rounded-md bg-muted p-3 text-[11px] text-foreground">{`curl -X POST '${url}' \\\n  -H 'Content-Type: application/json' \\\n  -d '{"name":"Asha Rao","phone":"9876543210","email":"asha@example.com","city":"Pune"}'`}</pre>
             </div>
           ) : (
             <>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-sm text-muted-foreground">
-                  Sample from {hook.sample_at ? new Date(hook.sample_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : 'earlier'} · {paths.length} fields
+                  {t('sampleFrom', { date: hook.sample_at ? when(hook.sample_at) : t('earlier'), count: paths.length })}
                 </p>
                 <Button variant="outline" size="sm" onClick={captureNew}>
                   <RefreshCw className="size-3.5" aria-hidden />
-                  Capture a new sample
+                  {t('captureNew')}
                 </Button>
               </div>
               <div className="max-h-56 overflow-y-auto rounded-md border border-border">
@@ -475,39 +473,39 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
 
       <Card className={cn(!hook.sample_payload && 'opacity-60')}>
         <CardHeader>
-          <CardTitle className="text-base">3. Match the fields</CardTitle>
-          <CardDescription>Requests are only processed once the phone field is chosen and saved.</CardDescription>
+          <CardTitle className="text-base">{t('matchTitle')}</CardTitle>
+          <CardDescription>{t('matchDesc')}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-5">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5 sm:col-span-2">
-              <Label htmlFor="hook-name">Name (only your team sees this)</Label>
+              <Label htmlFor="hook-name">{t('nameLabel')}</Label>
               <Input id="hook-name" value={name} maxLength={60} onChange={(e) => setName(e.target.value)} />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="map-phone">{mapping.shipping ? 'Phone number (if the updates have one)' : 'Phone number (required)'}</Label>
-              <PathSelect id="map-phone" value={mapping.phone} paths={paths} onChange={(v) => setM({ phone: v })} placeholder="Choose a field" />
+              <Label htmlFor="map-phone">{mapping.shipping ? t('phoneOptional') : t('phoneRequired')}</Label>
+              <PathSelect id="map-phone" value={mapping.phone} paths={paths} onChange={(v) => setM({ phone: v })} placeholder={t('chooseField')} />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="map-cc">Country code for 10-digit numbers</Label>
+              <Label htmlFor="map-cc">{t('countryCode')}</Label>
               <Input id="map-cc" value={mapping.country_code} maxLength={4} inputMode="numeric" onChange={(e) => setM({ country_code: e.target.value.replace(/\D/g, '') })} />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="map-name">Name</Label>
-              <PathSelect id="map-name" value={mapping.name} paths={paths} onChange={(v) => setM({ name: v })} placeholder="Don't use" />
+              <Label htmlFor="map-name">{t('name')}</Label>
+              <PathSelect id="map-name" value={mapping.name} paths={paths} onChange={(v) => setM({ name: v })} placeholder={t('dontUse')} />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="map-email">Email</Label>
-              <PathSelect id="map-email" value={mapping.email} paths={paths} onChange={(v) => setM({ email: v })} placeholder="Don't use" />
+              <Label htmlFor="map-email">{t('email')}</Label>
+              <PathSelect id="map-email" value={mapping.email} paths={paths} onChange={(v) => setM({ email: v })} placeholder={t('dontUse')} />
             </div>
           </div>
 
           <div className="space-y-2 border-t border-border pt-4">
-            <p className="text-sm font-medium text-foreground">Your fields</p>
+            <p className="text-sm font-medium text-foreground">{t('yourFields')}</p>
             {mapping.fields.map((f, i) => (
               <div key={i} className="flex items-center gap-2">
                 <select
-                  aria-label="Contact field"
+                  aria-label={t('contactField')}
                   className={selectCls}
                   value={f.field_id}
                   onChange={(e) => setM({ fields: mapping.fields.map((x, j) => (j === i ? { ...x, field_id: e.target.value } : x)) })}
@@ -518,9 +516,9 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
                     </option>
                   ))}
                 </select>
-                <span className="text-xs text-muted-foreground">from</span>
-                <PathSelect id={`field-${i}`} value={f.path} paths={paths} onChange={(v) => setM({ fields: mapping.fields.map((x, j) => (j === i ? { ...x, path: v ?? '' } : x)) })} placeholder="Choose a field" />
-                <Button variant="ghost" size="sm" className="size-8 shrink-0 p-0" aria-label="Remove" onClick={() => setM({ fields: mapping.fields.filter((_, j) => j !== i) })}>
+                <span className="text-xs text-muted-foreground">{t('from')}</span>
+                <PathSelect id={`field-${i}`} value={f.path} paths={paths} onChange={(v) => setM({ fields: mapping.fields.map((x, j) => (j === i ? { ...x, path: v ?? '' } : x)) })} placeholder={t('chooseField')} />
+                <Button variant="ghost" size="sm" className="size-8 shrink-0 p-0" aria-label={t('remove')} onClick={() => setM({ fields: mapping.fields.filter((_, j) => j !== i) })}>
                   <X className="size-3.5" />
                 </Button>
               </div>
@@ -528,34 +526,34 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
             {fieldDefs && fieldDefs.length > 0 ? (
               <Button variant="outline" size="sm" onClick={() => setM({ fields: [...mapping.fields, { field_id: fieldDefs[0].id, path: '' }] })}>
                 <Plus className="size-3.5" aria-hidden />
-                Add a field
+                {t('addField')}
               </Button>
             ) : (
               <p className="text-xs text-muted-foreground">
-                No custom fields yet. <Link href="/settings?tab=fields" className="text-primary hover:underline">Add some in Settings</Link>.
+                {t.rich('noFields', { link: (c) => <Link href="/settings?tab=fields" className="text-primary hover:underline">{c}</Link> })}
               </p>
             )}
           </div>
 
           <div className="space-y-1.5 border-t border-border pt-4">
-            <Label htmlFor="map-tags">Add tags (comma separated)</Label>
-            <Input id="map-tags" value={tagsText} placeholder="Website, Pune" onChange={(e) => setTagsText(e.target.value)} />
+            <Label htmlFor="map-tags">{t('tags')}</Label>
+            <Input id="map-tags" value={tagsText} placeholder={t('tagsPlaceholder')} onChange={(e) => setTagsText(e.target.value)} />
           </div>
 
           <div className="space-y-3 border-t border-border pt-4">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm font-medium text-foreground">Send a WhatsApp template</p>
-                <p className="text-xs text-muted-foreground">Greet every new lead straight away. Charged from the message wallet like any template.</p>
+                <p className="text-sm font-medium text-foreground">{t('sendTemplate')}</p>
+                <p className="text-xs text-muted-foreground">{t('sendTemplateHint')}</p>
               </div>
               <Switch
                 checked={!!mapping.template}
                 onCheckedChange={(v) => {
-                  const t = templates[0];
-                  setM({ template: v && t ? toChoice(t) : null });
-                  if (v && !t) toast.error('You have no approved templates yet. Create one in Templates.');
+                  const first = templates[0];
+                  setM({ template: v && first ? toChoice(first) : null });
+                  if (v && !first) toast.error(t('noTemplates'));
                 }}
-                aria-label="Send a template"
+                aria-label={t('sendTemplate')}
               />
             </div>
             {mapping.template && (
@@ -565,7 +563,7 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
                 templates={templates}
                 paths={paths}
                 bookingFields={!!mapping.booking}
-                onChange={(t) => setM({ template: t })}
+                onChange={(c) => setM({ template: c })}
               />
             )}
           </div>
@@ -573,17 +571,15 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
           <div className="space-y-3 border-t border-border pt-4">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm font-medium text-foreground">These are bookings</p>
-                <p className="text-xs text-muted-foreground">
-                  For Calendly, Cal.com or a booking form: keep each booking and send WhatsApp reminders before it. Cancellations stop the reminders.
-                </p>
+                <p className="text-sm font-medium text-foreground">{t('bookings')}</p>
+                <p className="text-xs text-muted-foreground">{t('bookingsHint')}</p>
               </div>
               <Switch
                 checked={!!mapping.booking}
                 onCheckedChange={(v) =>
                   setM({ booking: v ? { cancel_values: [], time_zone: 'Asia/Kolkata', reminders: [] } : undefined, shipping: v ? undefined : mapping.shipping })
                 }
-                aria-label="These are bookings"
+                aria-label={t('bookings')}
               />
             </div>
             {mapping.booking && (
@@ -594,15 +590,13 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
           <div className="space-y-3 border-t border-border pt-4">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm font-medium text-foreground">These are shipping updates</p>
-                <p className="text-xs text-muted-foreground">
-                  For Shiprocket, Shipway or any courier tool: keep each shipment and message the customer once per stage (shipped, out for delivery, delivered).
-                </p>
+                <p className="text-sm font-medium text-foreground">{t('shipping')}</p>
+                <p className="text-xs text-muted-foreground">{t('shippingHint')}</p>
               </div>
               <Switch
                 checked={!!shipCfg}
                 onCheckedChange={(v) => setM({ shipping: v ? structuredClone(GENERIC_SHIPPING) : undefined, booking: v ? undefined : mapping.booking })}
-                aria-label="These are shipping updates"
+                aria-label={t('shipping')}
               />
             </div>
             {shipCfg && (
@@ -613,9 +607,9 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
           {previewShip && (
             <div className={cn('rounded-md p-3 text-sm', previewShip.problem ? 'bg-amber-500/10 text-amber-800 dark:text-amber-300' : 'bg-emerald-500/10 text-emerald-800 dark:text-emerald-300')}>
               {previewShip.problem ??
-                `With this sample: shipment ${previewShip.awb || previewShip.order}, status "${previewShip.status}"${
-                  previewShip.stage ? ` = ${SHIP_STAGES.find((x) => x.key === previewShip.stage)?.label}` : ' (no stage matches, so no message)'
-                }${previewShip.link ? `, tracking ${previewShip.link}` : ''}.`}
+                `${t('shipPreview', { ref: previewShip.awb || previewShip.order, status: previewShip.status })}${
+                  previewShip.stage && SHIP_STAGES.some((x) => x.key === previewShip.stage) ? t('shipPreviewStage', { stage: ti(`shipStages.${previewShip.stage}.label`) }) : t('shipPreviewNoStage')
+                }${previewShip.link ? t('shipPreviewLink', { link: previewShip.link }) : ''}.`}
             </div>
           )}
           {preview && !previewShip && (
@@ -624,13 +618,13 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
                 preview.problem
               ) : (
                 <>
-                  With this sample: contact <strong>{preview.phone}</strong>
+                  {t.rich('preview', { phone: preview.phone ?? '', b: (c) => <strong>{c}</strong> })}
                   {preview.name && ` (${preview.name})`}
-                  {preview.fields.length > 0 && `, ${preview.fields.length} field${preview.fields.length === 1 ? '' : 's'} filled`}
-                  {previewBooking?.canceled && ', a cancellation (reminders for it stop)'}
-                  {previewBooking && !previewBooking.canceled && previewBooking.problem && `. Booking: ${previewBooking.problem}`}
-                  {bookingCtx && `, booking ${bookingCtx.time}${bookingCtx.title ? ` (${bookingCtx.title})` : ''}`}
-                  {mapping.template && `, template "${mapping.template.name}" with ${preview.params.length ? preview.params.join(' · ') : 'no variables'}`}.
+                  {preview.fields.length > 0 && t('previewFields', { count: preview.fields.length })}
+                  {previewBooking?.canceled && t('previewCancel')}
+                  {previewBooking && !previewBooking.canceled && previewBooking.problem && t('previewBookingProblem', { problem: previewBooking.problem })}
+                  {bookingCtx && `${t('previewBooking', { time: bookingCtx.time })}${bookingCtx.title ? ` (${bookingCtx.title})` : ''}`}
+                  {mapping.template && t('previewTemplate', { name: mapping.template.name, params: preview.params.length ? preview.params.join(' · ') : t('noVariables') })}.
                 </>
               )}
             </div>
@@ -639,7 +633,7 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
           <div className="flex justify-end">
             <Button onClick={save} disabled={saving}>
               {saving ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Save className="size-4" aria-hidden />}
-              Save
+              {t('save')}
             </Button>
           </div>
         </CardContent>
@@ -652,12 +646,12 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
       {shipCfg && (
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Recent shipments</CardTitle>
-            <CardDescription>The last 10 updated by this webhook, and the messages sent for each.</CardDescription>
+            <CardTitle className="text-base">{t('shipmentsTitle')}</CardTitle>
+            <CardDescription>{t('shipmentsDesc')}</CardDescription>
           </CardHeader>
           <CardContent>
             {shipments.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No shipments yet.</p>
+              <p className="text-sm text-muted-foreground">{t('noShipments')}</p>
             ) : (
               <ul className="divide-y divide-border">
                 {shipments.map((sh) => (
@@ -666,12 +660,12 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
                       <p className="truncate text-foreground">
                         {sh.awb || sh.order_ref} · {sh.status}
                       </p>
-                      <p className="truncate text-xs text-muted-foreground">{sh.contacts?.name || sh.contacts?.phone || 'No phone number yet'}</p>
+                      <p className="truncate text-xs text-muted-foreground">{sh.contacts?.name || sh.contacts?.phone || t('noPhoneYet')}</p>
                     </div>
                     <p className="text-xs text-muted-foreground">
                       {sh.stages_sent.length
-                        ? `Sent: ${sh.stages_sent.map((k) => SHIP_STAGES.find((x) => x.key === k)?.label ?? k).join(', ')}`
-                        : 'No messages sent'}
+                        ? t('sentList', { list: sh.stages_sent.map((k) => (SHIP_STAGES.some((x) => x.key === k) ? ti(`shipStages.${k}.label`) : k)).join(', ') })
+                        : t('noMessages')}
                     </p>
                   </li>
                 ))}
@@ -684,12 +678,12 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
       {mapping.booking && (
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Upcoming bookings</CardTitle>
-            <CardDescription>The next 10 from this webhook, with their reminders.</CardDescription>
+            <CardTitle className="text-base">{t('bookingsTitle')}</CardTitle>
+            <CardDescription>{t('bookingsDesc')}</CardDescription>
           </CardHeader>
           <CardContent>
             {bookings.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No upcoming bookings yet.</p>
+              <p className="text-sm text-muted-foreground">{t('noBookings')}</p>
             ) : (
               <ul className="divide-y divide-border">
                 {bookings.map((b) => {
@@ -703,12 +697,12 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
                           {formatBookingTime(b.start_at, b.time_zone)}
                           {b.title ? ` · ${b.title}` : ''}
                         </p>
-                        <p className="truncate text-xs text-muted-foreground">{b.contacts?.name || b.contacts?.phone || 'Contact'}</p>
+                        <p className="truncate text-xs text-muted-foreground">{b.contacts?.name || b.contacts?.phone || t('contact')}</p>
                       </div>
                       <p className="text-xs text-muted-foreground">
                         {b.status === 'canceled'
-                          ? 'Cancelled'
-                          : [pending && `${pending} reminder${pending === 1 ? '' : 's'} to send`, sent && `${sent} sent`, failed && `${failed} failed`].filter(Boolean).join(' · ') || 'No reminders'}
+                          ? t('cancelled')
+                          : [pending && t('remindersToSend', { count: pending }), sent && t('sentCount', { count: sent }), failed && t('failedCount', { count: failed })].filter(Boolean).join(' · ') || t('noReminders')}
                       </p>
                     </li>
                   );
@@ -721,23 +715,23 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Recent requests</CardTitle>
-          <CardDescription>The last 20, kept for 30 days.</CardDescription>
+          <CardTitle className="text-base">{t('requestsTitle')}</CardTitle>
+          <CardDescription>{t('requestsDesc')}</CardDescription>
         </CardHeader>
         <CardContent>
           {events.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Nothing received yet.</p>
+            <p className="text-sm text-muted-foreground">{t('nothingYet')}</p>
           ) : (
             <ul className="divide-y divide-border">
               {events.map((e) => {
-                const st = EVENT_STYLE[e.status];
+                const st = { label: t(`event.${e.status}`), className: EVENT_STYLE[e.status] };
                 return (
                   <li key={e.id} className="py-2.5">
                     <button type="button" className="flex w-full items-center gap-3 text-left" onClick={() => setOpenEvent(openEvent === e.id ? null : e.id)}>
                       <span className={cn('shrink-0 rounded-full px-2 py-0.5 text-xs', st.className)}>{st.label}</span>
                       <span className="min-w-0 flex-1 truncate text-sm text-foreground">{e.message}</span>
                       <span className="shrink-0 text-xs text-muted-foreground">
-                        {new Date(e.received_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}
+                        {when(e.received_at)}
                       </span>
                     </button>
                     {openEvent === e.id && (
@@ -784,38 +778,36 @@ function StoreCard({
   onSave: () => void;
 }) {
   const platform = value.platform === 'shopify' ? 'Shopify' : 'WooCommerce';
+  const t = useTranslations('WebhookPage');
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base">2. {platform} messages</CardTitle>
-        <CardDescription>
-          Orders and checkouts are read in {platform}&apos;s own format, so there are no fields to match. Customers are added as contacts with their phone,
-          name and email.
-        </CardDescription>
+        <CardTitle className="text-base">{t('storeTitle', { platform })}</CardTitle>
+        <CardDescription>{t('storeDesc', { platform })}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-5">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
-            <Label htmlFor="hook-name">Name (only your team sees this)</Label>
+            <Label htmlFor="hook-name">{t('nameLabel')}</Label>
             <Input id="hook-name" value={name} maxLength={60} onChange={(e) => setName(e.target.value)} />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="map-cc">Country code for 10-digit numbers</Label>
+            <Label htmlFor="map-cc">{t('countryCode')}</Label>
             <Input id="map-cc" value={countryCode} maxLength={4} inputMode="numeric" onChange={(e) => setCountryCode(e.target.value.replace(/\D/g, ''))} />
           </div>
           <div className="space-y-1.5 sm:col-span-2">
-            <Label htmlFor="map-tags">Tag customers (comma separated)</Label>
-            <Input id="map-tags" value={tagsText} placeholder={`${platform} customer`} onChange={(e) => setTagsText(e.target.value)} />
+            <Label htmlFor="map-tags">{t('tagCustomers')}</Label>
+            <Input id="map-tags" value={tagsText} placeholder={t('tagCustomersPlaceholder', { platform })} onChange={(e) => setTagsText(e.target.value)} />
           </div>
         </div>
         <StoreSettings value={value} paths={paths} templates={templates} onChange={onChange} />
         <div className="flex flex-wrap items-center justify-between gap-2">
           <button type="button" onClick={onStop} className="text-xs text-muted-foreground hover:text-foreground">
-            Not a {platform} store? Use this webhook for something else
+            {t('notStore', { platform })}
           </button>
           <Button onClick={onSave} disabled={saving}>
             {saving ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Save className="size-4" aria-hidden />}
-            Save
+            {t('save')}
           </Button>
         </div>
       </CardContent>
@@ -826,27 +818,30 @@ function StoreCard({
 function StoreActivity({ orders, carts, showCarts }: { orders: StoreOrderRow[]; carts: StoreCartRow[]; showCarts: boolean }) {
   const reminded = carts.filter((c) => c.sent_at).length;
   const recoveredAfter = carts.filter((c) => c.status === 'recovered' && c.sent_at).length;
-  const eventLabel = (k: string) => STORE_EVENTS.find((e) => e.key === k)?.label ?? k;
+  const t = useTranslations('WebhookPage');
+  const ti = useTranslations('Integrations');
+  const format = useFormatter();
+  const eventLabel = (k: string) => (STORE_EVENTS.some((e) => e.key === k) ? ti(`storeEvents.${k}.label`) : k);
   return (
     <>
       {showCarts && (
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Abandoned carts</CardTitle>
-            <CardDescription>The last 30 days. A cart counts as recovered when its order arrives after the reminder.</CardDescription>
+            <CardTitle className="text-base">{t('cartsTitle')}</CardTitle>
+            <CardDescription>{t('cartsDesc')}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <dl className="grid grid-cols-3 gap-3 text-sm">
               <div>
-                <dt className="text-xs text-muted-foreground">Carts with a phone</dt>
+                <dt className="text-xs text-muted-foreground">{t('cartsWithPhone')}</dt>
                 <dd className="text-lg font-semibold tabular-nums text-foreground">{carts.length}</dd>
               </div>
               <div>
-                <dt className="text-xs text-muted-foreground">Reminders sent</dt>
+                <dt className="text-xs text-muted-foreground">{t('remindersSent')}</dt>
                 <dd className="text-lg font-semibold tabular-nums text-foreground">{reminded}</dd>
               </div>
               <div>
-                <dt className="text-xs text-muted-foreground">Recovered after reminder</dt>
+                <dt className="text-xs text-muted-foreground">{t('recovered')}</dt>
                 <dd className="text-lg font-semibold tabular-nums text-foreground">
                   {recoveredAfter}
                   {reminded > 0 && <span className="ml-1 text-xs font-normal text-muted-foreground">({Math.round((recoveredAfter / reminded) * 100)}%)</span>}
@@ -854,22 +849,22 @@ function StoreActivity({ orders, carts, showCarts }: { orders: StoreOrderRow[]; 
               </div>
             </dl>
             {carts.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No abandoned carts yet.</p>
+              <p className="text-sm text-muted-foreground">{t('noCarts')}</p>
             ) : (
               <ul className="divide-y divide-border">
                 {carts.slice(0, 10).map((c) => (
                   <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
                     <div className="min-w-0">
                       <p className="truncate text-foreground">
-                        {c.contacts?.name || c.contacts?.phone || 'Customer'}
+                        {c.contacts?.name || c.contacts?.phone || t('customer')}
                         {c.total ? ` · ${c.total}` : ''}
                       </p>
                       <p className="truncate text-xs text-muted-foreground">
-                        {new Date(c.created_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}
+                        {format.dateTime(new Date(c.created_at), { dateStyle: 'medium', timeStyle: 'short' })}
                       </p>
                     </div>
                     <p className="text-xs text-muted-foreground" title={c.last_error ?? undefined}>
-                      {CART_STATUS[c.status]}
+                      {t(`cart.${c.status}`)}
                     </p>
                   </li>
                 ))}
@@ -880,12 +875,12 @@ function StoreActivity({ orders, carts, showCarts }: { orders: StoreOrderRow[]; 
       )}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Recent orders</CardTitle>
-          <CardDescription>The last 10 updated by this store, and the messages sent for each.</CardDescription>
+          <CardTitle className="text-base">{t('ordersTitle')}</CardTitle>
+          <CardDescription>{t('ordersDesc')}</CardDescription>
         </CardHeader>
         <CardContent>
           {orders.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No orders yet.</p>
+            <p className="text-sm text-muted-foreground">{t('noOrders')}</p>
           ) : (
             <ul className="divide-y divide-border">
               {orders.map((o) => (
@@ -895,9 +890,9 @@ function StoreActivity({ orders, carts, showCarts }: { orders: StoreOrderRow[]; 
                       {o.order_number || `#${o.external_id}`} · {o.status}
                       {o.total ? ` · ${o.total}` : ''}
                     </p>
-                    <p className="truncate text-xs text-muted-foreground">{o.contacts?.name || o.contacts?.phone || 'No phone number'}</p>
+                    <p className="truncate text-xs text-muted-foreground">{o.contacts?.name || o.contacts?.phone || t('noPhone')}</p>
                   </div>
-                  <p className="text-xs text-muted-foreground">{o.events_sent.length ? `Sent: ${o.events_sent.map(eventLabel).join(', ')}` : 'No messages sent'}</p>
+                  <p className="text-xs text-muted-foreground">{o.events_sent.length ? t('sentList', { list: o.events_sent.map(eventLabel).join(', ') }) : t('noMessages')}</p>
                 </li>
               ))}
             </ul>
