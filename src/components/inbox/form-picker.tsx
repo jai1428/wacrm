@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ClipboardList, Loader2 } from "lucide-react";
@@ -28,6 +29,7 @@ export function FormPicker({
   const { accountId } = useAuth();
   const [forms, setForms] = useState<PublishedForm[] | null>(null);
   const [sending, setSending] = useState<string | null>(null);
+  const t = useTranslations("FormPicker");
 
   useEffect(() => {
     if (!open || !accountId) return;
@@ -51,10 +53,10 @@ export function FormPicker({
       });
       const body = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) {
-        toast.error(body.error ?? "Couldn't send the form.");
+        toast.error(body.error ?? t("sendFailed"));
         return;
       }
-      toast.success("Form sent. Answers will appear in this chat.");
+      toast.success(t("sent"));
       onOpenChange(false);
     } finally {
       setSending(null);
@@ -65,18 +67,20 @@ export function FormPicker({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="border-border bg-popover sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Send a form</DialogTitle>
-          <DialogDescription>The customer fills it in inside WhatsApp. Answers are saved to their contact.</DialogDescription>
+          <DialogTitle>{t("title")}</DialogTitle>
+          <DialogDescription>{t("description")}</DialogDescription>
         </DialogHeader>
         {!forms ? (
-          <Loader2 className="mx-auto my-6 size-5 animate-spin text-muted-foreground" aria-label="Loading" />
+          <Loader2 className="mx-auto my-6 size-5 animate-spin text-muted-foreground" aria-label={t("loading")} />
         ) : forms.length === 0 ? (
           <p className="py-4 text-sm text-muted-foreground">
-            No published forms yet.{" "}
-            <Link href="/forms" className="text-primary hover:underline">
-              Make one in Forms
-            </Link>
-            .
+            {t.rich("none", {
+              link: (c) => (
+                <Link href="/forms" className="text-primary hover:underline">
+                  {c}
+                </Link>
+              ),
+            })}
           </p>
         ) : (
           <ul className="max-h-80 space-y-1 overflow-y-auto">

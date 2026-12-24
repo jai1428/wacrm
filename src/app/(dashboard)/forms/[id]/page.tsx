@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { use, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -22,6 +23,7 @@ export default function FormPage({ params }: { params: Promise<{ id: string }> }
   const isAdmin = useCan('edit-settings');
   const [form, setForm] = useState<FormRow | null | undefined>(undefined);
   const [version, setVersion] = useState(0);
+  const t = useTranslations('FormPage');
 
   const load = useCallback(() => {
     if (!accountId) return;
@@ -41,20 +43,20 @@ export default function FormPage({ params }: { params: Promise<{ id: string }> }
   async function archive() {
     if (!form) return;
     const { error } = await createClient().from('wa_forms').update({ archived: true }).eq('id', form.id);
-    if (error) toast.error("Couldn't archive the form.");
+    if (error) toast.error(t('archiveFailed'));
     else {
-      toast.success('Form archived. Past responses stay on each contact.');
+      toast.success(t('archived'));
       router.push('/forms');
     }
   }
 
-  if (form === undefined) return <p className="py-8 text-center text-sm text-muted-foreground">Loading…</p>;
+  if (form === undefined) return <p className="py-8 text-center text-sm text-muted-foreground">{t('loading')}</p>;
   if (form === null) {
     return (
       <div className="py-12 text-center">
-        <p className="text-sm text-muted-foreground">This form doesn&apos;t exist or was removed.</p>
+        <p className="text-sm text-muted-foreground">{t('notFound')}</p>
         <Link href="/forms" className="mt-2 inline-block text-sm text-primary hover:underline">
-          Back to Forms
+          {t('back')}
         </Link>
       </div>
     );
@@ -65,7 +67,7 @@ export default function FormPage({ params }: { params: Promise<{ id: string }> }
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <Link href="/forms" className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="size-3.5" aria-hidden /> Forms
+            <ArrowLeft className="size-3.5" aria-hidden /> {t('forms')}
           </Link>
           <h1 className="mt-1 flex items-center gap-2 text-2xl font-bold tracking-tight text-foreground">
             <ClipboardList className="h-6 w-6 text-primary" aria-hidden />
@@ -75,7 +77,7 @@ export default function FormPage({ params }: { params: Promise<{ id: string }> }
         {isAdmin && (
           <Button variant="ghost" size="sm" onClick={archive} className="text-muted-foreground">
             <Archive className="size-3.5" aria-hidden />
-            Archive
+            {t('archive')}
           </Button>
         )}
       </div>
@@ -83,10 +85,10 @@ export default function FormPage({ params }: { params: Promise<{ id: string }> }
       <Tabs defaultValue="build">
         <TabsList>
           <TabsTrigger value="build">
-            <Hammer className="mr-1.5 h-4 w-4" aria-hidden /> Build
+            <Hammer className="mr-1.5 h-4 w-4" aria-hidden /> {t('build')}
           </TabsTrigger>
           <TabsTrigger value="responses">
-            <Inbox className="mr-1.5 h-4 w-4" aria-hidden /> Responses
+            <Inbox className="mr-1.5 h-4 w-4" aria-hidden /> {t('responses')}
           </TabsTrigger>
         </TabsList>
         <TabsContent value="build" className="mt-4">

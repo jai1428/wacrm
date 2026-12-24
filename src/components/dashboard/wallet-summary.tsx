@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { MessageSquareText, Sparkles } from 'lucide-react'
@@ -19,6 +20,7 @@ interface WalletsSummaryResponse {
 
 /** The two wallets at a glance on the home screen, with a link to recharge. */
 export function WalletSummary() {
+  const t = useTranslations('WalletSummary')
   const [data, setData] = useState<WalletsSummaryResponse | null>(null)
   const [failed, setFailed] = useState(false)
 
@@ -46,11 +48,11 @@ export function WalletSummary() {
   return (
     <Card className="h-full">
       <CardHeader>
-        <CardTitle>Wallets</CardTitle>
-        <CardDescription>Prepaid balances for Metawox AI and template message fees.</CardDescription>
+        <CardTitle>{t('title')}</CardTitle>
+        <CardDescription>{t('description')}</CardDescription>
         <CardAction>
           <Link href="/wallet" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
-            Recharge
+            {t('recharge')}
           </Link>
         </CardAction>
       </CardHeader>
@@ -62,21 +64,21 @@ export function WalletSummary() {
             <div className="space-y-2 rounded-lg border border-border p-3">
               <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
                 <Sparkles className="size-3.5 text-primary" aria-hidden />
-                AI wallet
+                {t('ai')}
               </p>
-              <p className="text-lg font-semibold tabular-nums text-foreground">{formatCredits(ai.balance, perCredit)} credits</p>
+              <p className="text-lg font-semibold tabular-nums text-foreground">{t('credits', { value: formatCredits(ai.balance, perCredit) })}</p>
               {planLeft > 0 && (
-                <p className="text-xs text-muted-foreground">+ {formatCredits(planLeft, perCredit)} plan credits this month</p>
+                <p className="text-xs text-muted-foreground">{t('plan', { value: formatCredits(planLeft, perCredit) })}</p>
               )}
               <UsageBar balance={ai.balance} base={ai.cycle_base} />
             </div>
             <div className="space-y-2 rounded-lg border border-border p-3">
               <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
                 <MessageSquareText className="size-3.5 text-primary" aria-hidden />
-                Message wallet
+                {t('message')}
               </p>
               <p className="text-lg font-semibold tabular-nums text-foreground">{formatMessageUnits(msg.balance)}</p>
-              {data?.internal && <p className="text-xs text-muted-foreground">Team workspace: no fees are taken.</p>}
+              {data?.internal && <p className="text-xs text-muted-foreground">{t('team')}</p>}
               <UsageBar balance={msg.balance} base={msg.cycle_base} />
             </div>
           </div>

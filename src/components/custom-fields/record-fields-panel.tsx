@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useEffect, useMemo, useState } from 'react';
 import { Loader2, Save } from 'lucide-react';
 import { toast } from 'sonner';
@@ -25,6 +26,7 @@ export function RecordFieldsPanel({ entity, recordId, include, onSaved }: Props)
   const all = useFieldDefs(entity);
   const canEdit = useCan('send-messages');
   const fields = useMemo(() => (all ?? []).filter((f) => (include ? include(f) : true)), [all, include]);
+  const t = useTranslations('RecordFields');
   const [saved, setSaved] = useState<Record<string, string> | null>(null);
   const [values, setValues] = useState<Record<string, string>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -57,7 +59,7 @@ export function RecordFieldsPanel({ entity, recordId, include, onSaved }: Props)
     const checked = checkAll(fields, toCheck);
     setErrors(checked.errors);
     if (Object.keys(checked.errors).length > 0) {
-      toast.error('Please fix the highlighted fields.');
+      toast.error(t('fixFields'));
       return;
     }
     setSaving(true);
@@ -66,10 +68,10 @@ export function RecordFieldsPanel({ entity, recordId, include, onSaved }: Props)
       const next = { ...(saved ?? {}), ...checked.values };
       setSaved(next);
       setValues(next);
-      toast.success('Details saved');
+      toast.success(t('saved'));
       onSaved?.();
     } catch {
-      toast.error("Couldn't save the details.");
+      toast.error(t('saveFailed'));
     } finally {
       setSaving(false);
     }
@@ -102,10 +104,10 @@ export function RecordFieldsPanel({ entity, recordId, include, onSaved }: Props)
         <div className="flex gap-2">
           <Button size="sm" onClick={save} disabled={saving}>
             {saving ? <Loader2 className="size-3.5 animate-spin" /> : <Save className="size-3.5" />}
-            Save details
+            {t('save')}
           </Button>
           <Button size="sm" variant="outline" className="border-border" onClick={() => saved && setValues(saved)}>
-            Cancel
+            {t('cancel')}
           </Button>
         </div>
       )}

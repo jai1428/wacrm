@@ -1,5 +1,7 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
+
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { CART_DELAYS, STORE_EVENTS, type StoreConfig, type StoreEvent } from '@/lib/integrations/store';
@@ -9,11 +11,6 @@ import { TemplateChoiceEditor, toChoice, type TemplateRow } from './template-cho
 const selectCls =
   'h-9 w-full rounded-md border border-input bg-background px-2.5 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
-function waitLabel(m: number): string {
-  if (m < 60) return `${m} minutes`;
-  const h = m / 60;
-  return h === 24 ? '1 day' : `${h} hour${h === 1 ? '' : 's'}`;
-}
 
 /** The WhatsApp message for each store event (roadmap #26). */
 export function StoreSettings({
@@ -27,6 +24,9 @@ export function StoreSettings({
   templates: TemplateRow[];
   onChange: (v: StoreConfig) => void;
 }) {
+  const t = useTranslations('StoreSettings');
+  const ti = useTranslations('Integrations');
+  const waitLabel = (m: number) => (m < 60 ? t('minutes', { count: m }) : m === 24 * 60 ? t('oneDay') : t('hours', { count: m / 60 }));
   const setEvent = (key: StoreEvent, template: StoreConfig['events'][number]['template']) => {
     const has = value.events.some((e) => e.key === key);
     onChange({
@@ -43,20 +43,20 @@ export function StoreSettings({
           <div key={ev.key} className="space-y-3 rounded-lg border border-border p-3">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm font-medium text-foreground">{ev.label}</p>
-                <p className="text-xs text-muted-foreground">{ev.hint}</p>
+                <p className="text-sm font-medium text-foreground">{ti(`storeEvents.${ev.key}.label`)}</p>
+                <p className="text-xs text-muted-foreground">{ti(`storeEvents.${ev.key}.hint`)}</p>
               </div>
               <Switch
                 checked={!!tmpl}
                 disabled={templates.length === 0}
                 onCheckedChange={(v) => setEvent(ev.key, v ? toChoice(templates[0]) : null)}
-                aria-label={`Message for ${ev.label}`}
+                aria-label={t('messageFor', { event: ti(`storeEvents.${ev.key}.label`) })}
               />
             </div>
             {ev.key === 'cart_abandoned' && (
               <div className="space-y-1.5 sm:max-w-xs">
                 <Label htmlFor="cart-delay" className="text-xs">
-                  Send after
+                  {t('sendAfter')}
                 </Label>
                 <select
                   id="cart-delay"
@@ -66,7 +66,7 @@ export function StoreSettings({
                 >
                   {CART_DELAYS.map((m) => (
                     <option key={m} value={m}>
-                      {waitLabel(m)} without an order
+                      {t('withoutOrder', { wait: waitLabel(m) })}
                     </option>
                   ))}
                 </select>
@@ -80,15 +80,15 @@ export function StoreSettings({
                 paths={paths}
                 bookingFields={false}
                 storeFields
-                onChange={(t) => setEvent(ev.key, t)}
+                onChange={(c) => setEvent(ev.key, c)}
               />
             )}
           </div>
         );
       })}
       <p className="text-xs text-muted-foreground">
-        Each message goes once per order. Orders more than 2 days old get no order-placed message, so connecting a store doesn&apos;t message past customers.
-        {templates.length === 0 && ' Messages are WhatsApp templates: get one approved in Templates first.'}
+        {t('note')}
+        {templates.length === 0 && ` ${t('needTemplate')}`}
       </p>
     </div>
   );

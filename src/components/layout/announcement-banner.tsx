@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Megaphone, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -30,6 +31,7 @@ function readDismissed(): string[] {
  * subscription status here. Dismissals are remembered per browser.
  */
 export function AnnouncementBanner() {
+  const t = useTranslations("Announcement");
   const [item, setItem] = useState<Announcement | null>(null);
 
   useEffect(() => {
@@ -74,7 +76,7 @@ export function AnnouncementBanner() {
       </div>
       <button
         type="button"
-        aria-label="Dismiss announcement"
+        aria-label={t("dismiss")}
         onClick={() => {
           try {
             const next = [...readDismissed(), item.id].slice(-50);

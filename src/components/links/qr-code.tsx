@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import qrcode from 'qrcode-generator';
 import { Download } from 'lucide-react';
@@ -63,9 +64,10 @@ export function QrCode({
   filename?: string;
   label: string;
 }) {
+  const t = useTranslations('QrCode');
   const matrix = useMemo(() => qrMatrix(value), [value]);
   if (!matrix) {
-    return <p className="text-xs text-destructive">This message is too long for a QR code. Shorten it.</p>;
+    return <p className="text-xs text-destructive">{t('tooLong')}</p>;
   }
   const margin = 2;
   const box = matrix.length + margin * 2;
@@ -92,7 +94,7 @@ export function QrCode({
         className="border-border text-muted-foreground hover:bg-muted"
       >
         <Download className="h-3.5 w-3.5" />
-        Download PNG
+        {t('download')}
       </Button>
     </div>
   );

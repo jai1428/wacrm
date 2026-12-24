@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
@@ -26,15 +27,9 @@ interface Alert {
   base: number;
 }
 
-const NAME: Record<WalletKind, string> = { ai: "AI wallet", message: "Message wallet" };
-
-function message(a: Alert): string {
-  if (a.level === 100) {
-    return a.kind === "ai"
-      ? "Your AI wallet is empty. Metawox AI replies have stopped."
-      : "Your message wallet is empty. Template messages have stopped.";
-  }
-  return `${NAME[a.kind]} is ${a.level}% used. Recharge early so it does not stop.`;
+function message(a: Alert, t: (key: string, values?: Record<string, number>) => string): string {
+  if (a.level === 100) return a.kind === "ai" ? t("aiEmpty") : t("messageEmpty");
+  return a.kind === "ai" ? t("aiLevel", { level: a.level }) : t("messageLevel", { level: a.level });
 }
 
 const DISMISS_KEY = "metawox:wallet-alert-dismissed";
@@ -45,6 +40,7 @@ const DISMISS_KEY = "metawox:wallet-alert-dismissed";
  * dismissed; lower levels can be hidden until the next level.
  */
 export function WalletAlertBanner() {
+  const t = useTranslations("WalletAlert");
   const [alert, setAlert] = useState<Alert | null>(null);
 
   useEffect(() => {
@@ -94,7 +90,7 @@ export function WalletAlertBanner() {
       className="mb-4 flex flex-col gap-3 rounded-lg border border-border bg-card px-4 py-3 sm:flex-row sm:items-center"
     >
       <div className="min-w-0 flex-1">
-        <p className={cn("text-sm font-medium", style.text)}>{message(alert)}</p>
+        <p className={cn("text-sm font-medium", style.text)}>{message(alert, t)}</p>
         <UsageBar balance={alert.balance} base={alert.base} showLabel={false} className="mt-2 max-w-md" />
       </div>
       <div className="flex items-center gap-2">
@@ -107,7 +103,7 @@ export function WalletAlertBanner() {
         {alert.level !== 100 && (
           <button
             type="button"
-            aria-label="Hide until the next level"
+            aria-label={t("hide")}
             onClick={() => {
               try {
                 window.sessionStorage.setItem(DISMISS_KEY, `${alert.kind}:${alert.level}`);

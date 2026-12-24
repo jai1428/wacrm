@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { formatDistanceToNow } from 'date-fns';
 import { CalendarClock, Loader2, X } from 'lucide-react';
 import { toast } from 'sonner';
+import { useFormatter, useLocale, useTranslations } from 'next-intl';
+import { getDateLocale } from '@/i18n/date-locale';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
 import { cn } from '@/lib/utils';
@@ -65,7 +67,14 @@ const BUCKET_STYLE = {
   upcoming: 'bg-muted text-muted-foreground',
 } as const;
 
-const BUCKET_LABEL = { overdue: 'Overdue', today: 'Today', upcoming: 'Upcoming' } as const;
+const PRESET_KEYS = ['inHours', 'tomorrow', 'inDays', 'nextMonday'] as const;
+const KNOWN_SOURCES = ['whatsapp', 'whatsapp_ad', 'link', 'manual', 'import', 'api', 'broadcast_csv', 'integration', 'website_chat'];
+
+/** Lead source names in the person's language. */
+export function useLeadSourceLabel(): (source: string | null | undefined) => string {
+  const t = useTranslations('Leads');
+  return (source) => (!source ? t('sources.unknown') : KNOWN_SOURCES.includes(source) ? t(`sources.${source}`) : leadSourceLabel(source));
+}
 
 /**
  * Disposition, next follow-up, touched status and source for one lead.
@@ -81,6 +90,11 @@ export function LeadPanel({
   compact?: boolean;
 }) {
   const dispositions = useDispositions();
+  const t = useTranslations('LeadPanel');
+  const tl = useTranslations('Leads');
+  const format = useFormatter();
+  const dateLocale = getDateLocale(useLocale());
+  const sourceLabel = useLeadSourceLabel();
   const [saving, setSaving] = useState(false);
   const [editingFollowUp, setEditingFollowUp] = useState(false);
   const [when, setWhen] = useState(toLocalInput(contact.next_follow_up_at));
@@ -103,7 +117,7 @@ export function LeadPanel({
       .single();
     setSaving(false);
     if (error || !data) {
-      toast.error("Couldn't save. Please try again.");
+      toast.error(t('saveFailed'));
       return false;
     }
     onChange?.(data as Partial<LeadFields>);
@@ -114,7 +128,7 @@ export function LeadPanel({
   async function saveFollowUp(at: Date | null) {
     const ok = await save(
       { next_follow_up_at: at ? at.toISOString() : null, follow_up_note: at ? note.trim() || null : null },
-      at ? `Follow-up set for ${at.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}` : 'Follow-up cleared',
+      at ? t('followUpSet', { date: format.dateTime(at, { dateStyle: 'medium', timeStyle: 'short' }) }) : t('followUpCleared'),
     );
     if (ok) setEditingFollowUp(false);
   }
@@ -133,19 +147,19 @@ export function LeadPanel({
           )}
           title={
             touched
-              ? `First touched ${new Date(contact.first_touched_at!).toLocaleString('en-IN')}`
-              : 'No teammate has replied, added a note or set a disposition yet'
+              ? t('firstTouched', { date: format.dateTime(new Date(contact.first_touched_at!), { dateStyle: 'medium', timeStyle: 'short' }) })
+              : t('neverTouched')
           }
         >
           {touched
-            ? `Touched ${formatDistanceToNow(new Date(contact.last_touched_at ?? contact.first_touched_at!), { addSuffix: true })}`
-            : `Untouched for ${formatDistanceToNow(new Date(contact.created_at))}`}
+            ? t('touched', { ago: formatDistanceToNow(new Date(contact.last_touched_at ?? contact.first_touched_at!), { addSuffix: true, locale: dateLocale }) })
+            : t('untouched', { ago: formatDistanceToNow(new Date(contact.created_at), { locale: dateLocale }) })}
         </span>
-        <span className="text-[11px] text-muted-foreground">Source: {leadSourceLabel(contact.lead_source)}</span>
+        <span className="text-[11px] text-muted-foreground">{t('source', { source: sourceLabel(contact.lead_source) })}</span>
       </div>
 
       <label className="block space-y-1">
-        <span className="font-medium text-foreground">Disposition</span>
+        <span className="font-medium text-foreground">{t('disposition')}</span>
         <div className="flex items-center gap-2">
           {current && <span className={cn('size-2.5 shrink-0 rounded-full', DISPOSITION_DOT[current.color] ?? 'bg-neutral-400')} />}
           <select
@@ -160,7 +174,7 @@ export function LeadPanel({
             }}
             className="h-8 w-full rounded-md border border-border bg-background px-2 text-foreground disabled:opacity-60"
           >
-            <option value="">Not set</option>
+            <option value="">{t('notSet')}</option>
             {(dispositions ?? []).map((d) => (
               <option key={d.id} value={d.id}>
                 {d.label}
@@ -170,21 +184,23 @@ export function LeadPanel({
         </div>
         {dispositions && dispositions.length === 0 && (
           <span className="block text-[11px] text-muted-foreground">
-            No dispositions yet. Add them in{' '}
-            <Link href="/settings?tab=fields" className="text-primary underline">
-              Settings
-            </Link>
-            .
+            {t.rich('noDispositions', {
+              link: (c) => (
+                <Link href="/settings?tab=fields" className="text-primary underline">
+                  {c}
+                </Link>
+              ),
+            })}
           </span>
         )}
       </label>
 
       <div className="space-y-1.5">
         <div className="flex items-center justify-between gap-2">
-          <span className="font-medium text-foreground">Next follow-up</span>
+          <span className="font-medium text-foreground">{t('nextFollowUp')}</span>
           {!editingFollowUp && (
             <button type="button" onClick={() => setEditingFollowUp(true)} className="text-[11px] text-primary hover:underline">
-              {contact.next_follow_up_at ? 'Change' : 'Set'}
+              {contact.next_follow_up_at ? t('change') : t('set')}
             </button>
           )}
         </div>
@@ -194,10 +210,10 @@ export function LeadPanel({
               <CalendarClock className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
               <div className="min-w-0 flex-1">
                 <p className="text-foreground">
-                  {new Date(contact.next_follow_up_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}{' '}
+                  {format.dateTime(new Date(contact.next_follow_up_at), { dateStyle: 'medium', timeStyle: 'short' })}{' '}
                   {bucket && (
                     <span className={cn('ml-1 rounded px-1.5 py-0.5 text-[10px] font-medium', BUCKET_STYLE[bucket])}>
-                      {BUCKET_LABEL[bucket]}
+                      {tl(`bucket.${bucket}`)}
                     </span>
                   )}
                 </p>
@@ -205,7 +221,7 @@ export function LeadPanel({
               </div>
               <button
                 type="button"
-                aria-label="Clear follow-up"
+                aria-label={t('clear')}
                 onClick={() => saveFollowUp(null)}
                 className="rounded p-0.5 text-muted-foreground hover:text-foreground"
               >
@@ -213,19 +229,19 @@ export function LeadPanel({
               </button>
             </div>
           ) : (
-            <p className="text-[11px] text-muted-foreground">No follow-up planned.</p>
+            <p className="text-[11px] text-muted-foreground">{t('none')}</p>
           ))}
         {editingFollowUp && (
           <div className="space-y-2 rounded-lg border border-border p-2">
             <div className="flex flex-wrap gap-1">
-              {followUpPresets().map((p) => (
+              {followUpPresets().map((p, i) => (
                 <button
-                  key={p.label}
+                  key={PRESET_KEYS[i] ?? p.label}
                   type="button"
                   onClick={() => setWhen(toLocalInput(p.at.toISOString()))}
                   className="rounded-full border border-border px-2 py-0.5 text-[11px] text-muted-foreground hover:border-primary hover:text-foreground"
                 >
-                  {p.label}
+                  {PRESET_KEYS[i] ? tl(`presets.${PRESET_KEYS[i]}`) : p.label}
                 </button>
               ))}
             </div>
@@ -233,27 +249,27 @@ export function LeadPanel({
               type="datetime-local"
               value={when}
               onChange={(e) => setWhen(e.target.value)}
-              aria-label="Follow-up date and time"
+              aria-label={t('dateTime')}
               className="h-8 w-full rounded-md border border-border bg-background px-2 text-foreground"
             />
             <input
               value={note}
               onChange={(e) => setNote(e.target.value)}
               maxLength={500}
-              placeholder="What to do, e.g. send price list"
-              aria-label="Follow-up note"
+              placeholder={t('notePlaceholder')}
+              aria-label={t('note')}
               className="h-8 w-full rounded-md border border-border bg-background px-2 text-foreground placeholder:text-muted-foreground"
             />
             <div className="flex gap-2">
               <Button size="sm" disabled={!when || saving} onClick={() => saveFollowUp(new Date(when))}>
                 {saving && <Loader2 className="size-3.5 animate-spin" />}
-                Save follow-up
+                {t('save')}
               </Button>
               <Button size="sm" variant="outline" className="border-border" onClick={() => setEditingFollowUp(false)}>
-                Cancel
+                {t('cancel')}
               </Button>
             </div>
-            <p className="text-[11px] text-muted-foreground">The assigned agent gets a notification when it&apos;s due.</p>
+            <p className="text-[11px] text-muted-foreground">{t('dueHint')}</p>
           </div>
         )}
       </div>

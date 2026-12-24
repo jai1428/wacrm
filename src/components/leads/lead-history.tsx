@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
@@ -12,6 +13,7 @@ import type { ContactEvent } from '@/types';
  * reloads it after the parent saves something.
  */
 export function LeadHistory({ contactId, refreshKey = 0, limit = 50 }: { contactId: string; refreshKey?: number; limit?: number }) {
+  const t = useTranslations('LeadHistory');
   const [events, setEvents] = useState<ContactEvent[] | null>(null);
   const [names, setNames] = useState<Record<string, string>>({});
 
@@ -37,7 +39,7 @@ export function LeadHistory({ contactId, refreshKey = 0, limit = 50 }: { contact
 
   if (events === null) return <Loader2 className="size-4 animate-spin text-primary" />;
   if (events.length === 0) {
-    return <p className="text-xs text-muted-foreground">No history yet. Changes from now on are recorded here.</p>;
+    return <p className="text-xs text-muted-foreground">{t('empty')}</p>;
   }
 
   return (

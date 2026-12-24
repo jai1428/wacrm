@@ -1,5 +1,6 @@
 'use client';
 
+import { useFormatter, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { formatMessageUnits, MESSAGE_UNITS_PER_RUPEE } from '@/lib/wallets/levels';
@@ -33,6 +34,8 @@ export function CostEstimate({
   dial?: string;
   recipients: number | null;
 }) {
+  const t = useTranslations('CostEstimate');
+  const format = useFormatter();
   const [est, setEst] = useState<Estimate | null>(null);
 
   useEffect(() => {
@@ -52,8 +55,7 @@ export function CostEstimate({
   if (est.metaRateInr === null) {
     return (
       <p className="border-t border-border pt-3 text-xs text-muted-foreground">
-        Cost estimate: no Meta rate is on file for this country yet, so Metawox takes no fee. Meta still bills your
-        WhatsApp Business account at its own rate.
+        {t('noRate')}
       </p>
     );
   }
@@ -65,28 +67,28 @@ export function CostEstimate({
   return (
     <div className="space-y-1.5 border-t border-border pt-3 text-sm">
       <p className="text-xs font-medium text-foreground">
-        Estimated cost for {recipients.toLocaleString('en-IN')} {category.toLowerCase()} messages
-        {est.country ? ` to ${est.country}` : ''}
+        {est.country
+          ? t('titleCountry', { count: format.number(recipients), category: category.toLowerCase(), country: est.country })
+          : t('title', { count: format.number(recipients), category: category.toLowerCase() })}
       </p>
       <div className="flex justify-between gap-3">
-        <span className="text-muted-foreground">Meta charge (billed by Meta to your WhatsApp account)</span>
-        <span className="tabular-nums text-foreground">about {inr(meta)}</span>
+        <span className="text-muted-foreground">{t('meta')}</span>
+        <span className="tabular-nums text-foreground">{t('about', { amount: inr(meta) })}</span>
       </div>
       <div className="flex justify-between gap-3">
         <span className="text-muted-foreground">
-          {est.internal ? 'Metawox fee (team workspace, none)' : `Metawox fee (${est.feePct}% of Meta's rate, from message wallet)`}
+          {est.internal ? t('feeTeam') : t('fee', { pct: est.feePct })}
         </span>
-        <span className="tabular-nums text-foreground">about {formatMessageUnits(feeUnits)}</span>
+        <span className="tabular-nums text-foreground">{t('about', { amount: formatMessageUnits(feeUnits) })}</span>
       </div>
       <p className="text-xs text-muted-foreground">
-        Meta&apos;s rate is ₹{est.metaRateInr} a message before GST. Only delivered messages are charged. Message wallet
-        balance: {inr(est.messageBalanceUnits / MESSAGE_UNITS_PER_RUPEE)}.
+        {t('rate', { rate: String(est.metaRateInr), balance: inr(est.messageBalanceUnits / MESSAGE_UNITS_PER_RUPEE) })}
       </p>
       {short && (
         <p className="text-xs font-medium text-destructive">
-          Your message wallet won&apos;t cover this broadcast; sending stops when it runs out.{' '}
+          {t('short')}{' '}
           <Link href="/wallet" className="underline">
-            Recharge
+            {t('recharge')}
           </Link>
         </p>
       )}

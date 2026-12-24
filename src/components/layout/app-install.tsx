@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { Smartphone, X } from 'lucide-react';
@@ -32,6 +33,7 @@ const noop = () => () => {};
 
 /** A small, dismissible "Get the app" note on phones that haven't installed Metawox. */
 export function AppInstallBanner() {
+  const t = useTranslations('AppInstall');
   const installable = useSyncExternalStore(onInstallChange, canPromptInstall, () => false);
   const standalone = useSyncExternalStore(noop, isStandalone, () => true);
   const ios = useSyncExternalStore(noop, isIos, () => false);
@@ -64,21 +66,21 @@ export function AppInstallBanner() {
       <p className="min-w-0 flex-1 text-sm text-foreground">
         {ios ? (
           <>
-            Add Metawox to your Home Screen for notifications.{' '}
+            {t('ios')}{' '}
             <Link href="/settings?tab=profile" className="text-primary hover:underline">
-              How
+              {t('how')}
             </Link>
           </>
         ) : (
-          'Install Metawox on this phone to get notifications.'
+          t('android')
         )}
       </p>
       {!ios && (
         <button type="button" className="shrink-0 text-sm font-medium text-primary hover:underline" onClick={() => promptInstall()}>
-          Install
+          {t('install')}
         </button>
       )}
-      <button type="button" onClick={close} className="shrink-0 rounded p-1 text-muted-foreground hover:text-foreground" aria-label="Dismiss">
+      <button type="button" onClick={close} className="shrink-0 rounded p-1 text-muted-foreground hover:text-foreground" aria-label={t('dismiss')}>
         <X className="size-4" aria-hidden />
       </button>
     </div>
