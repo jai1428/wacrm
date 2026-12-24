@@ -39,6 +39,7 @@ import {
   type TemplateMessageHeader,
 } from "@/lib/whatsapp/template-message-view";
 import { useTranslations } from "next-intl";
+import { MessageTranslation } from "./translate";
 
 interface MessageBubbleProps {
   message: Message;
@@ -417,6 +418,8 @@ export function MessageBubble({
           isAgent={isAgent}
           onOpenMedia={onOpenMedia}
         />
+        {/* Customer messages in another language: translate on tap or automatically. */}
+        {!isAgent && message.content_type === "text" && <MessageTranslation message={message} />}
         <div
           className={cn(
             "mt-1 flex items-center gap-1",
