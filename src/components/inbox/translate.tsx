@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Check, Languages, Loader2, Search } from 'lucide-react';
 import { toast } from 'sonner';
+import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -75,6 +76,7 @@ let autoErrorShown = false;
  */
 export function MessageTranslation({ message }: { message: Message }) {
   const settings = useTranslateSettings();
+  const t = useTranslations('ChatTranslate');
   const [state, setState] = useState<{ text: string; source: string | null; lang: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -90,16 +92,16 @@ export function MessageTranslation({ message }: { message: Message }) {
         setState({ ...r, lang: settings.language });
         setHidden(false);
       } catch (e) {
-        if (!quiet) toast.error(e instanceof Error ? e.message : 'Translation failed.');
+        if (!quiet) toast.error(e instanceof Error ? e.message : t('failed'));
         else if (!autoErrorShown) {
           autoErrorShown = true;
-          toast.error(`Automatic translation stopped: ${e instanceof Error ? e.message : 'failed'}`);
+          toast.error(t('autoStopped', { error: e instanceof Error ? e.message : t('failedShort') }));
         }
       } finally {
         setBusy(false);
       }
     },
-    [message.id, settings.language],
+    [message.id, settings.language, t],
   );
 
   useEffect(() => {
@@ -123,7 +125,7 @@ export function MessageTranslation({ message }: { message: Message }) {
         <>
           <p className="whitespace-pre-wrap break-words text-sm">{current.text}</p>
           <button type="button" className="mt-0.5 text-[11px] text-muted-foreground hover:text-foreground" onClick={() => setHidden(true)}>
-            Translated{current.source ? ` from ${languageName(current.source)}` : ''} · Hide
+            {current.source ? t('translatedFrom', { language: languageName(current.source) }) : t('translated')}
           </button>
         </>
       ) : (
@@ -134,7 +136,7 @@ export function MessageTranslation({ message }: { message: Message }) {
           onClick={() => (current ? setHidden(false) : run(false))}
         >
           {busy ? <Loader2 className="h-3 w-3 animate-spin" aria-hidden /> : <Languages className="h-3 w-3" aria-hidden />}
-          {busy ? 'Translating…' : `Translate to ${languageName(settings.language)}`}
+          {busy ? t('translating') : t('translateTo', { language: languageName(settings.language) })}
         </button>
       )}
     </div>
@@ -143,6 +145,7 @@ export function MessageTranslation({ message }: { message: Message }) {
 
 /** Searchable language list. */
 function LanguageList({ value, onPick, suggested }: { value: string | null; onPick: (code: string) => void; suggested?: string | null }) {
+  const t = useTranslations('ChatTranslate');
   const [q, setQ] = useState('');
   const query = q.trim().toLowerCase();
   const list = CHAT_LANGUAGES.filter((l) => !query || l.name.toLowerCase().includes(query) || l.native.toLowerCase().includes(query));
@@ -155,12 +158,12 @@ function LanguageList({ value, onPick, suggested }: { value: string | null; onPi
           autoFocus
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Search languages"
-          aria-label="Search languages"
+          placeholder={t('search')}
+          aria-label={t('search')}
           className="h-8 w-full rounded-md border border-input bg-background pl-7 pr-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
       </div>
-      <ul className="overflow-y-auto py-1" role="listbox" aria-label="Languages">
+      <ul className="overflow-y-auto py-1" role="listbox" aria-label={t('languages')}>
         {ordered.map((l) => (
           <li key={l.code}>
             <button
@@ -173,13 +176,13 @@ function LanguageList({ value, onPick, suggested }: { value: string | null; onPi
               <span>
                 {l.name}
                 {l.native !== l.name && <span className="ml-1.5 text-xs text-muted-foreground">{l.native}</span>}
-                {suggested === l.code && <span className="ml-1.5 text-xs text-primary">Customer&apos;s language</span>}
+                {suggested === l.code && <span className="ml-1.5 text-xs text-primary">{t('customerLanguage')}</span>}
               </span>
               {value === l.code && <Check className="h-3.5 w-3.5 text-primary" aria-hidden />}
             </button>
           </li>
         ))}
-        {ordered.length === 0 && <li className="px-3 py-2 text-sm text-muted-foreground">No language matches.</li>}
+        {ordered.length === 0 && <li className="px-3 py-2 text-sm text-muted-foreground">{t('noMatch')}</li>}
       </ul>
     </div>
   );
@@ -200,6 +203,7 @@ export function ComposerTranslateButton({
   disabled?: boolean;
   onTranslated: (translated: string) => void;
 }) {
+  const t = useTranslations('ChatTranslate');
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [customerLang, setCustomerLang] = useState<string | null>(null);
@@ -226,18 +230,18 @@ export function ComposerTranslateButton({
     setOpen(false);
     const original = text.trim();
     if (!original) {
-      toast.error('Type your reply first, then translate it.');
+      toast.error(t('typeFirst'));
       return;
     }
     setBusy(true);
     try {
       const r = await translate({ text: original, target: code });
       onTranslated(r.text);
-      toast.success(`Translated to ${languageName(code)}. Check it, then send.`, {
-        action: { label: 'Undo', onClick: () => onTranslated(original) },
+      toast.success(t('done', { language: languageName(code) }), {
+        action: { label: t('undo'), onClick: () => onTranslated(original) },
       });
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : 'Translation failed.');
+      toast.error(e instanceof Error ? e.message : t('failed'));
     } finally {
       setBusy(false);
     }
@@ -246,14 +250,14 @@ export function ComposerTranslateButton({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         disabled={disabled || busy}
-        title="Translate your reply"
-        aria-label="Translate your reply"
+        title={t('translateReply')}
+        aria-label={t('translateReply')}
         render={<Button variant="ghost" size="sm" className="h-9 w-9 shrink-0 p-0 text-muted-foreground hover:text-primary" />}
       >
         {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Languages className="h-4 w-4" />}
       </PopoverTrigger>
       <PopoverContent align="start" className="w-72 p-0">
-        <p className="border-b border-border px-3 py-2 text-xs text-muted-foreground">Translate your reply into</p>
+        <p className="border-b border-border px-3 py-2 text-xs text-muted-foreground">{t('translateInto')}</p>
         <LanguageList value={null} suggested={customerLang} onPick={pick} />
       </PopoverContent>
     </Popover>
@@ -263,21 +267,21 @@ export function ComposerTranslateButton({
 /** Settings → Your profile: language for chat translation on this device. */
 export function ChatTranslationSettings({ className }: { className?: string }) {
   const settings = useTranslateSettings();
+  const t = useTranslations('ChatTranslate');
   const [open, setOpen] = useState(false);
   return (
     <div className={cn('space-y-3 rounded-lg border border-border p-4', className)}>
       <div>
         <p className="flex items-center gap-2 text-sm font-medium text-foreground">
           <Languages className="h-4 w-4 text-primary" aria-hidden />
-          Chat translation
+          {t('title')}
         </p>
         <p className="mt-0.5 text-xs text-muted-foreground">
-          Customers can write in any of WhatsApp&apos;s languages. Their messages are translated into your language, and the translate button in the
-          message box turns your reply into theirs. Uses your workspace&apos;s AI, charged like other AI features. Saved on this device.
+          {t('description')}
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <span className="text-sm text-foreground">I read</span>
+        <span className="text-sm text-foreground">{t('iRead')}</span>
         <Popover open={open} onOpenChange={setOpen}>
           <PopoverTrigger render={<Button variant="outline" size="sm" />}>{languageName(settings.language)}</PopoverTrigger>
           <PopoverContent align="start" className="w-72 p-0">
@@ -297,7 +301,7 @@ export function ChatTranslationSettings({ className }: { className?: string }) {
             checked={settings.auto}
             onChange={(e) => saveTranslateSettings({ ...settings, auto: e.target.checked })}
           />
-          Translate customer messages automatically
+          {t('auto')}
         </label>
       </div>
     </div>

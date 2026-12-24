@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { CalendarClock, Check, Copy, FileSpreadsheet, Loader2, Megaphone, ShoppingBag, Truck } from 'lucide-react';
 import { toast } from 'sonner';
+import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -29,6 +30,15 @@ export function SourceGuides({
   onApplyStore: (platform: 'shopify' | 'woocommerce') => void;
   shiprocketEmail: string | null;
 }) {
+  const t = useTranslations('SourceGuides');
+  const btn = (onClick: () => void) =>
+    function StepButton(c: React.ReactNode) {
+      return (
+        <button type="button" className="font-medium text-primary hover:underline" onClick={onClick}>
+          {c}
+        </button>
+      );
+    };
   const [srEmail, setSrEmail] = useState('');
   const [srAccess, setSrAccess] = useState('');
   const [srSaving, setSrSaving] = useState(false);
@@ -43,11 +53,11 @@ export function SourceGuides({
       });
       const body = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) {
-        toast.error(body.error ?? "Couldn't connect the Shiprocket API user.");
+        toast.error(body.error ?? t('srFailed'));
         return;
       }
       setSrAccess('');
-      toast.success('Shiprocket API user connected.');
+      toast.success(t('srConnected'));
       onConnected();
     } finally {
       setSrSaving(false);
@@ -55,9 +65,9 @@ export function SourceGuides({
   }
 
   async function removeShiprocket() {
-    if (!window.confirm('Disconnect the Shiprocket API user? Phone numbers will no longer be looked up.')) return;
+    if (!window.confirm(t('srDisconnectConfirm'))) return;
     const res = await fetch('/api/connections/shiprocket', { method: 'DELETE' });
-    if (!res.ok) toast.error("Couldn't disconnect it.");
+    if (!res.ok) toast.error(t('disconnectFailed'));
     else onConnected();
   }
 
@@ -76,11 +86,11 @@ export function SourceGuides({
       });
       const body = (await res.json().catch(() => ({}))) as { error?: string; alreadyConnected?: boolean };
       if (!res.ok) {
-        toast.error(body.error ?? "Couldn't connect Calendly.");
+        toast.error(body.error ?? t('calendlyFailed'));
         return;
       }
       setAccess('');
-      toast.success(body.alreadyConnected ? 'Calendly was already connected to this webhook.' : 'Calendly connected. New bookings will arrive here.');
+      toast.success(body.alreadyConnected ? t('calendlyAlready') : t('calendlyConnected'));
       onConnected();
     } finally {
       setConnecting(false);
@@ -97,8 +107,8 @@ export function SourceGuides({
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base">Connect a source</CardTitle>
-        <CardDescription>Ready-made setups. Any other tool can post to the URL above.</CardDescription>
+        <CardTitle className="text-base">{t('title')}</CardTitle>
+        <CardDescription>{t('description')}</CardDescription>
       </CardHeader>
       <CardContent>
         <Tabs defaultValue="sheets">
@@ -127,142 +137,111 @@ export function SourceGuides({
           </TabsList>
 
           <TabsContent value="shopify" className="mt-4 space-y-4">
-            <p className="text-sm text-muted-foreground">
-              Order confirmations, shipping and cancellation messages, and abandoned-cart reminders on WhatsApp. No app to install.
-            </p>
+            <p className="text-sm text-muted-foreground">{t('shopifyIntro')}</p>
             <ol className="list-decimal space-y-1.5 pl-5 text-sm text-foreground">
-              <li>
-                Click <button type="button" className="font-medium text-primary hover:underline" onClick={() => onApplyStore('shopify')}>Use Shopify settings</button>, pick a template for each message below and Save.
-              </li>
-              <li>In Shopify admin, open Settings → Notifications → Webhooks and click Create webhook.</li>
-              <li>
-                Choose the event, format JSON, paste the URL above and the latest API version. Repeat for each event: Order creation, Order fulfillment,
-                Order cancellation, Checkout creation and Checkout update.
-              </li>
-              <li>Click Send test on one of them. It shows under Recent requests below.</li>
+              <li>{t.rich('shopify1', { btn: btn(() => onApplyStore('shopify')) })}</li>
+              <li>{t('shopify2')}</li>
+              <li>{t('shopify3')}</li>
+              <li>{t('shopify4')}</li>
             </ol>
-            <p className="text-xs text-muted-foreground">
-              Ask for the phone number at checkout (Settings → Checkout → Customer contact) so every order can get messages. Abandoned-cart reminders link to the
-              customer&apos;s checkout, or to your cart page if Shopify leaves the link out.
-            </p>
+            <p className="text-xs text-muted-foreground">{t('shopifyNote')}</p>
           </TabsContent>
 
           <TabsContent value="woocommerce" className="mt-4 space-y-4">
-            <p className="text-sm text-muted-foreground">Order confirmations, completion and cancellation messages on WhatsApp. No plugin to install.</p>
+            <p className="text-sm text-muted-foreground">{t('wooIntro')}</p>
             <ol className="list-decimal space-y-1.5 pl-5 text-sm text-foreground">
-              <li>
-                Click <button type="button" className="font-medium text-primary hover:underline" onClick={() => onApplyStore('woocommerce')}>Use WooCommerce settings</button>, pick a template for each message below and Save.
-              </li>
-              <li>In WordPress, open WooCommerce → Settings → Advanced → Webhooks and click Add webhook.</li>
-              <li>Status Active, topic Order created, paste the URL above as the Delivery URL, leave the secret empty and save. Add a second one with topic Order updated.</li>
-              <li>WooCommerce sends a test ping when you save. It shows under Recent requests below.</li>
+              <li>{t.rich('woo1', { btn: btn(() => onApplyStore('woocommerce')) })}</li>
+              <li>{t('woo2')}</li>
+              <li>{t('woo3')}</li>
+              <li>{t('woo4')}</li>
             </ol>
-            <p className="text-xs text-muted-foreground">
-              Messages use the billing phone. An order marked Completed sends the shipped message, with tracking if you use the Shipment Tracking extension.
-            </p>
+            <p className="text-xs text-muted-foreground">{t('wooNote')}</p>
           </TabsContent>
 
           <TabsContent value="sheets" className="mt-4 space-y-4">
-            <p className="text-sm text-muted-foreground">
-              Sends every new row to Metawox within a minute, including Google Forms responses. No app to install. The first row must be
-              the column names.
-            </p>
+            <p className="text-sm text-muted-foreground">{t('sheetsIntro')}</p>
             <div className="flex flex-wrap items-end gap-2">
               <div className="min-w-[200px] flex-1 space-y-1.5">
-                <Label htmlFor="sheet-name">Sheet (tab) name, if not the first one</Label>
-                <Input id="sheet-name" value={sheetName} placeholder="Form responses 1" onChange={(e) => setSheetName(e.target.value)} />
+                <Label htmlFor="sheet-name">{t('sheetName')}</Label>
+                <Input id="sheet-name" value={sheetName} placeholder={t('sheetPlaceholder')} onChange={(e) => setSheetName(e.target.value)} />
               </div>
               <Button onClick={copyScript}>
                 {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
-                {copied ? 'Copied' : 'Copy the script'}
+                {copied ? t('copied') : t('copyScript')}
               </Button>
             </div>
             <ol className="list-decimal space-y-1.5 pl-5 text-sm text-foreground">
-              <li>Open your sheet, then Extensions → Apps Script.</li>
-              <li>Delete what&apos;s there, paste the script, and click Save.</li>
-              <li>Choose &quot;setup&quot; in the function list at the top and click Run. Allow access when Google asks (once).</li>
-              <li>Add a test row. In a minute it appears below under Send a test, then match the fields in step 3.</li>
+              <li>{t('sheets1')}</li>
+              <li>{t('sheets2')}</li>
+              <li>{t('sheets3')}</li>
+              <li>{t('sheets4')}</li>
             </ol>
-            <p className="text-xs text-muted-foreground">Rows already in the sheet are skipped. To stop, delete the trigger in Apps Script (clock icon) or turn this webhook off.</p>
+            <p className="text-xs text-muted-foreground">{t('sheetsNote')}</p>
           </TabsContent>
 
           <TabsContent value="facebook" className="mt-4 space-y-4">
-            <p className="text-sm text-muted-foreground">
-              Get every Facebook or Instagram lead form submission into Metawox and greet the lead on WhatsApp within seconds.
-            </p>
+            <p className="text-sm text-muted-foreground">{t('fbIntro')}</p>
             <ol className="list-decimal space-y-1.5 pl-5 text-sm text-foreground">
-              <li>In Pabbly Connect, Zapier or Make, create a workflow with the trigger &quot;Facebook Lead Ads → New lead&quot; and connect your Page and form.</li>
-              <li>Add the action that sends a web request: Pabbly &quot;API by Pabbly&quot;, Zapier &quot;Webhooks by Zapier → POST&quot; or Make &quot;HTTP → Make a request&quot;.</li>
-              <li>Paste the URL above, method POST, body JSON, and add the lead&apos;s fields (name, phone number, email, any questions).</li>
-              <li>Test the workflow once, then match the fields in step 3 and turn on the WhatsApp template to greet new leads.</li>
+              <li>{t('fb1')}</li>
+              <li>{t('fb2')}</li>
+              <li>{t('fb3')}</li>
+              <li>{t('fb4')}</li>
             </ol>
-            <p className="text-xs text-muted-foreground">
-              Tip: ask for the phone number in your lead form and keep &quot;WhatsApp number&quot; as the question, so leads expect your message.
-            </p>
+            <p className="text-xs text-muted-foreground">{t('fbNote')}</p>
           </TabsContent>
           <TabsContent value="shiprocket" className="mt-4 space-y-4">
-            <p className="text-sm text-muted-foreground">
-              Send customers shipped, out for delivery and delivered updates on WhatsApp, once per stage.
-            </p>
+            <p className="text-sm text-muted-foreground">{t('srIntro')}</p>
             <ol className="list-decimal space-y-1.5 pl-5 text-sm text-foreground">
-              <li>
-                Click <button type="button" className="font-medium text-primary hover:underline" onClick={() => onApplyShipping('shiprocket')}>Use Shiprocket settings</button>, then pick a template for each stage in step 3 and Save.
-              </li>
-              <li>In Shiprocket, open Settings → API → Webhooks, paste the URL above, turn the toggle on and save. Leave the security token empty.</li>
-              <li>Shiprocket&apos;s updates don&apos;t include the customer&apos;s phone, so connect an API user below (Settings → API → Configure → create an API user).</li>
+              <li>{t.rich('sr1', { btn: btn(() => onApplyShipping('shiprocket')) })}</li>
+              <li>{t('sr2')}</li>
+              <li>{t('sr3')}</li>
             </ol>
             {shiprocketEmail ? (
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border p-3 text-sm">
-                <span className="text-foreground">API user connected: {shiprocketEmail}</span>
+                <span className="text-foreground">{t('srUser', { email: shiprocketEmail })}</span>
                 <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={removeShiprocket}>
-                  Disconnect
+                  {t('disconnect')}
                 </Button>
               </div>
             ) : (
               <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-end">
                 <div className="space-y-1.5">
-                  <Label htmlFor="sr-email">API user email</Label>
+                  <Label htmlFor="sr-email">{t('srEmail')}</Label>
                   <Input id="sr-email" type="email" autoComplete="off" value={srEmail} onChange={(e) => setSrEmail(e.target.value)} />
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="sr-access">API user password</Label>
+                  <Label htmlFor="sr-access">{t('srPassword')}</Label>
                   <Input id="sr-access" type="password" autoComplete="new-password" value={srAccess} onChange={(e) => setSrAccess(e.target.value)} />
                 </div>
                 <Button onClick={saveShiprocket} disabled={srSaving || !srEmail.trim() || !srAccess}>
                   {srSaving && <Loader2 className="size-4 animate-spin" aria-hidden />}
-                  Connect
+                  {t('connect')}
                 </Button>
               </div>
             )}
-            <p className="text-xs text-muted-foreground">Checked with Shiprocket, then stored encrypted. Only Metawox&apos;s server uses it, to read the phone number of an order.</p>
+            <p className="text-xs text-muted-foreground">{t('srNote')}</p>
           </TabsContent>
 
           <TabsContent value="shipway" className="mt-4 space-y-4">
-            <p className="text-sm text-muted-foreground">Works with Shipway and any courier tool that can post tracking updates to a URL.</p>
+            <p className="text-sm text-muted-foreground">{t('swIntro')}</p>
             <ol className="list-decimal space-y-1.5 pl-5 text-sm text-foreground">
-              <li>
-                Click <button type="button" className="font-medium text-primary hover:underline" onClick={() => onApplyShipping('generic')}>Use shipping settings</button>.
-              </li>
-              <li>In Shipway, add the URL above as your webhook for order status updates (or ask Shipway support to set it), then trigger one update.</li>
-              <li>In step 3, choose the status, AWB, order number and phone fields from the sample, pick a template per stage and Save.</li>
+              <li>{t.rich('sw1', { btn: btn(() => onApplyShipping('generic')) })}</li>
+              <li>{t('sw2')}</li>
+              <li>{t('sw3')}</li>
             </ol>
-            <p className="text-xs text-muted-foreground">
-              If the updates carry no phone number, Metawox uses the number from an earlier update of the same order, so send order details first (for example from your store).
-            </p>
+            <p className="text-xs text-muted-foreground">{t('swNote')}</p>
           </TabsContent>
 
           <TabsContent value="calendly" className="mt-4 space-y-4">
-            <p className="text-sm text-muted-foreground">
-              New and cancelled Calendly bookings arrive here, with the fields already matched. Then add WhatsApp reminders under &quot;These are bookings&quot;. Needs a paid Calendly plan (Standard or above).
-            </p>
+            <p className="text-sm text-muted-foreground">{t('calIntro')}</p>
             <ol className="list-decimal space-y-1.5 pl-5 text-sm text-foreground">
-              <li>In Calendly, open Integrations → API and webhooks, and create a personal access token.</li>
-              <li>Paste it below and click Connect. Metawox uses it once to register this webhook and doesn&apos;t keep it.</li>
-              <li>So you get the customer&apos;s WhatsApp number, turn on text reminders in your event type, or add a required question &quot;WhatsApp number&quot; and choose its answer as the phone field.</li>
+              <li>{t('cal1')}</li>
+              <li>{t('cal2')}</li>
+              <li>{t('cal3')}</li>
             </ol>
             <div className="flex flex-wrap items-end gap-2">
               <div className="min-w-[240px] flex-1 space-y-1.5">
-                <Label htmlFor="calendly-access">Calendly personal access token</Label>
+                <Label htmlFor="calendly-access">{t('calToken')}</Label>
                 <Input
                   id="calendly-access"
                   type="password"
@@ -273,10 +252,10 @@ export function SourceGuides({
               </div>
               <Button onClick={connectCalendly} disabled={connecting || access.trim().length < 20}>
                 {connecting && <Loader2 className="size-4 animate-spin" aria-hidden />}
-                Connect Calendly
+                {t('calConnect')}
               </Button>
             </div>
-            <p className="text-xs text-muted-foreground">On the free Calendly plan, use Pabbly or Zapier: trigger &quot;Calendly → Invitee created&quot; and post it to the URL above.</p>
+            <p className="text-xs text-muted-foreground">{t('calNote')}</p>
           </TabsContent>
         </Tabs>
       </CardContent>
