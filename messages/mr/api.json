@@ -1,0 +1,180 @@
+{
+  "Api": {
+    "common": {
+      "notFound": "सापडले नाही",
+      "invalidJson": "अवैध JSON",
+      "internalServerError": "सर्व्हरची अंतर्गत त्रुटी",
+      "profileNotLinked": "तुमची प्रोफाइल कोणत्याही खात्याशी जोडलेली नाही.",
+      "conversationNotFound": "संभाषण सापडले नाही",
+      "failedToLoadConversation": "संभाषण लोड होऊ शकले नाही",
+      "whatsappNotConfigured": "WhatsApp सेट केलेले नाही",
+      "whatsappNotConfiguredDot": "WhatsApp सेट केलेले नाही.",
+      "whatsappNotConfiguredSetup": "WhatsApp सेट केलेले नाही. कृपया आधी तुमचे WhatsApp इंटिग्रेशन सेट करा.",
+      "whatsappNotConfiguredConnect": "WhatsApp सेट केलेले नाही. आधी सेटिंग्जमध्ये तुमचे WhatsApp Business खाते जोडा.",
+      "wabaIdMissing": "WABA (WhatsApp Business Account) ID नाही. सेटिंग्जमध्ये तुमचे खाते पुन्हा जोडा.",
+      "unknownError": "अज्ञात त्रुटी",
+      "invalidRequestBody": "अवैध विनंती",
+      "titleEmpty": "शीर्षक रिकामे असू शकत नाही",
+      "insertFailed": "जोडणे अयशस्वी"
+    },
+    "account": {
+      "invitations": {
+        "revokeFailed": "आमंत्रण रद्द करता आले नाही",
+        "notFound": "आमंत्रण सापडले नाही",
+        "loadFailed": "आमंत्रणे लोड होऊ शकली नाहीत",
+        "roleInvalid": "'role' admin, agent, viewer यांपैकी एक असावे",
+        "labelTooLong": "लेबल {max} अक्षरे किंवा कमी असावे",
+        "createFailed": "आमंत्रण तयार करता आले नाही"
+      },
+      "members": {
+        "loadFailed": "सदस्य लोड होऊ शकले नाहीत",
+        "updateFailed": "सदस्य अपडेट करता आला नाही",
+        "roleInvalid": "'role' owner, admin, agent, viewer यांपैकी एक असावे",
+        "useTransferOwnership": "सदस्याला मालक करण्यासाठी POST /api/account/transfer-ownership वापरा"
+      },
+      "nameMustBeString": "'name' मजकूर असावा",
+      "nameEmpty": "खात्याचे नाव रिकामे असू शकत नाही",
+      "nameTooLong": "खात्याचे नाव {max} अक्षरे किंवा कमी असावे",
+      "updateFailed": "खाते अपडेट करता आले नाही",
+      "transferFailed": "मालकी हस्तांतरित करता आली नाही",
+      "newOwnerInvalid": "'newOwnerUserId' वैध UUID असावा",
+      "leave": {
+        "ownerCannotLeave": "खात्याचा मालक सोडू शकत नाही; आधी मालकी हस्तांतरित करा",
+        "failed": "खाते सोडता आले नाही"
+      }
+    },
+    "invitations": {
+      "redeemFailed": "आमंत्रण वापरता आले नाही"
+    },
+    "ai": {
+      "pausedRequired": "paused (boolean) आवश्यक आहे",
+      "updateConversationFailed": "संभाषण अपडेट करता आले नाही",
+      "loadConfigFailed": "AI सेटिंग लोड होऊ शकली नाही",
+      "providerInvalid": "provider \"openai\", \"anthropic\" किंवा \"openai_compatible\" असावा",
+      "baseUrlRequired": "openai_compatible साठी base_url आवश्यक आहे",
+      "baseUrlInvalid": "base_url वैध http(s) URL असावा",
+      "modelRequired": "model आवश्यक आहे",
+      "handoffNotMember": "handoff_agent_id या खात्याचा सदस्य असावा",
+      "validateWithProviderFailed": "प्रोव्हायडरकडून API की पडताळता आली नाही.",
+      "validateEmbeddingsFailed": "एम्बेडिंग की पडताळता आली नाही.",
+      "saveConfigFailed": "AI सेटिंग सेव्ह करता आली नाही",
+      "deleteConfigFailed": "AI सेटिंग हटवता आली नाही",
+      "conversationIdRequired": "conversation_id आवश्यक आहे",
+      "notConfigured": "AI असिस्टंट सेट केलेला नाही. सेटिंग्ज → AI असिस्टंटमध्ये सुरू करा.",
+      "noMessages": "ड्राफ्ट करण्यासाठी अजून मेसेज नाहीत.",
+      "messagesRequired": "messages आवश्यक आहे",
+      "sendMessageToTest": "एजंट तपासण्यासाठी मेसेज पाठवा.",
+      "noAgentConfigured": "अजून कोणताही एजंट सेट केलेला नाही. सेटअपमध्ये तुमची प्रोव्हायडर की जोडा.",
+      "validateFailed": "API की पडताळता आली नाही.",
+      "loadUsageFailed": "वापर लोड होऊ शकला नाही",
+      "knowledge": {
+        "loadDocFailed": "दस्तऐवज लोड होऊ शकला नाही",
+        "nothingToUpdate": "अपडेट करण्यासाठी काही नाही",
+        "contentEmpty": "मजकूर रिकामा असू शकत नाही",
+        "updateDocFailed": "दस्तऐवज अपडेट करता आला नाही",
+        "indexingFailed": "इंडेक्सिंग अयशस्वी",
+        "updatedIndexFailed": "अपडेट झाले, पण अर्थानुसार इंडेक्सिंग अयशस्वी ({message}). शब्द शोध अजून चालतो; पुन्हा प्रयत्नासाठी रीइंडेक्स वापरा.",
+        "updatedNotIndexed": "अपडेट झाले, पण इंडेक्सिंग अयशस्वी ({message}). दस्तऐवज अजून शोधता येत नाही; पुन्हा प्रयत्नासाठी रीइंडेक्स वापरा.",
+        "deleteDocFailed": "दस्तऐवज हटवता आला नाही",
+        "loadDocsFailed": "दस्तऐवज लोड होऊ शकले नाहीत",
+        "loadKbFailed": "नॉलेज बेस लोड होऊ शकला नाही",
+        "titleContentRequired": "शीर्षक आणि मजकूर आवश्यक आहेत",
+        "saveDocFailed": "दस्तऐवज सेव्ह करता आला नाही",
+        "savedIndexFailed": "सेव्ह झाले, पण अर्थानुसार इंडेक्सिंग अयशस्वी ({message}). शब्द शोध अजून चालतो; पुन्हा प्रयत्नासाठी रीइंडेक्स वापरा.",
+        "savedNotIndexed": "सेव्ह झाले, पण इंडेक्सिंग अयशस्वी ({message}). दस्तऐवज अजून शोधता येत नाही; पुन्हा प्रयत्नासाठी रीइंडेक्स वापरा."
+      }
+    },
+    "automations": {
+      "copyName": "{name} (प्रत)",
+      "copyFailed": "प्रत अयशस्वी",
+      "invalidActiveConfig": "अवैध सेटिंगसह ऑटोमेशन सक्रिय ठेवता येत नाही",
+      "invalidActivateConfig": "अवैध सेटिंगसह ऑटोमेशन सक्रिय करता येत नाही",
+      "nameTriggerRequired": "name आणि trigger_type आवश्यक आहेत"
+    },
+    "contacts": {
+      "tagIdRequired": "tag_id आवश्यक"
+    },
+    "flows": {
+      "statusInvalid": "status 'draft' | 'active' | 'archived' यांपैकी एक असावा",
+      "cannotActivate": "फ्लो सक्रिय करता येत नाही — आधी खालील समस्या सोडवा.",
+      "cannotSaveActive": "हा फ्लो लाइव्ह आहे, त्यामुळे या समस्यांसह सेव्ह करता येत नाही. त्या सोडवा किंवा आधी फ्लो थांबवा.",
+      "timeoutHoursInvalid": "on_timeout_hours 0 पेक्षा जास्त आणि कमाल {max} संख्या असावी.",
+      "nameEmpty": "नाव रिकामे असू शकत नाही",
+      "unknownTemplate": "अज्ञात template_slug \"{slug}\"",
+      "insertFailed": "फ्लो जोडता आला नाही",
+      "nameRequired": "नाव आवश्यक आहे"
+    },
+    "quickReplies": {
+      "kindInvalid": "kind \"text\" किंवा \"interactive\" असावा",
+      "contentTextRequired": "मजकूर झटपट उत्तरांसाठी content_text आवश्यक आहे",
+      "titleRequired": "शीर्षक आवश्यक आहे"
+    },
+    "broadcast": {
+      "alreadyRunning": "या ब्रॉडकास्टसाठी पाठवणी आधीच सुरू आहे. पुन्हा सुरू करण्यापूर्वी ती पूर्ण होऊ द्या.",
+      "recipientsRequired": "`recipients` (प्राधान्य) किंवा `phone_numbers` द्या — रिकामी नसलेली यादी असावी",
+      "templateNameRequired": "template_name आवश्यक आहे",
+      "templateMalformed": "टेम्पलेटची स्थानिक नोंद बिघडली आहे — ब्रॉडकास्टपूर्वी दुरुस्त करण्यासाठी सेटिंग्जमध्ये \"Meta मधून सिंक\" चालवा.",
+      "invalidPhoneFormat": "अवैध फोन नंबर फॉरमॅट"
+    },
+    "whatsappConfig": {
+      "fetchFailed": "सेटिंग आणता आली नाही",
+      "noConfig": "अजून कोणतीही WhatsApp सेटिंग सेव्ह केलेली नाही. फॉर्म भरा आणि सेटिंग सेव्ह करा वर क्लिक करा.",
+      "phoneIdDigits": "Phone Number ID मध्ये फक्त अंक असावेत — तो Meta → WhatsApp → API Setup खाली दिसणारा अंकी id आहे, फोन नंबर नाही.",
+      "wabaIdDigits": "WhatsApp Business Account ID मध्ये फक्त अंक असावेत — Meta → WhatsApp → API Setup मधून कॉपी करा.",
+      "validateFailed": "सेटिंग पडताळता आली नाही",
+      "numberLinkedElsewhere": "हा WhatsApp फोन नंबर या इन्स्टन्सवर दुसऱ्या खात्याशी आधीच जोडलेला आहे. प्रत्येक फोन नंबर फक्त एकाच Metawox वापरकर्त्याशी जोडता येतो.",
+      "updateFailed": "सेटिंग अपडेट करता आली नाही",
+      "saveFailed": "सेटिंग सेव्ह करता आली नाही",
+      "deleteFailed": "सेटिंग हटवता आली नाही",
+      "noConfigShort": "अजून कोणतीही WhatsApp सेटिंग सेव्ह केलेली नाही.",
+      "phoneCheckFailed": "फोन माहितीची तपासणी अयशस्वी: {message}",
+      "wabaNoApps": "WABA ला कोणतेही अ‍ॅप सबस्क्राइब नाही. सबस्क्राइब करण्यासाठी सेटिंग पुन्हा सेव्ह करा.",
+      "wabaCheckFailed": "WABA सबस्क्रिप्शन तपासणी अयशस्वी: {message}",
+      "noWabaId": "WABA ID नोंदवलेला नाही — त्याशिवाय वेबहुक जोडता येत नाहीत. फॉर्ममध्ये जोडा आणि पुन्हा सेव्ह करा."
+    },
+    "media": {
+      "idRequired": "Media ID आवश्यक आहे",
+      "fetchFailed": "मीडिया आणता आला नाही",
+      "notFound": "मीडिया सापडला नाही"
+    },
+    "react": {
+      "idEmojiRequired": "message_id आणि emoji आवश्यक आहेत",
+      "messageNotFound": "मेसेज सापडला नाही",
+      "notSent": "WhatsApp कडे न पाठवलेल्या मेसेजवर प्रतिक्रिया देता येत नाही",
+      "contactNoPhone": "संपर्काकडे फोन नंबर किंवा WhatsApp user ID नाही",
+      "unknownMetaError": "अज्ञात Meta API त्रुटी",
+      "metaError": "Meta API त्रुटी: {message}",
+      "dbDeleteFailed": "प्रतिक्रिया Meta कडे पाठवली पण DB मधून हटवता आली नाही",
+      "dbUpsertFailed": "प्रतिक्रिया Meta कडे पाठवली पण DB मध्ये साठवता आली नाही"
+    },
+    "send": {
+      "idsRequired": "conversation_id किंवा contact_id, आणि message_type आवश्यक आहेत",
+      "contactNotFound": "संपर्क सापडला नाही",
+      "openConversationFailed": "या संपर्कासाठी संभाषण उघडता आले नाही"
+    },
+    "templates": {
+      "invalidId": "अवैध टेम्पलेट id.",
+      "invalidJsonBody": "अवैध JSON.",
+      "notFound": "टेम्पलेट सापडले नाही.",
+      "neverSubmitted": "हे टेम्पलेट कधीच Meta कडे पाठवले नव्हते — त्याऐवजी पाठवण्यासाठी नवीन टेम्पलेट वापरा.",
+      "statusNotEditable": "{status} स्थितीतील टेम्पलेट संपादित करता येत नाहीत. परवानगी: APPROVED, REJECTED, PAUSED.",
+      "categoryLockedApproved": "Meta मंजूर टेम्पलेटची श्रेणी बदलू देत नाही. त्याऐवजी नवीन टेम्पलेट तयार करा.",
+      "validationFailed": "पडताळणी अयशस्वी.",
+      "headerUploadFailed": "हेडर मीडिया अपलोड अयशस्वी.",
+      "metaEditFailed": "Meta वर संपादन अयशस्वी.",
+      "editedSaveFailed": "Meta वर संपादित झाले पण इथे सेव्ह करता आले नाही: {message}. दुरुस्त करण्यासाठी \"Meta मधून सिंक\" चालवा.",
+      "editFailed": "टेम्पलेट संपादित करता आले नाही.",
+      "notConfiguredDelete": "WhatsApp सेट केलेले नाही — Meta वर हटवता येत नाही.",
+      "metaDeleteFailed": "Meta वर हटवणे अयशस्वी.",
+      "deletedLocalFailed": "Meta वर हटवले पण इथून हटवता आले नाही: {message}.",
+      "deleteFailed": "टेम्पलेट हटवता आले नाही.",
+      "metaSubmitFailed": "Meta कडे पाठवणे अयशस्वी.",
+      "rateLimit": "Meta ची मर्यादा गाठली (दर तासाला 100 टेम्पलेट). नंतर पुन्हा प्रयत्न करा.",
+      "submittedSaveFailed": "Meta कडे पाठवले पण इथे सेव्ह करता आले नाही: {message}. दुरुस्त करण्यासाठी \"Meta मधून सिंक\" चालवा.",
+      "alreadyExists": "{name} ({language}) नावाचे टेम्पलेट या खात्यात आधीच आहे. नवीन तयार करण्याऐवजी ते संपादित करा किंवा पुन्हा पाठवा.",
+      "submitFailed": "टेम्पलेट पाठवता आले नाही.",
+      "metaApiStatus": "Meta API त्रुटी: {status}",
+      "syncFailed": "टेम्पलेट सिंक करता आले नाहीत"
+    }
+  }
+}
