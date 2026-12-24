@@ -65,6 +65,8 @@ const tablesWithoutDomainData = new Set([
   // Website chat (095): settings and anonymous visitor chats.
   "web_chat_settings",
   "web_chat_sessions",
+  // Push devices (096) belong to a person; they are removed with the account.
+  "push_subscriptions",
 ]);
 
 function accountScopedTables(): Set<string> {
