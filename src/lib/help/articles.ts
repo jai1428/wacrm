@@ -338,6 +338,40 @@ export const HELP_ARTICLES: HelpArticle[] = [
     links: [{ label: 'Open Integrations', href: '/connections' }],
   },
   {
+    slug: 'website-chat',
+    title: 'AI chat agent for your website',
+    category: 'Automation',
+    summary: 'Answer website visitors with AI and hand them to your team on WhatsApp.',
+    sections: [
+      {
+        heading: 'Set it up',
+        steps: [
+          'Open Links & QR and scroll to Website chat agent.',
+          'Turn on "Show the chat on my website", set the title, greeting and colour, and add your WhatsApp number.',
+          'Choose when to ask for the visitor\'s name and WhatsApp number: when they need a person, at the start, or never.',
+          'Click Save, copy the code and paste it before </body> on your website, or in your site builder\'s custom code section.',
+        ],
+      },
+      {
+        heading: 'How answers work',
+        paragraphs: [
+          'Answers come from your AI agent: the instructions and knowledge base in AI Agents → Setup. They are charged like WhatsApp AI replies.',
+          'When a visitor asks for a person, wants to buy or book, or the AI can\'t answer, the chat asks for their WhatsApp number and offers to continue on WhatsApp.',
+          'Turn AI answers off to use the chat only to collect numbers for your team.',
+        ],
+      },
+      {
+        heading: 'Good to know',
+        paragraphs: [
+          'Visitors who leave their number become contacts with lead source "Website chat", and the whole chat is saved as a note on the contact.',
+          'Recent website chats are listed on the same page and kept for 90 days. Limit the chat to your own websites under "Only on these websites".',
+          'Your team replies on WhatsApp, not inside the website chat.',
+        ],
+      },
+    ],
+    links: [{ label: 'Open Links & QR', href: '/links' }],
+  },
+  {
     slug: 'crm-sync',
     title: 'Sync contacts and chats to HubSpot, Zoho CRM or LeadSquared',
     category: 'Automation',
