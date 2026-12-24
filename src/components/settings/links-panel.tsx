@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Check, Copy, Loader2, Plus, QrCode as QrIcon, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
+import { useFormatter, useTranslations } from 'next-intl';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
 import { Button } from '@/components/ui/button';
@@ -36,6 +37,7 @@ interface WaLink {
 }
 
 function useCopy() {
+  const t = useTranslations('LinksPanel');
   const [copied, setCopied] = useState<string | null>(null);
   const copy = useCallback(async (key: string, text: string) => {
     try {
@@ -43,19 +45,20 @@ function useCopy() {
       setCopied(key);
       setTimeout(() => setCopied((c) => (c === key ? null : c)), 1500);
     } catch {
-      toast.error("Couldn't copy. Select the text and copy it yourself.");
+      toast.error(t('copyFailed'));
     }
-  }, []);
+  }, [t]);
   return { copied, copy };
 }
 
-function CopyButton({ id, text, copied, copy, label = 'Copy' }: {
+function CopyButton({ id, text, copied, copy, label }: {
   id: string;
   text: string;
   copied: string | null;
   copy: (key: string, text: string) => void;
   label?: string;
 }) {
+  const t = useTranslations('LinksPanel');
   return (
     <Button
       type="button"
@@ -65,7 +68,7 @@ function CopyButton({ id, text, copied, copy, label = 'Copy' }: {
       className="shrink-0 border-border text-muted-foreground hover:bg-muted"
     >
       {copied === id ? <Check className="h-3.5 w-3.5 text-status-good" /> : <Copy className="h-3.5 w-3.5" />}
-      {copied === id ? 'Copied' : label}
+      {copied === id ? t('copied') : (label ?? t('copy'))}
     </Button>
   );
 }
@@ -95,10 +98,12 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
 export function LinksPanel() {
   const { user, accountId } = useAuth();
   const { copied, copy } = useCopy();
+  const t = useTranslations('LinksPanel');
+  const format = useFormatter();
   const [origin, setOrigin] = useState('https://metawox.com');
 
   const [phone, setPhone] = useState('');
-  const [message, setMessage] = useState('Hi, I would like to know more.');
+  const [message, setMessage] = useState(() => t('defaultMessage'));
 
   const [links, setLinks] = useState<WaLink[] | null>(null);
   const [newLabel, setNewLabel] = useState('');
@@ -110,8 +115,8 @@ export function LinksPanel() {
   const [openQr, setOpenQr] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
 
-  const [greeting, setGreeting] = useState('Hi! Questions? Chat with us on WhatsApp.');
-  const [buttonText, setButtonText] = useState('Chat with us');
+  const [greeting, setGreeting] = useState(() => t('defaultGreeting'));
+  const [buttonText, setButtonText] = useState(() => t('defaultButton'));
   const [color, setColor] = useState('#1f9d55');
   const [position, setPosition] = useState<WidgetPosition>('right');
   const [delay, setDelay] = useState(4);
@@ -139,12 +144,12 @@ export function LinksPanel() {
       .eq('account_id', accountId)
       .order('created_at', { ascending: false });
     if (error) {
-      toast.error(`Couldn't load short links: ${error.message}`);
+      toast.error(t('loadFailed', { error: error.message }));
       setLinks([]);
       return;
     }
     setLinks(data ?? []);
-  }, [accountId]);
+  }, [accountId, t]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- loads the list once the workspace is known
@@ -167,7 +172,7 @@ export function LinksPanel() {
   async function createLink() {
     if (!accountId || !user) return;
     if (!phoneOk) {
-      toast.error('Add your WhatsApp number with country code first.');
+      toast.error(t('needPhone'));
       return;
     }
     if (!newLabel.trim() || !slugOk) return;
@@ -184,10 +189,10 @@ export function LinksPanel() {
       });
     setCreating(false);
     if (error) {
-      toast.error(error.code === '23505' ? 'That link name is taken. Try another.' : `Couldn't create the link: ${error.message}`);
+      toast.error(error.code === '23505' ? t('slugTaken') : t('createFailed', { error: error.message }));
       return;
     }
-    toast.success('Short link created');
+    toast.success(t('created'));
     setNewLabel('');
     setNewSlug('');
     setSlugTouched(false);
@@ -200,10 +205,10 @@ export function LinksPanel() {
     const { error } = await createClient().from('wa_links').delete().eq('id', id);
     setConfirmDelete(null);
     if (error) {
-      toast.error(`Couldn't delete the link: ${error.message}`);
+      toast.error(t('deleteFailed', { error: error.message }));
       return;
     }
-    toast.success('Short link deleted');
+    toast.success(t('deleted'));
     setLinks((l) => (l ?? []).filter((x) => x.id !== id));
   }
 
@@ -218,25 +223,25 @@ export function LinksPanel() {
   return (
     <div>
       <SettingsPanelHead
-        title="Links, QR & widget"
-        description="Ways for customers to start a WhatsApp chat with you: a link, a QR code for print, short links that count clicks, and a chat button for your website."
+        title={t('title')}
+        description={t('description')}
       />
 
       <div className="space-y-5">
         <Section
-          title="Your chat link"
-          description="Anyone who opens this link gets a WhatsApp chat with your number and your message already typed."
+          title={t('chatLink')}
+          description={t('chatLinkDesc')}
         >
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="WhatsApp number" hint="With country code, e.g. 91 98300 12345.">
+            <Field label={t('phone')} hint={t('phoneHint')}>
               <Input value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" placeholder="919830012345" />
             </Field>
-            <Field label="Message typed for the customer" hint="They can change it before sending.">
+            <Field label={t('message')} hint={t('messageHint')}>
               <Textarea value={message} onChange={(e) => setMessage(e.target.value)} rows={2} maxLength={1000} />
             </Field>
           </div>
           {!phoneOk ? (
-            <p className="text-sm text-muted-foreground">Enter your full WhatsApp number to see your link and QR code.</p>
+            <p className="text-sm text-muted-foreground">{t('enterPhone')}</p>
           ) : (
             <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
               <div className="min-w-0 flex-1 space-y-2">
@@ -247,49 +252,49 @@ export function LinksPanel() {
                   <CopyButton id="chat" text={chatLink} copied={copied} copy={copy} />
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Put it in your Instagram bio, emails, or ads. For print, use the QR code.
+                  {t('useIt')}
                 </p>
               </div>
-              <QrCode value={chatLink} label="QR code that opens a WhatsApp chat with you" filename="whatsapp-chat-qr.png" />
+              <QrCode value={chatLink} label={t('qrLabel')} filename="whatsapp-chat-qr.png" />
             </div>
           )}
         </Section>
 
         <Section
-          title="Short links"
-          description="Make a separate link for each poster, ad or post, and see how many people opened each one. Links look like metawox.com/l/diwali-offer."
+          title={t('shortLinks')}
+          description={t('shortLinksDesc')}
         >
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="What it's for">
-              <Input value={newLabel} onChange={(e) => setNewLabel(e.target.value)} placeholder="Diwali poster at the shop" maxLength={80} />
+            <Field label={t('whatFor')}>
+              <Input value={newLabel} onChange={(e) => setNewLabel(e.target.value)} placeholder={t('whatForPlaceholder')} maxLength={80} />
             </Field>
-            <Field label="Link name" hint={slug && !slugOk ? 'Use 3 to 40 lowercase letters, numbers or dashes.' : `${origin.replace(/^https?:\/\//, '')}/l/${slug || '…'}`}>
+            <Field label={t('linkName')} hint={slug && !slugOk ? t('slugRule') : `${origin.replace(/^https?:\/\//, '')}/l/${slug || '…'}`}>
               <Input
                 value={slug}
                 onChange={(e) => {
                   setSlugTouched(true);
                   setNewSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''));
                 }}
-                placeholder="diwali-offer"
+                placeholder={t('slugPlaceholder')}
                 maxLength={40}
               />
             </Field>
           </div>
-          <Field label="Message typed for the customer" hint="Leave empty to use the message from your chat link above.">
+          <Field label={t('message')} hint={t('linkMessageHint')}>
             <Textarea value={newMessage} onChange={(e) => setNewMessage(e.target.value)} rows={2} maxLength={1000} placeholder={message} />
             <p className="text-xs text-muted-foreground">
-              New leads who send this message are credited to the link. Give each link its own message, e.g. &quot;Hi, I saw your Diwali poster&quot;, to tell them apart.
+              {t('credited')}
             </p>
           </Field>
           <Button onClick={createLink} disabled={creating || !newLabel.trim() || !slugOk || !phoneOk}>
             {creating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
-            Create short link
+            {t('create')}
           </Button>
 
           {links === null ? (
             <Loader2 className="h-4 w-4 animate-spin text-primary" />
           ) : links.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No short links yet.</p>
+            <p className="text-sm text-muted-foreground">{t('noLinks')}</p>
           ) : (
             <ul className="divide-y divide-border rounded-lg border border-border">
               {links.map((l) => {
@@ -301,11 +306,9 @@ export function LinksPanel() {
                         <p className="truncate text-sm font-medium text-foreground">{l.label}</p>
                         <p className="truncate text-xs text-muted-foreground">
                           {url.replace(/^https?:\/\//, '')} ·{' '}
-                          <span className="tabular-nums">{l.clicks.toLocaleString('en-IN')}</span>{' '}
-                          {l.clicks === 1 ? 'open' : 'opens'},{' '}
-                          <span className="tabular-nums">{(l.contacts?.[0]?.count ?? 0).toLocaleString('en-IN')}</span>{' '}
-                          {(l.contacts?.[0]?.count ?? 0) === 1 ? 'lead' : 'leads'}
-                          {l.last_click_at ? `, last ${new Date(l.last_click_at).toLocaleDateString('en-IN')}` : ''}
+                          <span className="tabular-nums">{t('opens', { count: l.clicks })}</span>,{' '}
+                          <span className="tabular-nums">{t('leads', { count: l.contacts?.[0]?.count ?? 0 })}</span>
+                          {l.last_click_at ? `, ${t('last', { date: format.dateTime(new Date(l.last_click_at), { dateStyle: 'medium' }) })}` : ''}
                         </p>
                       </div>
                       <div className="flex items-center gap-2">
@@ -319,15 +322,15 @@ export function LinksPanel() {
                           className="border-border text-muted-foreground hover:bg-muted"
                         >
                           <QrIcon className="h-3.5 w-3.5" />
-                          QR
+                          {t('qr')}
                         </Button>
                         {confirmDelete === l.id ? (
                           <>
                             <Button size="sm" variant="outline" onClick={() => setConfirmDelete(null)} className="border-border">
-                              Keep
+                              {t('keep')}
                             </Button>
                             <Button size="sm" onClick={() => deleteLink(l.id)} className="bg-red-600 text-white hover:bg-red-700">
-                              Delete link
+                              {t('deleteLink')}
                             </Button>
                           </>
                         ) : (
@@ -335,7 +338,7 @@ export function LinksPanel() {
                             type="button"
                             variant="outline"
                             size="sm"
-                            aria-label={`Delete ${l.label}`}
+                            aria-label={t('deleteAria', { name: l.label })}
                             onClick={() => setConfirmDelete(l.id)}
                             className="border-border text-muted-foreground hover:bg-muted"
                           >
@@ -346,10 +349,10 @@ export function LinksPanel() {
                     </div>
                     {confirmDelete === l.id && (
                       <p className="text-xs text-destructive">
-                        Deleting stops this link from working, including on anything already printed.
+                        {t('deleteWarn')}
                       </p>
                     )}
-                    {openQr === l.id && <QrCode value={url} label={`QR code for ${l.label}`} filename={`${l.slug}-qr.png`} />}
+                    {openQr === l.id && <QrCode value={url} label={t('qrFor', { name: l.label })} filename={`${l.slug}-qr.png`} />}
                   </li>
                 );
               })}
@@ -358,40 +361,40 @@ export function LinksPanel() {
         </Section>
 
         <Section
-          title="Website chat button"
-          description="A WhatsApp chat button in the corner of your website. Copy the code and paste it just before </body> on your site, or in your website builder's custom code box."
+          title={t('widget')}
+          description={t('widgetDesc')}
         >
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Greeting bubble" hint="Shows above the button. Leave empty for none.">
+            <Field label={t('bubble')} hint={t('bubbleHint')}>
               <Input value={greeting} onChange={(e) => setGreeting(e.target.value)} maxLength={140} />
             </Field>
-            <Field label="Button text" hint="Leave empty for an icon-only round button.">
+            <Field label={t('buttonText')} hint={t('buttonTextHint')}>
               <Input value={buttonText} onChange={(e) => setButtonText(e.target.value)} maxLength={30} />
             </Field>
-            <Field label="Button colour">
+            <Field label={t('colour')}>
               <div className="flex items-center gap-2">
                 <input
                   type="color"
                   value={color}
                   onChange={(e) => setColor(e.target.value)}
-                  aria-label="Button colour"
+                  aria-label={t('colour')}
                   className="h-9 w-12 cursor-pointer rounded-md border border-border bg-transparent"
                 />
                 <Input value={color} onChange={(e) => setColor(e.target.value)} maxLength={7} className="w-28" />
               </div>
             </Field>
             <div className="grid grid-cols-2 gap-4">
-              <Field label="Corner">
+              <Field label={t('corner')}>
                 <select
                   value={position}
                   onChange={(e) => setPosition(e.target.value as WidgetPosition)}
                   className="h-9 w-full rounded-md border border-border bg-background px-2 text-sm text-foreground"
                 >
-                  <option value="right">Bottom right</option>
-                  <option value="left">Bottom left</option>
+                  <option value="right">{t('bottomRight')}</option>
+                  <option value="left">{t('bottomLeft')}</option>
                 </select>
               </Field>
-              <Field label="Greeting after" hint="Seconds; 0 hides it.">
+              <Field label={t('after')} hint={t('afterHint')}>
                 <Input
                   type="number"
                   min={0}
@@ -404,11 +407,11 @@ export function LinksPanel() {
           </div>
 
           {!phoneOk ? (
-            <p className="text-sm text-muted-foreground">Enter your WhatsApp number above to get the code.</p>
+            <p className="text-sm text-muted-foreground">{t('enterPhoneCode')}</p>
           ) : (
             <div className="space-y-3">
               <div className="relative h-40 overflow-hidden rounded-lg border border-dashed border-border bg-muted/40" aria-hidden>
-                <span className="absolute left-3 top-2 text-xs text-muted-foreground">Preview</span>
+                <span className="absolute left-3 top-2 text-xs text-muted-foreground">{t('preview')}</span>
                 <div className={`absolute bottom-3 flex flex-col gap-2 ${position === 'left' ? 'left-3 items-start' : 'right-3 items-end'}`}>
                   {greeting.trim() && delay > 0 && (
                     <div className="max-w-[220px] rounded-xl bg-white px-3 py-2 text-xs text-gray-900 shadow-md">{greeting}</div>
@@ -429,10 +432,10 @@ export function LinksPanel() {
                 <code className="min-w-0 flex-1 break-all rounded-md border border-border bg-muted px-3 py-2 text-xs text-foreground">
                   {snippet}
                 </code>
-                <CopyButton id="widget" text={snippet} copied={copied} copy={copy} label="Copy code" />
+                <CopyButton id="widget" text={snippet} copied={copied} copy={copy} label={t('copyCode')} />
               </div>
               <p className="text-xs text-muted-foreground">
-                The button uses the number and message from your chat link above. Change them there and copy the code again.
+                {t('widgetNote')}
               </p>
             </div>
           )}

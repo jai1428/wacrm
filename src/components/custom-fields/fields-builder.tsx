@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowDown, ArrowUp, EyeOff, Loader2, Pencil, Plus, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
+import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -15,9 +16,7 @@ import { cn } from '@/lib/utils';
 import {
   checkFieldValue,
   choicesOf,
-  ENTITY_LABELS,
   FIELD_TYPES,
-  fieldTypeLabel,
   HAS_CHOICES,
   ROLE_LABELS,
   type FieldDef,
@@ -73,6 +72,8 @@ function toDraft(f: FieldDef): Draft {
 
 /** Admins shape the fields on leads, deals and companies for their business. */
 export function FieldsBuilder({ initialEntity = 'contact' }: { initialEntity?: FieldEntity }) {
+  const t = useTranslations('FieldsBuilder');
+  const tf = useTranslations('FieldTypes');
   const [entity, setEntity] = useState<FieldEntity>(initialEntity);
   const fields = useFieldDefs(entity, { all: true });
   const [editing, setEditing] = useState<FieldDef | 'new' | null>(null);
@@ -90,7 +91,7 @@ export function FieldsBuilder({ initialEntity = 'contact' }: { initialEntity?: F
     const r1 = await db.from('custom_fields').update({ position: index + dir + 1 }).eq('id', a.id);
     const r2 = r1.error ? r1 : await db.from('custom_fields').update({ position: index + 1 }).eq('id', b.id);
     setBusy(false);
-    if (r2.error) toast.error("Couldn't reorder.");
+    if (r2.error) toast.error(t('reorderFailed'));
     invalidateFieldDefs();
   }
 
@@ -98,18 +99,17 @@ export function FieldsBuilder({ initialEntity = 'contact' }: { initialEntity?: F
     setConfirmDelete(null);
     const { error } = await createClient().from('custom_fields').delete().eq('id', f.id);
     if (error) {
-      toast.error("Couldn't delete the field.");
+      toast.error(t('deleteFailed'));
       return;
     }
-    toast.success(`Deleted "${f.field_name}"`);
+    toast.success(t('deleted', { name: f.field_name }));
     invalidateFieldDefs();
   }
 
-  const label = ENTITY_LABELS[entity];
 
   return (
     <div className="space-y-4">
-      <div role="tablist" aria-label="Record type" className="inline-flex rounded-lg border border-border p-0.5">
+      <div role="tablist" aria-label={t('recordType')} className="inline-flex rounded-lg border border-border p-0.5">
         {ENTITIES.map((e) => (
           <button
             key={e}
@@ -125,7 +125,7 @@ export function FieldsBuilder({ initialEntity = 'contact' }: { initialEntity?: F
               entity === e ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
             )}
           >
-            {ENTITY_LABELS[e].many}
+            {tf(`entities.${e}`)}
           </button>
         ))}
       </div>
@@ -134,10 +134,8 @@ export function FieldsBuilder({ initialEntity = 'contact' }: { initialEntity?: F
         <Loader2 className="size-4 animate-spin text-primary" />
       ) : fields.length === 0 ? (
         <div className="rounded-lg border border-dashed border-border px-4 py-6 text-center">
-          <p className="text-sm text-foreground">No {label.one.toLowerCase()} fields yet.</p>
-          <p className="mt-1 text-xs text-muted-foreground">
-            Add the details your team needs on every {label.one.toLowerCase()}, such as budget, course or appointment date.
-          </p>
+          <p className="text-sm text-foreground">{t('empty', { entity })}</p>
+          <p className="mt-1 text-xs text-muted-foreground">{t('emptyHint', { entity })}</p>
         </div>
       ) : (
         <ul className="divide-y divide-border rounded-lg border border-border">
@@ -149,39 +147,39 @@ export function FieldsBuilder({ initialEntity = 'contact' }: { initialEntity?: F
                   {f.is_required && <span className="text-red-500"> *</span>}
                 </p>
                 <p className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
-                  <span>{fieldTypeLabel(f.field_type)}</span>
-                  {f.section && <span>Section: {f.section}</span>}
+                  <span>{tf(`types.${FIELD_TYPES.some((x) => x.type === f.field_type) ? f.field_type : 'text'}.label`)}</span>
+                  {f.section && <span>{t('section', { name: f.section })}</span>}
                   {f.visible_to !== 'viewer' && (
                     <span className="inline-flex items-center gap-1">
                       <EyeOff className="size-3" />
-                      {ROLE_LABELS[f.visible_to]}
+                      {tf(`roles.${f.visible_to}`)}
                     </span>
                   )}
-                  {entity === 'contact' && f.show_in_list && <span>Column in Contacts</span>}
+                  {entity === 'contact' && f.show_in_list && <span>{t('columnInContacts')}</span>}
                 </p>
               </div>
               {confirmDelete === f.id ? (
                 <span className="flex items-center gap-1.5">
-                  <span className="text-xs text-muted-foreground">Delete it and its saved values?</span>
+                  <span className="text-xs text-muted-foreground">{t('deleteConfirm')}</span>
                   <Button size="sm" variant="outline" className="border-border" onClick={() => setConfirmDelete(null)}>
-                    Keep
+                    {t('keep')}
                   </Button>
                   <Button size="sm" className="bg-red-600 text-white hover:bg-red-700" onClick={() => remove(f)}>
-                    Delete
+                    {t('delete')}
                   </Button>
                 </span>
               ) : (
                 <span className="flex items-center gap-0.5">
-                  <Button size="icon-sm" variant="ghost" aria-label={`Move ${f.field_name} up`} disabled={busy || i === 0} onClick={() => move(i, -1)}>
+                  <Button size="icon-sm" variant="ghost" aria-label={t('moveUp', { name: f.field_name })} disabled={busy || i === 0} onClick={() => move(i, -1)}>
                     <ArrowUp className="size-3.5" />
                   </Button>
-                  <Button size="icon-sm" variant="ghost" aria-label={`Move ${f.field_name} down`} disabled={busy || i === fields.length - 1} onClick={() => move(i, 1)}>
+                  <Button size="icon-sm" variant="ghost" aria-label={t('moveDown', { name: f.field_name })} disabled={busy || i === fields.length - 1} onClick={() => move(i, 1)}>
                     <ArrowDown className="size-3.5" />
                   </Button>
-                  <Button size="icon-sm" variant="ghost" aria-label={`Edit ${f.field_name}`} onClick={() => setEditing(f)}>
+                  <Button size="icon-sm" variant="ghost" aria-label={t('edit', { name: f.field_name })} onClick={() => setEditing(f)}>
                     <Pencil className="size-3.5" />
                   </Button>
-                  <Button size="icon-sm" variant="ghost" aria-label={`Delete ${f.field_name}`} onClick={() => setConfirmDelete(f.id)}>
+                  <Button size="icon-sm" variant="ghost" aria-label={t('deleteAria', { name: f.field_name })} onClick={() => setConfirmDelete(f.id)}>
                     <Trash2 className="size-3.5" />
                   </Button>
                 </span>
@@ -193,7 +191,7 @@ export function FieldsBuilder({ initialEntity = 'contact' }: { initialEntity?: F
 
       <Button variant="outline" className="border-border" onClick={() => setEditing('new')}>
         <Plus className="size-4" />
-        Add {label.one.toLowerCase()} field
+        {t('add', { entity })}
       </Button>
 
       <FieldEditor
@@ -298,23 +296,24 @@ function FieldEditor({
         });
     setSaving(false);
     if (error) {
-      toast.error("Couldn't save the field.");
+      toast.error(t('saveFailed'));
       return;
     }
-    toast.success(current ? 'Field saved' : 'Field added');
+    toast.success(current ? t('saved') : t('added'));
     invalidateFieldDefs();
     onClose();
   }
 
-  const one = ENTITY_LABELS[entity].one.toLowerCase();
+  const t = useTranslations('FieldsBuilder');
+  const tf = useTranslations('FieldTypes');
 
   return (
     <Dialog open={field !== null} onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="max-h-[90vh] overflow-y-auto border-border bg-popover text-popover-foreground sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle className="text-popover-foreground">{isNew ? `New ${one} field` : `Edit ${current?.field_name}`}</DialogTitle>
+          <DialogTitle className="text-popover-foreground">{isNew ? t('newTitle', { entity }) : t('editTitle', { name: current?.field_name ?? '' })}</DialogTitle>
           <DialogDescription className="text-muted-foreground">
-            {isNew ? `Shown on every ${one}. You can change it later.` : 'Changes apply to every record.'}
+            {isNew ? t('newHint', { entity }) : t('editHint')}
           </DialogDescription>
         </DialogHeader>
         <form
@@ -326,49 +325,49 @@ function FieldEditor({
           className="space-y-4"
         >
           <div className="space-y-1.5">
-            <Label htmlFor="fe-name">Field name</Label>
-            <Input id="fe-name" value={draft.field_name} onChange={(e) => set('field_name', e.target.value)} maxLength={60} placeholder="e.g. Budget" />
-            {nameTaken && <p className="text-xs text-red-600 dark:text-red-400">A field with this name already exists.</p>}
+            <Label htmlFor="fe-name">{t('name')}</Label>
+            <Input id="fe-name" value={draft.field_name} onChange={(e) => set('field_name', e.target.value)} maxLength={60} placeholder={t('namePlaceholder')} />
+            {nameTaken && <p className="text-xs text-red-600 dark:text-red-400">{t('nameTaken')}</p>}
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="fe-type">Type</Label>
+            <Label htmlFor="fe-type">{t('type')}</Label>
             <select
               id="fe-type"
               value={draft.field_type}
               onChange={(e) => set('field_type', e.target.value as FieldType)}
               className="h-9 w-full rounded-md border border-border bg-background px-2 text-sm text-foreground"
             >
-              {FIELD_TYPES.map((t) => (
-                <option key={t.type} value={t.type}>
-                  {t.label}: {t.hint}
+              {FIELD_TYPES.map((ft) => (
+                <option key={ft.type} value={ft.type}>
+                  {tf(`types.${ft.type}.label`)}: {tf(`types.${ft.type}.hint`)}
                 </option>
               ))}
             </select>
             {typeChanged && (
               <p className="text-xs text-amber-700 dark:text-amber-400">
-                Values already saved are kept as they are and may not fit the new type.
+                {t('typeChanged')}
               </p>
             )}
           </div>
 
           {needsChoices && (
             <div className="space-y-1.5">
-              <Label htmlFor="fe-choices">Options, one per line</Label>
+              <Label htmlFor="fe-choices">{t('options')}</Label>
               <Textarea id="fe-choices" value={draft.choicesText} onChange={(e) => set('choicesText', e.target.value)} rows={4} placeholder={'1BHK\n2BHK\n3BHK\nVilla'} />
-              {choices.length === 0 && <p className="text-xs text-muted-foreground">Add at least one option.</p>}
+              {choices.length === 0 && <p className="text-xs text-muted-foreground">{t('needOption')}</p>}
             </div>
           )}
 
           <div className="space-y-1.5">
-            <Label htmlFor="fe-help">Help text (optional)</Label>
-            <Input id="fe-help" value={draft.help_text} onChange={(e) => set('help_text', e.target.value)} maxLength={200} placeholder="Shown under the field" />
+            <Label htmlFor="fe-help">{t('help')}</Label>
+            <Input id="fe-help" value={draft.help_text} onChange={(e) => set('help_text', e.target.value)} maxLength={200} placeholder={t('helpPlaceholder')} />
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="fe-section">Section (optional)</Label>
-              <Input id="fe-section" value={draft.section} onChange={(e) => set('section', e.target.value)} maxLength={40} list="fe-sections" placeholder="e.g. Requirement" />
+              <Label htmlFor="fe-section">{t('sectionLabel')}</Label>
+              <Input id="fe-section" value={draft.section} onChange={(e) => set('section', e.target.value)} maxLength={40} list="fe-sections" placeholder={t('sectionPlaceholder')} />
               <datalist id="fe-sections">
                 {sections.map((s) => (
                   <option key={s} value={s} />
@@ -376,7 +375,7 @@ function FieldEditor({
               </datalist>
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="fe-visible">Who can see it</Label>
+              <Label htmlFor="fe-visible">{t('visible')}</Label>
               <select
                 id="fe-visible"
                 value={draft.visible_to}
@@ -385,7 +384,7 @@ function FieldEditor({
               >
                 {(Object.keys(ROLE_LABELS) as FieldRole[]).map((r) => (
                   <option key={r} value={r}>
-                    {ROLE_LABELS[r]}
+                    {tf(`roles.${r}`)}
                   </option>
                 ))}
               </select>
@@ -393,12 +392,12 @@ function FieldEditor({
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="fe-default">Default value (optional)</Label>
+            <Label htmlFor="fe-default">{t('default')}</Label>
             <FieldInput id="fe-default" field={previewField} value={draft.default_value} onChange={(v) => set('default_value', v)} invalid={Boolean(defaultCheck.error)} />
             {defaultCheck.error ? (
               <p className="text-xs text-red-600 dark:text-red-400">{defaultCheck.error}</p>
             ) : (
-              <p className="text-xs text-muted-foreground">Filled in when a teammate adds a new {one}.</p>
+              <p className="text-xs text-muted-foreground">{t('defaultHint', { entity })}</p>
             )}
           </div>
 
@@ -406,21 +405,19 @@ function FieldEditor({
             <label className="flex items-start gap-2 text-sm text-foreground">
               <input type="checkbox" checked={draft.is_required} onChange={(e) => set('is_required', e.target.checked)} className="mt-0.5 size-4 accent-[var(--primary)]" />
               <span>
-                Required
-                <span className="block text-xs text-muted-foreground">
-                  Teammates must fill it when they add or edit a {one} by hand. Leads that arrive on WhatsApp are never blocked.
-                </span>
+                {t('required')}
+                <span className="block text-xs text-muted-foreground">{t('requiredHint', { entity })}</span>
               </span>
             </label>
             {entity === 'contact' && (
               <>
                 <label className="flex items-start gap-2 text-sm text-foreground">
                   <input type="checkbox" checked={draft.show_in_list} onChange={(e) => set('show_in_list', e.target.checked)} className="mt-0.5 size-4 accent-[var(--primary)]" />
-                  <span>Show as a column on the Contacts page</span>
+                  <span>{t('showColumn')}</span>
                 </label>
                 <label className="flex items-start gap-2 text-sm text-foreground">
                   <input type="checkbox" checked={draft.show_in_inbox} onChange={(e) => set('show_in_inbox', e.target.checked)} className="mt-0.5 size-4 accent-[var(--primary)]" />
-                  <span>Show in the inbox next to the chat</span>
+                  <span>{t('showInbox')}</span>
                 </label>
               </>
             )}
@@ -428,11 +425,11 @@ function FieldEditor({
         </form>
         <DialogFooter>
           <Button type="button" variant="outline" className="border-border" onClick={onClose}>
-            Cancel
+            {t('cancel')}
           </Button>
           <Button type="submit" form="field-editor" disabled={!canSave || saving}>
             {saving && <Loader2 className="size-4 animate-spin" />}
-            {isNew ? 'Add field' : 'Save field'}
+            {isNew ? t('addField') : t('saveField')}
           </Button>
         </DialogFooter>
       </DialogContent>

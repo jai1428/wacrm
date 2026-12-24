@@ -71,6 +71,7 @@ export function Step3Personalize({
   onBack,
 }: Step3Props) {
   const t = useTranslations('Broadcasts.wizard');
+  const tm = useTranslations('More.personalize');
   const [customFields, setCustomFields] = useState<CustomField[]>([]);
   const [loadingFields, setLoadingFields] = useState(true);
   const [firstContact, setFirstContact] = useState<Contact | null>(null);
@@ -328,7 +329,7 @@ export function Step3Personalize({
                           {t('personalize.typeCustom')}
                         </SelectItem>
                         {csvColumns.length > 0 && (
-                          <SelectItem value="csv_column">Column from your file</SelectItem>
+                          <SelectItem value="csv_column">{tm('csvColumn')}</SelectItem>
                         )}
                       </SelectContent>
                     </Select>
@@ -339,7 +340,7 @@ export function Step3Personalize({
                       {mapping.type === 'static'
                         ? t('personalize.staticValue')
                         : mapping.type === 'csv_column'
-                          ? 'Column'
+                          ? tm('column')
                           : t('personalize.contactField')}
                     </label>
                     {mapping.type === 'static' ? (
@@ -357,7 +358,7 @@ export function Step3Personalize({
                         onValueChange={(val) => updateVariable(key, { value: val || '' })}
                       >
                         <SelectTrigger className="w-full border-border bg-muted text-foreground">
-                          <SelectValue placeholder="Pick a column" />
+                          <SelectValue placeholder={tm('pickColumn')} />
                         </SelectTrigger>
                         <SelectContent className="border-border bg-popover">
                           {csvColumns.map((col) => (
