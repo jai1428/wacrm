@@ -24,6 +24,7 @@ import {
   Users,
   Building2,
   Megaphone,
+  ClipboardList,
   QrCode,
   FileText,
   Wallet,
@@ -124,6 +125,7 @@ const navGroups: { label: string | null; items: NavItem[] }[] = [
     items: [
       { href: "/broadcasts", labelKey: "broadcasts", icon: Radio },
       { href: "/ads", labelKey: "ads", label: "Ads", icon: Megaphone },
+      { href: "/forms", labelKey: "forms", label: "Forms", icon: ClipboardList },
       { href: "/links", labelKey: "links", label: "Links & QR", icon: QrCode },
       { href: "/templates", labelKey: "templates", label: "Templates", icon: FileText },
     ],
