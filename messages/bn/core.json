@@ -1,0 +1,521 @@
+{
+  "LoginPage": {
+    "titleAccept": "গ্রহণ করতে সাইন ইন করুন",
+    "titleWelcome": "আবার স্বাগতম",
+    "descAccept": "সাইন ইন করুন, আমরা আপনাকে আমন্ত্রণে নিয়ে যাব।",
+    "descWelcome": "আপনার অ্যাকাউন্টে সাইন ইন করুন",
+    "emailLabel": "ইমেল",
+    "emailPlaceholder": "you@example.com",
+    "signingIn": "সাইন ইন হচ্ছে...",
+    "signIn": "সাইন ইন",
+    "noAccount": "অ্যাকাউন্ট নেই?",
+    "createAccount": "অ্যাকাউন্ট তৈরি করুন",
+    "linkExpired": "এই লিঙ্কের মেয়াদ শেষ হয়ে গেছে। পাসওয়ার্ড রিসেটের জন্য “পাসওয়ার্ড ভুলে গেছেন?” দিয়ে নতুন লিঙ্ক চান; ইমেল নিশ্চিত করছিলেন হলে আবার সাইন আপ করুন।",
+    "linkInvalid": "এই লিঙ্ক দিয়ে আপনাকে সাইন ইন করানো যায়নি। ইমেল নিশ্চিত করছিলেন হলে সেটি হয়তো আগেই যাচাই হয়ে গেছে — নিচে শুধু সাইন ইন করুন। পাসওয়ার্ড রিসেটের জন্য নতুন লিঙ্ক চান এবং যে ব্রাউজার থেকে চেয়েছেন সেখানেই খুলুন।"
+  },
+  "Sidebar": {
+    "title": "Metawox",
+    "primaryNav": "প্রধান",
+    "dashboard": "ড্যাশবোর্ড",
+    "inbox": "ইনবক্স",
+    "notifications": "বিজ্ঞপ্তি",
+    "contacts": "কন্টাক্ট",
+    "pipelines": "পাইপলাইন",
+    "broadcasts": "ব্রডকাস্ট",
+    "automations": "অটোমেশন",
+    "flows": "ফ্লো",
+    "aiAgents": "AI এজেন্ট",
+    "settings": "সেটিংস",
+    "beta": "বেটা",
+    "unreadConversations": "{count}টি না-পড়া {count, plural, =1 {কথোপকথন} other {কথোপকথন}}",
+    "unreadNotifications": "{count}টি না-পড়া {count, plural, =1 {বিজ্ঞপ্তি} other {বিজ্ঞপ্তি}}",
+    "roleOwner": "মালিক",
+    "roleAdmin": "অ্যাডমিন",
+    "roleAgent": "এজেন্ট",
+    "roleViewer": "দর্শক",
+    "closeMenu": "মেনু বন্ধ করুন",
+    "defaultUser": "ব্যবহারকারী",
+    "defaultAvatar": "অবতার",
+    "menuProfile": "প্রোফাইল",
+    "menuSettings": "সেটিংস",
+    "menuSignOut": "সাইন আউট"
+  },
+  "Header": {
+    "dashboard": "ড্যাশবোর্ড",
+    "inbox": "ইনবক্স",
+    "notifications": "বিজ্ঞপ্তি",
+    "contacts": "কন্টাক্ট",
+    "pipelines": "পাইপলাইন",
+    "broadcasts": "ব্রডকাস্ট",
+    "automations": "অটোমেশন",
+    "settings": "সেটিংস",
+    "openMenu": "মেনু খুলুন",
+    "openAccountMenu": "অ্যাকাউন্ট মেনু খুলুন",
+    "defaultUser": "ব্যবহারকারী",
+    "defaultAvatar": "অবতার",
+    "menuProfile": "প্রোফাইল",
+    "menuSettings": "সেটিংস",
+    "menuSignOut": "সাইন আউট"
+  },
+  "ModeToggle": {
+    "switchMode": "{mode} মোডে যান"
+  },
+  "AccountAccess": {
+    "unlinkedTitle": "এই ব্যবহারকারী কোনো অ্যাকাউন্টের সাথে যুক্ত নয়",
+    "unlinkedBody": "এটি ঠিক না হওয়া পর্যন্ত আপনার কোনো পরিবর্তন সেভ হবে না — অ্যাকাউন্ট বা রোল ছাড়া ব্যবহারকারীর প্রতিটি লেখা ডাটাবেস বাতিল করে। কোনো টিমে আমন্ত্রিত হলে মালিককে আমন্ত্রণ আবার পাঠাতে বলুন। নিজে হোস্ট করা ইনস্টলে দেখুন এই ব্যবহারকারীর জন্য account-bootstrap মাইগ্রেশন চলেছে কিনা।",
+    "errorTitle": "আপনার অনুমতি লোড করা যায়নি",
+    "errorBody": "আপনার অ্যাকাউন্ট রোল লোড হয়নি, তাই প্রতিটি কাজ শুধু-পড়া হিসেবে ধরা হচ্ছে এবং পরিবর্তন সেভ হবে না। আপনার সংযোগ দেখে আবার চেষ্টা করুন।",
+    "retry": "আবার চেষ্টা করুন"
+  },
+  "PhoneCountrySelect": {
+    "label": "ফোনের দেশ",
+    "allCountries": "সব দেশ"
+  },
+  "SignupPage": {
+    "checkEmailTitle": "আপনার ইমেল দেখুন",
+    "checkEmailDesc": "আমরা <strong>{email}</strong>-এ একটি নিশ্চিতকরণ লিঙ্ক পাঠিয়েছি। আপনার ইনবক্স দেখুন এবং অ্যাকাউন্ট যাচাই করতে লিঙ্কে ক্লিক করুন।",
+    "backToSignIn": "সাইন ইনে ফিরে যান",
+    "titleJoin": "অ্যাকাউন্ট তৈরি করে যোগ দিন",
+    "title": "অ্যাকাউন্ট তৈরি করুন",
+    "descJoin": "আপনার ইমেল যাচাই করুন, তারপর টিমে যোগ দিতে আমন্ত্রণ গ্রহণ করুন।",
+    "desc": "Metawox দিয়ে শুরু করুন",
+    "fullNameLabel": "পুরো নাম",
+    "fullNamePlaceholder": "রাহুল দাস",
+    "emailLabel": "ইমেল",
+    "emailPlaceholder": "you@example.com",
+    "creating": "অ্যাকাউন্ট তৈরি হচ্ছে...",
+    "submit": "অ্যাকাউন্ট তৈরি করুন",
+    "haveAccount": "আগে থেকেই অ্যাকাউন্ট আছে?",
+    "signIn": "সাইন ইন"
+  },
+  "JoinPage": {
+    "fail": {
+      "notFoundTitle": "আমন্ত্রণ পাওয়া যায়নি",
+      "notFoundBody": "এই লিঙ্কটি কোনো বৈধ আমন্ত্রণের সাথে মেলে না। URL আবার দেখুন বা যিনি আমন্ত্রণ জানিয়েছেন তাঁকে নতুন একটি পাঠাতে বলুন।",
+      "usedTitle": "আমন্ত্রণ আগেই ব্যবহৃত",
+      "usedBody": "এই আমন্ত্রণ আগেই গ্রহণ করা হয়েছে। আপনি না হলে অ্যাকাউন্ট অ্যাডমিনকে নতুন লিঙ্ক পাঠাতে বলুন।",
+      "expiredTitle": "আমন্ত্রণের মেয়াদ শেষ",
+      "expiredBody": "এই আমন্ত্রণের মেয়াদ শেষ হয়ে গেছে। অ্যাকাউন্ট অ্যাডমিনকে নতুন একটি পাঠাতে বলুন — তৈরি করতে কয়েক সেকেন্ড লাগে।",
+      "rateLimitedTitle": "অনেকবার চেষ্টা হয়েছে",
+      "rateLimitedBody": "অল্প সময়ে আপনি এই আমন্ত্রণ অনেকবার দেখেছেন। এক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।",
+      "serverErrorTitle": "কিছু ভুল হয়েছে",
+      "serverErrorBody": "এই মুহূর্তে আমন্ত্রণটি যাচাই করা যায়নি। একটু পরে পেজটি রিফ্রেশ করে দেখুন।"
+    },
+    "conflictDefault": "আপনি ইতিমধ্যে অন্য একটি অ্যাকাউন্টে আছেন। এটিতে যোগ দিতে অন্য ইমেল দিয়ে সাইন ইন করুন।",
+    "acceptFailed": "আমন্ত্রণ গ্রহণ করা যায়নি",
+    "welcome": "টিমে স্বাগতম",
+    "serverUnreachable": "সার্ভারে পৌঁছানো যায়নি",
+    "signOutFailed": "সাইন আউট করা যায়নি। পেজটি রিফ্রেশ করে দেখুন।",
+    "verifying": "আমন্ত্রণ যাচাই হচ্ছে…",
+    "tryAgain": "আবার চেষ্টা করুন",
+    "createNewAccount": "বরং নতুন অ্যাকাউন্ট তৈরি করুন",
+    "signIn": "সাইন ইন",
+    "invitedTo": "আপনাকে <account>{name}</account>-এ আমন্ত্রণ জানানো হয়েছে",
+    "joinAs": "আপনি <badge>{role}</badge> হিসেবে যোগ দেবেন। লিঙ্কটি {date} পর্যন্ত বৈধ।",
+    "accepting": "গ্রহণ হচ্ছে…",
+    "acceptInvitation": "আমন্ত্রণ গ্রহণ করুন",
+    "acceptNote": "গ্রহণ করলে আপনার লগইন {name}-এ চলে যাবে। সাইন আপের সময় তৈরি আপনার খালি ব্যক্তিগত অ্যাকাউন্ট মুছে ফেলা হবে।",
+    "conflictTitle": "এই অ্যাকাউন্ট দিয়ে {name}-এ যোগ দেওয়া যাবে না",
+    "conflictBody": "<account>{name}</account>-এ যোগ দিতে সাইন আউট করে অন্য ইমেল ঠিকানা দিয়ে আবার সাইন আপ করুন। মেয়াদ শেষ না হওয়া পর্যন্ত আমন্ত্রণ লিঙ্ক বৈধ থাকে।",
+    "staySignedIn": "সাইন ইন থাকুন",
+    "signingOut": "সাইন আউট হচ্ছে…",
+    "signOutSwitch": "সাইন আউট করে অন্য ইমেল ব্যবহার করুন",
+    "createAndJoin": "অ্যাকাউন্ট তৈরি করে যোগ দিন",
+    "haveAccount": "আমার আগে থেকেই অ্যাকাউন্ট আছে"
+  },
+  "Notifications": {
+    "assignedTitle": "নতুন কথোপকথন দেওয়া হয়েছে",
+    "assignedBody": "{actor} আপনাকে {contact}-এর সাথে একটি কথোপকথন দিয়েছেন",
+    "unknownActor": "কেউ একজন",
+    "unknownContact": "একটি কন্টাক্ট",
+    "title": "বিজ্ঞপ্তি",
+    "description": "অন্য সহকর্মীরা আপনাকে যে কথোপকথন দেন সেগুলো এখানে দেখা যায়।",
+    "markAllRead": "সব পড়া হয়েছে চিহ্নিত করুন",
+    "markReadFailed": "বিজ্ঞপ্তি পড়া হয়েছে চিহ্নিত করা যায়নি",
+    "markAllFailed": "সব পড়া হয়েছে চিহ্নিত করা যায়নি",
+    "retry": "আবার চেষ্টা করুন",
+    "emptyTitle": "এখনও কোনো বিজ্ঞপ্তি নেই",
+    "emptyDesc": "কেউ আপনাকে কথোপকথন দিলে এখানে সতর্কবার্তা দেখবেন।",
+    "unread": "না-পড়া"
+  },
+  "DashboardShell": {
+    "loading": "লোড হচ্ছে..."
+  },
+  "UiPrimitives": {
+    "close": "বন্ধ করুন"
+  },
+  "GatedButton": {
+    "readOnly": "শুধু-পড়া — আপনার রোল {action} করতে পারে না",
+    "reasons": {
+      "createAutomations": "অটোমেশন তৈরি",
+      "createBroadcasts": "ব্রডকাস্ট তৈরি",
+      "addOrImportContacts": "কন্টাক্ট যোগ বা ইমপোর্ট",
+      "deleteContacts": "কন্টাক্ট মোছা",
+      "createFlows": "ফ্লো তৈরি",
+      "createPipelines": "পাইপলাইন তৈরি",
+      "createDeals": "ডিল তৈরি",
+      "sendMessages": "মেসেজ পাঠানো"
+    }
+  },
+  "Presence": {
+    "online": "অনলাইন — এখন সক্রিয়",
+    "away": "দূরে — নিষ্ক্রিয়",
+    "offline": "অফলাইন — শেষ দেখা {time}",
+    "unknown": "কিছুক্ষণ আগে",
+    "justNow": "এইমাত্র",
+    "minutesAgo": "{count, plural, =1 {# মিনিট আগে} other {# মিনিট আগে}}",
+    "hoursAgo": "{count, plural, =1 {# ঘণ্টা আগে} other {# ঘণ্টা আগে}}",
+    "daysAgo": "{count, plural, =1 {# দিন আগে} other {# দিন আগে}}"
+  },
+  "Handoff": {
+    "summary": "🤖 AI এজেন্ট হস্তান্তর করেছে {count, plural, =0 {উত্তর না দিয়ে} =1 {#টি উত্তরের পরে} other {#টি উত্তরের পরে}}।",
+    "lastMessage": " গ্রাহকের শেষ মেসেজ: “{message}”"
+  },
+  "Metadata": {
+    "description": "Metawox — আপনার টিমের জন্য WhatsApp CRM।"
+  },
+  "Currency": {
+    "USD": "মার্কিন ডলার",
+    "EUR": "ইউরো",
+    "GBP": "ব্রিটিশ পাউন্ড",
+    "INR": "ভারতীয় টাকা",
+    "AUD": "অস্ট্রেলিয়ান ডলার",
+    "CAD": "কানাডিয়ান ডলার",
+    "BRL": "ব্রাজিলিয়ান রিয়াল",
+    "JPY": "জাপানি ইয়েন",
+    "CNY": "চীনা ইউয়ান",
+    "AED": "সংযুক্ত আরব আমিরাত দিরহাম",
+    "ZAR": "দক্ষিণ আফ্রিকান র‍্যান্ড",
+    "NGN": "নাইজেরিয়ান নাইরা",
+    "SGD": "সিঙ্গাপুর ডলার",
+    "MXN": "মেক্সিকান পেসো",
+    "COP": "কলম্বিয়ান পেসো"
+  },
+  "TemplateStatus": {
+    "DRAFT": "খসড়া",
+    "PENDING": "অপেক্ষমাণ",
+    "APPROVED": "অনুমোদিত",
+    "REJECTED": "বাতিল",
+    "PAUSED": "থামানো",
+    "DISABLED": "নিষ্ক্রিয়",
+    "IN_APPEAL": "আপিলে",
+    "PENDING_DELETION": "মোছার অপেক্ষায়"
+  },
+  "Interactive": {
+    "replyButtons": "উত্তর বোতাম",
+    "list": "তালিকা",
+    "body": "মূল অংশ",
+    "bodyPlaceholder": "বিকল্পগুলোর উপরে গ্রাহক যা পড়বেন",
+    "header": "হেডার (ঐচ্ছিক)",
+    "footer": "ফুটার (ঐচ্ছিক)",
+    "showIds": "উত্তরের ID দেখান (উন্নত)",
+    "preview": "প্রিভিউ",
+    "previewBody": "মেসেজের মূল অংশ…",
+    "previewButton": "বোতাম",
+    "previewMenu": "মেনু",
+    "buttonsCount": "বোতাম ({count}/{max})",
+    "idPlaceholder": "id",
+    "buttonLabelPlaceholder": "বোতামের লেবেল",
+    "addButton": "বোতাম যোগ করুন",
+    "listButtonLabel": "তালিকা বোতামের লেবেল",
+    "rowsCount": "সারি ({count}/{max})",
+    "sectionTitlePlaceholder": "বিভাগের শিরোনাম (ঐচ্ছিক)",
+    "rowTitlePlaceholder": "সারির শিরোনাম",
+    "rowDescriptionPlaceholder": "বিবরণ (ঐচ্ছিক)",
+    "addRow": "সারি যোগ করুন",
+    "addSection": "বিভাগ যোগ করুন",
+    "defaultListButton": "মেনু"
+  },
+  "Agents": {
+    "title": "AI এজেন্ট",
+    "description": "আপনার AI এজেন্ট — এটি Metawox AI-তে (আপনার AI ওয়ালেট থেকে টোকেন অনুযায়ী খরচ) বা নিজের কী দিয়ে চালান, তারপর ইনবক্সে গ্রাহকদের উত্তর দেওয়ার আগে প্লেগ্রাউন্ডে পরীক্ষা করুন।",
+    "tabPlayground": "প্লেগ্রাউন্ড",
+    "tabSetup": "সেটআপ",
+    "tabUsage": "ব্যবহার",
+    "playground": {
+      "title": "প্লেগ্রাউন্ড",
+      "subtitle": "— গ্রাহক হিসেবে উত্তর পরীক্ষা করুন",
+      "reset": "রিসেট",
+      "emptyTitle": "আপনার এজেন্ট কীভাবে উত্তর দেবে দেখতে একটি মেসেজ পাঠান।",
+      "emptyDesc": "এটি আপনার নলেজ বেস ব্যবহার করে এবং ঠিক অটো-রিপ্লাই বটের মতো আচরণ করে — হস্তান্তর সহ।",
+      "goToSetup": "এখনও সেট আপ হয়নি? সেটআপে যান",
+      "handoff": "এখানে মানুষের কাছে হস্তান্তর করত",
+      "thinking": "ভাবছে…",
+      "placeholder": "গ্রাহকের একটি মেসেজ লিখুন…",
+      "notConfigured": "এখনও কোনো এজেন্ট সেট করা নেই — আগে সেটআপ শেষ করুন।",
+      "noReply": "উত্তর পাওয়া যায়নি।",
+      "unreachable": "এজেন্টে পৌঁছানো যায়নি।"
+    },
+    "usage": {
+      "title": "টোকেন ব্যবহার",
+      "description": "খসড়া ও অটো-রিপ্লাই বট আপনার প্রোভাইডার কী-তে যত টোকেন খরচ করেছে। শুধু সংখ্যা — এখানে কোনো মেসেজের লেখা রাখা হয় না।",
+      "window": "গত {days} দিন",
+      "loadFailed": "ব্যবহার লোড করা যায়নি",
+      "empty": "গত {days} দিনে এখনও কোনো AI ব্যবহার নেই।",
+      "emptyHint": "অ্যাসিস্ট্যান্ট খসড়া ও অটো-রিপ্লাই করলে এটি ভরবে।",
+      "llmCalls": "LLM কল",
+      "autoReply": "অটো-রিপ্লাই",
+      "drafts": "খসড়া",
+      "byModel": "মডেল অনুযায়ী",
+      "partialWindow": "আংশিক সময় দেখানো হচ্ছে — ব্যবহার এত বেশি যে এখানে শুধু সাম্প্রতিক রেকর্ডের সারাংশ দেখানো হয়েছে।"
+    }
+  },
+  "Dashboard": {
+    "activityFeed": {
+      "title": "সাম্প্রতিক কার্যকলাপ",
+      "viewAll": "সব দেখুন →",
+      "noActivity": "এখনও কোনো কার্যকলাপ নেই",
+      "noActivityHint": "মেসেজ, ডিল, ব্রডকাস্ট ও অটোমেশনের কার্যকলাপ এখানে দেখা যাবে।",
+      "showingOf": "{totalLoaded}{plus}-এর মধ্যে {visible} দেখানো হচ্ছে",
+      "show": "দেখান",
+      "timeS": "{sec} সেকেন্ড আগে",
+      "timeM": "{min} মিনিট আগে",
+      "timeH": "{hr} ঘণ্টা আগে",
+      "timeD": "{day} দিন আগে",
+      "items": {
+        "newMessage": "{who}-এর থেকে নতুন মেসেজ",
+        "newMessages": "{who} {count}টি মেসেজ পাঠিয়েছেন",
+        "newContact": "নতুন কন্টাক্ট: {name}",
+        "dealInStage": "ডিল \"{title}\" {stage}-এ",
+        "dealUpdated": "ডিল \"{title}\" আপডেট হয়েছে",
+        "broadcastSent": "ব্রডকাস্ট \"{name}\" {count}টি কন্টাক্টে পাঠানো হয়েছে",
+        "broadcastStatus": "ব্রডকাস্ট \"{name}\" {status} ({count} প্রাপক)",
+        "broadcastStatusNames": {
+          "draft": "খসড়া",
+          "scheduled": "নির্ধারিত",
+          "sending": "পাঠানো হচ্ছে",
+          "sent": "পাঠানো হয়েছে",
+          "failed": "ব্যর্থ"
+        },
+        "automationFailed": "অটোমেশন \"{name}\" {who}-এর জন্য ব্যর্থ হয়েছে",
+        "automationTriggered": "অটোমেশন \"{name}\" {who}-এর জন্য চালু হয়েছে",
+        "unknown": "অজানা",
+        "aContact": "একটি কন্টাক্ট",
+        "automationFallback": "অটোমেশন"
+      }
+    },
+    "emptyState": {
+      "title": "এখনও যথেষ্ট ডেটা নেই"
+    },
+    "overview": {
+      "loadFailed": "ড্যাশবোর্ড লোড করা যায়নি।",
+      "retry": "আবার চেষ্টা করুন",
+      "header": {
+        "greeting": {
+          "morning": "সুপ্রভাত, {name}",
+          "afternoon": "শুভ অপরাহ্ন, {name}",
+          "evening": "শুভ সন্ধ্যা, {name}"
+        },
+        "greetingNoName": {
+          "morning": "সুপ্রভাত",
+          "afternoon": "শুভ অপরাহ্ন",
+          "evening": "শুভ সন্ধ্যা"
+        },
+        "contextWaiting": "{count, plural, =1 {১ জন গ্রাহক উত্তরের অপেক্ষায় আছেন,} other {# জন গ্রাহক উত্তরের অপেক্ষায় আছেন,}} সবচেয়ে পুরনো জন {wait} ধরে।",
+        "contextClear": "এই মুহূর্তে কেউ উত্তরের অপেক্ষায় নেই।",
+        "contextSetup": "এখানে WhatsApp মেসেজ পেতে সেটআপ শেষ করুন।",
+        "rangeLabel": "তারিখের পরিসর",
+        "range": {
+          "1": "আজ",
+          "7": "৭ দিন",
+          "30": "৩০ দিন",
+          "90": "৯০ দিন"
+        },
+        "new": "নতুন",
+        "newContact": "নতুন কন্টাক্ট",
+        "newDeal": "নতুন ডিল",
+        "newBroadcast": "নতুন ব্রডকাস্ট",
+        "newAutomation": "নতুন অটোমেশন"
+      },
+      "health": {
+        "title": "WhatsApp নম্বরের অবস্থা",
+        "quality": {
+          "GREEN": "মান: উচ্চ",
+          "YELLOW": "মান: মাঝারি",
+          "RED": "মান: কম",
+          "UNKNOWN": "মান: রেটিং নেই"
+        },
+        "perDay": "{count}/দিন",
+        "unlimited": "দৈনিক সীমা নেই",
+        "disconnected": "WhatsApp সংযুক্ত নয়",
+        "unavailable": "আপনার নম্বর যাচাই করা যায়নি"
+      },
+      "attention": {
+        "waiting": "উত্তরের অপেক্ষায়",
+        "waitingMeta": "সবচেয়ে পুরনো {wait} · {count}টি লক্ষ্য ছাড়িয়েছে",
+        "waitingNone": "সবাই উত্তর পেয়েছেন",
+        "unassigned": "কাউকে দেওয়া হয়নি",
+        "onlineNow": "{count, plural, =0 {কোনো সহকর্মী অনলাইনে নেই} =1 {১ জন সহকর্মী অনলাইনে} other {# জন সহকর্মী অনলাইনে}}",
+        "closing": "উত্তরের সময়সীমা শেষ হচ্ছে",
+        "closingMeta": "২ ঘণ্টার মধ্যে বিনামূল্যে উত্তরের সুযোগ শেষ",
+        "failed": "ব্যর্থ মেসেজ",
+        "failedMeta": "গত ২৪ ঘণ্টা · কারণ দেখুন"
+      },
+      "failedDialog": {
+        "title": "ব্যর্থ মেসেজ",
+        "description": "গত ২৪ ঘণ্টায় যে মেসেজ WhatsApp পৌঁছে দেয়নি।",
+        "empty": "গত ২৪ ঘণ্টায় কোনো ব্যর্থ মেসেজ নেই।",
+        "unknownContact": "অজানা কন্টাক্ট",
+        "unknownReason": "WhatsApp কোনো কারণ জানায়নি।",
+        "reasonWithCode": "{reason} (ত্রুটি {code})",
+        "showingLatest": "{total}-এর মধ্যে সাম্প্রতিক {shown}টি দেখানো হচ্ছে।"
+      },
+      "kpi": {
+        "newConversations": "নতুন কথোপকথন",
+        "newConversationsInfo": "এই সময়ে শুরু হওয়া কথোপকথন।",
+        "medianReply": "প্রথম উত্তরের মধ্যমা সময়",
+        "medianReplyInfo": "গ্রাহকের প্রথম উত্তরহীন মেসেজ থেকে সহকর্মীর উত্তর পর্যন্ত সাধারণ সময়। AI ও অটোমেশনের উত্তর গোনা হয় না।",
+        "resolved": "সমাধান হয়েছে",
+        "resolvedInfo": "এই সময়ে বন্ধ হওয়া কথোপকথন।",
+        "dealsWon": "জেতা ডিল",
+        "dealsWonInfo": "এই সময়ে জেতা ডিল এবং তাদের মোট মূল্য।",
+        "readRate": "ব্রডকাস্ট পড়ার হার",
+        "readRateInfo": "এই সময়ে পাঠানো ব্রডকাস্টের পড়া মেসেজকে পৌঁছানো মেসেজ দিয়ে ভাগ।",
+        "readOfDelivered": "{delivered}টি পৌঁছানোর মধ্যে {read}টি পড়া",
+        "noBroadcasts": "এই সময়ে কোনো ব্রডকাস্ট নেই",
+        "none": "—",
+        "vsPrevious": {
+          "1": "গতকালের তুলনায়",
+          "7": "আগের ৭ দিনের তুলনায়",
+          "30": "আগের ৩০ দিনের তুলনায়",
+          "90": "আগের ৯০ দিনের তুলনায়"
+        },
+        "noComparison": "কোনো পরিবর্তন নেই",
+        "new": "নতুন",
+        "better": "আগের চেয়ে ভালো",
+        "worse": "আগের চেয়ে খারাপ",
+        "unchanged": "অপরিবর্তিত",
+        "target": "লক্ষ্য {minutes} মিনিট",
+        "targetMax": "{minutes} মিনিট"
+      },
+      "volume": {
+        "title": "মেসেজের পরিমাণ",
+        "description": "আসা ও যাওয়া মেসেজ",
+        "hoursDescription": "দিনের প্রতি ঘণ্টায় গড় আসা মেসেজ",
+        "byDay": "দিন অনুযায়ী",
+        "byHour": "ঘণ্টা অনুযায়ী",
+        "busiestHours": "সবচেয়ে ব্যস্ত ঘণ্টা",
+        "incoming": "আসা",
+        "outgoing": "যাওয়া",
+        "averageIncoming": "গড় আসা",
+        "perDay": "প্রতিদিন আসা",
+        "perHour": "প্রতি ঘণ্টায় আসা",
+        "busiestDay": "সবচেয়ে ব্যস্ত দিন",
+        "busiestHour": "সবচেয়ে ব্যস্ত ঘণ্টা",
+        "peakHour": "সবচেয়ে ব্যস্ত ঘণ্টা",
+        "secondPeak": "দ্বিতীয় ব্যস্ততম",
+        "none": "—",
+        "empty": "এই সময়ে কোনো মেসেজ নেই",
+        "emptyHint": "গ্রাহকরা লিখলে মেসেজ এখানে দেখা যাবে।"
+      },
+      "queue": {
+        "title": "উত্তরের সারি",
+        "description": "সবচেয়ে বেশি অপেক্ষা আগে",
+        "openInbox": "ইনবক্স খুলুন",
+        "empty": "সব কাজ শেষ",
+        "emptyHint": "কোনো গ্রাহক উত্তরের অপেক্ষায় নেই।",
+        "unknownContact": "অজানা কন্টাক্ট",
+        "noPreview": "প্রিভিউ নেই",
+        "windowLeft": "বিনামূল্যে উত্তর দিতে {time} বাকি",
+        "handedOff": "AI হস্তান্তর করেছে",
+        "assigned": "দেওয়া হয়েছে",
+        "unassigned": "কাউকে দেওয়া হয়নি"
+      },
+      "pipeline": {
+        "title": "পাইপলাইন",
+        "description": "ধাপ অনুযায়ী খোলা ডিল",
+        "link": "পাইপলাইন",
+        "choosePipeline": "একটি পাইপলাইন বেছে নিন",
+        "deals": "{count, plural, =1 {১টি ডিল} other {#টি ডিল}}",
+        "open": "খোলা",
+        "winRate": "জয়ের হার",
+        "avgToWin": "জিততে গড় সময়",
+        "days": "{count, plural, =1 {১ দিন} other {# দিন}}",
+        "none": "—",
+        "idle": "{count, plural, =1 {১টি খোলা ডিলে} other {#টি খোলা ডিলে}} ৭+ দিন কোনো কার্যকলাপ নেই",
+        "empty": "কোনো খোলা ডিল নেই",
+        "emptyHint": "এখানে দেখতে পাইপলাইনে ডিল তৈরি করুন।"
+      },
+      "team": {
+        "title": "টিম",
+        "description": "এই সময়ের উত্তর",
+        "link": "সদস্য",
+        "member": "সদস্য",
+        "open": "খোলা",
+        "replies": "উত্তর",
+        "median": "মধ্যমা উত্তর",
+        "teammate": "সহকর্মী",
+        "ai": "AI এজেন্ট",
+        "none": "—",
+        "presence": {
+          "online": "অনলাইন",
+          "away": "দূরে",
+          "offline": "অফলাইন"
+        }
+      },
+      "campaigns": {
+        "title": "ক্যাম্পেন ও অটোমেশন",
+        "description": "এই সময়ে",
+        "link": "ব্রডকাস্ট",
+        "sentAt": "{date} · {count, plural, =1 {১ জন প্রাপক} other {# জন প্রাপক}}",
+        "delivered": "পৌঁছেছে",
+        "read": "পড়া হয়েছে",
+        "replied": "উত্তর দিয়েছেন",
+        "failed": "ব্যর্থ",
+        "noBroadcast": "এখনও কোনো ব্রডকাস্ট পাঠানো হয়নি।",
+        "automations": "{count, plural, =1 {অটোমেশন · ১ বার চলেছে} other {অটোমেশন · # বার চলেছে}}",
+        "noRuns": "চলেনি",
+        "succeeded": "{percent} সফল",
+        "flows": "ফ্লো",
+        "flowNamed": "ফ্লো “{name}”",
+        "flowFailed": "{count, plural, =1 {১টি ব্যর্থ রান} other {#টি ব্যর্থ রান}}",
+        "flowsOk": "কোনো ব্যর্থ রান নেই",
+        "aiReplies": "{count, plural, =1 {AI উত্তর · ১} other {AI উত্তর · #}}",
+        "aiMedian": "মধ্যমা {time}",
+        "templates": "{count, plural, =1 {টেমপ্লেট · ১টি অনুমোদিত} other {টেমপ্লেট · #টি অনুমোদিত}}",
+        "templatesRejected": "{count, plural, =1 {১টি বাতিল} other {#টি বাতিল}}",
+        "templatesOk": "কোনোটি বাতিল হয়নি",
+        "none": "—"
+      },
+      "setup": {
+        "title": "সেটআপ করুন",
+        "progress": "{total}-এর মধ্যে {done}টি সম্পন্ন",
+        "doneLabel": "(সম্পন্ন)",
+        "todoLabel": "(বাকি)",
+        "steps": {
+          "whatsapp": {
+            "title": "আপনার WhatsApp নম্বর সংযুক্ত করুন",
+            "description": "যে নম্বরে আপনার গ্রাহকরা মেসেজ করেন সেটি যুক্ত করুন।",
+            "action": "সংযুক্ত করুন"
+          },
+          "contacts": {
+            "title": "আপনার কন্টাক্ট যোগ করুন",
+            "description": "একটি CSV ইমপোর্ট করুন, অথবা লোকে মেসেজ করলে কন্টাক্ট যোগ হয়ে যায়।",
+            "action": "কন্টাক্ট যোগ করুন"
+          },
+          "template": {
+            "title": "একটি মেসেজ টেমপ্লেট অনুমোদন করান",
+            "description": "যাঁরা গত ২৪ ঘণ্টায় আপনাকে লেখেননি তাঁদের মেসেজ করতে এটি লাগে।",
+            "action": "টেমপ্লেট তৈরি করুন"
+          },
+          "teammate": {
+            "title": "একজন সহকর্মীকে আমন্ত্রণ জানান",
+            "description": "ইনবক্স শেয়ার করুন এবং কথোপকথন ভাগ করে দিন।",
+            "action": "আমন্ত্রণ জানান"
+          }
+        },
+        "previewTitle": "আপনার সংখ্যাগুলো এখানে দেখা যাবে",
+        "previewHint": "গ্রাহকরা মেসেজ শুরু করলে এই পেজে দেখাবে কে অপেক্ষায় আছেন, আপনার টিম কত দ্রুত উত্তর দেয়, এবং আপনার ডিল ও ক্যাম্পেন কেমন চলছে।",
+        "previewAction": "ইনবক্স খুলুন"
+      },
+      "duration": {
+        "seconds": "{value} সে",
+        "minutes": "{value} মি",
+        "hours": "{value} ঘ {remainder} মি",
+        "hoursOnly": "{value} ঘ",
+        "days": "{value} দি {remainder} ঘ",
+        "daysOnly": "{value} দি"
+      }
+    }
+  }
+}
