@@ -1,0 +1,103 @@
+'use client';
+
+import { useTransition } from 'react';
+import { useRouter } from 'next/navigation';
+import { useLocale } from 'next-intl';
+import { Check, Languages, Loader2 } from 'lucide-react';
+
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { APP_LOCALES, LOCALE_COOKIE, LOCALE_NAMES, isAppLocale, type AppLocale } from '@/i18n/locales';
+import { cn } from '@/lib/utils';
+
+// The card speaks the chosen language so people can find their way back.
+const COPY: Record<AppLocale, { title: string; desc: string; note: string }> = {
+  en: {
+    title: 'App language',
+    desc: 'The language of menus, buttons and messages in Metawox. Only changes it for you, on this browser.',
+    note: 'A few newer screens are still in English while we translate them.',
+  },
+  hi: {
+    title: 'ऐप की भाषा',
+    desc: 'Metawox में मेन्यू, बटन और संदेशों की भाषा। यह सिर्फ़ आपके लिए, इस ब्राउज़र पर बदलती है।',
+    note: 'कुछ नई स्क्रीन अभी अंग्रेज़ी में हैं, उनका अनुवाद चल रहा है।',
+  },
+  pt: {
+    title: 'Idioma do app',
+    desc: 'O idioma dos menus, botões e mensagens do Metawox. Muda só para você, neste navegador.',
+    note: 'Algumas telas mais novas ainda estão em inglês.',
+  },
+  es: {
+    title: 'Idioma de la app',
+    desc: 'El idioma de los menús, botones y mensajes de Metawox. Solo cambia para ti, en este navegador.',
+    note: 'Algunas pantallas nuevas siguen en inglés.',
+  },
+  ko: {
+    title: '앱 언어',
+    desc: 'Metawox의 메뉴, 버튼, 메시지 언어입니다. 이 브라우저에서 나에게만 적용됩니다.',
+    note: '일부 새 화면은 아직 영어로 표시됩니다.',
+  },
+};
+
+function saveLocale(locale: AppLocale) {
+  document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=31536000; samesite=lax`;
+}
+
+/** Pick the app language (roadmap #41). Saved in a cookie read by src/i18n/request.ts. */
+export function LanguageCard({ className }: { className?: string }) {
+  const router = useRouter();
+  const raw = useLocale();
+  const current: AppLocale = isAppLocale(raw) ? raw : 'en';
+  const [pending, startTransition] = useTransition();
+  const copy = COPY[current];
+
+  function choose(next: AppLocale) {
+    if (next === current) return;
+    saveLocale(next);
+    startTransition(() => router.refresh());
+  }
+
+  return (
+    <Card className={className}>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2 text-base">
+          <Languages className="size-4" aria-hidden />
+          {copy.title}
+          {pending && <Loader2 className="size-4 animate-spin text-muted-foreground" aria-hidden />}
+        </CardTitle>
+        <CardDescription>{copy.desc}</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div role="radiogroup" aria-label={copy.title} className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {APP_LOCALES.map((code) => {
+            const active = code === current;
+            return (
+              <button
+                key={code}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                lang={code}
+                disabled={pending}
+                onClick={() => choose(code)}
+                className={cn(
+                  'flex items-center justify-between rounded-md border px-3 py-2 text-left text-sm transition-colors',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  active ? 'border-primary bg-primary/5' : 'hover:bg-muted',
+                )}
+              >
+                <span>
+                  <span className="block font-medium">{LOCALE_NAMES[code].native}</span>
+                  {LOCALE_NAMES[code].native !== LOCALE_NAMES[code].name && (
+                    <span className="block text-xs text-muted-foreground">{LOCALE_NAMES[code].name}</span>
+                  )}
+                </span>
+                {active && <Check className="size-4 text-primary" aria-hidden />}
+              </button>
+            );
+          })}
+        </div>
+        <p className="mt-3 text-xs text-muted-foreground">{copy.note}</p>
+      </CardContent>
+    </Card>
+  );
+}

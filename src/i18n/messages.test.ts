@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { createTranslator } from 'next-intl';
+import { HI_PARTS } from '../../messages/hi/index';
+import { mergeParts } from './load-messages';
 
 // Locale dictionaries are hand-maintained. English is the source of
 // truth (src/i18n/request.ts falls back to en.json only when a whole
@@ -11,11 +13,13 @@ import { createTranslator } from 'next-intl';
 
 const MESSAGES_DIR = join(process.cwd(), 'messages');
 const SOURCE_LOCALE = 'en';
-const TRANSLATED_LOCALES = ['ko', 'pt', 'es'];
+const TRANSLATED_LOCALES = ['ko', 'pt', 'es', 'hi'];
 
 type Catalogue = Record<string, unknown>;
 
 function loadCatalogue(locale: string): Catalogue {
+  // Hindi is split into parts (messages/hi/*.json); merge them.
+  if (locale === 'hi') return mergeParts(HI_PARTS) as Catalogue;
   return JSON.parse(readFileSync(join(MESSAGES_DIR, `${locale}.json`), 'utf8'));
 }
 

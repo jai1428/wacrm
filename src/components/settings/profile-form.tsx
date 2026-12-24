@@ -20,6 +20,7 @@ import { useTranslations } from 'next-intl';
 import { SettingsPanelHead } from './settings-panel-head';
 import { BrowserNotificationsCard } from './browser-notifications-card';
 import { MobileAppCard } from './mobile-app-card';
+import { LanguageCard } from './language-card';
 import { ChatTranslationSettings } from '@/components/inbox/translate';
 
 const MAX_AVATAR_BYTES = 2 * 1024 * 1024;
@@ -356,6 +357,7 @@ export function ProfileForm() {
 
       {/* Device-scoped, so it lives outside the profile form and its
           Save button — flipping the switch applies immediately. */}
+      <LanguageCard className="mt-6" />
       <MobileAppCard className="mt-6" />
       <ChatTranslationSettings className="mt-6" />
       <BrowserNotificationsCard className="mt-6" />
