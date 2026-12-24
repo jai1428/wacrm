@@ -68,6 +68,7 @@ export function ContactDetailView({
   onUpdated,
 }: ContactDetailViewProps) {
   const t = useTranslations('Contacts.detailView');
+  const tm = useTranslations('More.records');
   const locale = useLocale();
   const supabase = createClient();
   const { accountId, accountRole, defaultCurrency } = useAuth();
@@ -324,7 +325,7 @@ export function ContactDetailView({
     const checked = checkAll(customFields, visible);
     setCustomErrors(checked.errors);
     if (Object.keys(checked.errors).length > 0) {
-      toast.error('Please fix the highlighted fields.');
+      toast.error(tm('fixFields'));
       return;
     }
     setSavingCustom(true);

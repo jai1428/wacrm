@@ -129,6 +129,7 @@ export function ImportModal({
   onImported,
 }: ImportModalProps) {
   const t = useTranslations('Contacts.importModal');
+  const tm = useTranslations('More.importer');
   const supabase = createClient();
   const { accountId, canEditSettings } = useAuth();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -411,7 +412,7 @@ export function ImportModal({
             if (valuesError) throw valuesError;
           }
         } catch {
-          toast.warning("Contacts were imported, but some custom field values weren't saved.");
+          toast.warning(tm('fieldsWarn'));
         }
         if (invalidValues > 0) {
           toast.info(`${invalidValues} ${invalidValues === 1 ? 'value was' : 'values were'} left out because ${invalidValues === 1 ? "it didn't" : "they didn't"} fit the field (for example, text in a date field).`);
@@ -651,9 +652,9 @@ export function ImportModal({
 
               {extraColumns.length > 0 && leadFields && leadFields.length > 0 && (
                 <div className="space-y-2 rounded-xl border border-border bg-background/50 p-3">
-                  <p className="text-xs font-medium text-popover-foreground">Other columns in your file</p>
+                  <p className="text-xs font-medium text-popover-foreground">{tm('otherColumns')}</p>
                   <p className="text-[11px] text-muted-foreground">
-                    Choose which lead field each column fills. Columns named like a field are matched for you.
+                    {tm('otherColumnsHint')}
                   </p>
                   <div className="grid gap-2 sm:grid-cols-2">
                     {extraColumns.map((col) => (
