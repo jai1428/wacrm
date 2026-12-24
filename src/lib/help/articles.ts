@@ -309,6 +309,35 @@ export const HELP_ARTICLES: HelpArticle[] = [
     links: [{ label: 'Open Forms', href: '/forms' }],
   },
   {
+    slug: 'incoming-webhooks',
+    title: 'Connect Pabbly, Zapier, Make, n8n or a website form',
+    category: 'Automation',
+    summary: 'Send leads from any tool to Metawox and greet them on WhatsApp automatically.',
+    sections: [
+      {
+        heading: 'Set it up once',
+        steps: [
+          'Open Integrations in the menu and click New webhook. Only owners and admins can do this.',
+          'Copy the URL and paste it into your tool as a POST request with JSON (Pabbly: API by Pabbly; Zapier: Webhooks by Zapier; Make: HTTP; n8n: HTTP Request).',
+          'Send one test from your tool. Metawox shows every field it received.',
+          'Choose which field is the phone number (required), and optionally the name, email, your own fields and tags.',
+          'To greet new leads, turn on Send a WhatsApp template, pick an approved template and fill its variables from the fields.',
+          'Click Save. From now on every request creates or updates a contact.',
+        ],
+      },
+      {
+        heading: 'Good to know',
+        paragraphs: [
+          '10-digit numbers get the country code you set (91 for India). Numbers with + or a country code are used as they are.',
+          'Recent requests shows what happened to each one, with the data received, for 30 days.',
+          'Keep the URL private. If it leaks, click Make a new URL and update it in your tool.',
+          'Templates sent this way are charged from the message wallet like any other template.',
+        ],
+      },
+    ],
+    links: [{ label: 'Open Integrations', href: '/integrations' }],
+  },
+  {
     slug: 'lead-tracking',
     title: 'Track leads: outcome, follow-ups and history',
     category: 'Leads and contacts',
