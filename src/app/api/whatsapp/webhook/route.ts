@@ -18,6 +18,7 @@ import { reopenClosedConversation } from '@/lib/conversations/reopen'
 import { claimFirstInboundMessage } from '@/lib/conversations/first-inbound'
 import { captureReferralSource } from '@/lib/contacts/referral-source'
 import { recordAdClick } from '@/lib/ads/clicks'
+import { recordFormResponse } from '@/lib/forms/responses'
 import {
   verifyMetaWebhookSignature,
   verifyTokenMatches,
@@ -87,9 +88,11 @@ interface WhatsAppMessage {
    * to advance the per-contact run.
    */
   interactive?: {
-    type: 'button_reply' | 'list_reply'
+    type: 'button_reply' | 'list_reply' | 'nfm_reply'
     button_reply?: { id: string; title: string }
     list_reply?: { id: string; title: string; description?: string }
+    /** A filled-in WhatsApp form (Flow); answers in `response_json`. */
+    nfm_reply?: { name?: string; body?: string; response_json?: string }
   }
   /**
    * Set when the customer taps a QUICK_REPLY button on a *template*
@@ -820,6 +823,18 @@ async function processMessage(
     return
   }
 
+  // A filled-in WhatsApp form (roadmap #24).
+  if (message.interactive?.type === 'nfm_reply') {
+    await recordFormResponse(supabaseAdmin(), {
+      accountId,
+      contactId: contactRecord.id,
+      conversationId: conversation.id,
+      messageRowId: insertedRows[0]?.id ?? null,
+      waMessageId: message.id,
+      responseJson: message.interactive.nfm_reply?.response_json ?? '',
+    })
+  }
+
   const isFirstInboundMessage = await claimFirstInboundMessage(
     supabaseAdmin(),
     conversation,
@@ -1214,6 +1229,10 @@ async function parseMessageContent(
       // Use the human-readable title as contentText so the inbox bubble
       // renders the tap legibly ("Existing customer"), and stash the
       // stable id separately so the Flows engine can route on it.
+      if (message.interactive?.type === 'nfm_reply') {
+        // Answers are filled in once the form is matched (recordFormResponse).
+        return { ...empty, contentText: 'Filled in a form' }
+      }
       const reply =
         message.interactive?.button_reply ?? message.interactive?.list_reply
       if (reply?.id) {
