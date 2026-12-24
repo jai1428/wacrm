@@ -243,6 +243,41 @@ export const HELP_ARTICLES: HelpArticle[] = [
     links: [{ label: 'Open AI Agents', href: '/agents' }],
   },
   {
+    slug: 'click-to-whatsapp-ads',
+    title: 'Track click-to-WhatsApp ads',
+    category: 'Leads and contacts',
+    summary: 'See which Facebook and Instagram ads bring chats, leads and sales, and send results back to Meta.',
+    sections: [
+      {
+        paragraphs: [
+          'When someone taps a "Send WhatsApp message" ad and messages your connected number, Metawox saves which ad it was. The contact shows the ad, and the Ads page adds up every ad.',
+        ],
+      },
+      {
+        heading: 'Read the Ads report',
+        steps: [
+          'Open Ads in the menu.',
+          'Pick 7, 30 or 90 days.',
+          'For each ad, see clicks (chats opened), leads, how many converted, and the value of deals won after the click.',
+        ],
+        paragraphs: ['A lead counts as converted when you set its outcome to Converted or win a deal for it.'],
+      },
+      {
+        heading: 'Send results back to Meta',
+        steps: [
+          'On the Ads page, an owner or admin clicks Connect to Meta. This uses your connected WhatsApp Business Account.',
+          'Choose which outcomes mean a qualified lead, for example Interested.',
+          'Keep Purchase on to send won deals with their value.',
+          'Turn on Send conversions.',
+        ],
+        paragraphs: [
+          'Meta then learns which chats became real customers and can show your ads to more people like them. Only chats from an ad in the last 28 days are sent, each once. If Meta asks for a permission, reconnect WhatsApp with the whatsapp_business_manage_events permission.',
+        ],
+      },
+    ],
+    links: [{ label: 'Open Ads', href: '/ads' }],
+  },
+  {
     slug: 'lead-tracking',
     title: 'Track leads: outcome, follow-ups and history',
     category: 'Leads and contacts',
