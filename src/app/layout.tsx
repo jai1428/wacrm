@@ -43,6 +43,12 @@ const metadata: Metadata = {
     address: false,
     telephone: false,
   },
+  // Installed on an iPhone's Home Screen, Metawox opens full screen.
+  appleWebApp: {
+    capable: true,
+    title: "Metawox",
+    statusBarStyle: "default",
+  },
 };
 
 export const viewport: Viewport = {

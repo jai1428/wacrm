@@ -11,6 +11,7 @@ import { AnnouncementBanner } from "@/components/layout/announcement-banner";
 import { WalletAlertBanner } from "@/components/layout/wallet-alert-banner";
 import { PresenceHeartbeat } from "@/components/presence/presence-heartbeat";
 import { BrowserNotificationsListener } from "@/components/notifications/browser-notifications-listener";
+import { AppInstallBanner, AppServiceWorker } from "@/components/layout/app-install";
 
 // Auth-gated dashboard shell. Extracted from the layout so the layout
 // itself can stay a server component and export metadata (noindex) —
@@ -53,6 +54,8 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
       {/* Desktop alerts for new customer messages (opt-in via Settings →
           Your profile). Headless — renders nothing. */}
       <BrowserNotificationsListener />
+      {/* Installable app: service worker for push and the install prompt. */}
+      <AppServiceWorker />
       <Sidebar open={sidebarOpen} onClose={closeSidebar} />
       <div className="flex flex-1 flex-col overflow-hidden">
         <Header onOpenSidebar={() => setSidebarOpen(true)} />
@@ -65,6 +68,8 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
           <AnnouncementBanner />
           {/* Wallet usage at 70% or more. */}
           <WalletAlertBanner />
+          {/* Phones only: get the installable app. */}
+          <AppInstallBanner />
           {children}
         </main>
       </div>
