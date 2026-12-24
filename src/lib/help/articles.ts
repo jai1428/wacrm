@@ -335,7 +335,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
         ],
       },
     ],
-    links: [{ label: 'Open Integrations', href: '/integrations' }],
+    links: [{ label: 'Open Integrations', href: '/connections' }],
   },
   {
     slug: 'lead-tracking',
