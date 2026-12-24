@@ -12,7 +12,24 @@ export type ParamSource =
   // Bookings (roadmap #31)
   | { kind: 'booking_time' }
   | { kind: 'booking_title' }
-  | { kind: 'booking_link' };
+  | { kind: 'booking_link' }
+  // Shipping updates (roadmap #27)
+  | { kind: 'ship_order' }
+  | { kind: 'ship_awb' }
+  | { kind: 'ship_courier' }
+  | { kind: 'ship_status' }
+  | { kind: 'ship_eta' }
+  | { kind: 'ship_link' };
+
+/** Values for the ship_* variables. */
+export interface ShipContext {
+  order: string
+  awb: string
+  courier: string
+  status: string
+  eta: string
+  link: string
+}
 
 export interface TemplateChoice {
   id: string
@@ -54,6 +71,8 @@ export interface HookMapping {
   tag_names: string[]
   template: TemplateChoice | null
   booking?: BookingConfig
+  /** Shipping updates (roadmap #27): phone becomes optional. */
+  shipping?: unknown
 }
 
 export const EMPTY_MAPPING: HookMapping = { country_code: '91', fields: [], tag_names: [], template: null }
@@ -69,6 +88,7 @@ export function asMapping(raw: unknown): HookMapping {
     tag_names: Array.isArray(m.tag_names) ? m.tag_names.filter((t): t is string => typeof t === 'string' && t.trim() !== '') : [],
     template: m.template && typeof m.template === 'object' && typeof m.template.name === 'string' ? m.template : null,
     booking: asBooking(m.booking),
+    shipping: m.shipping && typeof m.shipping === 'object' ? m.shipping : undefined,
   }
 }
 
@@ -141,7 +161,7 @@ export interface BookingContext {
 }
 
 /** Template variables for a template, from the request and the booking. */
-export function resolveParams(payload: unknown, params: ParamSource[], name: string, booking?: BookingContext): string[] {
+export function resolveParams(payload: unknown, params: ParamSource[], name: string, booking?: BookingContext, ship?: ShipContext): string[] {
   return params.map((p) => {
     let v = ''
     switch (p.kind) {
@@ -162,6 +182,24 @@ export function resolveParams(payload: unknown, params: ParamSource[], name: str
         break
       case 'booking_link':
         v = booking?.link ?? ''
+        break
+      case 'ship_order':
+        v = ship?.order ?? ''
+        break
+      case 'ship_awb':
+        v = ship?.awb ?? ''
+        break
+      case 'ship_courier':
+        v = ship?.courier ?? ''
+        break
+      case 'ship_status':
+        v = ship?.status ? ship.status.charAt(0) + ship.status.slice(1).toLowerCase() : ''
+        break
+      case 'ship_eta':
+        v = ship?.eta ?? ''
+        break
+      case 'ship_link':
+        v = ship?.link ?? ''
         break
     }
     // Meta rejects an empty variable; a dash keeps the message readable.

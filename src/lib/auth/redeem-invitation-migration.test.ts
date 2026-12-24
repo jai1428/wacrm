@@ -52,6 +52,10 @@ const tablesWithoutDomainData = new Set([
   // Bookings and their reminders (091) only exist for contacts, which are checked.
   "bookings",
   "booking_reminders",
+  // Shipments (092) only exist for webhooks, which are checked; the Shiprocket
+  // API user is integration settings.
+  "shipments",
+  "shiprocket_accounts",
 ]);
 
 function accountScopedTables(): Set<string> {

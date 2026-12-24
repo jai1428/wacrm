@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 
 import { supabaseAdmin } from '@/lib/ai/admin-client'
-import { parseBody } from '@/lib/integrations/inbound'
+import { asMapping, parseBody } from '@/lib/integrations/inbound'
 import { processHookRequest, type HookRow } from '@/lib/integrations/process'
 import { checkRateLimit } from '@/lib/rate-limit'
 
@@ -73,6 +73,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ pat
     })
     .eq('id', hook.id)
 
-  const status = result.status === 'error' ? 422 : result.status === 'off' ? 409 : 200
-  return NextResponse.json({ ok: status === 200, status: result.status, message: result.message }, { status })
+  // Courier tools (Shiprocket) want only 200; the outcome is in the body and the request log.
+  const alwaysOk = !!asMapping(hook.mapping).shipping
+  const status = alwaysOk ? 200 : result.status === 'error' ? 422 : result.status === 'off' ? 409 : 200
+  return NextResponse.json({ ok: result.status !== 'error' && result.status !== 'off', status: result.status, message: result.message }, { status })
 }

@@ -5,6 +5,8 @@ import { checkFieldValue, type FieldType } from '@/lib/custom-fields/field-types
 import { resolveConversationByPhone } from '@/lib/whatsapp/resolve-conversation'
 import { sendMessageToConversation } from '@/lib/whatsapp/send-message'
 
+import { processShipping } from './shipping-process'
+import { asShipping } from './shipping'
 import { asMapping, formatBookingTime, reminderTimes, resolveBooking, resolveParams, resolveRequest, type BookingContext } from './inbound'
 
 export interface HookRow {
@@ -33,13 +35,17 @@ export async function processHookRequest(db: SupabaseClient, hook: HookRow, payl
   // Until the phone field is chosen, or while capturing a new sample,
   // requests are samples to map from.
   const listening = hook.listening_until ? new Date(hook.listening_until).getTime() > Date.now() : false
-  if (!mapping.phone || listening) {
+  const shipping = asShipping(mapping.shipping)
+  if ((!mapping.phone && !shipping?.status_path) || listening) {
     await db
       .from('inbound_hooks')
       .update({ sample_payload: payload, sample_at: new Date().toISOString(), listening_until: null })
       .eq('id', hook.id)
     return { status: 'sample', message: 'Sample received. Map its fields in Metawox.', contactId: null }
   }
+
+  // Shipping updates: phone optional, one message per stage.
+  if (shipping) return processShipping(db, hook, payload, mapping, shipping)
 
   // A cancelled booking stops its reminders; no contact or phone needed.
   if (mapping.booking) {
