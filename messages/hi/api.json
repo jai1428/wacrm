@@ -1,0 +1,206 @@
+{
+  "Api": {
+    "common": {
+      "notFound": "नहीं मिला",
+      "invalidJson": "JSON सही नहीं है",
+      "unauthorized": "अनुमति नहीं",
+      "internalServerError": "सर्वर में अंदरूनी त्रुटि",
+      "profileNotLinked": "आपकी प्रोफ़ाइल किसी अकाउंट से जुड़ी नहीं है।",
+      "conversationNotFound": "बातचीत नहीं मिली",
+      "failedToLoadConversation": "बातचीत लोड नहीं हो सकी",
+      "whatsappNotConfigured": "WhatsApp सेट नहीं है",
+      "whatsappNotConfiguredDot": "WhatsApp सेट नहीं है।",
+      "whatsappNotConfiguredSetup": "WhatsApp सेट नहीं है। पहले अपना WhatsApp इंटीग्रेशन सेट करें।",
+      "whatsappNotConfiguredConnect": "WhatsApp सेट नहीं है। पहले सेटिंग्स में अपना WhatsApp Business अकाउंट जोड़ें।",
+      "wabaIdMissing": "WABA (WhatsApp Business Account) ID नहीं है। सेटिंग्स में अपना अकाउंट फिर से जोड़ें।",
+      "unknownError": "अज्ञात त्रुटि",
+      "invalidRequestBody": "अनुरोध की बॉडी सही नहीं है",
+      "titleEmpty": "शीर्षक ख़ाली नहीं हो सकता",
+      "insertFailed": "सेव नहीं हो सका"
+    },
+    "account": {
+      "apiKeys": {
+        "revokeFailed": "API key रद्द नहीं हो सकी",
+        "notFoundOrRevoked": "API key नहीं मिली या पहले ही रद्द है",
+        "loadFailed": "API keys लोड नहीं हो सकीं",
+        "nameRequired": "'name' ज़रूरी है",
+        "nameTooLong": "नाम {max} अक्षरों या उससे कम का होना चाहिए",
+        "scopesInvalid": "'scopes' मान्य स्कोप नामों की सूची होनी चाहिए",
+        "createFailed": "API key नहीं बन सकी"
+      },
+      "invitations": {
+        "revokeFailed": "आमंत्रण रद्द नहीं हो सका",
+        "notFound": "आमंत्रण नहीं मिला",
+        "loadFailed": "आमंत्रण लोड नहीं हो सके",
+        "roleInvalid": "'role' admin, agent, viewer में से एक होना चाहिए",
+        "labelTooLong": "लेबल {max} अक्षरों या उससे कम का होना चाहिए",
+        "createFailed": "आमंत्रण नहीं बन सका"
+      },
+      "members": {
+        "loadFailed": "सदस्य लोड नहीं हो सके",
+        "updateFailed": "सदस्य अपडेट नहीं हो सका",
+        "roleInvalid": "'role' owner, admin, agent, viewer में से एक होना चाहिए",
+        "useTransferOwnership": "किसी सदस्य को मालिक बनाने के लिए POST /api/account/transfer-ownership इस्तेमाल करें"
+      },
+      "nameMustBeString": "'name' टेक्स्ट होना चाहिए",
+      "nameEmpty": "अकाउंट का नाम ख़ाली नहीं हो सकता",
+      "nameTooLong": "अकाउंट का नाम {max} अक्षरों या उससे कम का होना चाहिए",
+      "updateFailed": "अकाउंट अपडेट नहीं हो सका",
+      "transferFailed": "मालिकाना हक़ नहीं सौंपा जा सका",
+      "newOwnerInvalid": "'newOwnerUserId' सही UUID होना चाहिए",
+      "leave": {
+        "ownerCannotLeave": "अकाउंट का मालिक अकाउंट नहीं छोड़ सकता; पहले मालिकाना हक़ सौंपें",
+        "failed": "अकाउंट नहीं छोड़ा जा सका"
+      }
+    },
+    "invitations": {
+      "redeemFailed": "आमंत्रण स्वीकार नहीं हो सका",
+      "missingToken": "आमंत्रण टोकन नहीं है"
+    },
+    "ai": {
+      "pausedRequired": "paused (boolean) ज़रूरी है",
+      "updateConversationFailed": "बातचीत अपडेट नहीं हो सकी",
+      "loadConfigFailed": "AI सेटिंग लोड नहीं हो सकी",
+      "providerInvalid": "provider \"openai\", \"anthropic\" या \"openai_compatible\" होना चाहिए",
+      "baseUrlRequired": "openai_compatible के लिए base_url ज़रूरी है",
+      "baseUrlInvalid": "base_url सही http(s) URL होना चाहिए",
+      "modelRequired": "मॉडल ज़रूरी है",
+      "handoffNotMember": "handoff_agent_id इस अकाउंट का सदस्य होना चाहिए",
+      "storedKeyReenter": "सेव की गई API key पढ़ी नहीं जा सकी — अपनी key फिर से डालें।",
+      "apiKeyRequired": "api_key ज़रूरी है",
+      "validateWithProviderFailed": "प्रोवाइडर से API key की जाँच नहीं हो सकी।",
+      "embeddingsKeyError": "Embeddings key: {message}",
+      "validateEmbeddingsFailed": "Embeddings key की जाँच नहीं हो सकी।",
+      "saveConfigFailed": "AI सेटिंग सेव नहीं हो सकी",
+      "deleteConfigFailed": "AI सेटिंग डिलीट नहीं हो सकी",
+      "conversationIdRequired": "conversation_id ज़रूरी है",
+      "storedKeyUndecryptable": "सेव की गई API key पढ़ी नहीं जा सकी।",
+      "notConfigured": "AI असिस्टेंट सेट नहीं है। इसे सेटिंग्स → AI असिस्टेंट में चालू करें।",
+      "noMessages": "ड्राफ़्ट बनाने के लिए अभी कोई मैसेज नहीं।",
+      "messagesRequired": "messages ज़रूरी है",
+      "sendMessageToTest": "एजेंट को जाँचने के लिए एक मैसेज भेजें।",
+      "noAgentConfigured": "अभी कोई एजेंट सेट नहीं है। सेटअप में अपने प्रोवाइडर की key जोड़ें।",
+      "enterApiKey": "जाँचने के लिए API key डालें।",
+      "validateFailed": "API key की जाँच नहीं हो सकी।",
+      "loadUsageFailed": "इस्तेमाल की जानकारी लोड नहीं हो सकी",
+      "knowledge": {
+        "loadDocFailed": "डॉक्यूमेंट लोड नहीं हो सका",
+        "nothingToUpdate": "अपडेट करने को कुछ नहीं",
+        "contentEmpty": "कंटेंट ख़ाली नहीं हो सकता",
+        "updateDocFailed": "डॉक्यूमेंट अपडेट नहीं हो सका",
+        "indexingFailed": "इंडेक्सिंग विफल",
+        "updatedIndexFailed": "अपडेट हो गया, लेकिन अर्थ आधारित इंडेक्सिंग विफल ({message})। कीवर्ड खोज अब भी काम करती है; दोबारा कोशिश के लिए 'फिर से इंडेक्स' इस्तेमाल करें।",
+        "updatedNotIndexed": "अपडेट हो गया, लेकिन इंडेक्सिंग विफल ({message})। डॉक्यूमेंट अभी खोजा नहीं जा सकता; दोबारा कोशिश के लिए 'फिर से इंडेक्स' इस्तेमाल करें।",
+        "updatedKeywordOnly": "सिर्फ़ कीवर्ड खोज के साथ अपडेट हुआ — आपकी embeddings key पढ़ी नहीं जा सकी (ENCRYPTION_KEY जाँचें, फिर key दोबारा डालें)।",
+        "deleteDocFailed": "डॉक्यूमेंट डिलीट नहीं हो सका",
+        "loadDocsFailed": "डॉक्यूमेंट लोड नहीं हो सके",
+        "reindexKeyCorrupt": "आपकी embeddings key पढ़ी नहीं जा सकी (ENCRYPTION_KEY जाँचें, फिर सेटिंग्स → AI असिस्टेंट में key दोबारा डालें)। कुछ भी फिर से इंडेक्स नहीं हुआ।",
+        "loadKbFailed": "नॉलेज बेस लोड नहीं हो सका",
+        "titleContentRequired": "शीर्षक और कंटेंट ज़रूरी हैं",
+        "saveDocFailed": "डॉक्यूमेंट सेव नहीं हो सका",
+        "savedIndexFailed": "सेव हो गया, लेकिन अर्थ आधारित इंडेक्सिंग विफल ({message})। कीवर्ड खोज अब भी काम करती है; दोबारा कोशिश के लिए 'फिर से इंडेक्स' इस्तेमाल करें।",
+        "savedNotIndexed": "सेव हो गया, लेकिन इंडेक्सिंग विफल ({message})। डॉक्यूमेंट अभी खोजा नहीं जा सकता; दोबारा कोशिश के लिए 'फिर से इंडेक्स' इस्तेमाल करें।",
+        "savedKeywordOnly": "सिर्फ़ कीवर्ड खोज के साथ सेव हुआ — आपकी embeddings key पढ़ी नहीं जा सकी (ENCRYPTION_KEY जाँचें, फिर key दोबारा डालें)।"
+      }
+    },
+    "automations": {
+      "copyName": "{name} (कॉपी)",
+      "copyFailed": "कॉपी नहीं बन सकी",
+      "invalidActiveConfig": "ग़लत सेटिंग के साथ ऑटोमेशन चालू नहीं रखा जा सकता",
+      "invalidActivateConfig": "ग़लत सेटिंग के साथ ऑटोमेशन चालू नहीं किया जा सकता",
+      "nameTriggerRequired": "name और trigger_type ज़रूरी हैं"
+    },
+    "contacts": {
+      "tagIdRequired": "tag_id ज़रूरी है"
+    },
+    "flows": {
+      "statusInvalid": "status 'draft' | 'active' | 'archived' में से एक होना चाहिए",
+      "cannotActivate": "फ़्लो चालू नहीं हो सकता — पहले नीचे की समस्याएँ ठीक करें।",
+      "cannotSaveActive": "यह फ़्लो लाइव है, इसलिए इन समस्याओं के साथ सेव नहीं हो सकता। इन्हें ठीक करें या पहले फ़्लो रोकें।",
+      "timeoutHoursInvalid": "on_timeout_hours 0 से बड़ी और ज़्यादा से ज़्यादा {max} संख्या होनी चाहिए।",
+      "nameEmpty": "नाम ख़ाली नहीं हो सकता",
+      "unknownTemplate": "अज्ञात template_slug \"{slug}\"",
+      "insertFailed": "फ़्लो सेव नहीं हो सका",
+      "nameRequired": "नाम ज़रूरी है"
+    },
+    "quickReplies": {
+      "kindInvalid": "kind \"text\" या \"interactive\" होना चाहिए",
+      "contentTextRequired": "टेक्स्ट क्विक रिप्लाई के लिए content_text ज़रूरी है",
+      "titleRequired": "शीर्षक ज़रूरी है"
+    },
+    "broadcast": {
+      "alreadyRunning": "इस ब्रॉडकास्ट की डिलीवरी पहले से चल रही है। फिर से शुरू करने से पहले उसके पूरा होने का इंतज़ार करें।",
+      "recipientsRequired": "`recipients` (बेहतर) या `phone_numbers` दें — ख़ाली सूची नहीं होनी चाहिए",
+      "templateNameRequired": "template_name ज़रूरी है",
+      "templateMalformed": "टेम्पलेट की जानकारी यहाँ ख़राब है — ब्रॉडकास्ट से पहले ठीक करने के लिए सेटिंग्स में \"Meta से सिंक करें\" चलाएँ।",
+      "invalidPhoneFormat": "फ़ोन नंबर का फ़ॉर्मेट सही नहीं है"
+    },
+    "whatsappConfig": {
+      "fetchFailed": "सेटिंग नहीं मिल सकी",
+      "noConfig": "अभी कोई WhatsApp सेटिंग सेव नहीं है। फ़ॉर्म भरें और 'सेटिंग सेव करें' पर क्लिक करें।",
+      "tokenCorrupted": "सेव किया गया एक्सेस टोकन मौजूदा ENCRYPTION_KEY से पढ़ा नहीं जा सकता। आम तौर पर इसका मतलब है कि key बदल गई है, या अलग-अलग जगहों (local, Hostinger, Vercel) पर अलग है। नीचे \"सेटिंग रीसेट करें\" पर क्लिक करें, फिर दोबारा सेव करें।",
+      "credentialsRequired": "access_token और phone_number_id ज़रूरी हैं",
+      "phoneIdDigits": "Phone Number ID में सिर्फ़ अंक होने चाहिए — यह Meta → WhatsApp → API Setup में दिखने वाली अंकों की id है, फ़ोन नंबर नहीं।",
+      "wabaIdDigits": "WhatsApp Business Account ID में सिर्फ़ अंक होने चाहिए — इसे Meta → WhatsApp → API Setup से कॉपी करें।",
+      "pinDigits": "PIN ठीक 6 अंकों का होना चाहिए।",
+      "validateFailed": "सेटिंग की जाँच नहीं हो सकी",
+      "numberLinkedElsewhere": "यह WhatsApp फ़ोन नंबर पहले से किसी दूसरे अकाउंट से जुड़ा है। हर फ़ोन नंबर सिर्फ़ एक Metawox यूज़र से जुड़ सकता है।",
+      "encryptFailed": "टोकन एन्क्रिप्ट नहीं हो सका। जाँचें कि आपके environment variables में ENCRYPTION_KEY 64 अक्षरों की सही hex string है।",
+      "updateFailed": "सेटिंग अपडेट नहीं हो सकी",
+      "saveFailed": "सेटिंग सेव नहीं हो सकी",
+      "deleteFailed": "सेटिंग डिलीट नहीं हो सकी",
+      "noConfigShort": "अभी कोई WhatsApp सेटिंग सेव नहीं है।",
+      "tokenUndecryptable": "सेव किया गया एक्सेस टोकन पढ़ा नहीं जा सकता — शायद ENCRYPTION_KEY बदल गई है। ठीक करने के लिए टोकन दोबारा डालें।",
+      "phoneCheckFailed": "फ़ोन की जानकारी की जाँच विफल: {message}",
+      "wabaNoApps": "WABA से कोई ऐप सब्सक्राइब्ड नहीं है। सब्सक्राइब करने के लिए सेटिंग दोबारा सेव करें।",
+      "wabaCheckFailed": "WABA सब्सक्रिप्शन की जाँच विफल: {message}",
+      "noWabaId": "कोई WABA ID सेव नहीं है — इसके बिना वेबहुक नहीं जुड़ सकते। इसे फ़ॉर्म में जोड़ें और दोबारा सेव करें।"
+    },
+    "media": {
+      "idRequired": "मीडिया ID ज़रूरी है",
+      "fetchFailed": "मीडिया नहीं मिल सका",
+      "notFound": "मीडिया नहीं मिला"
+    },
+    "react": {
+      "idEmojiRequired": "message_id और emoji ज़रूरी हैं",
+      "messageNotFound": "मैसेज नहीं मिला",
+      "notSent": "जो मैसेज WhatsApp पर भेजा ही नहीं गया, उस पर रिएक्शन नहीं दिया जा सकता",
+      "contactNoPhone": "कॉन्टैक्ट का कोई फ़ोन नंबर या WhatsApp यूज़र ID नहीं है",
+      "unknownMetaError": "अज्ञात Meta API त्रुटि",
+      "metaError": "Meta API त्रुटि: {message}",
+      "dbDeleteFailed": "रिएक्शन Meta को भेजा गया लेकिन डेटाबेस से हटाया नहीं जा सका",
+      "dbUpsertFailed": "रिएक्शन Meta को भेजा गया लेकिन डेटाबेस में सेव नहीं हुआ"
+    },
+    "send": {
+      "idsRequired": "conversation_id या contact_id, और message_type ज़रूरी हैं",
+      "contactNotFound": "कॉन्टैक्ट नहीं मिला",
+      "openConversationFailed": "इस कॉन्टैक्ट के लिए बातचीत नहीं खुल सकी"
+    },
+    "templates": {
+      "invalidId": "टेम्पलेट id सही नहीं है।",
+      "invalidJsonBody": "JSON बॉडी सही नहीं है।",
+      "notFound": "टेम्पलेट नहीं मिला।",
+      "neverSubmitted": "यह टेम्पलेट कभी Meta को भेजा नहीं गया — इसे भेजने के लिए 'नया टेम्पलेट' इस्तेमाल करें।",
+      "statusNotEditable": "{status} स्टेटस वाले टेम्पलेट बदले नहीं जा सकते। अनुमति: APPROVED, REJECTED, PAUSED।",
+      "authNotEditable": "AUTHENTICATION टेम्पलेट यहाँ नहीं बदले जा सकते — इन्हें Meta WhatsApp Manager में संभालें।",
+      "categoryLockedApproved": "Meta मंज़ूर टेम्पलेट की श्रेणी बदलने नहीं देता। इसकी जगह नया टेम्पलेट बनाएँ।",
+      "validationFailed": "जाँच विफल।",
+      "headerUploadFailed": "हेडर मीडिया अपलोड नहीं हो सका।",
+      "metaEditFailed": "Meta पर बदलाव नहीं हो सका।",
+      "editedSaveFailed": "Meta पर बदल गया लेकिन यहाँ सेव नहीं हुआ: {message}। ठीक करने के लिए \"Meta से सिंक करें\" चलाएँ।",
+      "editFailed": "टेम्पलेट बदला नहीं जा सका।",
+      "notConfiguredDelete": "WhatsApp सेट नहीं है — Meta पर डिलीट नहीं हो सकता।",
+      "metaDeleteFailed": "Meta पर डिलीट नहीं हो सका।",
+      "deletedLocalFailed": "Meta पर डिलीट हो गया लेकिन यहाँ से डिलीट नहीं हुआ: {message}।",
+      "deleteFailed": "टेम्पलेट डिलीट नहीं हो सका।",
+      "authNotSupported": "AUTHENTICATION टेम्पलेट अभी यहाँ समर्थित नहीं हैं — इन्हें Meta WhatsApp Manager में बनाएँ और \"Meta से सिंक करें\" इस्तेमाल करें।",
+      "metaSubmitFailed": "Meta को भेजा नहीं जा सका।",
+      "rateLimit": "Meta की रेट सीमा पूरी (हर घंटे 100 टेम्पलेट)। बाद में फिर से कोशिश करें।",
+      "submittedSaveFailed": "Meta को भेजा गया लेकिन यहाँ सेव नहीं हुआ: {message}। ठीक करने के लिए \"Meta से सिंक करें\" चलाएँ।",
+      "alreadyExists": "{name} ({language}) नाम का टेम्पलेट इस अकाउंट में पहले से है। नया बनाने के बजाय उसी को बदलें या फिर से भेजें।",
+      "submitFailed": "टेम्पलेट भेजा नहीं जा सका।",
+      "metaApiStatus": "Meta API त्रुटि: {status}",
+      "syncFailed": "टेम्पलेट सिंक नहीं हो सके"
+    }
+  }
+}
