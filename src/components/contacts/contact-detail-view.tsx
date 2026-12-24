@@ -53,6 +53,8 @@ import { canSeeField } from '@/components/custom-fields/use-field-defs';
 import { contactHandle } from '@/lib/whatsapp/wa-identity';
 import { parseInternationalPhone } from '@/lib/whatsapp/phone-utils';
 import { ContactReferralSourceLine } from '@/components/contacts/contact-referral-source';
+import { EraseContact } from '@/components/contacts/erase-contact';
+import { hasMinRole } from '@/lib/auth/roles';
 
 interface ContactDetailViewProps {
   open: boolean;
@@ -770,6 +772,15 @@ export function ContactDetailView({
               {/* History Tab */}
               <TabsContent value="history" className="flex-1 overflow-y-auto px-4 py-3">
                 <LeadHistory contactId={contact.id} refreshKey={historyKey} />
+                {accountRole && hasMinRole(accountRole, 'admin') && (
+                  <EraseContact
+                    contactId={contact.id}
+                    onErased={() => {
+                      onOpenChange(false);
+                      onUpdated();
+                    }}
+                  />
+                )}
               </TabsContent>
             </Tabs>
           </div>
