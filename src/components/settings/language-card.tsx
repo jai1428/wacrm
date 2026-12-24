@@ -41,6 +41,11 @@ const COPY: Record<AppLocale, { title: string; desc: string; note: string }> = {
     desc: 'Metawox లోని మెనూలు, బటన్‌లు మరియు సందేశాల భాష. మీకు మాత్రమే, ఈ బ్రౌజర్‌లో మారుతుంది.',
     note: 'సహాయ కథనాలు మరియు కొన్ని అరుదైన సందేశాలు ఆంగ్లంలోనే ఉంటాయి.',
   },
+  gu: {
+    title: 'ઍપની ભાષા',
+    desc: 'Metawox માં મેનૂ, બટનો અને સંદેશાની ભાષા. ફક્ત તમારા માટે, આ બ્રાઉઝરમાં બદલાય છે.',
+    note: 'મદદ લેખો અને કેટલાક દુર્લભ સંદેશા અંગ્રેજીમાં જ રહે છે.',
+  },
   pt: {
     title: 'Idioma do app',
     desc: 'O idioma dos menus, botões e mensagens do Metawox. Muda só para você, neste navegador.',
