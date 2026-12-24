@@ -1,0 +1,180 @@
+{
+  "Api": {
+    "common": {
+      "notFound": "കണ്ടെത്തിയില്ല",
+      "invalidJson": "അസാധുവായ JSON",
+      "internalServerError": "ആന്തരിക സെർവർ പിശക്",
+      "profileNotLinked": "നിങ്ങളുടെ പ്രൊഫൈൽ ഒരു അക്കൗണ്ടുമായും ബന്ധിപ്പിച്ചിട്ടില്ല.",
+      "conversationNotFound": "സംഭാഷണം കണ്ടെത്തിയില്ല",
+      "failedToLoadConversation": "സംഭാഷണം ലോഡ് ചെയ്യാനായില്ല",
+      "whatsappNotConfigured": "WhatsApp കോൺഫിഗർ ചെയ്തിട്ടില്ല",
+      "whatsappNotConfiguredDot": "WhatsApp കോൺഫിഗർ ചെയ്തിട്ടില്ല.",
+      "whatsappNotConfiguredSetup": "WhatsApp കോൺഫിഗർ ചെയ്തിട്ടില്ല. ആദ്യം നിങ്ങളുടെ WhatsApp ഇന്റഗ്രേഷൻ സജ്ജീകരിക്കുക.",
+      "whatsappNotConfiguredConnect": "WhatsApp കോൺഫിഗർ ചെയ്തിട്ടില്ല. ആദ്യം ക്രമീകരണങ്ങളിൽ നിങ്ങളുടെ WhatsApp Business അക്കൗണ്ട് കണക്റ്റ് ചെയ്യുക.",
+      "wabaIdMissing": "WABA (WhatsApp Business Account) ID ഇല്ല. ക്രമീകരണങ്ങളിൽ നിങ്ങളുടെ അക്കൗണ്ട് വീണ്ടും കണക്റ്റ് ചെയ്യുക.",
+      "unknownError": "അജ്ഞാത പിശക്",
+      "invalidRequestBody": "അസാധുവായ അഭ്യർത്ഥന ബോഡി",
+      "titleEmpty": "തലക്കെട്ട് ശൂന്യമാകരുത്",
+      "insertFailed": "ചേർക്കാനായില്ല"
+    },
+    "account": {
+      "invitations": {
+        "revokeFailed": "ക്ഷണം റദ്ദാക്കാനായില്ല",
+        "notFound": "ക്ഷണം കണ്ടെത്തിയില്ല",
+        "loadFailed": "ക്ഷണങ്ങൾ ലോഡ് ചെയ്യാനായില്ല",
+        "roleInvalid": "'role' admin, agent, viewer എന്നിവയിൽ ഒന്നായിരിക്കണം",
+        "labelTooLong": "ലേബൽ {max} അക്ഷരങ്ങളോ അതിൽ കുറവോ ആയിരിക്കണം",
+        "createFailed": "ക്ഷണം സൃഷ്ടിക്കാനായില്ല"
+      },
+      "members": {
+        "loadFailed": "അംഗങ്ങളെ ലോഡ് ചെയ്യാനായില്ല",
+        "updateFailed": "അംഗത്തെ അപ്‌ഡേറ്റ് ചെയ്യാനായില്ല",
+        "roleInvalid": "'role' owner, admin, agent, viewer എന്നിവയിൽ ഒന്നായിരിക്കണം",
+        "useTransferOwnership": "ഒരു അംഗത്തെ ഉടമയാക്കാൻ POST /api/account/transfer-ownership ഉപയോഗിക്കുക"
+      },
+      "nameMustBeString": "'name' ഒരു സ്ട്രിംഗ് ആയിരിക്കണം",
+      "nameEmpty": "അക്കൗണ്ടിന്റെ പേര് ശൂന്യമാകരുത്",
+      "nameTooLong": "അക്കൗണ്ടിന്റെ പേര് {max} അക്ഷരങ്ങളോ അതിൽ കുറവോ ആയിരിക്കണം",
+      "updateFailed": "അക്കൗണ്ട് അപ്‌ഡേറ്റ് ചെയ്യാനായില്ല",
+      "transferFailed": "ഉടമസ്ഥാവകാശം കൈമാറാനായില്ല",
+      "newOwnerInvalid": "'newOwnerUserId' സാധുവായ UUID ആയിരിക്കണം",
+      "leave": {
+        "ownerCannotLeave": "അക്കൗണ്ട് ഉടമയ്ക്ക് വിടാനാവില്ല; ആദ്യം ഉടമസ്ഥാവകാശം കൈമാറുക",
+        "failed": "അക്കൗണ്ട് വിടാനായില്ല"
+      }
+    },
+    "invitations": {
+      "redeemFailed": "ക്ഷണം ഉപയോഗിക്കാനായില്ല"
+    },
+    "ai": {
+      "pausedRequired": "paused (boolean) നിർബന്ധമാണ്",
+      "updateConversationFailed": "സംഭാഷണം അപ്‌ഡേറ്റ് ചെയ്യാനായില്ല",
+      "loadConfigFailed": "AI കോൺഫിഗറേഷൻ ലോഡ് ചെയ്യാനായില്ല",
+      "providerInvalid": "provider \"openai\", \"anthropic\", അല്ലെങ്കിൽ \"openai_compatible\" ആയിരിക്കണം",
+      "baseUrlRequired": "openai_compatible-ന് base_url നിർബന്ധമാണ്",
+      "baseUrlInvalid": "base_url സാധുവായ http(s) URL ആയിരിക്കണം",
+      "modelRequired": "model നിർബന്ധമാണ്",
+      "handoffNotMember": "handoff_agent_id ഈ അക്കൗണ്ടിലെ അംഗമായിരിക്കണം",
+      "validateWithProviderFailed": "പ്രൊവൈഡറുമായി API കീ സ്ഥിരീകരിക്കാനായില്ല.",
+      "validateEmbeddingsFailed": "എംബെഡിംഗ്സ് കീ സ്ഥിരീകരിക്കാനായില്ല.",
+      "saveConfigFailed": "AI കോൺഫിഗറേഷൻ സേവ് ചെയ്യാനായില്ല",
+      "deleteConfigFailed": "AI കോൺഫിഗറേഷൻ ഡിലീറ്റ് ചെയ്യാനായില്ല",
+      "conversationIdRequired": "conversation_id നിർബന്ധമാണ്",
+      "notConfigured": "AI അസിസ്റ്റന്റ് സജ്ജീകരിച്ചിട്ടില്ല. ക്രമീകരണങ്ങൾ → AI Assistant ൽ ഓണാക്കുക.",
+      "noMessages": "തയ്യാറാക്കാൻ ഇതുവരെ സന്ദേശങ്ങളില്ല.",
+      "messagesRequired": "messages നിർബന്ധമാണ്",
+      "sendMessageToTest": "ഏജന്റിനെ പരീക്ഷിക്കാൻ ഒരു സന്ദേശം അയയ്ക്കുക.",
+      "noAgentConfigured": "ഇതുവരെ ഏജന്റിനെ സജ്ജീകരിച്ചിട്ടില്ല. സജ്ജീകരണത്തിൽ നിങ്ങളുടെ പ്രൊവൈഡർ കീ ചേർക്കുക.",
+      "validateFailed": "API കീ സ്ഥിരീകരിക്കാനായില്ല.",
+      "loadUsageFailed": "ഉപയോഗം ലോഡ് ചെയ്യാനായില്ല",
+      "knowledge": {
+        "loadDocFailed": "ഡോക്യുമെന്റ് ലോഡ് ചെയ്യാനായില്ല",
+        "nothingToUpdate": "അപ്‌ഡേറ്റ് ചെയ്യാൻ ഒന്നുമില്ല",
+        "contentEmpty": "ഉള്ളടക്കം ശൂന്യമാകരുത്",
+        "updateDocFailed": "ഡോക്യുമെന്റ് അപ്‌ഡേറ്റ് ചെയ്യാനായില്ല",
+        "indexingFailed": "ഇൻഡക്സിംഗ് പരാജയപ്പെട്ടു",
+        "updatedIndexFailed": "അപ്‌ഡേറ്റ് ചെയ്തു, എന്നാൽ അർത്ഥാധിഷ്ഠിത ഇൻഡക്സിംഗ് പരാജയപ്പെട്ടു ({message}). വാക്ക് തിരയൽ ഇപ്പോഴും പ്രവർത്തിക്കും; വീണ്ടും ശ്രമിക്കാൻ റീഇൻഡക്സ് ഉപയോഗിക്കുക.",
+        "updatedNotIndexed": "അപ്‌ഡേറ്റ് ചെയ്തു, എന്നാൽ ഇൻഡക്സിംഗ് പരാജയപ്പെട്ടു ({message}). ഡോക്യുമെന്റ് ഇതുവരെ തിരയാനാവില്ല; വീണ്ടും ശ്രമിക്കാൻ റീഇൻഡക്സ് ഉപയോഗിക്കുക.",
+        "deleteDocFailed": "ഡോക്യുമെന്റ് ഡിലീറ്റ് ചെയ്യാനായില്ല",
+        "loadDocsFailed": "ഡോക്യുമെന്റുകൾ ലോഡ് ചെയ്യാനായില്ല",
+        "loadKbFailed": "നോളജ് ബേസ് ലോഡ് ചെയ്യാനായില്ല",
+        "titleContentRequired": "തലക്കെട്ടും ഉള്ളടക്കവും നിർബന്ധമാണ്",
+        "saveDocFailed": "ഡോക്യുമെന്റ് സേവ് ചെയ്യാനായില്ല",
+        "savedIndexFailed": "സേവ് ചെയ്തു, എന്നാൽ അർത്ഥാധിഷ്ഠിത ഇൻഡക്സിംഗ് പരാജയപ്പെട്ടു ({message}). വാക്ക് തിരയൽ ഇപ്പോഴും പ്രവർത്തിക്കും; വീണ്ടും ശ്രമിക്കാൻ റീഇൻഡക്സ് ഉപയോഗിക്കുക.",
+        "savedNotIndexed": "സേവ് ചെയ്തു, എന്നാൽ ഇൻഡക്സിംഗ് പരാജയപ്പെട്ടു ({message}). ഡോക്യുമെന്റ് ഇതുവരെ തിരയാനാവില്ല; വീണ്ടും ശ്രമിക്കാൻ റീഇൻഡക്സ് ഉപയോഗിക്കുക."
+      }
+    },
+    "automations": {
+      "copyName": "{name} (പകർപ്പ്)",
+      "copyFailed": "പകർത്താനായില്ല",
+      "invalidActiveConfig": "അസാധുവായ കോൺഫിഗറേഷനോടെ ഓട്ടോമേഷൻ സജീവമായി നിലനിർത്താനാവില്ല",
+      "invalidActivateConfig": "അസാധുവായ കോൺഫിഗറേഷനോടെ ഓട്ടോമേഷൻ സജീവമാക്കാനാവില്ല",
+      "nameTriggerRequired": "name ഉം trigger_type ഉം നിർബന്ധമാണ്"
+    },
+    "contacts": {
+      "tagIdRequired": "tag_id നിർബന്ധമാണ്"
+    },
+    "flows": {
+      "statusInvalid": "status 'draft' | 'active' | 'archived' എന്നിവയിൽ ഒന്നായിരിക്കണം",
+      "cannotActivate": "ഫ്ലോ സജീവമാക്കാനാവില്ല — ആദ്യം താഴെയുള്ള പ്രശ്നങ്ങൾ പരിഹരിക്കുക.",
+      "cannotSaveActive": "ഈ ഫ്ലോ ലൈവാണ്, അതിനാൽ ഈ പ്രശ്നങ്ങളോടെ സേവ് ചെയ്യാനാവില്ല. അവ പരിഹരിക്കുക അല്ലെങ്കിൽ ആദ്യം ഫ്ലോ താൽക്കാലികമായി നിർത്തുക.",
+      "timeoutHoursInvalid": "on_timeout_hours 0-ൽ കൂടുതലും പരമാവധി {max} വരെയുമുള്ള ഒരു സംഖ്യയായിരിക്കണം.",
+      "nameEmpty": "name ശൂന്യമാകരുത്",
+      "unknownTemplate": "അജ്ഞാത template_slug \"{slug}\"",
+      "insertFailed": "ഫ്ലോ ചേർക്കാനായില്ല",
+      "nameRequired": "name നിർബന്ധമാണ്"
+    },
+    "quickReplies": {
+      "kindInvalid": "kind \"text\" അല്ലെങ്കിൽ \"interactive\" ആയിരിക്കണം",
+      "contentTextRequired": "ടെക്സ്റ്റ് ക്വിക്ക് റിപ്ലൈകൾക്ക് content_text നിർബന്ധമാണ്",
+      "titleRequired": "തലക്കെട്ട് നിർബന്ധമാണ്"
+    },
+    "broadcast": {
+      "alreadyRunning": "ഈ ബ്രോഡ്‌കാസ്റ്റിനായി ഒരു ഡെലിവറി ഇതിനകം പ്രവർത്തിക്കുന്നു. വീണ്ടും പുനരാരംഭിക്കുംമുമ്പ് അത് പൂർത്തിയാകാൻ കാത്തിരിക്കുക.",
+      "recipientsRequired": "`recipients` (മുൻഗണന) അല്ലെങ്കിൽ `phone_numbers` നൽകുക — ശൂന്യമല്ലാത്ത array ആയിരിക്കണം",
+      "templateNameRequired": "template_name നിർബന്ധമാണ്",
+      "templateMalformed": "ടെംപ്ലേറ്റ് വരി ഇവിടെ തെറ്റായ രൂപത്തിലാണ് — ബ്രോഡ്‌കാസ്റ്റ് ചെയ്യുംമുമ്പ് ശരിയാക്കാൻ ക്രമീകരണങ്ങളിൽ \"Meta-യിൽ നിന്ന് സിങ്ക്\" പ്രവർത്തിപ്പിക്കുക.",
+      "invalidPhoneFormat": "അസാധുവായ ഫോൺ നമ്പർ ഫോർമാറ്റ്"
+    },
+    "whatsappConfig": {
+      "fetchFailed": "കോൺഫിഗറേഷൻ ലഭ്യമാക്കാനായില്ല",
+      "noConfig": "ഇതുവരെ WhatsApp കോൺഫിഗറേഷൻ സേവ് ചെയ്തിട്ടില്ല. ഫോം പൂരിപ്പിച്ച് കോൺഫിഗറേഷൻ സേവ് ചെയ്യുക ക്ലിക്ക് ചെയ്യുക.",
+      "phoneIdDigits": "Phone Number ID-ൽ അക്കങ്ങൾ മാത്രമേ പാടുള്ളൂ — അത് Meta → WhatsApp → API Setup ന് കീഴിൽ കാണുന്ന സംഖ്യാ id ആണ്, ഫോൺ നമ്പറല്ല.",
+      "wabaIdDigits": "WhatsApp Business Account ID-ൽ അക്കങ്ങൾ മാത്രമേ പാടുള്ളൂ — Meta → WhatsApp → API Setup ൽ നിന്ന് പകർത്തുക.",
+      "validateFailed": "കോൺഫിഗറേഷൻ സ്ഥിരീകരിക്കാനായില്ല",
+      "numberLinkedElsewhere": "ഈ WhatsApp ഫോൺ നമ്പർ ഈ ഇൻസ്റ്റൻസിലെ മറ്റൊരു അക്കൗണ്ടുമായി ഇതിനകം ബന്ധിപ്പിച്ചിരിക്കുന്നു. ഓരോ ഫോൺ നമ്പറും ഒരു Metawox ഉപയോക്താവുമായി മാത്രമേ കണക്റ്റ് ചെയ്യാനാകൂ.",
+      "updateFailed": "കോൺഫിഗറേഷൻ അപ്‌ഡേറ്റ് ചെയ്യാനായില്ല",
+      "saveFailed": "കോൺഫിഗറേഷൻ സേവ് ചെയ്യാനായില്ല",
+      "deleteFailed": "കോൺഫിഗറേഷൻ ഡിലീറ്റ് ചെയ്യാനായില്ല",
+      "noConfigShort": "ഇതുവരെ WhatsApp കോൺഫിഗറേഷൻ സേവ് ചെയ്തിട്ടില്ല.",
+      "phoneCheckFailed": "ഫോൺ മെറ്റാഡാറ്റ പരിശോധന പരാജയപ്പെട്ടു: {message}",
+      "wabaNoApps": "WABA-യ്ക്ക് സബ്‌സ്ക്രൈബ് ചെയ്ത ആപ്പുകളില്ല. സബ്‌സ്ക്രൈബ് ചെയ്യാൻ കോൺഫിഗറേഷൻ വീണ്ടും സേവ് ചെയ്യുക.",
+      "wabaCheckFailed": "WABA സബ്‌സ്ക്രിപ്ഷൻ പരിശോധന പരാജയപ്പെട്ടു: {message}",
+      "noWabaId": "WABA ID സൂക്ഷിച്ചിട്ടില്ല — അതില്ലാതെ വെബ്‌ഹുക്കുകൾ ബന്ധിപ്പിക്കാനാവില്ല. ഫോമിൽ ചേർത്ത് വീണ്ടും സേവ് ചെയ്യുക."
+    },
+    "media": {
+      "idRequired": "Media ID നിർബന്ധമാണ്",
+      "fetchFailed": "മീഡിയ ലഭ്യമാക്കാനായില്ല",
+      "notFound": "മീഡിയ കണ്ടെത്തിയില്ല"
+    },
+    "react": {
+      "idEmojiRequired": "message_id ഉം emoji ഉം നിർബന്ധമാണ്",
+      "messageNotFound": "സന്ദേശം കണ്ടെത്തിയില്ല",
+      "notSent": "WhatsApp-ലേക്ക് അയയ്ക്കാത്ത സന്ദേശത്തോട് പ്രതികരിക്കാനാവില്ല",
+      "contactNoPhone": "കോൺടാക്റ്റിന് ഫോൺ നമ്പറോ WhatsApp ഉപയോക്തൃ ID-യോ ഇല്ല",
+      "unknownMetaError": "അജ്ഞാത Meta API പിശക്",
+      "metaError": "Meta API പിശക്: {message}",
+      "dbDeleteFailed": "പ്രതികരണം Meta-യ്ക്ക് അയച്ചു, എന്നാൽ DB-യിൽ നിന്ന് ഡിലീറ്റ് ചെയ്യാനായില്ല",
+      "dbUpsertFailed": "പ്രതികരണം Meta-യ്ക്ക് അയച്ചു, എന്നാൽ DB upsert പരാജയപ്പെട്ടു"
+    },
+    "send": {
+      "idsRequired": "conversation_id അല്ലെങ്കിൽ contact_id, കൂടാതെ message_type, നിർബന്ധമാണ്",
+      "contactNotFound": "കോൺടാക്റ്റ് കണ്ടെത്തിയില്ല",
+      "openConversationFailed": "ഈ കോൺടാക്റ്റിനായി സംഭാഷണം തുറക്കാനായില്ല"
+    },
+    "templates": {
+      "invalidId": "അസാധുവായ ടെംപ്ലേറ്റ് id.",
+      "invalidJsonBody": "അസാധുവായ JSON ബോഡി.",
+      "notFound": "ടെംപ്ലേറ്റ് കണ്ടെത്തിയില്ല.",
+      "neverSubmitted": "ഈ ടെംപ്ലേറ്റ് ഒരിക്കലും Meta-യ്ക്ക് സമർപ്പിച്ചിട്ടില്ല — പകരം സമർപ്പിക്കാൻ പുതിയ ടെംപ്ലേറ്റ് ഉപയോഗിക്കുക.",
+      "statusNotEditable": "{status} സ്റ്റാറ്റസിലുള്ള ടെംപ്ലേറ്റുകൾ എഡിറ്റ് ചെയ്യാനാവില്ല. അനുവദനീയം: APPROVED, REJECTED, PAUSED.",
+      "categoryLockedApproved": "അംഗീകരിച്ച ടെംപ്ലേറ്റിന്റെ വിഭാഗം മാറ്റാൻ Meta അനുവദിക്കുന്നില്ല. പകരം പുതിയ ടെംപ്ലേറ്റ് സൃഷ്ടിക്കുക.",
+      "validationFailed": "സാധുതാ പരിശോധന പരാജയപ്പെട്ടു.",
+      "headerUploadFailed": "ഹെഡർ മീഡിയ അപ്‌ലോഡ് പരാജയപ്പെട്ടു.",
+      "metaEditFailed": "Meta എഡിറ്റ് പരാജയപ്പെട്ടു.",
+      "editedSaveFailed": "Meta-യിൽ എഡിറ്റ് ചെയ്തു, എന്നാൽ ഇവിടെ സേവ് ചെയ്യാനായില്ല: {message}. വീണ്ടെടുക്കാൻ \"Meta-യിൽ നിന്ന് സിങ്ക്\" പ്രവർത്തിപ്പിക്കുക.",
+      "editFailed": "ടെംപ്ലേറ്റ് എഡിറ്റ് ചെയ്യാനായില്ല.",
+      "notConfiguredDelete": "WhatsApp കോൺഫിഗർ ചെയ്തിട്ടില്ല — Meta-യിൽ ഡിലീറ്റ് ചെയ്യാനാവില്ല.",
+      "metaDeleteFailed": "Meta ഡിലീറ്റ് പരാജയപ്പെട്ടു.",
+      "deletedLocalFailed": "Meta-യിൽ ഡിലീറ്റ് ചെയ്തു, എന്നാൽ ഇവിടെ ഡിലീറ്റ് ചെയ്യാനായില്ല: {message}.",
+      "deleteFailed": "ടെംപ്ലേറ്റ് ഡിലീറ്റ് ചെയ്യാനായില്ല.",
+      "metaSubmitFailed": "Meta സമർപ്പണം പരാജയപ്പെട്ടു.",
+      "rateLimit": "Meta നിരക്ക് പരിധിയിൽ എത്തി (മണിക്കൂറിൽ 100 ടെംപ്ലേറ്റ് സൃഷ്ടിക്കൽ). പിന്നീട് വീണ്ടും ശ്രമിക്കുക.",
+      "submittedSaveFailed": "Meta-യ്ക്ക് സമർപ്പിച്ചു, എന്നാൽ ഇവിടെ സേവ് ചെയ്യാനായില്ല: {message}. വീണ്ടെടുക്കാൻ \"Meta-യിൽ നിന്ന് സിങ്ക്\" പ്രവർത്തിപ്പിക്കുക.",
+      "alreadyExists": "{name} ({language}) എന്ന പേരിൽ ഒരു ടെംപ്ലേറ്റ് ഈ അക്കൗണ്ടിൽ ഇതിനകം നിലവിലുണ്ട്. പുതിയത് സൃഷ്ടിക്കുന്നതിനുപകരം ആ ടെംപ്ലേറ്റ് എഡിറ്റ് ചെയ്യുക അല്ലെങ്കിൽ വീണ്ടും സമർപ്പിക്കുക.",
+      "submitFailed": "ടെംപ്ലേറ്റ് സമർപ്പിക്കാനായില്ല.",
+      "metaApiStatus": "Meta API പിശക്: {status}",
+      "syncFailed": "ടെംപ്ലേറ്റുകൾ സിങ്ക് ചെയ്യാനായില്ല"
+    }
+  }
+}
