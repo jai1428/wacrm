@@ -111,7 +111,7 @@ export function NodeConfigForm({
           <SaveToFieldRow
             value={(cfg as { save_to_field?: string }).save_to_field ?? ""}
             onChange={(v) => onUpdateConfig({ save_to_field: v || undefined })}
-            what="the tapped choice"
+            what="choice"
           />
         </>
       );
@@ -130,7 +130,7 @@ export function NodeConfigForm({
           <SaveToFieldRow
             value={(cfg as { save_to_field?: string }).save_to_field ?? ""}
             onChange={(v) => onUpdateConfig({ save_to_field: v || undefined })}
-            what="the tapped choice"
+            what="choice"
           />
         </>
       );
@@ -182,7 +182,7 @@ export function NodeConfigForm({
           <SaveToFieldRow
             value={(cfg as { save_to_field?: string }).save_to_field ?? ""}
             onChange={(v) => onUpdateConfig({ save_to_field: v || undefined })}
-            what="the answer"
+            what="answer"
           />
           <NextNodeRow
             value={(cfg as { next_node_key?: string }).next_node_key ?? ""}
@@ -1087,27 +1087,28 @@ function SendMediaForm({
 }
 
 /** Optionally keep the customer's answer on the lead, in one of the workspace's lead fields. */
-function SaveToFieldRow({ value, onChange, what }: { value: string; onChange: (v: string) => void; what: string }) {
+function SaveToFieldRow({ value, onChange, what }: { value: string; onChange: (v: string) => void; what: "choice" | "answer" }) {
+  const tm = useTranslations("More.flowField");
   const fields = useFieldDefs("contact");
   if (!fields || (fields.length === 0 && !value)) return null;
   return (
     <div>
-      <label className="mb-1 block text-xs text-muted-foreground">Save {what} to a lead field (optional)</label>
+      <label className="mb-1 block text-xs text-muted-foreground">{tm("saveTo", { what })}</label>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="h-9 w-full rounded-md border border-border bg-muted px-2 text-sm text-foreground"
       >
-        <option value="">Don&apos;t save</option>
+        <option value="">{tm("dontSave")}</option>
         {fields.map((f) => (
           <option key={f.id} value={f.id}>
             {f.field_name}
           </option>
         ))}
-        {value && !fields.some((f) => f.id === value) && <option value={value}>A field that was deleted</option>}
+        {value && !fields.some((f) => f.id === value) && <option value={value}>{tm("deleted")}</option>}
       </select>
       <p className="mt-1 text-[10px] text-muted-foreground">
-        Shows on the lead&apos;s details. For a dropdown field, the answer must match one of its options.
+        {tm("hint")}
       </p>
     </div>
   );
