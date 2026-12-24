@@ -87,10 +87,6 @@
           "label": "कॉन्टैक्ट का पहला मैसेज",
           "hint": "जब यह कॉन्टैक्ट पहली बार आपको मैसेज करे (हाथ से जोड़े गए कॉन्टैक्ट्स पर भी काम करता है)"
         },
-        "keyword_match": {
-          "label": "कीवर्ड मेल",
-          "hint": "मैसेज में ख़ास कीवर्ड हो"
-        },
         "interactive_reply": {
           "label": "बटन / सूची से जवाब",
           "hint": "ग्राहक ऐसा बटन या सूची की पंक्ति टैप करे जिसकी id मेल खाए — कई ऑटोमेशन में मेन्यू जोड़ें"
@@ -114,8 +110,6 @@
       },
       "trigger": "ट्रिगर",
       "triggerType": "ट्रिगर का प्रकार",
-      "keywords": "कीवर्ड",
-      "keywordsHint": "कॉमा से अलग सूची (जैसे hello, help, buy)",
       "replyIds": "जवाब ID",
       "replyIdsHint": "yes, no, more_info",
       "replyIdsHelp": "मिलाने के लिए बटन/सूची-पंक्ति की id, कॉमा से अलग, बिल्कुल वैसी ही। वही id इस्तेमाल करें जो आपने 'बटन भेजें' / 'सूची भेजें' स्टेप में रखी हैं।",
@@ -216,7 +210,6 @@
         "placeholderTag": "टैग id",
         "urlLabel": "URL",
         "headersLabel": "हेडर",
-        "placeholderHeaders": "{\"Authorization\": \"Bearer ...\"}",
         "bodyTemplateLabel": "बॉडी टेम्पलेट",
         "placeholderBody": "{\"id\": \"{{ contact.id }}\"}",
         "matchType": "मिलान का प्रकार",
@@ -273,8 +266,6 @@
       "runCount": "{count} {count, plural, =1 {रन} other {रन}}",
       "edit": "बदलें",
       "delete": "डिलीट करें",
-      "triggerKeywordNone": "कीवर्ड पर चलता है (कोई सेट नहीं)",
-      "triggerKeyword": "इन पर चलता है: {keywords}",
       "triggerFirstInbound": "कॉन्टैक्ट के बिल्कुल पहले आने वाले मैसेज पर चलता है",
       "triggerManual": "हाथ से चलाना",
       "cloneFailedStatus": "कॉपी नहीं बन सकी: {status}"
@@ -307,11 +298,8 @@
     "builder": {
       "triggerTitle": "ट्रिगर",
       "whenLabel": "जब…",
-      "triggerKeywordTitle": "मैसेज में कोई कीवर्ड हो",
       "triggerFirstInboundTitle": "ग्राहक का बिल्कुल पहला आने वाला मैसेज",
       "triggerManualTitle": "सिर्फ़ हाथ से (अपने आप नहीं)",
-      "keywordsLabel": "कीवर्ड (कॉमा से अलग)",
-      "keywordsPlaceholder": "support, help, hi",
       "entryNodeTitle": "शुरुआती नोड:",
       "entryNodePlaceholder": "पहला नोड चुनें…",
       "nodesTitle": "नोड ({count})",
@@ -321,7 +309,6 @@
       "removeNode": "नोड हटाएँ",
       "showAdvanced": "एडवांस्ड दिखाएँ",
       "hideAdvanced": "एडवांस्ड छिपाएँ",
-      "nodeKeyLabel": "नोड key (अंदरूनी पहचान — एनालिटिक्स के लिए इसे न बदलें)",
       "replyIdsHint": "हर विकल्प की जवाब ID ऊपर दिखाई गई है। ग्राहक के टैप करने पर WhatsApp इन्हें लौटाता है; आम तौर पर इन्हें बदलने की ज़रूरत नहीं।",
       "badgeEntry": "शुरुआत",
       "noNodesYet": "अभी कोई नोड नहीं।",
@@ -335,9 +322,6 @@
         "advancesTo": "आगे जाता है",
         "textToCustomer": "ग्राहक को भेजा जाने वाला टेक्स्ट",
         "promptToCustomer": "ग्राहक से पूछा जाने वाला सवाल",
-        "varKeyLabel": "वेरिएबल key (flow_runs.vars में सेव; अक्षर, अंक और अंडरस्कोर)",
-        "varKeyPlaceholder": "जैसे name, email, company",
-        "varKeyHelp": "आगे के सवालों और हैंडऑफ़ नोट्स में इसका इस्तेमाल करें",
         "advanceAfterCapture": "सेव करने के बाद आगे जाएँ",
         "internalNote": "अंदरूनी नोट (बातचीत संभालने वाले एजेंट के लिए)",
         "endNodeHelp": "आख़िरी नोड। यहाँ पहुँचने पर रन पूरा माना जाता है। कोई सेटिंग ज़रूरी नहीं।",
@@ -446,8 +430,7 @@
     },
     "validation": {
       "noIssues": "कोई समस्या नहीं। चालू करने के लिए तैयार।",
-      "summary": "{errorCount} {errorCount, plural, =1 {त्रुटि} other {त्रुटियाँ}}, {warningCount} {warningCount, plural, =1 {चेतावनी} other {चेतावनियाँ}}",
-      "jumpToNode": "नोड {key} पर जाएँ"
+      "summary": "{errorCount} {errorCount, plural, =1 {त्रुटि} other {त्रुटियाँ}}, {warningCount} {warningCount, plural, =1 {चेतावनी} other {चेतावनियाँ}}"
     },
     "editorState": {
       "saved": "सेव हो गया।",
@@ -512,7 +495,6 @@
     "lead_qualifier": {
       "name": "लीड की जाँच",
       "description": "आने वाली लीड को छाँटने के लिए जाँच के सवाल पूछें।",
-      "keywords": "pricing,quote,buy,कीमत,रेट",
       "text": "बढ़िया — कीमत में मदद करके ख़ुशी होगी! एक छोटा सवाल: आपको लगभग कितने लोगों के लिए चाहिए?"
     },
     "follow_up_reminder": {
@@ -525,7 +507,6 @@
     "welcome_menu": {
       "name": "स्वागत मेन्यू",
       "description": "कीवर्ड लिखने वाले ग्राहकों का स्वागत करें और नए या पुराने ग्राहक के हिसाब से सही एजेंट तक पहुँचाएँ।",
-      "keywords": "support,help,hi,मदद,नमस्ते",
       "text": "नमस्ते! 👋 सपोर्ट में आपका स्वागत है। क्या आप पुराने ग्राहक हैं या नए?",
       "footer": "आगे बढ़ने के लिए नीचे का बटन दबाएँ।",
       "existingButton": "पुराना ग्राहक",
@@ -536,7 +517,6 @@
     "faq_bot": {
       "name": "FAQ बॉट",
       "description": "आम सवालों के जवाब अपने आप दें। ग्राहक सूची से विषय चुनता है; बॉट जवाब देकर ख़त्म करता है।",
-      "keywords": "faq,question,info,सवाल,जानकारी",
       "text": "मैं आपकी किस बारे में मदद करूँ?",
       "buttonLabel": "विषय देखें",
       "commonSection": "आम सवाल",
