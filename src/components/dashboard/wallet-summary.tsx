@@ -49,7 +49,7 @@ export function WalletSummary() {
         <CardTitle>Wallets</CardTitle>
         <CardDescription>Prepaid balances for Metawox AI and template message fees.</CardDescription>
         <CardAction>
-          <Link href="/settings?tab=wallets" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
+          <Link href="/wallet" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
             Recharge
           </Link>
         </CardAction>

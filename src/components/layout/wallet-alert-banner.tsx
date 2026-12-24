@@ -99,7 +99,7 @@ export function WalletAlertBanner() {
       </div>
       <div className="flex items-center gap-2">
         <Link
-          href="/settings?tab=wallets"
+          href="/wallet"
           className="inline-flex h-8 items-center rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-[var(--primary-hover)]"
         >
           Recharge

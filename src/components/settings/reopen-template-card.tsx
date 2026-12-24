@@ -84,7 +84,7 @@ export function ReopenTemplateCard() {
           <p className="text-sm text-muted-foreground">
             No approved template fits yet. It needs Meta approval, no image or video header, and at most one variable
             (the name). Add &quot;Reopen chat&quot; from the{" "}
-            <Link href="/settings?tab=templates" className="text-primary underline">
+            <Link href="/templates" className="text-primary underline">
               template library
             </Link>{" "}
             and submit it to Meta.

@@ -85,7 +85,7 @@ export function CostEstimate({
       {short && (
         <p className="text-xs font-medium text-destructive">
           Your message wallet won&apos;t cover this broadcast; sending stops when it runs out.{' '}
-          <Link href="/settings?tab=wallets" className="underline">
+          <Link href="/wallet" className="underline">
             Recharge
           </Link>
         </p>

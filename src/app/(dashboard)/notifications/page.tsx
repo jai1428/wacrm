@@ -149,7 +149,7 @@ export default function NotificationsPage() {
     (n: Notification) => {
       if (!n.read_at) markRead(n.id);
       if (n.type === 'wallet_low') {
-        router.push('/settings?tab=wallets');
+        router.push('/wallet');
       } else if (n.conversation_id) {
         router.push(`/inbox?c=${n.conversation_id}`);
       }
