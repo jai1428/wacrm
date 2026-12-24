@@ -17,6 +17,7 @@ import { findExistingContact, isUniqueViolation } from '@/lib/contacts/dedupe'
 import { reopenClosedConversation } from '@/lib/conversations/reopen'
 import { claimFirstInboundMessage } from '@/lib/conversations/first-inbound'
 import { captureReferralSource } from '@/lib/contacts/referral-source'
+import { recordAdClick } from '@/lib/ads/clicks'
 import {
   verifyMetaWebhookSignature,
   verifyTokenMatches,
@@ -671,6 +672,18 @@ async function processMessage(
   )
   if (!convResult) return
   const conversation = convResult.conversation
+
+  // Every ad tap, not only the first (roadmap #23).
+  if (message.referral) {
+    await recordAdClick(supabaseAdmin(), {
+      accountId,
+      contactId: contactRecord.id,
+      conversationId: conversation.id,
+      referral: message.referral,
+      metaTimestamp: message.timestamp,
+      isNewContact: contactOutcome.wasCreated,
+    })
+  }
 
   // Emit conversation.created as soon as the thread is opened — BEFORE
   // the reaction short-circuit below — so a conversation first opened by
