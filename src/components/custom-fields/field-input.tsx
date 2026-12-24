@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
@@ -25,6 +26,7 @@ function toLocalDateTime(iso: string): string {
 
 /** The right input for each field type. */
 export function FieldInput({ field, value, onChange, id, invalid, compact, disabled }: Props) {
+  const t = useTranslations('FieldInput');
   const base = cn(
     'bg-muted border-border text-foreground placeholder:text-muted-foreground',
     compact ? 'h-8 text-sm' : '',
@@ -62,16 +64,16 @@ export function FieldInput({ field, value, onChange, id, invalid, compact, disab
     case 'boolean':
       return (
         <select {...common} value={value} onChange={(e) => onChange(e.target.value)} className={selectCls}>
-          <option value="">Not set</option>
-          <option value="yes">Yes</option>
-          <option value="no">No</option>
+          <option value="">{t('notSet')}</option>
+          <option value="yes">{t('yes')}</option>
+          <option value="no">{t('no')}</option>
         </select>
       );
     case 'select': {
       const choices = choicesOf(field);
       return (
         <select {...common} value={value} onChange={(e) => onChange(e.target.value)} className={selectCls}>
-          <option value="">Not set</option>
+          <option value="">{t('notSet')}</option>
           {value && !choices.includes(value) && <option value={value}>{value}</option>}
           {choices.map((c) => (
             <option key={c} value={c}>
@@ -105,7 +107,7 @@ export function FieldInput({ field, value, onChange, id, invalid, compact, disab
               </button>
             );
           })}
-          {all.length === 0 && <span className="text-xs text-muted-foreground">No options set up yet.</span>}
+          {all.length === 0 && <span className="text-xs text-muted-foreground">{t('noOptions')}</span>}
         </div>
       );
     }

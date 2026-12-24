@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { Loader2, PackagePlus } from 'lucide-react';
 import { toast } from 'sonner';
@@ -8,12 +9,13 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/hooks/use-auth';
 import { createClient } from '@/lib/supabase/client';
-import { fieldTypeLabel } from '@/lib/custom-fields/field-types';
+import { FIELD_TYPES, fieldTypeLabel } from '@/lib/custom-fields/field-types';
 import { INDUSTRIES, type IndustryPack, type PackField } from '@/lib/custom-fields/industry-packs';
 import { invalidateFieldDefs } from '@/components/custom-fields/use-field-defs';
 import { clearDispositionCache } from '@/components/leads/lead-panel';
 
 function FieldList({ title, fields }: { title: string; fields: PackField[] }) {
+  const tf = useTranslations('FieldTypes');
   if (fields.length === 0) return null;
   return (
     <div>
@@ -21,7 +23,7 @@ function FieldList({ title, fields }: { title: string; fields: PackField[] }) {
       <ul className="flex flex-wrap gap-1.5">
         {fields.map((f) => (
           <li key={f.name} className="rounded-full border border-border px-2 py-0.5 text-xs text-muted-foreground">
-            {f.name} <span className="text-muted-foreground/70">· {fieldTypeLabel(f.type)}</span>
+            {f.name} <span className="text-muted-foreground/70">· {FIELD_TYPES.some((x) => x.type === f.type) ? tf(`types.${f.type}.label`) : fieldTypeLabel(f.type)}</span>
           </li>
         ))}
       </ul>
@@ -32,6 +34,8 @@ function FieldList({ title, fields }: { title: string; fields: PackField[] }) {
 /** Apply an industry starter pack to an existing workspace. Admins only (enforced by the database too). */
 export function StarterPackCard() {
   const { accountId } = useAuth();
+  const t = useTranslations('StarterPack');
+  const ti = useTranslations('Industries');
   const [catalog, setCatalog] = useState<Record<string, IndustryPack> | null>(null);
   const [industry, setIndustry] = useState('');
   const [applying, setApplying] = useState(false);
@@ -61,18 +65,15 @@ export function StarterPackCard() {
     setApplying(false);
     setConfirming(false);
     if (error) {
-      toast.error("Couldn't apply the starter pack.");
+      toast.error(t('applyFailed'));
       return;
     }
     const r = data as { fields_added: number; outcomes_added: number; pipeline_added: boolean; pipeline_name: string | null };
     invalidateFieldDefs();
     clearDispositionCache();
-    const parts = [
-      `${r.fields_added} ${r.fields_added === 1 ? 'field' : 'fields'}`,
-      `${r.outcomes_added} lead ${r.outcomes_added === 1 ? 'outcome' : 'outcomes'}`,
-    ];
-    if (r.pipeline_added && r.pipeline_name) parts.push(`the "${r.pipeline_name}" pipeline`);
-    toast.success(`Added ${parts.join(', ')}.`);
+    const parts = [t('fields', { count: r.fields_added }), t('outcomes', { count: r.outcomes_added })];
+    if (r.pipeline_added && r.pipeline_name) parts.push(t('pipeline', { name: r.pipeline_name }));
+    toast.success(t('added', { list: parts.join(', ') }));
   }
 
   return (
@@ -80,12 +81,9 @@ export function StarterPackCard() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-foreground">
           <PackagePlus className="size-4 text-primary" />
-          Industry starter pack
+          {t('title')}
         </CardTitle>
-        <CardDescription className="text-muted-foreground">
-          Ready-made fields, lead outcomes and a sales pipeline for your kind of business. Applying adds what&apos;s missing and never
-          changes or removes what you already have.
-        </CardDescription>
+        <CardDescription className="text-muted-foreground">{t('description')}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <select
@@ -94,13 +92,13 @@ export function StarterPackCard() {
             setIndustry(e.target.value);
             setConfirming(false);
           }}
-          aria-label="Industry"
+          aria-label={t('industry')}
           className="h-9 w-full max-w-sm rounded-md border border-border bg-background px-2 text-sm text-foreground"
         >
-          <option value="">Choose an industry</option>
+          <option value="">{t('choose')}</option>
           {INDUSTRIES.filter((i) => i.key !== 'other').map((i) => (
             <option key={i.key} value={i.key}>
-              {i.label}
+              {ti(`${i.key}.label`)}
             </option>
           ))}
         </select>
@@ -108,17 +106,17 @@ export function StarterPackCard() {
         {industry && !catalog && <Loader2 className="size-4 animate-spin text-primary" />}
         {pack && (
           <div className="space-y-3 rounded-lg border border-border p-3">
-            <FieldList title="Lead fields" fields={pack.lead_fields} />
-            <FieldList title="Deal fields" fields={pack.deal_fields} />
-            <FieldList title="Company fields" fields={pack.company_fields} />
+            <FieldList title={t('leadFields')} fields={pack.lead_fields} />
+            <FieldList title={t('dealFields')} fields={pack.deal_fields} />
+            <FieldList title={t('companyFields')} fields={pack.company_fields} />
             {pack.dispositions.length > 0 && (
               <p className="text-xs text-muted-foreground">
-                <span className="font-medium text-foreground">Lead outcomes:</span> {pack.dispositions.map((d) => d.label).join(', ')}
+                {t.rich('outcomesLabel', { list: pack.dispositions.map((d) => d.label).join(', '), b: (c) => <span className="font-medium text-foreground">{c}</span> })}
               </p>
             )}
             {pack.pipeline && (
               <p className="text-xs text-muted-foreground">
-                <span className="font-medium text-foreground">Pipeline &quot;{pack.pipeline.name}&quot;:</span> {pack.pipeline.stages.join(' → ')}
+                {t.rich('pipelineLabel', { name: pack.pipeline.name, stages: pack.pipeline.stages.join(' → '), b: (c) => <span className="font-medium text-foreground">{c}</span> })}
               </p>
             )}
           </div>
@@ -127,19 +125,19 @@ export function StarterPackCard() {
         {pack &&
           (confirming ? (
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm text-foreground">Add these to your workspace?</span>
+              <span className="text-sm text-foreground">{t('confirm')}</span>
               <Button size="sm" variant="outline" className="border-border" onClick={() => setConfirming(false)}>
-                Cancel
+                {t('cancel')}
               </Button>
               <Button size="sm" onClick={apply} disabled={applying}>
                 {applying && <Loader2 className="size-3.5 animate-spin" />}
-                Yes, add them
+                {t('yes')}
               </Button>
             </div>
           ) : (
             <Button variant="outline" className="border-border" onClick={() => setConfirming(true)}>
               <PackagePlus className="size-4" />
-              Apply {pack.label} pack
+              {t('apply', { name: ti(`${industry}.label`) })}
             </Button>
           ))}
       </CardContent>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
@@ -17,6 +18,7 @@ import type { MessageTemplate } from "@/types";
  */
 export function ReopenTemplateCard() {
   const { accountId, canEditSettings } = useAuth();
+  const t = useTranslations("ReopenTemplate");
   const [templates, setTemplates] = useState<MessageTemplate[] | null>(null);
   const [saved, setSaved] = useState("");
   const [choice, setChoice] = useState("");
@@ -57,11 +59,11 @@ export function ReopenTemplateCard() {
       .eq("id", accountId);
     setSaving(false);
     if (error) {
-      toast.error("Couldn't save the reopen template.");
+      toast.error(t("saveFailed"));
       return;
     }
     setSaved(choice);
-    toast.success(choice ? "Reopen template saved" : "Reopen button turned off");
+    toast.success(choice ? t("saved") : t("off"));
   }
 
   return (
@@ -69,45 +71,42 @@ export function ReopenTemplateCard() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-foreground">
           <MessageCircleReply className="size-4 text-primary" />
-          Reopen chats after 24 hours
+          {t("title")}
         </CardTitle>
-        <CardDescription className="text-muted-foreground">
-          WhatsApp only allows free replies for 24 hours after the customer&apos;s last message. After that, the chat
-          shows a Reopen chat button that sends this template with the customer&apos;s first name. Once they reply, you
-          can chat freely again.
-        </CardDescription>
+        <CardDescription className="text-muted-foreground">{t("description")}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         {templates === null ? (
           <Loader2 className="size-4 animate-spin text-primary" />
         ) : eligible.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            No approved template fits yet. It needs Meta approval, no image or video header, and at most one variable
-            (the name). Add &quot;Reopen chat&quot; from the{" "}
-            <Link href="/templates" className="text-primary underline">
-              template library
-            </Link>{" "}
-            and submit it to Meta.
+            {t.rich("none", {
+              link: (c) => (
+                <Link href="/templates" className="text-primary underline">
+                  {c}
+                </Link>
+              ),
+            })}
           </p>
         ) : (
           <label className="grid gap-2 sm:max-w-md">
-            <span className="text-sm text-muted-foreground">Template</span>
+            <span className="text-sm text-muted-foreground">{t("template")}</span>
             <select
               value={choice}
               disabled={!canEditSettings}
               onChange={(e) => setChoice(e.target.value)}
               className="h-9 rounded-md border border-border bg-background px-2 text-sm text-foreground disabled:opacity-60"
             >
-              <option value="">None (no Reopen chat button)</option>
-              {eligible.map((t) => (
-                <option key={t.id} value={`${t.name}|${t.language ?? ""}`}>
-                  {t.name} ({t.language}, {t.category})
+              <option value="">{t("noButton")}</option>
+              {eligible.map((x) => (
+                <option key={x.id} value={`${x.name}|${x.language ?? ""}`}>
+                  {x.name} ({x.language}, {x.category})
                 </option>
               ))}
             </select>
             {choice && (
               <span className="text-xs text-muted-foreground">
-                {eligible.find((t) => `${t.name}|${t.language ?? ""}` === choice)?.body_text}
+                {eligible.find((x) => `${x.name}|${x.language ?? ""}` === choice)?.body_text}
               </span>
             )}
           </label>
@@ -115,7 +114,7 @@ export function ReopenTemplateCard() {
         {canEditSettings && eligible.length > 0 && (
           <Button onClick={save} disabled={saving || choice === saved}>
             {saving && <Loader2 className="size-4 animate-spin" />}
-            Save
+            {t("save")}
           </Button>
         )}
       </CardContent>

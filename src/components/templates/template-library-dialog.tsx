@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -28,6 +29,7 @@ export function TemplateLibraryDialog({
   onOpenChange: (open: boolean) => void;
   onPick: (template: LibraryTemplate) => void;
 }) {
+  const t = useTranslations('TemplateLibrary');
   const [industry, setIndustry] = useState<Industry | 'all'>('all');
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string>(TEMPLATE_LIBRARY[0].id);
@@ -35,26 +37,23 @@ export function TemplateLibraryDialog({
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
     return TEMPLATE_LIBRARY.filter(
-      (t) =>
-        (industry === 'all' || t.industry === industry) &&
-        (!q || `${t.title} ${t.useFor} ${t.body_text} ${t.industry}`.toLowerCase().includes(q)),
+      (x) =>
+        (industry === 'all' || x.industry === industry) &&
+        (!q || `${x.title} ${x.useFor} ${x.body_text} ${x.industry}`.toLowerCase().includes(q)),
     );
   }, [industry, query]);
 
-  const selected = list.find((t) => t.id === selectedId) ?? list[0] ?? null;
+  const selected = list.find((x) => x.id === selectedId) ?? list[0] ?? null;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90vh] overflow-hidden border-border bg-popover sm:max-w-4xl">
         <DialogHeader>
-          <DialogTitle className="text-popover-foreground">Template library</DialogTitle>
-          <DialogDescription className="text-muted-foreground">
-            Ready-made templates written to pass Meta review. Pick one, change the wording and links to suit your
-            business, then send it to Meta for approval.
-          </DialogDescription>
+          <DialogTitle className="text-popover-foreground">{t('title')}</DialogTitle>
+          <DialogDescription className="text-muted-foreground">{t('description')}</DialogDescription>
         </DialogHeader>
 
-        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Industry">
+        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label={t('industry')}>
           {(['all', ...INDUSTRIES] as const).map((key) => (
             <button
               key={key}
@@ -69,7 +68,7 @@ export function TemplateLibraryDialog({
                   : 'border-border text-muted-foreground hover:text-foreground',
               )}
             >
-              {key === 'all' ? 'All' : key}
+              {key === 'all' ? t('all') : key}
             </button>
           ))}
         </div>
@@ -81,30 +80,30 @@ export function TemplateLibraryDialog({
               <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search templates"
+                placeholder={t('search')}
                 className="pl-8"
-                aria-label="Search templates"
+                aria-label={t('search')}
               />
             </div>
             <ul className="max-h-[52vh] space-y-1 overflow-y-auto pr-1">
-              {list.length === 0 && <li className="p-3 text-sm text-muted-foreground">No templates match.</li>}
-              {list.map((t) => (
-                <li key={t.id}>
+              {list.length === 0 && <li className="p-3 text-sm text-muted-foreground">{t('noMatch')}</li>}
+              {list.map((x) => (
+                <li key={x.id}>
                   <button
                     type="button"
-                    onClick={() => setSelectedId(t.id)}
+                    onClick={() => setSelectedId(x.id)}
                     className={cn(
                       'w-full rounded-lg border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                      selected?.id === t.id ? 'border-primary bg-primary/5' : 'border-transparent hover:bg-muted',
+                      selected?.id === x.id ? 'border-primary bg-primary/5' : 'border-transparent hover:bg-muted',
                     )}
                   >
                     <span className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-medium text-foreground">{t.title}</span>
-                      <span className="text-[11px] text-muted-foreground">{t.category}</span>
+                      <span className="text-sm font-medium text-foreground">{x.title}</span>
+                      <span className="text-[11px] text-muted-foreground">{x.category}</span>
                     </span>
                     <span className="block truncate text-xs text-muted-foreground">
-                      {industry === 'all' ? `${t.industry}: ` : ''}
-                      {t.useFor}
+                      {industry === 'all' ? `${x.industry}: ` : ''}
+                      {x.useFor}
                     </span>
                   </button>
                 </li>
@@ -117,7 +116,7 @@ export function TemplateLibraryDialog({
               <div>
                 <p className="text-sm font-semibold text-foreground">{selected.title}</p>
                 <p className="text-xs text-muted-foreground">
-                  {selected.category} template · {selected.useFor}
+                  {t('categoryTemplate', { category: selected.category })} · {selected.useFor}
                 </p>
               </div>
               <PhonePreview
@@ -129,14 +128,12 @@ export function TemplateLibraryDialog({
                 buttons={selected.buttons}
               />
               <p className="text-xs text-muted-foreground">
-                Shown with sample values. {'{{1}}'}, {'{{2}}'} and so on are filled in for each customer when you send.
-                {selected.buttons?.some((b) => b.type === 'URL') && ' Change the example.com links to your own before submitting.'}
-                {selected.category === 'Marketing'
-                  ? " Meta charges more for marketing templates than utility ones."
-                  : ' Utility templates must be about something the customer did or asked for, with no offers.'}
+                {t('samples', { first: '{{1}}', second: '{{2}}' })}
+                {selected.buttons?.some((b) => b.type === 'URL') && t('changeLinks')}
+                {selected.category === 'Marketing' ? t('marketing') : t('utility')}
               </p>
               <div>
-                <Button onClick={() => onPick(selected)}>Use this template</Button>
+                <Button onClick={() => onPick(selected)}>{t('use')}</Button>
               </div>
             </div>
           )}

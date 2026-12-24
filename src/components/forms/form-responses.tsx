@@ -1,5 +1,6 @@
 'use client';
 
+import { useFormatter, useTranslations } from 'next-intl';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Download, Inbox } from 'lucide-react';
@@ -24,6 +25,8 @@ function csvCell(v: string): string {
 /** Every submission of a form, newest first, with a CSV download. */
 export function FormResponses({ formId, formName, fields }: { formId: string; formName: string; fields: FormField[] }) {
   const [rows, setRows] = useState<ResponseRow[] | null>(null);
+  const t = useTranslations('FormResponses');
+  const format = useFormatter();
 
   useEffect(() => {
     createClient()
@@ -46,7 +49,7 @@ export function FormResponses({ formId, formName, fields }: { formId: string; fo
 
   function download() {
     if (!rows) return;
-    const header = ['Submitted', 'Name', 'Phone', ...columns.map((c) => c.label)];
+    const header = [t('submitted'), t('name'), t('phone'), ...columns.map((c) => c.label)];
     const lines = rows.map((r) => {
       const by = new Map(r.answers.map((a) => [a.key, a.text]));
       return [new Date(r.created_at).toISOString(), r.contacts?.name ?? '', r.contacts?.phone ?? '', ...columns.map((c) => by.get(c.key) ?? '')];
@@ -55,18 +58,18 @@ export function FormResponses({ formId, formName, fields }: { formId: string; fo
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${formName.replace(/[^\w\- ]+/g, '').trim() || 'form'} responses.csv`;
+    a.download = `${t('fileName', { name: formName.replace(/[^\w\- ]+/g, '').trim() || t('form') })}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   }
 
-  if (!rows) return <p className="py-8 text-center text-sm text-muted-foreground">Loading…</p>;
+  if (!rows) return <p className="py-8 text-center text-sm text-muted-foreground">{t('loading')}</p>;
   if (rows.length === 0) {
     return (
       <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-border py-12 text-center">
         <Inbox className="size-6 text-muted-foreground" aria-hidden />
-        <p className="text-sm font-medium text-foreground">No responses yet</p>
-        <p className="max-w-sm text-xs text-muted-foreground">Send the form from a chat (the + button in the message box). Answers show up here and in the chat.</p>
+        <p className="text-sm font-medium text-foreground">{t('empty')}</p>
+        <p className="max-w-sm text-xs text-muted-foreground">{t('emptyHint')}</p>
       </div>
     );
   }
@@ -75,19 +78,19 @@ export function FormResponses({ formId, formName, fields }: { formId: string; fo
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <p className="text-sm text-muted-foreground">
-          {rows.length} response{rows.length === 1 ? '' : 's'}
+          {t('count', { count: rows.length })}
         </p>
         <Button variant="outline" size="sm" onClick={download}>
           <Download className="size-3.5" aria-hidden />
-          Download CSV
+          {t('download')}
         </Button>
       </div>
       <div className="overflow-x-auto rounded-lg border border-border">
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Submitted</TableHead>
-              <TableHead>Contact</TableHead>
+              <TableHead>{t('submitted')}</TableHead>
+              <TableHead>{t('contact')}</TableHead>
               {columns.map((c) => (
                 <TableHead key={c.key}>{c.label}</TableHead>
               ))}
@@ -99,15 +102,15 @@ export function FormResponses({ formId, formName, fields }: { formId: string; fo
               return (
                 <TableRow key={r.id}>
                   <TableCell className="whitespace-nowrap text-xs text-muted-foreground">
-                    {new Date(r.created_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}
+                    {format.dateTime(new Date(r.created_at), { dateStyle: 'medium', timeStyle: 'short' })}
                   </TableCell>
                   <TableCell className="whitespace-nowrap">
                     {r.conversation_id ? (
                       <Link href={`/inbox?c=${r.conversation_id}`} className="text-primary hover:underline">
-                        {r.contacts?.name || r.contacts?.phone || 'Contact'}
+                        {r.contacts?.name || r.contacts?.phone || t('contact')}
                       </Link>
                     ) : (
-                      r.contacts?.name || r.contacts?.phone || 'Contact'
+                      r.contacts?.name || r.contacts?.phone || t('contact')
                     )}
                   </TableCell>
                   {columns.map((c) => (

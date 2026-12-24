@@ -1,5 +1,7 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
+
 import { Input } from '@/components/ui/input';
 import { templateVarCount, type ParamSource, type TemplateChoice } from '@/lib/integrations/inbound';
 import { SHIP_PARAM_KINDS } from '@/lib/integrations/shipping';
@@ -28,6 +30,7 @@ export function PathSelect({
   onChange: (v: string | undefined) => void;
   placeholder: string;
 }) {
+  const t = useTranslations('TemplateChoice');
   return (
     <select id={id} className={selectCls} value={value ?? ''} onChange={(e) => onChange(e.target.value || undefined)}>
       <option value="">{placeholder}</option>
@@ -36,7 +39,7 @@ export function PathSelect({
           {p.path} — {p.value.slice(0, 40)}
         </option>
       ))}
-      {value && !paths.some((p) => p.path === value) && <option value={value}>{value} (not in this sample)</option>}
+      {value && !paths.some((p) => p.path === value) && <option value={value}>{t('notInSample', { value })}</option>}
     </select>
   );
 }
@@ -65,7 +68,9 @@ export function TemplateChoiceEditor({
   storeFields?: boolean;
   onChange: (v: TemplateChoice) => void;
 }) {
-  const selected = templates.find((t) => t.id === value.id);
+  const t = useTranslations('TemplateChoice');
+  const ti = useTranslations('Integrations');
+  const selected = templates.find((x) => x.id === value.id);
   const count = templateVarCount(selected?.body_text);
   const setParam = (i: number, p: ParamSource) => {
     const params = [...value.params];
@@ -76,18 +81,18 @@ export function TemplateChoiceEditor({
   return (
     <div className="space-y-3">
       <select
-        aria-label="Template"
+        aria-label={t('template')}
         className={selectCls}
         value={value.id}
         onChange={(e) => {
-          const t = templates.find((x) => x.id === e.target.value);
-          if (t) onChange(toChoice(t));
+          const row = templates.find((x) => x.id === e.target.value);
+          if (row) onChange(toChoice(row));
         }}
       >
-        {!selected && <option value={value.id}>{value.name} (no longer approved)</option>}
-        {templates.map((t) => (
-          <option key={t.id} value={t.id}>
-            {t.name} ({t.language})
+        {!selected && <option value={value.id}>{t('noLongerApproved', { name: value.name })}</option>}
+        {templates.map((row) => (
+          <option key={row.id} value={row.id}>
+            {row.name} ({row.language})
           </option>
         ))}
       </select>
@@ -98,7 +103,7 @@ export function TemplateChoiceEditor({
           <div key={i} className="grid gap-2 sm:grid-cols-[60px_170px_minmax(0,1fr)] sm:items-center">
             <span className="font-mono text-xs text-muted-foreground">{`{{${i + 1}}}`}</span>
             <select
-              aria-label={`Variable ${i + 1} source`}
+              aria-label={t('varSource', { n: i + 1 })}
               className={selectCls}
               value={p ? (p.kind === 'store' ? `store:${p.key}` : p.kind) : ''}
               onChange={(e) => {
@@ -116,31 +121,31 @@ export function TemplateChoiceEditor({
               }}
             >
               <option value="" disabled>
-                Choose
+                {t('choose')}
               </option>
-              <option value="name">First name</option>
-              {bookingFields && <option value="booking_time">Booking date and time</option>}
-              {bookingFields && <option value="booking_title">Booking title</option>}
-              {bookingFields && <option value="booking_link">Meeting link</option>}
+              <option value="name">{t('firstName')}</option>
+              {bookingFields && <option value="booking_time">{t('bookingTime')}</option>}
+              {bookingFields && <option value="booking_title">{t('bookingTitle')}</option>}
+              {bookingFields && <option value="booking_link">{t('meetingLink')}</option>}
               {shipFields &&
                 SHIP_PARAM_KINDS.map((k) => (
                   <option key={k.kind} value={k.kind}>
-                    {k.label}
+                    {ti(`shipVars.${k.kind}`)}
                   </option>
                 ))}
               {storeFields &&
                 STORE_VARS.map((v) => (
                   <option key={v.key} value={`store:${v.key}`}>
-                    {v.label}
+                    {ti(`storeVars.${v.key}`)}
                   </option>
                 ))}
-              <option value="path">A field</option>
-              <option value="text">Fixed text</option>
+              <option value="path">{t('aField')}</option>
+              <option value="text">{t('fixedText')}</option>
             </select>
             {p?.kind === 'path' && (
-              <PathSelect id={`${idPrefix}-var-${i}`} value={p.path} paths={paths} onChange={(v) => setParam(i, { kind: 'path', path: v ?? '' })} placeholder="Choose a field" />
+              <PathSelect id={`${idPrefix}-var-${i}`} value={p.path} paths={paths} onChange={(v) => setParam(i, { kind: 'path', path: v ?? '' })} placeholder={t('chooseField')} />
             )}
-            {p?.kind === 'text' && <Input aria-label={`Variable ${i + 1} text`} value={p.text} onChange={(e) => setParam(i, { kind: 'text', text: e.target.value })} />}
+            {p?.kind === 'text' && <Input aria-label={t('varText', { n: i + 1 })} value={p.text} onChange={(e) => setParam(i, { kind: 'text', text: e.target.value })} />}
           </div>
         );
       })}

@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Loader2, Search, Sparkles } from 'lucide-react';
@@ -10,14 +11,15 @@ import { Textarea } from '@/components/ui/textarea';
 import { HELP_CATEGORIES, searchArticles } from '@/lib/help/articles';
 
 export default function HelpPage() {
+  const t = useTranslations('HelpPage');
   const [query, setQuery] = useState('');
   const results = useMemo(() => searchArticles(query), [query]);
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-foreground">Help</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Short guides to everything in Metawox.</p>
+        <h1 className="text-2xl font-bold text-foreground">{t('title')}</h1>
+        <p className="mt-1 text-sm text-muted-foreground">{t('subtitle')}</p>
       </div>
 
       <AskMetawox />
@@ -27,15 +29,15 @@ export default function HelpPage() {
         <Input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search help, e.g. templates, import, follow-up"
-          aria-label="Search help"
+          placeholder={t('search')}
+          aria-label={t('searchLabel')}
           className="border-border bg-card pl-8"
         />
       </div>
 
       {results.length === 0 ? (
         <p className="text-sm text-muted-foreground">
-          Nothing matches &quot;{query}&quot;. Try a shorter word, or message us on WhatsApp from the Wallets page.
+          {t('noMatch', { query })}
         </p>
       ) : (
         HELP_CATEGORIES.map((cat) => {
@@ -76,6 +78,7 @@ interface AskResult {
 
 /** "Ask Metawox": a how-to question answered from these help guides. */
 function AskMetawox() {
+  const t = useTranslations('HelpPage');
   const [question, setQuestion] = useState('');
   const [asking, setAsking] = useState(false);
   const [result, setResult] = useState<AskResult | null>(null);
@@ -92,9 +95,9 @@ function AskMetawox() {
         body: JSON.stringify({ question: q }),
       });
       const data = (await res.json().catch(() => ({}))) as AskResult;
-      setResult(res.ok ? data : { answer: null, articles: [], error: data.error ?? 'Something went wrong. Please try again.' });
+      setResult(res.ok ? data : { answer: null, articles: [], error: data.error ?? t('error') });
     } catch {
-      setResult({ answer: null, articles: [], error: 'Something went wrong. Please try again.' });
+      setResult({ answer: null, articles: [], error: t('error') });
     } finally {
       setAsking(false);
     }
@@ -104,7 +107,7 @@ function AskMetawox() {
     <section aria-labelledby="ask-metawox" className="space-y-3 rounded-xl border border-border bg-card p-4">
       <h2 id="ask-metawox" className="flex items-center gap-2 text-sm font-semibold text-foreground">
         <Sparkles className="size-4 text-primary" aria-hidden />
-        Ask Metawox
+        {t('ask')}
       </h2>
       <form
         onSubmit={(e) => {
@@ -124,13 +127,13 @@ function AskMetawox() {
           }}
           rows={2}
           maxLength={500}
-          placeholder="For example: How do I message a customer after 24 hours?"
-          aria-label="Your question"
+          placeholder={t('askPlaceholder')}
+          aria-label={t('yourQuestion')}
           className="min-h-0 flex-1 border-border bg-background"
         />
         <Button type="submit" disabled={asking || question.trim().length < 3} className="sm:mt-0.5">
           {asking && <Loader2 className="size-4 animate-spin" />}
-          Ask
+          {t('askButton')}
         </Button>
       </form>
 
@@ -142,14 +145,14 @@ function AskMetawox() {
             <p className="text-sm text-muted-foreground">
               {result.error ??
                 (result.reason === 'not_configured'
-                  ? 'AI answers are coming soon.'
-                  : "I couldn't answer that right now.")}{' '}
-              {result.articles.length > 0 ? 'These guides match your question:' : 'Try the guides below.'}
+                  ? t('comingSoon')
+                  : t('cantAnswer'))}{' '}
+              {result.articles.length > 0 ? t('matching') : t('tryGuides')}
             </p>
           )}
           {result.articles.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              {result.answer && <span className="text-muted-foreground">From:</span>}
+              {result.answer && <span className="text-muted-foreground">{t('from')}</span>}
               {result.articles.map((a) => (
                 <Link key={a.slug} href={`/help/${a.slug}`} className="rounded-full border border-border px-2.5 py-1 text-foreground hover:bg-muted">
                   {a.title}
@@ -157,7 +160,7 @@ function AskMetawox() {
               ))}
             </div>
           )}
-          {result.answer && <p className="text-[11px] text-muted-foreground">Answers are written by AI from these guides and can be wrong.</p>}
+          {result.answer && <p className="text-[11px] text-muted-foreground">{t('aiNote')}</p>}
         </div>
       )}
     </section>
