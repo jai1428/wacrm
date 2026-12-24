@@ -63,6 +63,7 @@ export function DealForm({
   onSaved,
 }: DealFormProps) {
   const t = useTranslations("Pipelines.form");
+  const tm = useTranslations("More.records");
   const supabase = createClient();
   const { accountId, defaultCurrency } = useAuth();
 
@@ -224,7 +225,7 @@ export function DealForm({
     const checked = checkAll(fields, toCheck);
     setFieldErrors(checked.errors);
     if (Object.keys(checked.errors).length > 0) {
-      toast.error("Please fill in the required details.");
+      toast.error(tm("required"));
       return;
     }
     setSaving(true);
@@ -284,7 +285,7 @@ export function DealForm({
       try {
         await saveCustomValues(supabase, "deal", savedId, checked.values);
       } catch {
-        toast.error("The deal was saved, but its custom details weren't.");
+        toast.error(tm("dealFields"));
       }
     }
 

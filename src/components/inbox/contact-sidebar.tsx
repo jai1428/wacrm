@@ -52,6 +52,7 @@ interface ContactSidebarProps {
 
 export function ContactSidebar({ contact, conversationId = null }: ContactSidebarProps) {
   const tSidebar = useTranslations("Inbox.sidebar");
+  const tNotes = useTranslations("More.notes");
   const dateLocale = getDateLocale(useLocale());
   const tThread = useTranslations("Inbox.messageThread");
 
@@ -197,13 +198,13 @@ export function ContactSidebar({ contact, conversationId = null }: ContactSideba
           p_user_ids: mentioned,
           p_note: data.note_text,
         });
-        if (mentionError) toast.error("Note saved, but teammates couldn't be notified.");
+        if (mentionError) toast.error(tNotes("notifyFailed"));
         else if (typeof count === "number" && count > 0)
-          toast.success(count === 1 ? "Teammate notified" : `${count} teammates notified`);
+          toast.success(tNotes("notified", { count }));
       }
     }
     setAddingNote(false);
-  }, [contact, newNote, accountId, members, user?.id, conversationId]);
+  }, [contact, newNote, accountId, members, user?.id, conversationId, tNotes]);
 
   if (!contact) {
     return (
@@ -450,7 +451,7 @@ export function ContactSidebar({ contact, conversationId = null }: ContactSideba
                 {mentionOptions.length > 0 && (
                   <ul
                     role="listbox"
-                    aria-label="Mention a teammate"
+                    aria-label={tNotes("mention")}
                     className="absolute left-0 right-0 top-full z-20 mt-1 overflow-hidden rounded-lg border border-border bg-popover py-1 shadow-md"
                   >
                     {mentionOptions.map((m, i) => (
