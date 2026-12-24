@@ -27,6 +27,7 @@ const PLAIN_TITLES: Record<string, string> = {
   templates: 'Templates',
   wallet: 'Wallet',
   forms: 'Forms',
+  integrations: 'Integrations',
 };
 
 const pageTitles: Record<string, string> = {
@@ -41,6 +42,7 @@ const pageTitles: Record<string, string> = {
   "/templates": "templates",
   "/wallet": "wallet",
   "/forms": "forms",
+  "/integrations": "integrations",
   "/pipelines": "pipelines",
   "/broadcasts": "broadcasts",
   "/automations": "automations",
