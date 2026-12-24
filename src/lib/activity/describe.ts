@@ -37,6 +37,7 @@ export const ACTIVITY_AREAS: Record<string, { noun: string; area: string }> = {
   company: { noun: 'company', area: 'Companies' },
   workspace: { noun: 'workspace settings', area: 'Workspace settings' },
   contact: { noun: 'contact', area: 'Contacts' },
+  security: { noun: 'privacy & security settings', area: 'Privacy & security' },
 };
 
 /** Filter options: one per area, each covering one or more record kinds. */
@@ -81,6 +82,13 @@ const COLUMN_WORDS: Record<string, string> = {
   team_id: 'team',
   disposition_id: 'outcome',
   account_role: 'role',
+  require_two_step: '2-step required for everyone',
+  ip_rules_enabled: 'allowed IPs on',
+  ip_rules: 'allowed IPs',
+  ip_rules_for_api_keys: 'allowed IPs for API keys',
+  message_retention_days: 'days to keep messages',
+  media_retention_days: 'days to keep media',
+  deletion_scheduled_for: 'workspace deletion date',
 };
 
 export function columnWords(col: string): string {
@@ -134,6 +142,10 @@ export function describeActivity(row: ActivityRow, actorName: string | null): st
       const c = row.details?.changes?.account_role;
       return `${who} changed ${row.entity_label ?? 'a member'}'s role${c ? ` from ${show(c.from)} to ${show(c.to)}` : ''}`;
     }
+    case 'exported':
+      return `${who} downloaded a copy of the workspace data`;
+    case 'erased':
+      return `${who} erased a contact and all their data`;
     default:
       return `${who} ${row.action.replace(/_/g, ' ')} ${noun}${label}`;
   }
