@@ -56,6 +56,7 @@ export function AiConfig() {
   const { accountId, accountRole, profileLoading } = useAuth();
   const canEdit = accountRole ? canEditSettings(accountRole) : false;
   const t = useTranslations('Settings.aiConfig');
+  const tm = useTranslations('More.ai');
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -344,18 +345,15 @@ export function AiConfig() {
 
             {isMetawox ? (
               <div className="rounded-md border border-border bg-muted/40 p-3 text-sm text-muted-foreground">
-                <p className="font-medium text-foreground">No API key needed</p>
+                <p className="font-medium text-foreground">{tm('noKey')}</p>
                 <p className="mt-1">
-                  Metawox AI is charged by tokens from your AI wallet: 1 credit = 1,000
-                  tokens. Each reply uses the tokens it reads (your instructions, knowledge
-                  base and recent chat) plus the tokens it writes. AI pauses when the
-                  wallet is empty.
+                  {tm('billing')}
                 </p>
                 <Link
                   href="/wallet"
                   className="mt-2 inline-block font-medium text-primary hover:underline"
                 >
-                  See your AI wallet
+                  {tm('wallet')}
                 </Link>
               </div>
             ) : (
@@ -431,7 +429,7 @@ export function AiConfig() {
                     setEmbeddingsKeyEdited(true);
                   }
                 }}
-                placeholder="Paste an OpenAI API key"
+                placeholder={tm('openaiPlaceholder')}
                 disabled={disabled}
                 autoComplete="off"
               />
