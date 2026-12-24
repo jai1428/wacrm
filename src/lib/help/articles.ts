@@ -338,6 +338,36 @@ export const HELP_ARTICLES: HelpArticle[] = [
     links: [{ label: 'Open Integrations', href: '/connections' }],
   },
   {
+    slug: 'booking-reminders',
+    title: 'Booking confirmations and reminders (Calendly)',
+    category: 'Automation',
+    summary: 'Confirm Calendly or form bookings on WhatsApp and remind people before they start.',
+    sections: [
+      {
+        heading: 'Connect Calendly',
+        steps: [
+          'Open Integrations and create a webhook, for example "Calendly bookings".',
+          'Under Connect a source, pick Calendly, paste a personal access token from Calendly (Integrations → API and webhooks) and click Connect. It is used once and not kept.',
+          'Make a test booking. It appears under Send a test with the fields already matched.',
+        ],
+        paragraphs: ['Calendly webhooks need a paid Calendly plan. On the free plan, use Pabbly or Zapier with the trigger "Calendly → Invitee created".'],
+      },
+      {
+        heading: 'Confirmation and reminders',
+        steps: [
+          'Turn on Send a WhatsApp template for an instant confirmation. Variables can use the booking date and time, title and meeting link.',
+          'Under These are bookings, click Add a reminder, pick when (for example 1 day before and 1 hour before) and an approved template.',
+          'Save. Upcoming bookings shows each booking and its reminders.',
+        ],
+        paragraphs: [
+          'Times are shown in the time zone you choose (India by default). A cancelled booking stops its reminders, and a rescheduled one gets new reminders for the new time.',
+          'Reminders are templates, charged from the message wallet like any other template.',
+        ],
+      },
+    ],
+    links: [{ label: 'Open Integrations', href: '/connections' }],
+  },
+  {
     slug: 'google-sheets-and-facebook-leads',
     title: 'Google Sheets and Facebook Lead Ads',
     category: 'Automation',
