@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { DISPOSITION_DOT, useDispositions } from '@/components/leads/lead-panel';
-import { followUpBucket, LEAD_SOURCES, leadSourceLabel } from '@/lib/leads/leads';
+import { followUpBucket, LEAD_SOURCES } from '@/lib/leads/leads';
+import { useLeadSourceLabel } from '@/components/leads/lead-panel';
 import { applyContactFilters, filterRpcParams, needsFilterRpc, normalizeFilters, type ContactFilters, type FieldFilter } from '@/lib/contacts/contact-filters';
 import { FieldFilterMenu } from '@/components/contacts/field-filter-menu';
 import { SegmentsMenu } from '@/components/contacts/segments-menu';
@@ -76,6 +77,8 @@ interface ContactWithTags extends Contact {
 
 export default function ContactsPage() {
   const t = useTranslations('Contacts.page');
+  const tm = useTranslations('More.contacts');
+  const leadSourceLabel = useLeadSourceLabel();
   const locale = useLocale();
   const tGate = useTranslations('GatedButton');
   const supabase = createClient();
@@ -578,10 +581,10 @@ export default function ContactsPage() {
           <select
             value={dispositionFilter}
             onChange={(e) => { setDispositionFilter(e.target.value); setPage(0); }}
-            aria-label="Filter by disposition"
+            aria-label={tm('byDisposition')}
             className="h-9 shrink-0 rounded-md border border-border bg-card px-2 text-sm text-muted-foreground"
           >
-            <option value="">All dispositions</option>
+            <option value="">{tm('allDispositions')}</option>
             {(dispositions ?? []).map((d) => (
               <option key={d.id} value={d.id}>{d.label}</option>
             ))}
@@ -589,32 +592,32 @@ export default function ContactsPage() {
           <select
             value={touchedFilter}
             onChange={(e) => { setTouchedFilter(e.target.value as typeof touchedFilter); setPage(0); }}
-            aria-label="Filter by touched or untouched"
+            aria-label={tm('byTouched')}
             className="h-9 shrink-0 rounded-md border border-border bg-card px-2 text-sm text-muted-foreground"
           >
-            <option value="">Touched and untouched</option>
-            <option value="untouched">Untouched</option>
-            <option value="touched">Touched</option>
+            <option value="">{tm('anyTouched')}</option>
+            <option value="untouched">{tm('untouched')}</option>
+            <option value="touched">{tm('touched')}</option>
           </select>
           <select
             value={followUpFilter}
             onChange={(e) => { setFollowUpFilter(e.target.value as typeof followUpFilter); setPage(0); }}
-            aria-label="Filter by follow-up"
+            aria-label={tm('byFollowUp')}
             className="h-9 shrink-0 rounded-md border border-border bg-card px-2 text-sm text-muted-foreground"
           >
-            <option value="">Any follow-up</option>
-            <option value="overdue">Follow-up overdue</option>
-            <option value="today">Follow-up later today</option>
-            <option value="upcoming">Follow-up upcoming</option>
-            <option value="none">No follow-up</option>
+            <option value="">{tm('anyFollowUp')}</option>
+            <option value="overdue">{tm('overdue')}</option>
+            <option value="today">{tm('today')}</option>
+            <option value="upcoming">{tm('upcoming')}</option>
+            <option value="none">{tm('noFollowUp')}</option>
           </select>
           <select
             value={leadSourceFilter}
             onChange={(e) => { setLeadSourceFilter(e.target.value); setPage(0); }}
-            aria-label="Filter by lead source"
+            aria-label={tm('bySource')}
             className="h-9 shrink-0 rounded-md border border-border bg-card px-2 text-sm text-muted-foreground"
           >
-            <option value="">All sources</option>
+            <option value="">{tm('allSources')}</option>
             {LEAD_SOURCES.map((src) => (
               <option key={src} value={src}>{leadSourceLabel(src)}</option>
             ))}
@@ -623,10 +626,10 @@ export default function ContactsPage() {
             <select
               value={companyFilter}
               onChange={(e) => { setCompanyFilter(e.target.value); setPage(0); }}
-              aria-label="Filter by company"
+              aria-label={tm('byCompany')}
               className="h-9 shrink-0 rounded-md border border-border bg-card px-2 text-sm text-muted-foreground max-w-48"
             >
-              <option value="">All companies</option>
+              <option value="">{tm('allCompanies')}</option>
               {(companies ?? []).map((c) => (
                 <option key={c.id} value={c.id}>{c.name}</option>
               ))}
@@ -847,7 +850,7 @@ export default function ContactsPage() {
                         <span className="text-muted-foreground">-</span>
                       ) : (
                         <span className="rounded-full bg-red-500/10 px-2 py-0.5 text-[10px] font-medium text-red-600 dark:text-red-400">
-                          Untouched
+                          {tm('untouched')}
                         </span>
                       );
                     })()}
