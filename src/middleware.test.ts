@@ -11,6 +11,8 @@ import { NextRequest } from "next/server";
 //                      of the test is that these must survive onto whatever
 //                      response the middleware returns — including redirects.
 let mockUser: { id: string } | null = null;
+let mockAal: { currentLevel: string; nextLevel: string } | null = null;
+let mockPolicy: Record<string, unknown> | null = null;
 let refreshedCookies: Array<{
   name: string;
   value: string;
@@ -33,7 +35,11 @@ vi.mock("@supabase/ssr", () => ({
         if (refreshedCookies.length) opts.cookies.setAll(refreshedCookies);
         return { data: { user: mockUser } };
       },
+      mfa: {
+        getAuthenticatorAssuranceLevel: async () => ({ data: mockAal }),
+      },
     },
+    rpc: async () => ({ data: mockPolicy, error: null }),
   }),
 }));
 
@@ -44,6 +50,8 @@ beforeEach(() => {
   process.env.NEXT_PUBLIC_SUPABASE_URL = "https://test.supabase.co";
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = "anon-key";
   mockUser = null;
+  mockAal = null;
+  mockPolicy = null;
   refreshedCookies = [];
 });
 
@@ -136,5 +144,42 @@ describe("middleware — every dashboard route requires a session", () => {
 
     expect(res.status).toBe(307);
     expect(new URL(res.headers.get("location")!).pathname).toBe("/login");
+  });
+});
+
+describe("middleware — security gate (#38)", () => {
+  it("asks for the 2-step code when it has not been entered this session", async () => {
+    mockUser = { id: "user-1" };
+    mockAal = { currentLevel: "aal1", nextLevel: "aal2" };
+    const res = await middleware(new NextRequest("https://app.test/inbox"));
+    const loc = new URL(res.headers.get("location")!);
+    expect(loc.pathname).toBe("/verify-login");
+    expect(loc.searchParams.get("next")).toBe("/inbox");
+  });
+
+  it("sends people to set up 2-step when the workspace requires it", async () => {
+    mockUser = { id: "user-1" };
+    mockAal = { currentLevel: "aal1", nextLevel: "aal1" };
+    mockPolicy = { require_two_step: true };
+    const res = await middleware(new NextRequest("https://app.test/contacts"));
+    expect(new URL(res.headers.get("location")!).pathname).toBe("/setup-two-step");
+  });
+
+  it("blocks networks outside the allowed list, with JSON for API calls", async () => {
+    mockUser = { id: "user-1" };
+    mockPolicy = { ip_rules: ["10.0.0.0/8"] };
+    const page = await middleware(new NextRequest("https://app.test/dashboard", { headers: { "x-real-ip": "8.8.8.8" } }));
+    expect(new URL(page.headers.get("location")!).pathname).toBe("/blocked");
+    const api = await middleware(new NextRequest("https://app.test/api/contacts", { headers: { "x-real-ip": "8.8.8.8" } }));
+    expect(api.status).toBe(403);
+    const ok = await middleware(new NextRequest("https://app.test/dashboard", { headers: { "x-real-ip": "10.2.3.4" } }));
+    expect(ok.headers.get("location")).toBeNull();
+  });
+
+  it("leaves webhooks and cron alone", async () => {
+    mockUser = { id: "user-1" };
+    mockPolicy = { ip_rules: ["10.0.0.0/8"] };
+    const res = await middleware(new NextRequest("https://app.test/api/whatsapp/webhook", { headers: { "x-real-ip": "8.8.8.8" } }));
+    expect(res.status).toBe(200);
   });
 });
