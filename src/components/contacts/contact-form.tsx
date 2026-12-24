@@ -53,6 +53,7 @@ export function ContactForm({
   onViewExisting,
 }: ContactFormProps) {
   const t = useTranslations('Contacts.form');
+  const tm = useTranslations('More.records');
   const supabase = createClient();
   const { accountId } = useAuth();
   const isEdit = !!contact;
@@ -186,7 +187,7 @@ export function ContactForm({
     const checked = checkAll(fields, toCheck);
     setFieldErrors(checked.errors);
     if (Object.keys(checked.errors).length > 0) {
-      toast.error('Please fill in the required details.');
+      toast.error(tm('required'));
       return;
     }
 
@@ -250,7 +251,7 @@ export function ContactForm({
         try {
           await saveCustomValues(supabase, 'contact', contactId, checked.values);
         } catch {
-          toast.error("The contact was saved, but its custom details weren't.");
+          toast.error(tm('contactFields'));
         }
       }
 

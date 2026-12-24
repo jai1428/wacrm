@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Loader2, Plus, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
+import { useFormatter, useTranslations } from 'next-intl';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
 import { fetchAccountMembers, memberLabel } from '@/lib/account/members';
@@ -47,6 +48,8 @@ export function RoutingPanel() {
   const { accountId, accountRole } = useAuth();
   const canEdit = accountRole ? hasMinRole(accountRole, 'admin') : false;
 
+  const t = useTranslations('RoutingPanel');
+  const format = useFormatter();
   const [loading, setLoading] = useState(true);
   const [members, setMembers] = useState<AccountMember[]>([]);
   const [teams, setTeams] = useState<Team[]>([]);
@@ -108,11 +111,11 @@ export function RoutingPanel() {
       .upsert({ account_id: accountId, ...routing, updated_at: new Date().toISOString() });
     setSaving(false);
     if (error) {
-      toast.error(`Couldn't save routing: ${error.message}`);
+      toast.error(t('saveFailed', { error: error.message }));
       return;
     }
     setSaved(routing);
-    toast.success(routing.enabled ? 'Automatic assignment is on' : 'Automatic assignment is off');
+    toast.success(routing.enabled ? t('on') : t('off'));
   }
 
   async function addTeam() {
@@ -120,7 +123,7 @@ export function RoutingPanel() {
     if (!name || !accountId) return;
     const { data, error } = await createClient().from('teams').insert({ account_id: accountId, name }).select('id, name').single();
     if (error || !data) {
-      toast.error(error?.code === '23505' ? 'A team with that name already exists.' : "Couldn't create the team.");
+      toast.error(error?.code === '23505' ? t('teamExists') : t('createFailed'));
       return;
     }
     setTeams((t) => [...t, data as Team].sort((a, b) => a.name.localeCompare(b.name)));
@@ -131,7 +134,7 @@ export function RoutingPanel() {
     const { error } = await createClient().from('teams').delete().eq('id', id);
     setConfirmDelete(null);
     if (error) {
-      toast.error("Couldn't delete the team.");
+      toast.error(t('deleteFailed'));
       return;
     }
     setTeams((t) => t.filter((x) => x.id !== id));
@@ -146,7 +149,7 @@ export function RoutingPanel() {
       ? await db.from('team_members').insert({ team_id: teamId, user_id: userId, account_id: accountId })
       : await db.from('team_members').delete().eq('team_id', teamId).eq('user_id', userId);
     if (error) {
-      toast.error("Couldn't update the team.");
+      toast.error(t('updateFailed'));
       return;
     }
     setTeamMembers((prev) => {
@@ -168,43 +171,43 @@ export function RoutingPanel() {
   return (
     <div>
       <SettingsPanelHead
-        title="Teams & routing"
-        description="Share new chats fairly across your team. Each new or unassigned chat goes to the agent who got a chat least recently."
+        title={t('title')}
+        description={t('description')}
       />
       {!canEdit && (
         <p className="mb-4 rounded-lg border border-border bg-muted/50 px-3 py-2 text-sm text-muted-foreground">
-          Only owners and admins can change these settings.
+          {t('adminsOnly')}
         </p>
       )}
 
       <div className="space-y-5">
         <Section
-          title="Automatic assignment"
-          description="When a customer messages and the chat has no agent, Metawox assigns one and notifies them. Chats keep their agent, so returning customers reach the same person."
+          title={t('auto')}
+          description={t('autoDesc')}
         >
           <label className="flex items-center justify-between gap-4">
-            <span className="text-sm font-medium text-foreground">Assign new chats automatically</span>
+            <span className="text-sm font-medium text-foreground">{t('assign')}</span>
             <Switch
               checked={routing.enabled}
               disabled={!canEdit}
               onCheckedChange={(v: boolean) => setRouting((r) => ({ ...r, enabled: v }))}
-              aria-label="Assign new chats automatically"
+              aria-label={t('assign')}
             />
           </label>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block space-y-1.5">
-              <span className="text-sm font-medium text-foreground">Send chats to</span>
+              <span className="text-sm font-medium text-foreground">{t('sendTo')}</span>
               <select
                 value={routing.team_id ?? ''}
                 disabled={!canEdit}
                 onChange={(e) => setRouting((r) => ({ ...r, team_id: e.target.value || null }))}
                 className="h-9 w-full rounded-md border border-border bg-background px-2 text-sm text-foreground disabled:opacity-60"
               >
-                <option value="">All agents and admins</option>
-                {teams.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    Team: {t.name}
+                <option value="">{t('allAgents')}</option>
+                {teams.map((tm) => (
+                  <option key={tm.id} value={tm.id}>
+                    {t('team', { name: tm.name })}
                   </option>
                 ))}
               </select>
@@ -218,26 +221,22 @@ export function RoutingPanel() {
                 className="mt-0.5 h-4 w-4 accent-[var(--primary)]"
               />
               <span className="text-sm text-foreground">
-                Only agents who are online
-                <span className="block text-xs text-muted-foreground">
-                  If nobody is online, the chat stays unassigned and shows under Unassigned.
-                </span>
+                {t('onlineOnly')}
+                <span className="block text-xs text-muted-foreground">{t('onlineOnlyHint')}</span>
               </span>
             </label>
           </div>
 
           <p className="text-xs text-muted-foreground">
             {routedAgents.length === 0
-              ? 'Nobody can receive chats yet. Add agents to the team, or send chats to all agents.'
-              : `${routedAgents.length} ${routedAgents.length === 1 ? 'person' : 'people'} in rotation${
-                  routing.online_only ? `, ${onlineRouted.length} online now` : ''
-                }. Viewers never receive chats.`}
+              ? t('nobody')
+              : `${t('rotation', { count: routedAgents.length })}${routing.online_only ? t('onlineNow', { count: onlineRouted.length }) : ''}${t('viewersNever')}`}
           </p>
 
           {canEdit && (
             <Button onClick={saveRouting} disabled={!dirty || saving}>
               {saving && <Loader2 className="h-4 w-4 animate-spin" />}
-              Save routing
+              {t('save')}
             </Button>
           )}
 
@@ -255,12 +254,12 @@ export function RoutingPanel() {
                         }`}
                       />
                       <span className="truncate text-foreground">{memberLabel(a)}</span>
-                      <span className="text-xs text-muted-foreground">{p}</span>
+                      <span className="text-xs text-muted-foreground">{t(`presence.${p}`)}</span>
                     </span>
                     <span className="shrink-0 text-xs text-muted-foreground">
                       {lastChat[a.user_id]
-                        ? `Last routed chat ${new Date(lastChat[a.user_id]).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}`
-                        : 'Next in line'}
+                        ? t('lastRouted', { date: format.dateTime(new Date(lastChat[a.user_id]), { dateStyle: 'medium', timeStyle: 'short' }) })
+                        : t('nextInLine')}
                     </span>
                   </li>
                 );
@@ -270,8 +269,8 @@ export function RoutingPanel() {
         </Section>
 
         <Section
-          title="Teams"
-          description="Group agents, for example Sales and Support, then send new chats to one team. A person can be in more than one team."
+          title={t('teams')}
+          description={t('teamsDesc')}
         >
           {canEdit && (
             <form
@@ -281,16 +280,16 @@ export function RoutingPanel() {
               }}
               className="flex gap-2"
             >
-              <Input value={newTeam} onChange={(e) => setNewTeam(e.target.value)} placeholder="Team name, e.g. Sales" maxLength={60} className="max-w-xs" />
+              <Input value={newTeam} onChange={(e) => setNewTeam(e.target.value)} placeholder={t('teamPlaceholder')} maxLength={60} className="max-w-xs" />
               <Button type="submit" variant="outline" disabled={!newTeam.trim()}>
                 <Plus className="h-4 w-4" />
-                Add team
+                {t('addTeam')}
               </Button>
             </form>
           )}
 
           {teams.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No teams yet. Without teams, chats go to all agents and admins.</p>
+            <p className="text-sm text-muted-foreground">{t('noTeams')}</p>
           ) : (
             <div className="space-y-3">
               {teams.map((team) => (
@@ -299,24 +298,24 @@ export function RoutingPanel() {
                     <p className="text-sm font-medium text-foreground">
                       {team.name}{' '}
                       <span className="text-xs font-normal text-muted-foreground">
-                        {teamMembers[team.id]?.size ?? 0} {(teamMembers[team.id]?.size ?? 0) === 1 ? 'member' : 'members'}
+                        {t('members', { count: teamMembers[team.id]?.size ?? 0 })}
                       </span>
                     </p>
                     {canEdit &&
                       (confirmDelete === team.id ? (
                         <span className="flex items-center gap-2">
                           <Button size="sm" variant="outline" onClick={() => setConfirmDelete(null)} className="border-border">
-                            Keep
+                            {t('keep')}
                           </Button>
                           <Button size="sm" onClick={() => deleteTeam(team.id)} className="bg-red-600 text-white hover:bg-red-700">
-                            Delete team
+                            {t('deleteTeam')}
                           </Button>
                         </span>
                       ) : (
                         <Button
                           size="sm"
                           variant="outline"
-                          aria-label={`Delete team ${team.name}`}
+                          aria-label={t('deleteAria', { name: team.name })}
                           onClick={() => setConfirmDelete(team.id)}
                           className="border-border text-muted-foreground"
                         >
