@@ -657,6 +657,7 @@ function SendTemplateFields({
 export function AutomationBuilder({ initial }: { initial: BuilderInitial }) {
   const router = useRouter()
   const t = useTranslations("Automations.builder")
+  const tSeq = useTranslations("More.sequence")
   const isEditing = !!initial.id
   const [state, setState] = useState<BuilderInitial>(initial)
   const [saving, setSaving] = useState(false)
@@ -796,14 +797,13 @@ export function AutomationBuilder({ initial }: { initial: BuilderInitial }) {
               <Switch
                 checked={!!state.stop_on_reply}
                 onCheckedChange={(v) => patchTop("stop_on_reply", !!v)}
-                aria-label="Stop when the contact replies"
+                aria-label={tSeq("stopOnReply")}
                 className="mt-0.5"
               />
               <span>
-                <span className="block font-medium text-foreground">Stop when the contact replies</span>
+                <span className="block font-medium text-foreground">{tSeq("stopOnReply")}</span>
                 <span className="block text-xs text-muted-foreground">
-                  Makes this a sequence: if the customer sends any message, their remaining waiting steps are
-                  cancelled. Messages sent more than 24 hours after their last message must be templates.
+                  {tSeq("stopOnReplyHint")}
                 </span>
               </span>
             </label>
