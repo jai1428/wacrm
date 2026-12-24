@@ -1,0 +1,10 @@
+{
+  "Settings": {
+    "whatsapp": {
+      "phoneNumberIdNotNumeric": "Phone Number ID இல் எண்கள் மட்டுமே இருக்க வேண்டும். Meta → WhatsApp → API Setup இலிருந்து எண் id ஐ நகலெடுங்கள், தொலைபேசி எண்ணை அல்ல.",
+      "wabaIdNotNumeric": "WhatsApp Business Account ID இல் எண்கள் மட்டுமே இருக்க வேண்டும். Meta → WhatsApp → API Setup இலிருந்து நகலெடுங்கள்.",
+      "wabaSubscribed": "WhatsApp Business கணக்கு இந்த ஆப்புக்குச் சந்தா செலுத்தியுள்ளது — வரும் வெப்ஹூக்குகள் சேரலாம்.",
+      "wabaNotSubscribed": "WhatsApp Business கணக்கு இந்த ஆப்புக்குச் சந்தா செலுத்தவில்லை, எனவே Meta வரும் வெப்ஹூக்குகளை அனுப்பாது. சந்தாவுக்கு அணுகல் டோக்கனை மீண்டும் உள்ளிட்டு மீண்டும் சேமியுங்கள்."
+    }
+  }
+}
