@@ -1,0 +1,543 @@
+{
+  "Automations": {
+    "list": {
+      "title": "آٹومیشن",
+      "subtitle": "ایسے ورک فلوز بنائیں جو WhatsApp® واقعات پر خود بخود ردِعمل دیں۔",
+      "create": "آٹومیشن بنائیں",
+      "retry": "دوبارہ کوشش کریں",
+      "templatesTitle": "فوری آغاز ٹیمپلیٹس",
+      "emptyTitle": "ابھی کوئی آٹومیشن نہیں",
+      "emptyDesc": "اوپر سے کوئی ٹیمپلیٹ منتخب کریں یا شروع سے بنائیں۔",
+      "runs": "{count} رن",
+      "runsPlural": "{count} رنز",
+      "lastRun": "آخری {time}",
+      "activate": "فعال کریں",
+      "deactivate": "غیر فعال کریں",
+      "edit": "ترمیم",
+      "duplicate": "نقل بنائیں",
+      "viewLogs": "لاگز دیکھیں",
+      "delete": "حذف کریں",
+      "cancel": "منسوخ کریں",
+      "deleteTitle": "آٹومیشن حذف کریں",
+      "deleteDesc": "اس سے {name} اور اس کی چلنے کی تاریخ ہمیشہ کے لیے ہٹ جائے گی۔ یہ واپس نہیں ہو سکتا۔",
+      "activeIndicator": "فعال",
+      "openMenu": "مینو کھولیں",
+      "toasts": {
+        "activated": "آٹومیشن فعال ہو گئی",
+        "paused": "آٹومیشن روک دی گئی",
+        "duplicated": "آٹومیشن کی نقل بن گئی",
+        "deleted": "آٹومیشن حذف ہو گئی",
+        "updateError": "اپ ڈیٹ نہیں ہو سکا",
+        "duplicateError": "نقل نہیں بن سکی",
+        "deleteError": "حذف نہیں ہو سکا"
+      },
+      "loadFailed": "آٹومیشن لوڈ نہیں ہو سکیں"
+    },
+    "edit": {
+      "loading": "لوڈ ہو رہا ہے...",
+      "loadError": "لوڈ نہیں ہو سکا ({status})",
+      "back": "آٹومیشن پر واپس"
+    },
+    "logs": {
+      "title": "چلنے کے لاگز",
+      "loadError": "لاگز لوڈ نہیں ہو سکے",
+      "emptyTitle": "ابھی کوئی رن نہیں",
+      "emptyDesc": "یہاں رنز دیکھنے کے لیے یہ آٹومیشن چلائیں۔",
+      "unknownContact": "نامعلوم رابطہ",
+      "step": "{count} مرحلہ",
+      "stepPlural": "{count} مراحل",
+      "noSteps": "کوئی مرحلہ درج نہیں۔",
+      "status": {
+        "success": "کامیاب",
+        "partial": "جزوی",
+        "failed": "ناکام"
+      },
+      "back": "واپس",
+      "backAria": "واپس"
+    },
+    "relative": {
+      "never": "کبھی نہیں",
+      "justNow": "ابھی ابھی",
+      "minutesAgo": "{n} منٹ پہلے",
+      "hoursAgo": "{n} گھنٹے پہلے",
+      "daysAgo": "{n} دن پہلے"
+    },
+    "builder": {
+      "steps": {
+        "send_message": "پیغام بھیجیں",
+        "send_buttons": "بٹن بھیجیں",
+        "send_list": "فہرست بھیجیں",
+        "send_template": "ٹیمپلیٹ بھیجیں",
+        "add_tag": "ٹیگ شامل کریں",
+        "remove_tag": "ٹیگ ہٹائیں",
+        "assign_conversation": "گفتگو تفویض کریں",
+        "update_contact_field": "رابطہ فیلڈ اپ ڈیٹ کریں",
+        "create_deal": "ڈیل بنائیں",
+        "wait": "انتظار کریں",
+        "condition": "شرط (اگر/ورنہ)",
+        "send_webhook": "ویب ہک بھیجیں",
+        "close_conversation": "گفتگو بند کریں"
+      },
+      "triggers": {
+        "new_message_received": {
+          "label": "نیا پیغام موصول ہوا",
+          "hint": "کوئی بھی آنے والا پیغام"
+        },
+        "first_inbound_message": {
+          "label": "رابطے کا پہلا پیغام",
+          "hint": "جب یہ رابطہ آپ کو پہلی بار پیغام بھیجے (دستی طور پر شامل کیے گئے رابطوں کے لیے بھی کام کرتا ہے)"
+        },
+        "interactive_reply": {
+          "label": "بٹن / فہرست جواب",
+          "hint": "گاہک ایسا بٹن یا فہرست قطار ٹیپ کرے جس کی id مماثل ہو — آٹومیشنز میں مینو جوڑیں"
+        },
+        "new_contact_created": {
+          "label": "نیا رابطہ بنا",
+          "hint": "جب آنے والے پیغام سے رابطہ خود بخود بنے"
+        },
+        "conversation_assigned": {
+          "label": "گفتگو تفویض ہوئی",
+          "hint": "جب کسی ایجنٹ کو تفویض ہو"
+        },
+        "tag_added": {
+          "label": "ٹیگ شامل ہوا",
+          "hint": "جب رابطے پر ٹیگ شامل ہو"
+        },
+        "time_based": {
+          "label": "وقت کے لحاظ سے",
+          "hint": "دہرائے جانے والے شیڈول پر"
+        }
+      },
+      "trigger": "ٹرگر",
+      "triggerType": "ٹرگر کی قسم",
+      "replyIds": "جوابی IDs",
+      "replyIdsHint": "yes, no, more_info",
+      "replyIdsHelp": "مماثل کرنے کے لیے کوما سے الگ بٹن/فہرست قطار ids، بالکل ویسی۔ وہی ids استعمال کریں جو آپ نے بٹن بھیجیں / فہرست بھیجیں مرحلے پر رکھی ہیں۔",
+      "schedule": "شیڈول",
+      "scheduleHint": "Cron اظہار (مثلاً 0 9 * * 1-5)",
+      "schedulePlaceholder": "Cron اظہار یا HH:mm",
+      "active": "فعال",
+      "activeAria": "فعال",
+      "save": "محفوظ کریں",
+      "saveDraft": "مسودہ محفوظ کریں",
+      "untitled": "بے عنوان آٹومیشن",
+      "backToAutomations": "آٹومیشن پر واپس",
+      "toasts": {
+        "saved": "آٹومیشن محفوظ ہو گئی",
+        "created": "آٹومیشن بن گئی",
+        "saveFailed": "محفوظ نہیں ہو سکا",
+        "issueAt": "{path} پر"
+      },
+      "tags": {
+        "select": "ٹیگ منتخب کریں…",
+        "placeholder": "ٹیگ id",
+        "unknown": "{id} (نامعلوم ٹیگ)"
+      },
+      "fields": {
+        "name": "نام",
+        "email": "ای میل",
+        "company": "کمپنی",
+        "customFields": "حسبِ ضرورت فیلڈز",
+        "unknown": "{id} (نامعلوم فیلڈ)"
+      },
+      "agents": {
+        "select": "ایجنٹ منتخب کریں…",
+        "placeholder": "ایجنٹ id",
+        "unknown": "{id} (نامعلوم ایجنٹ)"
+      },
+      "pipelines": {
+        "pipelineLabel": "پائپ لائن",
+        "pipelineIdLabel": "پائپ لائن id",
+        "stageLabel": "مرحلہ",
+        "stageIdLabel": "مرحلہ id",
+        "selectPipeline": "پائپ لائن منتخب کریں…",
+        "selectStage": "مرحلہ منتخب کریں…",
+        "selectPipelineFirst": "پہلے پائپ لائن منتخب کریں…",
+        "unknownPipeline": "{id} (نامعلوم پائپ لائن)",
+        "unknownStage": "{id} (نامعلوم مرحلہ)"
+      },
+      "templates": {
+        "templateLabel": "ٹیمپلیٹ",
+        "templateNameLabel": "ٹیمپلیٹ کا نام",
+        "languageLabel": "زبان",
+        "select": "ٹیمپلیٹ منتخب کریں…",
+        "unknown": "{name} ({lang}) — منظور شدہ فہرست میں نہیں",
+        "unknownLang": "نامعلوم"
+      },
+      "branches": {
+        "yes": "ہاں",
+        "no": "نہیں"
+      },
+      "addStep": "مرحلہ شامل کریں",
+      "moveUp": "اوپر لے جائیں",
+      "moveDown": "نیچے لے جائیں",
+      "kindCondition": "شرط",
+      "kindWait": "انتظار",
+      "kindAction": "کارروائی",
+      "delete": "حذف کریں",
+      "config": {
+        "messageText": "پیغام کا متن",
+        "placeholderMessageText": "السلام علیکم! رابطہ کرنے کا شکریہ…",
+        "tagLabel": "ٹیگ",
+        "modeLabel": "موڈ",
+        "modes": {
+          "round_robin": "باری باری (Round-robin)",
+          "specific": "مخصوص ایجنٹ"
+        },
+        "agentLabel": "ایجنٹ",
+        "fieldLabel": "فیلڈ",
+        "valueLabel": "قدر",
+        "placeholderValue": "متن یا {{ vars.x }} / {{ message.text }}",
+        "titleLabel": "عنوان",
+        "amountLabel": "مقدار",
+        "unitLabel": "اکائی",
+        "units": {
+          "minutes": "منٹ",
+          "hours": "گھنٹے",
+          "days": "دن"
+        },
+        "subjectLabel": "موضوع",
+        "subjects": {
+          "tag_presence": "ٹیگ کی موجودگی",
+          "contact_field": "رابطے کی فیلڈ",
+          "message_content": "پیغام کا مواد",
+          "time_of_day": "دن کا وقت"
+        },
+        "operandLabel": "آپرینڈ",
+        "placeholderTime": "HH:mm-HH:mm",
+        "timezoneLabel": "ٹائم زون",
+        "placeholderContact": "name / email / company",
+        "placeholderTag": "ٹیگ id",
+        "urlLabel": "URL",
+        "headersLabel": "ہیڈرز",
+        "bodyTemplateLabel": "باڈی ٹیمپلیٹ",
+        "placeholderBody": "{\"id\": \"{{ contact.id }}\"}",
+        "matchType": "میل کی قسم",
+        "matchContains": "شامل ہے",
+        "matchWord": "پورا لفظ",
+        "matchWordHint": "کلیدی لفظ کو صرف الگ لفظ کے طور پر ملاتا ہے، اس لیے \"k\" اب \"thanks\" پر نہیں چلے گا۔ خالی جگہ سے لکھی جانے والی زبانوں میں چھوٹے کلیدی الفاظ کے لیے بہتر؛ بغیر خالی جگہ لکھی جانے والی زبانوں کے لیے شامل ہے استعمال کریں۔",
+        "matchExact": "بالکل ویسا",
+        "waitForReply": "آگے بڑھنے سے پہلے جواب کا انتظار کریں",
+        "waitForReplyHint": "گاہک کے بٹن ٹیپ کرنے یا جواب دینے تک (24 گھنٹے تک) یہاں رکتا ہے۔ اس کے بعد کے مراحل، بشمول پیغام کے مواد پر اگر/ورنہ، پھر ان کا جواب استعمال کرتے ہیں۔",
+        "closeConversationHint": "گفتگو کی حیثیت \"بند\" کر دیتا ہے۔ کسی ترتیب کی ضرورت نہیں۔"
+      },
+      "preview": {
+        "noText": "ابھی کوئی متن نہیں",
+        "noBody": "ابھی کوئی باڈی نہیں",
+        "withWaitForReply": "{preview} · جواب کا انتظار کرتا ہے",
+        "pickTemplate": "ٹیمپلیٹ منتخب کریں",
+        "wait": "{amount} {unit}",
+        "units": {
+          "minutes": "منٹ",
+          "hours": "گھنٹے",
+          "days": "دن"
+        },
+        "when": "جب {subject}",
+        "noUrl": "کوئی url نہیں"
+      }
+    }
+  },
+  "Flows": {
+    "list": {
+      "title": "فلوز",
+      "beta": "بیٹا",
+      "description": "شاخوں والی، بٹنوں سے چلنے والی WhatsApp گفتگوئیں بنائیں۔ مینو، FAQ اور کسی انسان کے آنے سے پہلے چھانٹی کے لیے مفید۔",
+      "newFlow": "نیا فلو",
+      "statusDraft": "مسودہ",
+      "statusActive": "فعال",
+      "statusArchived": "آرکائیو",
+      "loadError": "فلوز لوڈ نہیں ہو سکے۔",
+      "createError": "فلو نہیں بن سکا۔",
+      "cloneError": "نقل نہیں بن سکی",
+      "deleteConfirm": "\"{name}\" حذف کرنا ہے؟ کوئی بھی جاری رنز فوراً ختم ہو جائیں گے۔",
+      "deleteSuccess": "فلو حذف ہو گیا۔",
+      "deleteError": "فلو حذف نہیں ہو سکا۔",
+      "emptyTitle": "ابھی کوئی فلو نہیں",
+      "emptyDesc": "اپنی پہلی گفتگو بنائیں — خوش آمدید مینو، آرڈر کی تلاش، FAQ بوٹ۔ گاہک بٹن ٹیپ کرتے ہیں؛ بوٹ انہیں صحیح جواب (یا صحیح ایجنٹ) تک پہنچاتا ہے۔",
+      "createFirst": "اپنا پہلا فلو بنائیں",
+      "createTitle": "نیا فلو بنائیں",
+      "createDesc": "ٹیمپلیٹ سے شروع کریں یا شروع سے بنائیں۔",
+      "startTemplate": "ٹیمپلیٹ سے شروع کریں",
+      "nodeCount": "{count} {count, plural, =1 {نوڈ} other {نوڈز}}",
+      "startBlank": "یا خالی سے شروع کریں",
+      "placeholderName": "مثلاً، خوش آمدید مینو",
+      "cancel": "منسوخ کریں",
+      "createBlank": "خالی فلو بنائیں",
+      "runCount": "{count} {count, plural, =1 {رن} other {رنز}}",
+      "edit": "ترمیم",
+      "delete": "حذف کریں",
+      "triggerFirstInbound": "رابطے کے پہلے آنے والے پیغام پر چلتا ہے",
+      "triggerManual": "دستی ٹرگر",
+      "cloneFailedStatus": "نقل نہیں بن سکی: {status}"
+    },
+    "edit": {
+      "notFound": "فلو نہیں ملا۔",
+      "backToFlows": "← فلوز پر واپس",
+      "loadError": "فلو لوڈ نہیں ہو سکا۔"
+    },
+    "logs": {
+      "title": "رنز",
+      "description": "اس فلو کے چلنے کی 50 تازہ ترین مرتبہ۔ انجن کا ہر مرحلے کا لاگ دیکھنے کے لیے قطار کھولیں۔",
+      "emptyState": "ابھی کوئی رن نہیں۔ یہاں دیکھنے کے لیے کسی ذاتی WhatsApp نمبر سے فلو چلائیں۔",
+      "loadError": "رنز لوڈ نہیں ہو سکے۔",
+      "unknownContact": "نامعلوم رابطہ",
+      "atNode": "{node} پر",
+      "started": "{time} شروع ہوا",
+      "reprompts": "{count} دوبارہ سوال",
+      "ranFor": "{duration} چلا",
+      "capturedVars": "جمع شدہ متغیرات ({count})",
+      "noEvents": "اس رن کے لیے کوئی واقعہ درج نہیں۔",
+      "statusActive": "فعال",
+      "statusCompleted": "مکمل",
+      "statusHandedOff": "حوالے کیا گیا",
+      "statusTimedOut": "وقت ختم",
+      "statusPaused": "ایجنٹ نے روکا",
+      "statusCancelled": "منسوخ",
+      "statusFailed": "ناکام"
+    },
+    "builder": {
+      "triggerTitle": "ٹرگر",
+      "whenLabel": "جب…",
+      "triggerFirstInboundTitle": "گاہک کا پہلا آنے والا پیغام",
+      "triggerManualTitle": "صرف دستی (کوئی آٹو ٹرگر نہیں)",
+      "entryNodeTitle": "ابتدائی نوڈ:",
+      "entryNodePlaceholder": "پہلا نوڈ منتخب کریں…",
+      "nodesTitle": "نوڈز ({count})",
+      "nodesEmpty": "ایک <strong>Start</strong> نوڈ، پھر <strong>Send buttons</strong> نوڈ، پھر <strong>Handoff</strong> شامل کریں — یہی خوش آمدید مینو کی ساخت ہے۔",
+      "addNode": "نوڈ شامل کریں",
+      "setAsEntry": "ابتدائی بنائیں",
+      "removeNode": "نوڈ ہٹائیں",
+      "showAdvanced": "ایڈوانس دکھائیں",
+      "hideAdvanced": "ایڈوانس چھپائیں",
+      "replyIdsHint": "ہر آپشن کی جوابی IDs اوپر دکھائی گئی ہیں۔ گاہک کے ٹیپ کرنے پر WhatsApp یہ واپس بھیجتا ہے؛ عام طور پر انہیں چھیڑنے کی ضرورت نہیں۔",
+      "badgeEntry": "ابتدائی",
+      "noNodesYet": "ابھی کوئی نوڈ نہیں۔",
+      "deleteNode": "نوڈ حذف کریں",
+      "canvasView": "کینوس",
+      "listView": "فہرست",
+      "noNodeSelected": "کوئی نوڈ منتخب نہیں",
+      "noNodeDesc": "ترتیب میں ترمیم کے لیے کینوس پر کوئی نوڈ منتخب کریں۔",
+      "editorView": "ایڈیٹر منظر",
+      "form": {
+        "advancesTo": "آگے جاتا ہے",
+        "textToCustomer": "گاہک کو بھیجا گیا متن",
+        "promptToCustomer": "گاہک کو بھیجا گیا سوال",
+        "advanceAfterCapture": "جمع کرنے کے بعد، یہاں جائیں",
+        "internalNote": "اندرونی نوٹ (گفتگو سنبھالنے والے ایجنٹ کے لیے)",
+        "endNodeHelp": "آخری نوڈ۔ یہاں پہنچنے پر رن مکمل نشان زد ہو جاتا ہے۔ کسی ترتیب کی ضرورت نہیں۔",
+        "bodyText": "باڈی متن",
+        "footerText": "فوٹر (اختیاری، 60 حروف)",
+        "buttonsHelp": "بٹن (1–3) — ہر ایک مختلف اگلے نوڈ کی طرف لے جاتا ہے",
+        "optionTitlePlaceholder": "نظر آنے والا عنوان (≤20 حروف)",
+        "nextNodePlaceholder": "اگلا نوڈ…",
+        "addButton": "بٹن شامل کریں",
+        "buttonLabel": "کھولنے والے بٹن کا لیبل (≤20 حروف)",
+        "rowsHelp": "قطاریں (تمام حصوں میں کل 1–10)",
+        "sectionTitlePlaceholder": "حصہ {count} کا عنوان (اختیاری)",
+        "rowTitlePlaceholder": "قطار کا عنوان (≤24)",
+        "addRow": "قطار شامل کریں",
+        "addSection": "حصہ شامل کریں",
+        "ifLabel": "اگر",
+        "capturedVariable": "جمع شدہ متغیر",
+        "contactHasTag": "رابطے پر ٹیگ ہے",
+        "contactField": "رابطے کی فیلڈ",
+        "varName": "متغیر کا نام",
+        "tagLabel": "ٹیگ",
+        "fieldLabel": "فیلڈ",
+        "pickTag": "ٹیگ منتخب کریں…",
+        "pickField": "فیلڈ منتخب کریں…",
+        "operatorLabel": "آپریٹر",
+        "isPresent": "موجود ہے",
+        "isAbsent": "موجود نہیں",
+        "equals": "برابر ہے",
+        "contains": "شامل ہے",
+        "valueLabel": "قدر",
+        "ifTrueAdvance": "اگر درست → یہاں جائیں",
+        "ifFalseAdvance": "اگر غلط → یہاں جائیں",
+        "actionLabel": "کارروائی",
+        "addTag": "ٹیگ شامل کریں",
+        "removeTag": "ٹیگ ہٹائیں",
+        "tagUuidPlaceholder": "ٹیگ UUID",
+        "thenAdvanceTo": "پھر یہاں جائیں",
+        "mediaTypeLabel": "میڈیا کی قسم",
+        "imageLabel": "تصویر (PNG, JPEG, WebP)",
+        "videoLabel": "ویڈیو (MP4, 3GP)",
+        "documentLabel": "دستاویز (PDF, Word, Excel, PowerPoint, TXT)",
+        "fileLabel": "فائل",
+        "removeFile": "فائل ہٹائیں",
+        "uploading": "اپ لوڈ ہو رہا ہے…",
+        "clickToUpload": "اپ لوڈ کرنے کے لیے کلک کریں (زیادہ سے زیادہ 16 MB)",
+        "captionLabel": "کیپشن (اختیاری، میڈیا کے نیچے دکھائی دیتا ہے)",
+        "filenameLabel": "گاہک کو دکھنے والا فائل نام (صرف دستاویزات)",
+        "filenamePlaceholder": "invoice.pdf",
+        "advanceAfterSending": "بھیجنے کے بعد، یہاں جائیں",
+        "pickNextNode": "اگلا نوڈ منتخب کریں…",
+        "none": "— کوئی نہیں —",
+        "removeSection": "حصہ ہٹائیں",
+        "fileUploaded": "فائل اپ لوڈ ہو گئی۔",
+        "uploadFailed": "اپ لوڈ ناکام۔",
+        "fileTooLarge": "فائل {size} MB ہے — حد 16 MB ہے۔",
+        "defaultOptionTitle": "آپشن",
+        "optionN": "آپشن {n}"
+      },
+      "categories": {
+        "messaging": "پیغام رسانی",
+        "logic": "منطق اور ڈیٹا",
+        "flow": "فلو کنٹرول"
+      },
+      "nodes": {
+        "start": {
+          "label": "آغاز",
+          "blurb": "فلو کا نقطہ آغاز"
+        },
+        "send_message": {
+          "label": "پیغام بھیجیں",
+          "blurb": "WhatsApp متنی پیغام بھیجتا ہے"
+        },
+        "send_buttons": {
+          "label": "بٹن بھیجیں",
+          "blurb": "فوری جواب کے بٹن بھیجتا ہے"
+        },
+        "send_list": {
+          "label": "فہرست بھیجیں",
+          "blurb": "قابلِ ٹیپ اختیارات کی فہرست بھیجتا ہے"
+        },
+        "send_media": {
+          "label": "میڈیا بھیجیں",
+          "blurb": "تصویر، ویڈیو یا دستاویز بھیجتا ہے"
+        },
+        "collect_input": {
+          "label": "معلومات لیں",
+          "blurb": "سوال پوچھتا ہے، جواب محفوظ کرتا ہے"
+        },
+        "condition": {
+          "label": "اگر / ورنہ",
+          "blurb": "اصول کے مطابق شاخ بناتا ہے"
+        },
+        "set_tag": {
+          "label": "رابطے کو ٹیگ کریں",
+          "blurb": "رابطے کا ٹیگ شامل کرتا یا ہٹاتا ہے"
+        },
+        "handoff": {
+          "label": "ایجنٹ کے حوالے کریں",
+          "blurb": "گفتگو کسی انسان کے حوالے کرتا ہے"
+        },
+        "end": {
+          "label": "اختتام",
+          "blurb": "فلو ختم کرتا ہے"
+        }
+      }
+    },
+    "validation": {
+      "noIssues": "کوئی مسئلہ نہیں۔ فعال کرنے کے لیے تیار۔",
+      "summary": "{errorCount} {errorCount, plural, =1 {خرابی} other {خرابیاں}}، {warningCount} {warningCount, plural, =1 {انتباہ} other {انتباہات}}"
+    },
+    "editorState": {
+      "saved": "محفوظ ہو گیا۔",
+      "fixIssues": "فعال کرنے سے پہلے نیچے دیے گئے مسائل ٹھیک کریں۔",
+      "statusActivated": "فلو فعال ہو گیا۔",
+      "statusArchived": "آرکائیو ہو گیا۔",
+      "statusDraft": "مسودے کے طور پر محفوظ ہو گیا۔",
+      "deleteConfirm": "\"{name}\" حذف کرنا ہے؟ جاری رنز فوراً ختم ہو جائیں گے۔ یہ واپس نہیں ہو سکتا۔",
+      "defaultYes": "ہاں",
+      "defaultListButton": "اختیارات دیکھیں",
+      "saveFailedStatus": "محفوظ نہیں ہو سکا: {status}",
+      "saveFailed": "محفوظ نہیں ہو سکا",
+      "statusUpdateFailedStatus": "حیثیت اپ ڈیٹ نہیں ہو سکی: {status}",
+      "statusUpdateFailed": "حیثیت اپ ڈیٹ نہیں ہو سکی",
+      "deleteFailedStatus": "حذف نہیں ہو سکا: {status}",
+      "deleteFailed": "حذف نہیں ہو سکا"
+    },
+    "summary": {
+      "options": "{count} {count, plural, =1 {آپشن} other {آپشنز}}",
+      "optionsAcrossSections": "{sectionCount} {sectionCount, plural, =1 {حصے} other {حصوں}} میں {rowCount} {rowCount, plural, =1 {آپشن} other {آپشنز}}",
+      "noFile": "{label} (کوئی فائل اپ لوڈ نہیں)",
+      "media": "میڈیا",
+      "image": "تصویر",
+      "video": "ویڈیو",
+      "document": "دستاویز",
+      "audio": "آڈیو",
+      "hasTag": "ٹیگ {tag} ہے",
+      "opContains": "شامل ہے",
+      "opExists": "موجود ہے",
+      "opMissing": "غائب ہے",
+      "modeAdd": "شامل کریں",
+      "modeRemove": "ہٹائیں",
+      "tagPicked": "{mode} ٹیگ {tag}…",
+      "tagNone": "{mode} ٹیگ (کوئی منتخب نہیں)"
+    },
+    "header": {
+      "backToFlows": "فلوز پر واپس",
+      "namePlaceholder": "فلو کا نام",
+      "unsavedHint": "غیر محفوظ تبدیلیاں — محفوظ رکھنے کے لیے محفوظ کریں دبائیں",
+      "edited": "ترمیم شدہ",
+      "runs": "رنز",
+      "delete": "حذف کریں",
+      "pause": "روکیں",
+      "activate": "فعال کریں",
+      "fixIssues": "فعال کرنے سے پہلے نیچے دیے گئے مسائل ٹھیک کریں",
+      "save": "محفوظ کریں",
+      "descriptionPlaceholder": "مختصر تفصیل شامل کریں (اندرونی — گاہک یہ نہیں دیکھتے)",
+      "descriptionLabel": "فلو کی تفصیل"
+    }
+  },
+  "StarterAutomations": {
+    "welcome_message": {
+      "name": "خوش آمدید پیغام",
+      "description": "پہلی بار آنے والے رابطوں کو سلام کے ساتھ خودکار جواب۔",
+      "text": "السلام علیکم! 👋 رابطہ کرنے کا شکریہ۔ ہم جلد ہی آپ کو جواب دیں گے۔"
+    },
+    "out_of_office": {
+      "name": "دفتر سے باہر",
+      "description": "چھٹی کے اوقات میں خودکار جواب تاکہ کوئی انتظار نہ کرتا رہے۔",
+      "text": "آپ کے پیغام کا شکریہ! ہماری ٹیم اس وقت آف لائن ہے (صبح 9–شام 6) اور کل سب سے پہلے جواب دے گی۔"
+    },
+    "lead_qualifier": {
+      "name": "لیڈ کی اہلیت",
+      "description": "آنے والی لیڈز چھانٹنے کے لیے اہلیت کے سوالات پوچھیں۔",
+      "text": "بہت اچھا — قیمت کے بارے میں مدد کر کے خوشی ہو گی! ایک مختصر سوال: آپ کو تقریباً کتنی سیٹیں چاہئیں؟"
+    },
+    "follow_up_reminder": {
+      "name": "فالو اپ یاد دہانی",
+      "description": "اگر رابطے نے 24 گھنٹوں میں جواب نہیں دیا تو یاد دلائیں۔",
+      "text": "بس دوبارہ پوچھ رہے ہیں — کیا آپ کے کوئی اور سوالات ہیں؟ مدد کر کے خوشی ہو گی!"
+    }
+  },
+  "StarterFlows": {
+    "welcome_menu": {
+      "name": "خوش آمدید مینو",
+      "description": "کلیدی لفظ لکھنے والے گاہکوں کا استقبال کریں اور نئے یا پرانے ہونے کے مطابق صحیح ایجنٹ کے پاس بھیجیں۔",
+      "text": "السلام علیکم! 👋 سپورٹ میں خوش آمدید۔ کیا آپ موجودہ گاہک ہیں یا یہاں نئے ہیں؟",
+      "footer": "جاری رکھنے کے لیے نیچے بٹن ٹیپ کریں۔",
+      "existingButton": "موجودہ گاہک",
+      "newButton": "نیا گاہک",
+      "existingNote": "موجودہ گاہک کو مدد چاہیے — جواب دینے سے پہلے اکاؤنٹ کی تاریخ دیکھیں۔",
+      "newNote": "نیا گاہک — قیمت + آن بورڈنگ لنک شیئر کریں۔"
+    },
+    "faq_bot": {
+      "name": "FAQ بوٹ",
+      "description": "عام سوالات کے جواب خود بخود دیں۔ گاہک فہرست سے موضوع منتخب کرتا ہے؛ بوٹ جواب دے کر ختم کرتا ہے۔",
+      "text": "میں آپ کی کیا مدد کر سکتا ہوں؟",
+      "buttonLabel": "موضوعات دیکھیں",
+      "commonSection": "عام سوالات",
+      "hoursRow": "کھلنے کے اوقات",
+      "pricingRow": "قیمتیں",
+      "refundsRow": "رقم کی واپسی کی پالیسی",
+      "otherSection": "دیگر",
+      "humanRow": "کسی انسان سے بات کریں",
+      "hoursAnswer": "ہم پیر–جمعہ، مقامی وقت کے مطابق صبح 9–شام 6 کھلے ہیں۔ ہفتے کے آخر میں سپورٹ صرف فوری مسائل کے لیے ہے۔",
+      "pricingAnswer": "ہماری قیمتیں $9/ماہ سے شروع ہوتی ہیں۔ مکمل تفصیل کے لیے https://example.com/pricing دیکھیں۔",
+      "refundsAnswer": "خریداری کے 30 دن کے اندر رقم واپس کی جاتی ہے۔ اپنا آرڈر نمبر بھیجیں، ہم کارروائی کریں گے۔",
+      "humanNote": "گاہک نے FAQ بوٹ سے کسی انسان سے بات کرنے کو کہا۔"
+    },
+    "lead_capture": {
+      "name": "لیڈ کیپچر",
+      "description": "پہلی بار آنے والوں کا استقبال کریں، نام + ای میل + کمپنی لیں، پھر نوٹ میں جوابات کے ساتھ سیلز کے حوالے کریں۔",
+      "intro": "خوش آمدید! 👋 میں چند مختصر سوالات پوچھوں گا تاکہ آپ کو صحیح شخص تک پہنچا سکیں۔",
+      "askName": "آپ کا نام کیا ہے؟",
+      "askEmail": "شکریہ {name}! آپ کی دفتری ای میل کیا ہے؟",
+      "askCompany": "بس ہو گیا — آپ کی کمپنی کا نام کیا ہے؟",
+      "handoffNote": "نئی لیڈ — name={name}, email={email}, company={company}."
+    }
+  }
+}
