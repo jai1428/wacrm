@@ -38,6 +38,8 @@ function SignupPageInner() {
   // redeem step instead of being dropped on /dashboard.
   const inviteToken = searchParams.get("invite");
   const t = useTranslations("SignupPage");
+  const tm = useTranslations("More.signup");
+  const ti = useTranslations("Industries");
 
   const [fullName, setFullName] = useState("");
   // Sets up the new workspace with a starter pack (not asked when joining a team).
@@ -187,7 +189,7 @@ function SignupPageInner() {
             {!inviteToken && (
               <div className="flex flex-col gap-2">
                 <Label htmlFor="industry" className="text-muted-foreground">
-                  Your industry
+                  {tm("industry")}
                 </Label>
                 <select
                   id="industry"
@@ -197,20 +199,20 @@ function SignupPageInner() {
                   className="h-9 w-full rounded-md border border-border bg-muted px-2.5 text-sm text-foreground focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
                 >
                   <option value="" disabled>
-                    Choose your industry
+                    {tm("chooseIndustry")}
                   </option>
                   {INDUSTRIES.map((i) => (
                     <option key={i.key} value={i.key}>
-                      {i.label}
+                      {ti(`${i.key}.label`)}
                     </option>
                   ))}
                 </select>
                 <p className="text-xs text-muted-foreground">
                   {industry === "other"
-                    ? "You'll start with a blank setup and can add your own fields."
+                    ? tm("otherHint")
                     : industry
-                    ? `We'll set up fields like ${INDUSTRIES.find((i) => i.key === industry)?.example.toLowerCase()}. You can change everything later.`
-                    : "We'll set up lead fields, outcomes and a sales pipeline for your business. You can change everything later."}
+                    ? tm("exampleHint", { example: ti(`${industry}.example`).toLowerCase() })
+                    : tm("defaultHint")}
                 </p>
               </div>
             )}

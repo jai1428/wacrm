@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { FileText, MessageSquareText, Zap } from 'lucide-react';
@@ -22,14 +23,15 @@ export default function TemplatesPage() {
 function TemplatesPageInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const t = useTranslations('Pages');
   const tab: Tab = searchParams.get('tab') === 'quick-replies' ? 'quick-replies' : 'templates';
 
   return (
     <div>
       <PageHeader
         icon={FileText}
-        title="Templates"
-        description="WhatsApp templates for broadcasts and messages after 24 hours, and quick replies your team types in the inbox."
+        title={t('templates.title')}
+        description={t('templates.description')}
       />
       <Tabs
         value={tab}
@@ -38,10 +40,10 @@ function TemplatesPageInner() {
       >
         <TabsList>
           <TabsTrigger value="templates">
-            <MessageSquareText className="mr-1.5 h-4 w-4" aria-hidden /> WhatsApp templates
+            <MessageSquareText className="mr-1.5 h-4 w-4" aria-hidden /> {t('templates.whatsapp')}
           </TabsTrigger>
           <TabsTrigger value="quick-replies">
-            <Zap className="mr-1.5 h-4 w-4" aria-hidden /> Quick replies
+            <Zap className="mr-1.5 h-4 w-4" aria-hidden /> {t('templates.quickReplies')}
           </TabsTrigger>
         </TabsList>
         <TabsContent value="templates" className="mt-4">

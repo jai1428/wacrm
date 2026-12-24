@@ -19,13 +19,14 @@ interface CustomFieldsManagerProps {
 /** The field builder in a dialog, opened from the Contacts page. */
 export function CustomFieldsManager({ open, onOpenChange }: CustomFieldsManagerProps) {
   const t = useTranslations('Contacts.customFields');
+  const tm = useTranslations('More.fieldsDialog');
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90vh] overflow-y-auto border-border bg-popover text-popover-foreground sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle className="text-popover-foreground">{t('title')}</DialogTitle>
           <DialogDescription className="text-muted-foreground">
-            Choose the details your team records on leads, deals and companies.
+            {tm('description')}
           </DialogDescription>
         </DialogHeader>
         <FieldsBuilder />
