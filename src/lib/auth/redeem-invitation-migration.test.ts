@@ -35,6 +35,8 @@ const tablesWithoutDomainData = new Set([
   "contact_segments",
   // Activity log (086): history of changes, not business data.
   "activity_log",
+  // Security & privacy settings (098): no customer data.
+  "account_security",
   // AI switches (087) are settings; insights only exist for conversations,
   // which are already checked.
   "ai_features",
