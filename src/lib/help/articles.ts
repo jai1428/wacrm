@@ -338,6 +338,41 @@ export const HELP_ARTICLES: HelpArticle[] = [
     links: [{ label: 'Open Integrations', href: '/connections' }],
   },
   {
+    slug: 'mobile-app',
+    title: 'Metawox on your phone, with notifications',
+    category: 'Getting started',
+    summary: 'Install Metawox like an app and get notified about chats, mentions and follow-ups.',
+    sections: [
+      {
+        heading: 'Android phones and computers',
+        steps: [
+          'Open metawox.com in Chrome or Edge and sign in.',
+          'Tap Install on the banner, or open the browser menu and choose "Install Metawox" or "Add to Home screen".',
+          'Open Settings → Your profile → Metawox app and notifications, and tap Turn on. Allow notifications when asked.',
+          'Tap Send a test to check it works.',
+        ],
+      },
+      {
+        heading: 'iPhone and iPad',
+        steps: [
+          'Open metawox.com in Safari and sign in.',
+          'Tap Share, then "Add to Home Screen".',
+          'Open Metawox from the new icon on your Home Screen (notifications only work from there).',
+          'Go to Settings → Your profile → Metawox app and notifications and tap Turn on.',
+        ],
+      },
+      {
+        heading: 'What you are notified about',
+        paragraphs: [
+          'A chat assigned to you, someone mentioning you, a follow-up that is due, and low wallet alerts. Tapping a notification opens the chat.',
+          'New customer messages in chats assigned to you, unless you switch "New messages in my chats" off for that device. Several messages in one chat update a single notification.',
+          'Each device is listed under Your devices, where you can remove it. Notifications also arrive when Metawox is closed.',
+        ],
+      },
+    ],
+    links: [{ label: 'Open your profile settings', href: '/settings?tab=profile' }],
+  },
+  {
     slug: 'website-chat',
     title: 'AI chat agent for your website',
     category: 'Automation',
