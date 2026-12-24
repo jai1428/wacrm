@@ -61,6 +61,7 @@ export function ConversationList({
   onNewConversation,
 }: ConversationListProps) {
   const t = useTranslations("Inbox.conversationList");
+  const tv = useTranslations("More.views");
   const tGate = useTranslations("GatedButton");
   const canSend = useCan("send-messages");
   
@@ -238,23 +239,23 @@ export function ConversationList({
       .select("id, name, config")
       .single();
     if (error || !data) {
-      toast.error("Couldn't save this view.");
+      toast.error(tv("saveFailed"));
       return;
     }
     setViews((v) => [...v, data as SavedView]);
     setNamingView(false);
     setViewName("");
-    toast.success(`Saved view "${name}"`);
-  }, [viewName, userId, accountId, filter, selectedTagIds, selectedCompany, search]);
+    toast.success(tv("saved", { name }));
+  }, [viewName, userId, accountId, filter, selectedTagIds, selectedCompany, search, tv]);
 
   const deleteView = useCallback(async (id: string) => {
     const { error } = await createClient().from("inbox_views").delete().eq("id", id);
     if (error) {
-      toast.error("Couldn't delete this view.");
+      toast.error(tv("deleteFailed"));
       return;
     }
     setViews((v) => v.filter((x) => x.id !== id));
-  }, []);
+  }, [tv]);
 
   // Tag definitions for the filter picker — loaded once so labels/colours
   // stay stable regardless of which conversations happen to be loaded.
@@ -494,21 +495,21 @@ export function ConversationList({
         </div>
 
         {(views.length > 0 || canSaveView) && (
-          <div className="flex flex-wrap items-center gap-1" aria-label="Saved views">
+          <div className="flex flex-wrap items-center gap-1" aria-label={tv("label")}>
             {views.map((v) => (
               <span key={v.id} className="inline-flex items-center rounded-full border border-border text-[11px]">
                 <button
                   type="button"
                   onClick={() => applyView(v)}
                   className="max-w-28 truncate py-0.5 pl-2 pr-1 text-foreground hover:text-primary"
-                  title={`Show "${v.name}"`}
+                  title={tv("show", { name: v.name })}
                 >
                   {v.name}
                 </button>
                 <button
                   type="button"
                   onClick={() => deleteView(v.id)}
-                  aria-label={`Delete view ${v.name}`}
+                  aria-label={tv("delete", { name: v.name })}
                   className="py-0.5 pl-0.5 pr-1.5 text-muted-foreground hover:text-foreground"
                 >
                   <X className="h-3 w-3" />
@@ -529,13 +530,13 @@ export function ConversationList({
                     value={viewName}
                     onChange={(e) => setViewName(e.target.value)}
                     onKeyDown={(e) => e.key === "Escape" && setNamingView(false)}
-                    placeholder="Name this view"
+                    placeholder={tv("namePlaceholder")}
                     maxLength={40}
-                    aria-label="View name"
+                    aria-label={tv("nameLabel")}
                     className="h-6 w-32 px-2 text-[11px]"
                   />
                   <button type="submit" className="px-1 text-[11px] text-primary disabled:opacity-50" disabled={!viewName.trim()}>
-                    Save
+                    {tv("save")}
                   </button>
                 </form>
               ) : (
@@ -545,7 +546,7 @@ export function ConversationList({
                   className="inline-flex items-center gap-1 px-1 text-[11px] text-muted-foreground hover:text-foreground"
                 >
                   <BookmarkPlus className="h-3 w-3" />
-                  Save view
+                  {tv("saveView")}
                 </button>
               ))}
           </div>

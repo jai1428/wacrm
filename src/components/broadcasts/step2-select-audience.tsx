@@ -47,6 +47,7 @@ export function Step2SelectAudience({
   onBack,
 }: Step2Props) {
   const t = useTranslations('Broadcasts.wizard');
+  const tm = useTranslations('More.audience');
 
   const OPERATOR_OPTIONS = useMemo<{ value: CustomFieldOperator; label: string }[]>(() => [
     { value: 'is', label: t('selectAudience.operatorIs') },
@@ -321,15 +322,15 @@ export function Step2SelectAudience({
 
       {audience.type === 'segment' && (
         <div className="rounded-xl border border-border bg-card/50 p-4">
-          <p className="mb-3 text-sm font-medium text-foreground">Choose a segment</p>
+          <p className="mb-3 text-sm font-medium text-foreground">{tm('chooseSegment')}</p>
           {segments === null ? (
             <Loader2 className="h-5 w-5 animate-spin text-primary" />
           ) : segments.length === 0 ? (
             <p className="text-sm text-muted-foreground">
-              No saved segments yet. On the Contacts page, set some filters and use Segments to save them.
+              {tm('noSegments')}
             </p>
           ) : (
-            <div className="space-y-1.5" role="radiogroup" aria-label="Saved segments">
+            <div className="space-y-1.5" role="radiogroup" aria-label={tm('savedSegments')}>
               {segments.map((seg) => {
                 const picked = audience.segmentId === seg.id;
                 const filters = normalizeFilters(seg.filters);
@@ -454,8 +455,7 @@ export function Step2SelectAudience({
               {t('selectAudience.csvFormatDesc')}
             </p>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              Add more columns, such as order_id or amount, to put each person&apos;s own details in the message.
-              Excel files: save as CSV first.
+              {tm('csvExtra')}
             </p>
           </div>
 
