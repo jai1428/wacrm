@@ -1,0 +1,180 @@
+{
+  "Api": {
+    "common": {
+      "notFound": "મળ્યું નહીં",
+      "invalidJson": "અમાન્ય JSON",
+      "internalServerError": "આંતરિક સર્વર ભૂલ",
+      "profileNotLinked": "તમારી પ્રોફાઇલ કોઈ એકાઉન્ટ સાથે જોડાયેલ નથી.",
+      "conversationNotFound": "વાતચીત મળી નહીં",
+      "failedToLoadConversation": "વાતચીત લોડ કરવામાં નિષ્ફળ",
+      "whatsappNotConfigured": "WhatsApp કૉન્ફિગર નથી",
+      "whatsappNotConfiguredDot": "WhatsApp કૉન્ફિગર નથી.",
+      "whatsappNotConfiguredSetup": "WhatsApp કૉન્ફિગર નથી. પહેલાં તમારું WhatsApp ઇન્ટિગ્રેશન સેટ કરો.",
+      "whatsappNotConfiguredConnect": "WhatsApp કૉન્ફિગર નથી. પહેલાં સેટિંગ્સમાં તમારું WhatsApp Business એકાઉન્ટ જોડો.",
+      "wabaIdMissing": "WABA (WhatsApp Business Account) ID નથી. સેટિંગ્સમાં તમારું એકાઉન્ટ ફરી જોડો.",
+      "unknownError": "અજાણી ભૂલ",
+      "invalidRequestBody": "અમાન્ય વિનંતી બૉડી",
+      "titleEmpty": "શીર્ષક ખાલી ન હોઈ શકે",
+      "insertFailed": "ઉમેરવામાં નિષ્ફળ"
+    },
+    "account": {
+      "invitations": {
+        "revokeFailed": "આમંત્રણ રદ કરવામાં નિષ્ફળ",
+        "notFound": "આમંત્રણ મળ્યું નહીં",
+        "loadFailed": "આમંત્રણો લોડ કરવામાં નિષ્ફળ",
+        "roleInvalid": "'role' admin, agent, viewer માંથી એક હોવું જોઈએ",
+        "labelTooLong": "લેબલ {max} અક્ષર કે તેથી ઓછું હોવું જોઈએ",
+        "createFailed": "આમંત્રણ બનાવવામાં નિષ્ફળ"
+      },
+      "members": {
+        "loadFailed": "સભ્યો લોડ કરવામાં નિષ્ફળ",
+        "updateFailed": "સભ્ય અપડેટ કરવામાં નિષ્ફળ",
+        "roleInvalid": "'role' owner, admin, agent, viewer માંથી એક હોવું જોઈએ",
+        "useTransferOwnership": "સભ્યને માલિક બનાવવા POST /api/account/transfer-ownership વાપરો"
+      },
+      "nameMustBeString": "'name' સ્ટ્રિંગ હોવું જોઈએ",
+      "nameEmpty": "એકાઉન્ટ નામ ખાલી ન હોઈ શકે",
+      "nameTooLong": "એકાઉન્ટ નામ {max} અક્ષર કે તેથી ઓછું હોવું જોઈએ",
+      "updateFailed": "એકાઉન્ટ અપડેટ કરવામાં નિષ્ફળ",
+      "transferFailed": "માલિકી સોંપવામાં નિષ્ફળ",
+      "newOwnerInvalid": "'newOwnerUserId' માન્ય UUID હોવો જોઈએ",
+      "leave": {
+        "ownerCannotLeave": "એકાઉન્ટ માલિક છોડી શકતા નથી; પહેલાં માલિકી સોંપો",
+        "failed": "એકાઉન્ટ છોડવામાં નિષ્ફળ"
+      }
+    },
+    "invitations": {
+      "redeemFailed": "આમંત્રણ સ્વીકારવામાં નિષ્ફળ"
+    },
+    "ai": {
+      "pausedRequired": "paused (boolean) જરૂરી છે",
+      "updateConversationFailed": "વાતચીત અપડેટ કરવામાં નિષ્ફળ",
+      "loadConfigFailed": "AI કૉન્ફિગરેશન લોડ કરવામાં નિષ્ફળ",
+      "providerInvalid": "provider \"openai\", \"anthropic\" કે \"openai_compatible\" હોવો જોઈએ",
+      "baseUrlRequired": "openai_compatible માટે base_url જરૂરી છે",
+      "baseUrlInvalid": "base_url માન્ય http(s) URL હોવો જોઈએ",
+      "modelRequired": "model જરૂરી છે",
+      "handoffNotMember": "handoff_agent_id આ એકાઉન્ટનો સભ્ય હોવો જોઈએ",
+      "validateWithProviderFailed": "પ્રોવાઇડર સાથે API કી ચકાસી શકાઈ નહીં.",
+      "validateEmbeddingsFailed": "એમ્બેડિંગ કી ચકાસી શકાઈ નહીં.",
+      "saveConfigFailed": "AI કૉન્ફિગરેશન સેવ કરવામાં નિષ્ફળ",
+      "deleteConfigFailed": "AI કૉન્ફિગરેશન કાઢવામાં નિષ્ફળ",
+      "conversationIdRequired": "conversation_id જરૂરી છે",
+      "notConfigured": "AI આસિસ્ટન્ટ સેટ નથી. તેને Settings → AI Assistant માં ચાલુ કરો.",
+      "noMessages": "ડ્રાફ્ટ બનાવવા માટે હજી કોઈ સંદેશા નથી.",
+      "messagesRequired": "messages જરૂરી છે",
+      "sendMessageToTest": "એજન્ટ ચકાસવા સંદેશ મોકલો.",
+      "noAgentConfigured": "હજી કોઈ એજન્ટ કૉન્ફિગર નથી. Setup માં તમારી પ્રોવાઇડર કી ઉમેરો.",
+      "validateFailed": "API કી ચકાસી શકાઈ નહીં.",
+      "loadUsageFailed": "વપરાશ લોડ કરવામાં નિષ્ફળ",
+      "knowledge": {
+        "loadDocFailed": "દસ્તાવેજ લોડ કરવામાં નિષ્ફળ",
+        "nothingToUpdate": "અપડેટ કરવા કશું નથી",
+        "contentEmpty": "content ખાલી ન હોઈ શકે",
+        "updateDocFailed": "દસ્તાવેજ અપડેટ કરવામાં નિષ્ફળ",
+        "indexingFailed": "ઇન્ડેક્સિંગ નિષ્ફળ",
+        "updatedIndexFailed": "અપડેટ થયું, પણ અર્થ-આધારિત ઇન્ડેક્સિંગ નિષ્ફળ ({message}). કીવર્ડ શોધ હજી કામ કરે છે; ફરી પ્રયાસ કરવા રીઇન્ડેક્સ વાપરો.",
+        "updatedNotIndexed": "અપડેટ થયું, પણ ઇન્ડેક્સિંગ નિષ્ફળ ({message}). દસ્તાવેજ હજી શોધી શકાતો નથી; ફરી પ્રયાસ કરવા રીઇન્ડેક્સ વાપરો.",
+        "deleteDocFailed": "દસ્તાવેજ કાઢવામાં નિષ્ફળ",
+        "loadDocsFailed": "દસ્તાવેજો લોડ કરવામાં નિષ્ફળ",
+        "loadKbFailed": "નોલેજ બેઝ લોડ કરવામાં નિષ્ફળ",
+        "titleContentRequired": "title અને content જરૂરી છે",
+        "saveDocFailed": "દસ્તાવેજ સેવ કરવામાં નિષ્ફળ",
+        "savedIndexFailed": "સેવ થયું, પણ અર્થ-આધારિત ઇન્ડેક્સિંગ નિષ્ફળ ({message}). કીવર્ડ શોધ હજી કામ કરે છે; ફરી પ્રયાસ કરવા રીઇન્ડેક્સ વાપરો.",
+        "savedNotIndexed": "સેવ થયું, પણ ઇન્ડેક્સિંગ નિષ્ફળ ({message}). દસ્તાવેજ હજી શોધી શકાતો નથી; ફરી પ્રયાસ કરવા રીઇન્ડેક્સ વાપરો."
+      }
+    },
+    "automations": {
+      "copyName": "{name} (કૉપિ)",
+      "copyFailed": "કૉપિ નિષ્ફળ",
+      "invalidActiveConfig": "અમાન્ય કૉન્ફિગરેશન સાથે ઓટોમેશન સક્રિય રાખી શકાતું નથી",
+      "invalidActivateConfig": "અમાન્ય કૉન્ફિગરેશન સાથે ઓટોમેશન સક્રિય કરી શકાતું નથી",
+      "nameTriggerRequired": "name અને trigger_type જરૂરી છે"
+    },
+    "contacts": {
+      "tagIdRequired": "tag_id જરૂરી છે"
+    },
+    "flows": {
+      "statusInvalid": "status 'draft' | 'active' | 'archived' માંથી એક હોવું જોઈએ",
+      "cannotActivate": "ફ્લો સક્રિય કરી શકાતો નથી — પહેલાં નીચેની સમસ્યાઓ સુધારો.",
+      "cannotSaveActive": "આ ફ્લો લાઇવ છે, તેથી આ સમસ્યાઓ સાથે સેવ થઈ શકતો નથી. તેમને સુધારો અથવા પહેલાં ફ્લો થોભાવો.",
+      "timeoutHoursInvalid": "on_timeout_hours 0 થી મોટી અને વધુમાં વધુ {max} સંખ્યા હોવી જોઈએ.",
+      "nameEmpty": "name ખાલી ન હોઈ શકે",
+      "unknownTemplate": "અજાણ્યો template_slug \"{slug}\"",
+      "insertFailed": "ફ્લો ઉમેરવામાં નિષ્ફળ",
+      "nameRequired": "name જરૂરી છે"
+    },
+    "quickReplies": {
+      "kindInvalid": "kind \"text\" કે \"interactive\" હોવો જોઈએ",
+      "contentTextRequired": "ટેક્સ્ટ ઝડપી જવાબો માટે content_text જરૂરી છે",
+      "titleRequired": "title જરૂરી છે"
+    },
+    "broadcast": {
+      "alreadyRunning": "આ બ્રોડકાસ્ટ માટે ડિલિવરી પહેલેથી ચાલુ છે. ફરી શરૂ કરતાં પહેલાં તે પૂરું થવાની રાહ જુઓ.",
+      "recipientsRequired": "`recipients` (પસંદગીનું) અથવા `phone_numbers` આપો — ખાલી ન હોય તેવો array હોવો જોઈએ",
+      "templateNameRequired": "template_name જરૂરી છે",
+      "templateMalformed": "ટેમ્પ્લેટ રેકોર્ડ સ્થાનિક રીતે ખોટો છે — બ્રોડકાસ્ટ પહેલાં તેને સુધારવા સેટિંગ્સમાં \"Meta માંથી સિંક\" ચલાવો.",
+      "invalidPhoneFormat": "અમાન્ય ફોન નંબર ફોર્મેટ"
+    },
+    "whatsappConfig": {
+      "fetchFailed": "કૉન્ફિગરેશન મેળવવામાં નિષ્ફળ",
+      "noConfig": "હજી કોઈ WhatsApp કૉન્ફિગરેશન સેવ નથી. ફોર્મ ભરો અને કૉન્ફિગરેશન સેવ કરો પર ક્લિક કરો.",
+      "phoneIdDigits": "Phone Number ID માં ફક્ત અંક હોવા જોઈએ — તે Meta → WhatsApp → API Setup માં દેખાતો અંકવાળો id છે, ફોન નંબર નહીં.",
+      "wabaIdDigits": "WhatsApp Business Account ID માં ફક્ત અંક હોવા જોઈએ — Meta → WhatsApp → API Setup માંથી કૉપિ કરો.",
+      "validateFailed": "કૉન્ફિગરેશન ચકાસવામાં નિષ્ફળ",
+      "numberLinkedElsewhere": "આ WhatsApp ફોન નંબર આ ઇન્સ્ટન્સ પર બીજા એકાઉન્ટ સાથે પહેલેથી જોડાયેલ છે. દરેક ફોન નંબર ફક્ત એક Metawox વપરાશકર્તા સાથે જોડી શકાય છે.",
+      "updateFailed": "કૉન્ફિગરેશન અપડેટ કરવામાં નિષ્ફળ",
+      "saveFailed": "કૉન્ફિગરેશન સેવ કરવામાં નિષ્ફળ",
+      "deleteFailed": "કૉન્ફિગરેશન કાઢવામાં નિષ્ફળ",
+      "noConfigShort": "હજી કોઈ WhatsApp કૉન્ફિગરેશન સેવ નથી.",
+      "phoneCheckFailed": "ફોન મેટાડેટા તપાસ નિષ્ફળ: {message}",
+      "wabaNoApps": "WABA માં કોઈ સબ્સ્ક્રાઇબ ઍપ નથી. સબ્સ્ક્રાઇબ કરવા કૉન્ફિગરેશન ફરી સેવ કરો.",
+      "wabaCheckFailed": "WABA સબ્સ્ક્રિપ્શન તપાસ નિષ્ફળ: {message}",
+      "noWabaId": "કોઈ WABA ID સેવ નથી — તેના વગર વેબહૂક જોડી શકાતા નથી. ફોર્મમાં ઉમેરો અને ફરી સેવ કરો."
+    },
+    "media": {
+      "idRequired": "Media ID જરૂરી છે",
+      "fetchFailed": "મીડિયા મેળવવામાં નિષ્ફળ",
+      "notFound": "મીડિયા મળ્યું નહીં"
+    },
+    "react": {
+      "idEmojiRequired": "message_id અને emoji જરૂરી છે",
+      "messageNotFound": "સંદેશ મળ્યો નહીં",
+      "notSent": "WhatsApp પર ન મોકલાયેલા સંદેશ પર પ્રતિક્રિયા આપી શકાતી નથી",
+      "contactNoPhone": "સંપર્ક પાસે ફોન નંબર કે WhatsApp user ID નથી",
+      "unknownMetaError": "અજાણી Meta API ભૂલ",
+      "metaError": "Meta API ભૂલ: {message}",
+      "dbDeleteFailed": "પ્રતિક્રિયા Meta ને મોકલાઈ પણ DB માંથી કાઢવામાં નિષ્ફળ",
+      "dbUpsertFailed": "પ્રતિક્રિયા Meta ને મોકલાઈ પણ DB માં સેવ કરવામાં નિષ્ફળ"
+    },
+    "send": {
+      "idsRequired": "conversation_id કે contact_id, અને message_type, જરૂરી છે",
+      "contactNotFound": "સંપર્ક મળ્યો નહીં",
+      "openConversationFailed": "આ સંપર્ક માટે વાતચીત ખોલવામાં નિષ્ફળ"
+    },
+    "templates": {
+      "invalidId": "અમાન્ય ટેમ્પ્લેટ id.",
+      "invalidJsonBody": "અમાન્ય JSON બૉડી.",
+      "notFound": "ટેમ્પ્લેટ મળ્યું નહીં.",
+      "neverSubmitted": "આ ટેમ્પ્લેટ ક્યારેય Meta ને મોકલાયું નથી — તેને મોકલવા નવું ટેમ્પ્લેટ વાપરો.",
+      "statusNotEditable": "{status} સ્થિતિમાંનાં ટેમ્પ્લેટમાં ફેરફાર થઈ શકતો નથી. મંજૂર: APPROVED, REJECTED, PAUSED.",
+      "categoryLockedApproved": "Meta મંજૂર ટેમ્પ્લેટની શ્રેણી બદલવા દેતું નથી. તેના બદલે નવું ટેમ્પ્લેટ બનાવો.",
+      "validationFailed": "ચકાસણી નિષ્ફળ.",
+      "headerUploadFailed": "હેડર મીડિયા અપલોડ નિષ્ફળ.",
+      "metaEditFailed": "Meta પર ફેરફાર નિષ્ફળ.",
+      "editedSaveFailed": "Meta પર ફેરફાર થયો પણ સ્થાનિક રીતે સેવ કરવામાં નિષ્ફળ: {message}. સુધારવા \"Meta માંથી સિંક\" ચલાવો.",
+      "editFailed": "ટેમ્પ્લેટમાં ફેરફાર કરવામાં નિષ્ફળ.",
+      "notConfiguredDelete": "WhatsApp કૉન્ફિગર નથી — Meta પર કાઢી શકાતું નથી.",
+      "metaDeleteFailed": "Meta પરથી કાઢવામાં નિષ્ફળ.",
+      "deletedLocalFailed": "Meta પરથી કાઢ્યું પણ સ્થાનિક રીતે કાઢવામાં નિષ્ફળ: {message}.",
+      "deleteFailed": "ટેમ્પ્લેટ કાઢવામાં નિષ્ફળ.",
+      "metaSubmitFailed": "Meta ને મોકલવામાં નિષ્ફળ.",
+      "rateLimit": "Meta ની દર મર્યાદા પહોંચી (કલાક દીઠ 100 ટેમ્પ્લેટ). પછીથી ફરી પ્રયાસ કરો.",
+      "submittedSaveFailed": "Meta ને મોકલાયું પણ સ્થાનિક રીતે સેવ કરવામાં નિષ્ફળ: {message}. સુધારવા \"Meta માંથી સિંક\" ચલાવો.",
+      "alreadyExists": "{name} ({language}) નામનું ટેમ્પ્લેટ આ એકાઉન્ટમાં પહેલેથી છે. નવું બનાવવાને બદલે તે ટેમ્પ્લેટમાં ફેરફાર કરો અથવા ફરી મોકલો.",
+      "submitFailed": "ટેમ્પ્લેટ મોકલવામાં નિષ્ફળ.",
+      "metaApiStatus": "Meta API ભૂલ: {status}",
+      "syncFailed": "ટેમ્પ્લેટ સિંક કરવામાં નિષ્ફળ"
+    }
+  }
+}
