@@ -13,6 +13,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { useAuth } from '@/hooks/use-auth';
 import { useCan } from '@/hooks/use-can';
 import { asMapping } from '@/lib/integrations/inbound';
+import { asShipping } from '@/lib/integrations/shipping';
 import { createClient } from '@/lib/supabase/client';
 import { cn } from '@/lib/utils';
 
@@ -38,7 +39,8 @@ const TOOLS = [
 
 function statusOf(h: HookListRow): { label: string; className: string } {
   if (!h.enabled) return { label: 'Off', className: 'bg-muted text-muted-foreground' };
-  if (!asMapping(h.mapping).phone) return { label: 'Waiting for a sample', className: 'bg-amber-500/10 text-amber-700 dark:text-amber-400' };
+  const m = asMapping(h.mapping);
+  if (!m.phone && !asShipping(m.shipping)?.status_path) return { label: 'Waiting for a sample', className: 'bg-amber-500/10 text-amber-700 dark:text-amber-400' };
   if (h.last_error) return { label: 'Last request had a problem', className: 'bg-red-500/10 text-red-700 dark:text-red-400' };
   return { label: 'Active', className: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400' };
 }

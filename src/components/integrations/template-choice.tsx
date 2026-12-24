@@ -2,6 +2,7 @@
 
 import { Input } from '@/components/ui/input';
 import { templateVarCount, type ParamSource, type TemplateChoice } from '@/lib/integrations/inbound';
+import { SHIP_PARAM_KINDS } from '@/lib/integrations/shipping';
 
 export interface TemplateRow {
   id: string;
@@ -50,6 +51,7 @@ export function TemplateChoiceEditor({
   templates,
   paths,
   bookingFields,
+  shipFields = false,
   onChange,
 }: {
   idPrefix: string;
@@ -57,6 +59,7 @@ export function TemplateChoiceEditor({
   templates: TemplateRow[];
   paths: { path: string; value: string }[];
   bookingFields: boolean;
+  shipFields?: boolean;
   onChange: (v: TemplateChoice) => void;
 }) {
   const selected = templates.find((t) => t.id === value.id);
@@ -114,6 +117,12 @@ export function TemplateChoiceEditor({
               {bookingFields && <option value="booking_time">Booking date and time</option>}
               {bookingFields && <option value="booking_title">Booking title</option>}
               {bookingFields && <option value="booking_link">Meeting link</option>}
+              {shipFields &&
+                SHIP_PARAM_KINDS.map((k) => (
+                  <option key={k.kind} value={k.kind}>
+                    {k.label}
+                  </option>
+                ))}
               <option value="path">A field</option>
               <option value="text">Fixed text</option>
             </select>

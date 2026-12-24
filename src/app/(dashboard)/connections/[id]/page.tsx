@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 
 import { useFieldDefs } from '@/components/custom-fields/use-field-defs';
 import { BookingSettings } from '@/components/integrations/booking-settings';
+import { ShippingSettings } from '@/components/integrations/shipping-settings';
 import { SourceGuides } from '@/components/integrations/source-guides';
 import { missingParams, PathSelect, TemplateChoiceEditor, toChoice, type TemplateRow } from '@/components/integrations/template-choice';
 import { Button } from '@/components/ui/button';
@@ -26,6 +27,7 @@ import {
   resolveBooking,
   type HookMapping,
 } from '@/lib/integrations/inbound';
+import { asShipping, GENERIC_SHIPPING, resolveShipment, SHIP_STAGES, SHIPROCKET_PRESET } from '@/lib/integrations/shipping';
 import { createClient } from '@/lib/supabase/client';
 import { cn } from '@/lib/utils';
 
@@ -51,6 +53,16 @@ interface BookingRow {
   status: 'booked' | 'canceled';
   contacts: { name: string | null; phone: string } | null;
   booking_reminders: { status: string; minutes_before: number }[];
+}
+
+interface ShipmentListRow {
+  id: string;
+  awb: string | null;
+  order_ref: string | null;
+  status: string | null;
+  stages_sent: string[];
+  last_event_at: string;
+  contacts: { name: string | null; phone: string } | null;
 }
 
 interface HookEvent {
@@ -84,6 +96,8 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
   const [hook, setHook] = useState<Hook | null | undefined>(undefined);
   const [events, setEvents] = useState<HookEvent[]>([]);
   const [bookings, setBookings] = useState<BookingRow[]>([]);
+  const [shipments, setShipments] = useState<ShipmentListRow[]>([]);
+  const [shiprocketEmail, setShiprocketEmail] = useState<string | null>(null);
   const [templates, setTemplates] = useState<TemplateRow[]>([]);
   const [mapping, setMapping] = useState<HookMapping | null>(null);
   const [name, setName] = useState('');
@@ -96,7 +110,7 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
   const load = useCallback(async () => {
     if (!accountId) return;
     const db = createClient();
-    const [{ data: h }, { data: ev }, { data: bk }] = await Promise.all([
+    const [{ data: h }, { data: ev }, { data: bk }, { data: sh }, { data: sr }] = await Promise.all([
       db
         .from('inbound_hooks')
         .select('id, name, path_id, enabled, mapping, sample_payload, sample_at, listening_until, received_count, last_received_at, last_error')
@@ -111,12 +125,21 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
         .gte('start_at', new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString())
         .order('start_at')
         .limit(10),
+      db
+        .from('shipments')
+        .select('id, awb, order_ref, status, stages_sent, last_event_at, contacts(name, phone)')
+        .eq('hook_id', id)
+        .order('last_event_at', { ascending: false })
+        .limit(10),
+      db.from('shiprocket_accounts').select('api_email').eq('account_id', accountId).maybeSingle(),
     ]);
     const row = (h as Hook | null) ?? null;
     setHook(row);
     setListening(!!row?.listening_until && new Date(row.listening_until).getTime() > Date.now());
     setEvents((ev ?? []) as HookEvent[]);
     setBookings((bk ?? []) as unknown as BookingRow[]);
+    setShipments((sh ?? []) as unknown as ShipmentListRow[]);
+    setShiprocketEmail((sr as { api_email?: string } | null)?.api_email ?? null);
     return (h as Hook | null) ?? null;
   }, [accountId, id]);
 
@@ -162,6 +185,8 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
   }, [waitingForSample, load]);
 
   const paths = flattenPayload(hook?.sample_payload ?? {});
+  const shipCfg = asShipping(mapping?.shipping);
+  const previewShip = shipCfg && hook?.sample_payload ? resolveShipment(hook.sample_payload, shipCfg) : null;
   const previewBooking = mapping?.booking && hook?.sample_payload ? resolveBooking(hook.sample_payload, mapping.booking, 'sample') : null;
   const bookingCtx =
     previewBooking && !previewBooking.problem && mapping?.booking
@@ -192,6 +217,16 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
     if (mapping.template && missingParams(mapping.template, templates) > 0) {
       toast.error('Fill in every variable of the welcome template.');
       return;
+    }
+    if (shipCfg) {
+      if (!shipCfg.status_path) {
+        toast.error('Choose which field holds the shipment status.');
+        return;
+      }
+      if (shipCfg.stages.some((st) => st.template && missingParams(st.template, templates) > 0)) {
+        toast.error('Fill in every variable of the shipping templates.');
+        return;
+      }
     }
     if (mapping.booking) {
       if (!mapping.booking.start_path) {
@@ -306,7 +341,16 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
         </CardContent>
       </Card>
 
-      <SourceGuides url={url} hookId={hook.id} onConnected={() => window.location.reload()} />
+      <SourceGuides
+        url={url}
+        hookId={hook.id}
+        onConnected={() => window.location.reload()}
+        shiprocketEmail={shiprocketEmail}
+        onApplyShipping={(kind) => {
+          setM({ shipping: structuredClone(kind === 'shiprocket' ? SHIPROCKET_PRESET : GENERIC_SHIPPING), booking: undefined });
+          toast.success('Shipping settings filled in. Pick a template for each stage in step 3, then Save.');
+        }}
+      />
 
       <Card>
         <CardHeader>
@@ -363,7 +407,7 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
               <Input id="hook-name" value={name} maxLength={60} onChange={(e) => setName(e.target.value)} />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="map-phone">Phone number (required)</Label>
+              <Label htmlFor="map-phone">{mapping.shipping ? 'Phone number (if the updates have one)' : 'Phone number (required)'}</Label>
               <PathSelect id="map-phone" value={mapping.phone} paths={paths} onChange={(v) => setM({ phone: v })} placeholder="Choose a field" />
             </div>
             <div className="space-y-1.5">
@@ -459,7 +503,7 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
               <Switch
                 checked={!!mapping.booking}
                 onCheckedChange={(v) =>
-                  setM({ booking: v ? { cancel_values: [], time_zone: 'Asia/Kolkata', reminders: [] } : undefined })
+                  setM({ booking: v ? { cancel_values: [], time_zone: 'Asia/Kolkata', reminders: [] } : undefined, shipping: v ? undefined : mapping.shipping })
                 }
                 aria-label="These are bookings"
               />
@@ -469,7 +513,34 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
             )}
           </div>
 
-          {preview && (
+          <div className="space-y-3 border-t border-border pt-4">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-sm font-medium text-foreground">These are shipping updates</p>
+                <p className="text-xs text-muted-foreground">
+                  For Shiprocket, Shipway or any courier tool: keep each shipment and message the customer once per stage (shipped, out for delivery, delivered).
+                </p>
+              </div>
+              <Switch
+                checked={!!shipCfg}
+                onCheckedChange={(v) => setM({ shipping: v ? structuredClone(GENERIC_SHIPPING) : undefined, booking: v ? undefined : mapping.booking })}
+                aria-label="These are shipping updates"
+              />
+            </div>
+            {shipCfg && (
+              <ShippingSettings value={shipCfg} paths={paths} templates={templates} shiprocketConnected={!!shiprocketEmail} onChange={(c) => setM({ shipping: c })} />
+            )}
+          </div>
+
+          {previewShip && (
+            <div className={cn('rounded-md p-3 text-sm', previewShip.problem ? 'bg-amber-500/10 text-amber-800 dark:text-amber-300' : 'bg-emerald-500/10 text-emerald-800 dark:text-emerald-300')}>
+              {previewShip.problem ??
+                `With this sample: shipment ${previewShip.awb || previewShip.order}, status "${previewShip.status}"${
+                  previewShip.stage ? ` = ${SHIP_STAGES.find((x) => x.key === previewShip.stage)?.label}` : ' (no stage matches, so no message)'
+                }${previewShip.link ? `, tracking ${previewShip.link}` : ''}.`}
+            </div>
+          )}
+          {preview && !previewShip && (
             <div className={cn('rounded-md p-3 text-sm', preview.problem ? 'bg-amber-500/10 text-amber-800 dark:text-amber-300' : 'bg-emerald-500/10 text-emerald-800 dark:text-emerald-300')}>
               {preview.problem ? (
                 preview.problem
@@ -495,6 +566,38 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
           </div>
         </CardContent>
       </Card>
+
+      {shipCfg && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Recent shipments</CardTitle>
+            <CardDescription>The last 10 updated by this webhook, and the messages sent for each.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {shipments.length === 0 ? (
+              <p className="text-sm text-muted-foreground">No shipments yet.</p>
+            ) : (
+              <ul className="divide-y divide-border">
+                {shipments.map((sh) => (
+                  <li key={sh.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
+                    <div className="min-w-0">
+                      <p className="truncate text-foreground">
+                        {sh.awb || sh.order_ref} · {sh.status}
+                      </p>
+                      <p className="truncate text-xs text-muted-foreground">{sh.contacts?.name || sh.contacts?.phone || 'No phone number yet'}</p>
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      {sh.stages_sent.length
+                        ? `Sent: ${sh.stages_sent.map((k) => SHIP_STAGES.find((x) => x.key === k)?.label ?? k).join(', ')}`
+                        : 'No messages sent'}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </CardContent>
+        </Card>
+      )}
 
       {mapping.booking && (
         <Card>
