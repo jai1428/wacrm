@@ -110,3 +110,13 @@ describe('helpers', () => {
     expect(guessMapping(sample)).toEqual({ phone: 'data.customer.mobile', name: 'data.customer.full_name', email: 'data.customer.email' })
   })
 })
+
+describe('sheetsScript', async () => {
+  const { sheetsScript } = await import('./sheets-script')
+  it('embeds the URL and sheet name safely and is valid JavaScript', () => {
+    const s = sheetsScript('https://metawox.com/api/hooks/abc', 'Leads "2026"')
+    expect(s).toContain('const METAWOX_URL = "https://metawox.com/api/hooks/abc";')
+    expect(s).toContain('const SHEET_NAME = "Leads \\"2026\\"";')
+    expect(() => new Function(s)).not.toThrow()
+  })
+})

@@ -7,6 +7,7 @@ import { ArrowLeft, Check, Copy, Loader2, Plus, RefreshCw, Save, Trash2, Webhook
 import { toast } from 'sonner';
 
 import { useFieldDefs } from '@/components/custom-fields/use-field-defs';
+import { SourceGuides } from '@/components/integrations/source-guides';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -295,6 +296,8 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
           </button>
         </CardContent>
       </Card>
+
+      <SourceGuides url={url} />
 
       <Card>
         <CardHeader>

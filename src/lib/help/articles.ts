@@ -338,6 +338,32 @@ export const HELP_ARTICLES: HelpArticle[] = [
     links: [{ label: 'Open Integrations', href: '/connections' }],
   },
   {
+    slug: 'google-sheets-and-facebook-leads',
+    title: 'Google Sheets and Facebook Lead Ads',
+    category: 'Automation',
+    summary: 'Turn new sheet rows, Google Forms responses and Facebook lead form submissions into WhatsApp leads.',
+    sections: [
+      {
+        heading: 'Google Sheets (and Google Forms)',
+        steps: [
+          'Open Integrations and create a webhook, for example "Google Sheet leads".',
+          'Under Connect a source, pick Google Sheets, type the tab name if it isn\'t the first one, and click Copy the script.',
+          'In your sheet, open Extensions → Apps Script, paste the script, Save, then run "setup" once and allow access.',
+          'Add a test row, then match the fields and save. New rows are sent every minute.',
+        ],
+      },
+      {
+        heading: 'Facebook and Instagram Lead Ads',
+        steps: [
+          'Create a webhook in Integrations, for example "Facebook leads".',
+          'In Pabbly Connect, Zapier or Make, use the trigger "Facebook Lead Ads → New lead" and an action that posts to your webhook URL.',
+          'Test once, match the fields, and turn on a WhatsApp template to greet each new lead.',
+        ],
+      },
+    ],
+    links: [{ label: 'Open Integrations', href: '/connections' }],
+  },
+  {
     slug: 'lead-tracking',
     title: 'Track leads: outcome, follow-ups and history',
     category: 'Leads and contacts',
