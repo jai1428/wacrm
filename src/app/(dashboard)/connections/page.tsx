@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { KeyRound, Loader2, Plug, Plus, Webhook } from 'lucide-react';
 import { toast } from 'sonner';
 
+import { CrmSyncCard } from '@/components/integrations/crm-sync-card';
 import { PageHeader } from '@/components/layout/page-header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -83,7 +84,7 @@ export default function IntegrationsPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <PageHeader icon={Plug} title="Integrations" description="Bring leads in from your other tools and reply to them on WhatsApp automatically." />
+        <PageHeader icon={Plug} title="Integrations" description="Bring leads in from your other tools, reply on WhatsApp automatically, and keep your CRM up to date." />
         {isAdmin && (
           <Button onClick={create} disabled={creating} className="shrink-0">
             {creating ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Plus className="size-4" aria-hidden />}
@@ -157,6 +158,8 @@ export default function IntegrationsPage() {
           )}
         </CardContent>
       </Card>
+
+      {isAdmin && accountId && <CrmSyncCard accountId={accountId} />}
 
       <div>
         <h2 className="text-sm font-medium text-foreground">Works with</h2>
