@@ -38,6 +38,7 @@ export async function englishParts(): Promise<Parts> {
  */
 const SPLIT: Partial<Record<AppLocale, () => Promise<Parts>>> = {
   hi: async () => (await import('../../messages/hi/index')).PARTS,
+  bn: async () => (await import('../../messages/bn/index')).PARTS,
 }
 
 /**

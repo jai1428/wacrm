@@ -14,12 +14,17 @@ const COPY: Record<AppLocale, { title: string; desc: string; note: string }> = {
   en: {
     title: 'App language',
     desc: 'The language of menus, buttons and messages in Metawox. Only changes it for you, on this browser.',
-    note: 'A few newer screens are still in English while we translate them.',
+    note: 'Help articles and a few rare messages stay in English.',
   },
   hi: {
     title: 'ऐप की भाषा',
     desc: 'Metawox में मेन्यू, बटन और संदेशों की भाषा। यह सिर्फ़ आपके लिए, इस ब्राउज़र पर बदलती है।',
-    note: 'कुछ नई स्क्रीन अभी अंग्रेज़ी में हैं, उनका अनुवाद चल रहा है।',
+    note: 'मदद के लेख और कुछ कम दिखने वाले संदेश अंग्रेज़ी में रहते हैं।',
+  },
+  bn: {
+    title: 'অ্যাপের ভাষা',
+    desc: 'Metawox-এ মেনু, বোতাম ও মেসেজের ভাষা। শুধু আপনার জন্য, এই ব্রাউজারে বদলায়।',
+    note: 'সাহায্যের লেখা ও কিছু কম দেখা মেসেজ ইংরেজিতে থাকে।',
   },
   pt: {
     title: 'Idioma do app',
