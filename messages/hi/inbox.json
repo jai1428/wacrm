@@ -310,7 +310,6 @@
       "noTagsAvailable": "कोई टैग उपलब्ध नहीं। सेटिंग्स में टैग बनाएँ।",
       "phoneRequired": "फ़ोन नंबर ज़रूरी है",
       "phoneNeedsCountryCode": "देश का कोड जोड़ें — नंबर + से शुरू होना चाहिए (जैसे +919876543210)",
-      "notAuthenticated": "साइन इन नहीं है",
       "notLinkedToAccount": "आपकी प्रोफ़ाइल किसी अकाउंट से जुड़ी नहीं है।"
     },
     "detailView": {
@@ -372,7 +371,6 @@
       "toastPhoneNeedsCountryCode": "देश का कोड जोड़ें — नंबर + से शुरू होना चाहिए (जैसे +919876543210)",
       "toastUpdateFailed": "कॉन्टैक्ट अपडेट नहीं हो सका",
       "toastUpdated": "कॉन्टैक्ट अपडेट हो गया",
-      "toastNotAuthenticated": "साइन इन नहीं है",
       "toastNoteAddFailed": "नोट नहीं जुड़ सका",
       "toastNoteAdded": "नोट जुड़ गया",
       "toastNoteDeleteFailed": "नोट डिलीट नहीं हो सका",
@@ -432,7 +430,6 @@
       "toastFailed": "{count} कॉन्टैक्ट इम्पोर्ट नहीं हो सका",
       "toastFailed_plural": "{count} कॉन्टैक्ट्स इम्पोर्ट नहीं हो सके",
       "toastError": "इम्पोर्ट विफल",
-      "notAuthenticated": "साइन इन नहीं है",
       "notLinkedToAccount": "आपकी प्रोफ़ाइल किसी अकाउंट से जुड़ी नहीं है।",
       "toastTagsSkippedMore": " (+{count} और)"
     },
