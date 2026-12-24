@@ -10,6 +10,7 @@ import { PARTS as TE_PARTS } from '../../messages/te/index';
 import { PARTS as GU_PARTS } from '../../messages/gu/index';
 import { PARTS as KN_PARTS } from '../../messages/kn/index';
 import { PARTS as ML_PARTS } from '../../messages/ml/index';
+import { PARTS as PA_PARTS } from '../../messages/pa/index';
 import { mergeParts } from './load-messages';
 import { APP_LOCALES, SPLIT_LOCALES } from './locales';
 
@@ -23,7 +24,7 @@ import { APP_LOCALES, SPLIT_LOCALES } from './locales';
 const MESSAGES_DIR = join(process.cwd(), 'messages');
 const SOURCE_LOCALE = 'en';
 const TRANSLATED_LOCALES = APP_LOCALES.filter((l) => l !== SOURCE_LOCALE);
-const SPLIT_PARTS: Record<string, Record<string, unknown>[]> = { hi: HI_PARTS, bn: BN_PARTS, mr: MR_PARTS, ta: TA_PARTS, te: TE_PARTS, gu: GU_PARTS, kn: KN_PARTS, ml: ML_PARTS };
+const SPLIT_PARTS: Record<string, Record<string, unknown>[]> = { hi: HI_PARTS, bn: BN_PARTS, mr: MR_PARTS, ta: TA_PARTS, te: TE_PARTS, gu: GU_PARTS, kn: KN_PARTS, ml: ML_PARTS, pa: PA_PARTS };
 
 type Catalogue = Record<string, unknown>;
 

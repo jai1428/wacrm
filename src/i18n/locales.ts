@@ -3,11 +3,11 @@
  * language (saved in a cookie), falling back to the build-time default.
  * A language is listed here only once its catalogue exists.
  */
-export const APP_LOCALES = ['en', 'hi', 'bn', 'mr', 'ta', 'te', 'gu', 'kn', 'ml', 'pt', 'es', 'ko'] as const
+export const APP_LOCALES = ['en', 'hi', 'bn', 'mr', 'ta', 'te', 'gu', 'kn', 'ml', 'pa', 'pt', 'es', 'ko'] as const
 export type AppLocale = (typeof APP_LOCALES)[number]
 
 /** Catalogues kept as several files in messages/<code>/ (see load-messages.ts). */
-export const SPLIT_LOCALES: readonly AppLocale[] = ['hi', 'bn', 'mr', 'ta', 'te', 'gu', 'kn', 'ml']
+export const SPLIT_LOCALES: readonly AppLocale[] = ['hi', 'bn', 'mr', 'ta', 'te', 'gu', 'kn', 'ml', 'pa']
 
 export const LOCALE_COOKIE = 'metawox-locale'
 
