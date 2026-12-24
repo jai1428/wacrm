@@ -1,5 +1,28 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { decideGate, GATE_PATHS, isUngatedApi, parsePolicy, type GateDecision } from '@/lib/security/gate'
+import { clientIpFromHeaders } from '@/lib/security/ip'
+
+type GateClient = {
+  auth: { mfa?: { getAuthenticatorAssuranceLevel?: () => Promise<{ data: { currentLevel: string | null; nextLevel: string | null } | null }> } }
+  rpc?: (fn: string) => PromiseLike<{ data: unknown; error: unknown }>
+}
+
+/** Fails open on lookup errors: the database refuses aal1 sessions itself when 2-step is required. */
+async function gateFor(client: unknown, request: NextRequest): Promise<GateDecision> {
+  const supabase = client as GateClient
+  try {
+    const aalRes = await supabase.auth.mfa?.getAuthenticatorAssuranceLevel?.()
+    const policyRes = supabase.rpc ? await supabase.rpc('my_security_policy') : null
+    return decideGate({
+      aal: aalRes?.data ?? null,
+      policy: policyRes && !policyRes.error ? parsePolicy(policyRes.data) : null,
+      ip: clientIpFromHeaders(request.headers),
+    })
+  } catch {
+    return 'ok'
+  }
+}
 
 export async function middleware(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request })
@@ -77,6 +100,26 @@ export async function middleware(request: NextRequest) {
     const url = request.nextUrl.clone()
     url.pathname = '/login'
     return withRefreshedCookies(NextResponse.redirect(url))
+  }
+
+  // Security gate (roadmap #38): 2-step verification and allowed IPs.
+  // Runs for signed-in people on app pages and app API routes.
+  const pathname = request.nextUrl.pathname
+  const isGatedPage = protectedPaths.some(path => pathname.startsWith(path))
+  const isGatedApi = pathname.startsWith('/api/') && !isUngatedApi(pathname)
+  if (user && (isGatedPage || isGatedApi)) {
+    const decision = await gateFor(supabase, request)
+    if (decision !== 'ok') {
+      if (isGatedApi) {
+        const error = decision === 'blocked' ? 'ip_not_allowed' : 'two_step_required'
+        return withRefreshedCookies(NextResponse.json({ error }, { status: 403 }))
+      }
+      const url = request.nextUrl.clone()
+      url.pathname = GATE_PATHS[decision]
+      url.search = ''
+      if (decision === 'verify') url.searchParams.set('next', pathname)
+      return withRefreshedCookies(NextResponse.redirect(url))
+    }
   }
 
   // API routes that need auth (not webhooks)
