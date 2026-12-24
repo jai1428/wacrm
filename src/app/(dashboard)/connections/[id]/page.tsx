@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 import { useFieldDefs } from '@/components/custom-fields/use-field-defs';
 import { BookingSettings } from '@/components/integrations/booking-settings';
 import { ShippingSettings } from '@/components/integrations/shipping-settings';
+import { StoreSettings } from '@/components/integrations/store-settings';
 import { SourceGuides } from '@/components/integrations/source-guides';
 import { missingParams, PathSelect, TemplateChoiceEditor, toChoice, type TemplateRow } from '@/components/integrations/template-choice';
 import { Button } from '@/components/ui/button';
@@ -28,6 +29,7 @@ import {
   type HookMapping,
 } from '@/lib/integrations/inbound';
 import { asShipping, GENERIC_SHIPPING, resolveShipment, SHIP_STAGES, SHIPROCKET_PRESET } from '@/lib/integrations/shipping';
+import { asStore, newStoreConfig, STORE_EVENTS } from '@/lib/integrations/store';
 import { createClient } from '@/lib/supabase/client';
 import { cn } from '@/lib/utils';
 
@@ -65,6 +67,35 @@ interface ShipmentListRow {
   contacts: { name: string | null; phone: string } | null;
 }
 
+interface StoreOrderRow {
+  id: string;
+  order_number: string | null;
+  external_id: string;
+  status: string;
+  total: string | null;
+  events_sent: string[];
+  updated_at: string;
+  contacts: { name: string | null; phone: string } | null;
+}
+
+interface StoreCartRow {
+  id: string;
+  status: 'open' | 'sent' | 'recovered' | 'skipped' | 'failed';
+  total: string | null;
+  sent_at: string | null;
+  created_at: string;
+  last_error: string | null;
+  contacts: { name: string | null; phone: string } | null;
+}
+
+const CART_STATUS: Record<StoreCartRow['status'], string> = {
+  open: 'Waiting',
+  sent: 'Reminder sent',
+  recovered: 'Ordered',
+  skipped: 'No reminder',
+  failed: 'Not sent',
+};
+
 interface HookEvent {
   id: string;
   status: 'sample' | 'ok' | 'partial' | 'error' | 'off';
@@ -98,6 +129,8 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
   const [bookings, setBookings] = useState<BookingRow[]>([]);
   const [shipments, setShipments] = useState<ShipmentListRow[]>([]);
   const [shiprocketEmail, setShiprocketEmail] = useState<string | null>(null);
+  const [orders, setOrders] = useState<StoreOrderRow[]>([]);
+  const [carts, setCarts] = useState<StoreCartRow[]>([]);
   const [templates, setTemplates] = useState<TemplateRow[]>([]);
   const [mapping, setMapping] = useState<HookMapping | null>(null);
   const [name, setName] = useState('');
@@ -110,7 +143,8 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
   const load = useCallback(async () => {
     if (!accountId) return;
     const db = createClient();
-    const [{ data: h }, { data: ev }, { data: bk }, { data: sh }, { data: sr }] = await Promise.all([
+    const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+    const [{ data: h }, { data: ev }, { data: bk }, { data: sh }, { data: sr }, { data: so }, { data: sc }] = await Promise.all([
       db
         .from('inbound_hooks')
         .select('id, name, path_id, enabled, mapping, sample_payload, sample_at, listening_until, received_count, last_received_at, last_error')
@@ -132,6 +166,19 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
         .order('last_event_at', { ascending: false })
         .limit(10),
       db.from('shiprocket_accounts').select('api_email').eq('account_id', accountId).maybeSingle(),
+      db
+        .from('store_orders')
+        .select('id, order_number, external_id, status, total, events_sent, updated_at, contacts(name, phone)')
+        .eq('hook_id', id)
+        .order('updated_at', { ascending: false })
+        .limit(10),
+      db
+        .from('store_carts')
+        .select('id, status, total, sent_at, created_at, last_error, contacts(name, phone)')
+        .eq('hook_id', id)
+        .gte('created_at', since)
+        .order('created_at', { ascending: false })
+        .limit(500),
     ]);
     const row = (h as Hook | null) ?? null;
     setHook(row);
@@ -140,6 +187,8 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
     setBookings((bk ?? []) as unknown as BookingRow[]);
     setShipments((sh ?? []) as unknown as ShipmentListRow[]);
     setShiprocketEmail((sr as { api_email?: string } | null)?.api_email ?? null);
+    setOrders((so ?? []) as unknown as StoreOrderRow[]);
+    setCarts((sc ?? []) as unknown as StoreCartRow[]);
     return (h as Hook | null) ?? null;
   }, [accountId, id]);
 
@@ -165,7 +214,9 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
     };
   }, [load]);
 
-  const waitingForSample = !!hook && (!hook.sample_payload || listening);
+  // Store connections read the standard order format, so they need no sample.
+  const savedStore = !!hook && !!asStore(asMapping(hook.mapping).store);
+  const waitingForSample = !!hook && !savedStore && (!hook.sample_payload || listening);
 
   // While waiting for a sample, check every few seconds.
   useEffect(() => {
@@ -186,6 +237,7 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
 
   const paths = flattenPayload(hook?.sample_payload ?? {});
   const shipCfg = asShipping(mapping?.shipping);
+  const storeCfg = asStore(mapping?.store);
   const previewShip = shipCfg && hook?.sample_payload ? resolveShipment(hook.sample_payload, shipCfg) : null;
   const previewBooking = mapping?.booking && hook?.sample_payload ? resolveBooking(hook.sample_payload, mapping.booking, 'sample') : null;
   const bookingCtx =
@@ -216,6 +268,10 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
     if (!hook || !mapping) return;
     if (mapping.template && missingParams(mapping.template, templates) > 0) {
       toast.error('Fill in every variable of the welcome template.');
+      return;
+    }
+    if (storeCfg && storeCfg.events.some((e) => e.template && missingParams(e.template, templates) > 0)) {
+      toast.error('Fill in every variable of the store messages.');
       return;
     }
     if (shipCfg) {
@@ -346,12 +402,34 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
         hookId={hook.id}
         onConnected={() => window.location.reload()}
         shiprocketEmail={shiprocketEmail}
+        onApplyStore={(platform) => {
+          setM({ store: newStoreConfig(platform), shipping: undefined, booking: undefined, template: null });
+          toast.success(`${platform === 'shopify' ? 'Shopify' : 'WooCommerce'} settings filled in. Pick a template for each message, then Save.`);
+        }}
         onApplyShipping={(kind) => {
-          setM({ shipping: structuredClone(kind === 'shiprocket' ? SHIPROCKET_PRESET : GENERIC_SHIPPING), booking: undefined });
+          setM({ shipping: structuredClone(kind === 'shiprocket' ? SHIPROCKET_PRESET : GENERIC_SHIPPING), booking: undefined, store: undefined });
           toast.success('Shipping settings filled in. Pick a template for each stage in step 3, then Save.');
         }}
       />
 
+      {storeCfg ? (
+        <StoreCard
+          name={name}
+          setName={setName}
+          countryCode={mapping.country_code}
+          setCountryCode={(v) => setM({ country_code: v })}
+          tagsText={tagsText}
+          setTagsText={setTagsText}
+          value={storeCfg}
+          paths={paths}
+          templates={templates}
+          onChange={(c) => setM({ store: c })}
+          onStop={() => setM({ store: undefined })}
+          saving={saving}
+          onSave={save}
+        />
+      ) : (
+        <>
       <Card>
         <CardHeader>
           <CardTitle className="text-base">2. Send a test</CardTitle>
@@ -566,6 +644,10 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
           </div>
         </CardContent>
       </Card>
+        </>
+      )}
+
+      {storeCfg && <StoreActivity orders={orders} carts={carts} showCarts={storeCfg.platform === 'shopify'} />}
 
       {shipCfg && (
         <Card>
@@ -669,5 +751,159 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
         </CardContent>
       </Card>
     </div>
+  );
+}
+
+function StoreCard({
+  name,
+  setName,
+  countryCode,
+  setCountryCode,
+  tagsText,
+  setTagsText,
+  value,
+  paths,
+  templates,
+  onChange,
+  onStop,
+  saving,
+  onSave,
+}: {
+  name: string;
+  setName: (v: string) => void;
+  countryCode: string;
+  setCountryCode: (v: string) => void;
+  tagsText: string;
+  setTagsText: (v: string) => void;
+  value: NonNullable<ReturnType<typeof asStore>>;
+  paths: { path: string; value: string }[];
+  templates: TemplateRow[];
+  onChange: (v: NonNullable<ReturnType<typeof asStore>>) => void;
+  onStop: () => void;
+  saving: boolean;
+  onSave: () => void;
+}) {
+  const platform = value.platform === 'shopify' ? 'Shopify' : 'WooCommerce';
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-base">2. {platform} messages</CardTitle>
+        <CardDescription>
+          Orders and checkouts are read in {platform}&apos;s own format, so there are no fields to match. Customers are added as contacts with their phone,
+          name and email.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-5">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="space-y-1.5">
+            <Label htmlFor="hook-name">Name (only your team sees this)</Label>
+            <Input id="hook-name" value={name} maxLength={60} onChange={(e) => setName(e.target.value)} />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="map-cc">Country code for 10-digit numbers</Label>
+            <Input id="map-cc" value={countryCode} maxLength={4} inputMode="numeric" onChange={(e) => setCountryCode(e.target.value.replace(/\D/g, ''))} />
+          </div>
+          <div className="space-y-1.5 sm:col-span-2">
+            <Label htmlFor="map-tags">Tag customers (comma separated)</Label>
+            <Input id="map-tags" value={tagsText} placeholder={`${platform} customer`} onChange={(e) => setTagsText(e.target.value)} />
+          </div>
+        </div>
+        <StoreSettings value={value} paths={paths} templates={templates} onChange={onChange} />
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <button type="button" onClick={onStop} className="text-xs text-muted-foreground hover:text-foreground">
+            Not a {platform} store? Use this webhook for something else
+          </button>
+          <Button onClick={onSave} disabled={saving}>
+            {saving ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Save className="size-4" aria-hidden />}
+            Save
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function StoreActivity({ orders, carts, showCarts }: { orders: StoreOrderRow[]; carts: StoreCartRow[]; showCarts: boolean }) {
+  const reminded = carts.filter((c) => c.sent_at).length;
+  const recoveredAfter = carts.filter((c) => c.status === 'recovered' && c.sent_at).length;
+  const eventLabel = (k: string) => STORE_EVENTS.find((e) => e.key === k)?.label ?? k;
+  return (
+    <>
+      {showCarts && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Abandoned carts</CardTitle>
+            <CardDescription>The last 30 days. A cart counts as recovered when its order arrives after the reminder.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <dl className="grid grid-cols-3 gap-3 text-sm">
+              <div>
+                <dt className="text-xs text-muted-foreground">Carts with a phone</dt>
+                <dd className="text-lg font-semibold tabular-nums text-foreground">{carts.length}</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-muted-foreground">Reminders sent</dt>
+                <dd className="text-lg font-semibold tabular-nums text-foreground">{reminded}</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-muted-foreground">Recovered after reminder</dt>
+                <dd className="text-lg font-semibold tabular-nums text-foreground">
+                  {recoveredAfter}
+                  {reminded > 0 && <span className="ml-1 text-xs font-normal text-muted-foreground">({Math.round((recoveredAfter / reminded) * 100)}%)</span>}
+                </dd>
+              </div>
+            </dl>
+            {carts.length === 0 ? (
+              <p className="text-sm text-muted-foreground">No abandoned carts yet.</p>
+            ) : (
+              <ul className="divide-y divide-border">
+                {carts.slice(0, 10).map((c) => (
+                  <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
+                    <div className="min-w-0">
+                      <p className="truncate text-foreground">
+                        {c.contacts?.name || c.contacts?.phone || 'Customer'}
+                        {c.total ? ` · ${c.total}` : ''}
+                      </p>
+                      <p className="truncate text-xs text-muted-foreground">
+                        {new Date(c.created_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}
+                      </p>
+                    </div>
+                    <p className="text-xs text-muted-foreground" title={c.last_error ?? undefined}>
+                      {CART_STATUS[c.status]}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </CardContent>
+        </Card>
+      )}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Recent orders</CardTitle>
+          <CardDescription>The last 10 updated by this store, and the messages sent for each.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          {orders.length === 0 ? (
+            <p className="text-sm text-muted-foreground">No orders yet.</p>
+          ) : (
+            <ul className="divide-y divide-border">
+              {orders.map((o) => (
+                <li key={o.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
+                  <div className="min-w-0">
+                    <p className="truncate text-foreground">
+                      {o.order_number || `#${o.external_id}`} · {o.status}
+                      {o.total ? ` · ${o.total}` : ''}
+                    </p>
+                    <p className="truncate text-xs text-muted-foreground">{o.contacts?.name || o.contacts?.phone || 'No phone number'}</p>
+                  </div>
+                  <p className="text-xs text-muted-foreground">{o.events_sent.length ? `Sent: ${o.events_sent.map(eventLabel).join(', ')}` : 'No messages sent'}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </CardContent>
+      </Card>
+    </>
   );
 }

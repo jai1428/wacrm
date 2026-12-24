@@ -3,6 +3,7 @@
 import { Input } from '@/components/ui/input';
 import { templateVarCount, type ParamSource, type TemplateChoice } from '@/lib/integrations/inbound';
 import { SHIP_PARAM_KINDS } from '@/lib/integrations/shipping';
+import { STORE_VARS } from '@/lib/integrations/store';
 
 export interface TemplateRow {
   id: string;
@@ -52,6 +53,7 @@ export function TemplateChoiceEditor({
   paths,
   bookingFields,
   shipFields = false,
+  storeFields = false,
   onChange,
 }: {
   idPrefix: string;
@@ -60,6 +62,7 @@ export function TemplateChoiceEditor({
   paths: { path: string; value: string }[];
   bookingFields: boolean;
   shipFields?: boolean;
+  storeFields?: boolean;
   onChange: (v: TemplateChoice) => void;
 }) {
   const selected = templates.find((t) => t.id === value.id);
@@ -97,12 +100,14 @@ export function TemplateChoiceEditor({
             <select
               aria-label={`Variable ${i + 1} source`}
               className={selectCls}
-              value={p?.kind ?? ''}
+              value={p ? (p.kind === 'store' ? `store:${p.key}` : p.kind) : ''}
               onChange={(e) => {
                 const k = e.target.value;
                 setParam(
                   i,
-                  k === 'path'
+                  k.startsWith('store:')
+                    ? { kind: 'store', key: k.slice(6) }
+                    : k === 'path'
                     ? { kind: 'path', path: paths[0]?.path ?? '' }
                     : k === 'text'
                       ? { kind: 'text', text: '' }
@@ -121,6 +126,12 @@ export function TemplateChoiceEditor({
                 SHIP_PARAM_KINDS.map((k) => (
                   <option key={k.kind} value={k.kind}>
                     {k.label}
+                  </option>
+                ))}
+              {storeFields &&
+                STORE_VARS.map((v) => (
+                  <option key={v.key} value={`store:${v.key}`}>
+                    {v.label}
                   </option>
                 ))}
               <option value="path">A field</option>
