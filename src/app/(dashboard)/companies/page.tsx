@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Building2, ExternalLink, Loader2, Plus, Search, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
+import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -47,6 +48,7 @@ export default function CompaniesPage() {
   const { accountId } = useAuth();
   const canEdit = useCan('send-messages');
   const canDelete = useCan('edit-settings');
+  const t = useTranslations('CompaniesPage');
   const [rows, setRows] = useState<CompanyRow[] | null>(null);
   const [search, setSearch] = useState('');
   const [selected, setSelected] = useState<CompanyRow | 'new' | null>(null);
@@ -60,7 +62,7 @@ export default function CompaniesPage() {
       .order('name')
       .limit(1000);
     if (error) {
-      toast.error("Couldn't load companies.");
+      toast.error(t('loadFailed'));
       setRows([]);
       return;
     }
@@ -72,7 +74,7 @@ export default function CompaniesPage() {
       if (hit) setSelected(hit);
       window.history.replaceState(null, '', '/companies');
     }
-  }, [accountId]);
+  }, [accountId, t]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- loads once the workspace is known
@@ -92,20 +94,20 @@ export default function CompaniesPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">Companies</h1>
+          <h1 className="text-2xl font-bold text-foreground">{t('title')}</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Contacts join a company automatically from their Company field.
-            {rows ? ` ${rows.length} ${rows.length === 1 ? 'company' : 'companies'}.` : ''}
+            {t('subtitle')}
+            {rows ? ` ${t('count', { count: rows.length })}` : ''}
           </p>
         </div>
         <GatedButton
           canAct={canEdit}
-          gateReason="add companies"
+          gateReason={t('gate')}
           onClick={() => setSelected('new')}
           className="bg-primary text-primary-foreground hover:bg-primary/90"
         >
           <Plus className="size-4" />
-          Add company
+          {t('add')}
         </GatedButton>
       </div>
 
@@ -114,8 +116,8 @@ export default function CompaniesPage() {
         <Input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search by name, industry, city or website"
-          aria-label="Search companies"
+          placeholder={t('search')}
+          aria-label={t('searchLabel')}
           className="border-border bg-card pl-8"
         />
       </div>
@@ -124,11 +126,11 @@ export default function CompaniesPage() {
         <Table>
           <TableHeader>
             <TableRow className="border-border hover:bg-transparent">
-              <TableHead className="text-muted-foreground">Company</TableHead>
-              <TableHead className="hidden text-muted-foreground md:table-cell">Industry</TableHead>
-              <TableHead className="hidden text-muted-foreground md:table-cell">City</TableHead>
-              <TableHead className="hidden text-muted-foreground lg:table-cell">Size</TableHead>
-              <TableHead className="text-right text-muted-foreground">Contacts</TableHead>
+              <TableHead className="text-muted-foreground">{t('company')}</TableHead>
+              <TableHead className="hidden text-muted-foreground md:table-cell">{t('industry')}</TableHead>
+              <TableHead className="hidden text-muted-foreground md:table-cell">{t('city')}</TableHead>
+              <TableHead className="hidden text-muted-foreground lg:table-cell">{t('size')}</TableHead>
+              <TableHead className="text-right text-muted-foreground">{t('contacts')}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -143,11 +145,11 @@ export default function CompaniesPage() {
                 <TableCell colSpan={5} className="py-12 text-center">
                   <Building2 className="mx-auto mb-2 size-8 text-muted-foreground/60" />
                   <p className="text-sm text-foreground">
-                    {rows && rows.length > 0 ? 'No companies match your search.' : 'No companies yet.'}
+                    {rows && rows.length > 0 ? t('noMatch') : t('none')}
                   </p>
                   {rows && rows.length === 0 && (
                     <p className="mx-auto mt-1 max-w-md text-xs text-muted-foreground">
-                      Fill in the Company field on a contact (or in an import file) and the company appears here. You can also add one yourself.
+                      {t('noneHint')}
                     </p>
                   )}
                 </TableCell>
@@ -198,6 +200,7 @@ function CompanySheet({
   const dispositions = useDispositions();
   const isNew = company === 'new';
   const existing = company && company !== 'new' ? company : null;
+  const t = useTranslations('CompaniesPage');
   const [draft, setDraft] = useState<CompanyDraft>(EMPTY);
   const [contacts, setContacts] = useState<Pick<Contact, 'id' | 'name' | 'phone' | 'disposition_id'>[] | null>(null);
   const [saving, setSaving] = useState(false);
@@ -251,7 +254,7 @@ function CompanySheet({
     const checked = checkAll(defs, toCheck);
     setFieldErrors(checked.errors);
     if (Object.keys(checked.errors).length > 0) {
-      toast.error('Please fill in the required details.');
+      toast.error(t('fillRequired'));
       return;
     }
     setSaving(true);
@@ -271,18 +274,18 @@ function CompanySheet({
     const error = res.error;
     if (error || !res.data) {
       setSaving(false);
-      toast.error(error?.code === '23505' ? 'A company with this name already exists.' : "Couldn't save the company.");
+      toast.error(error?.code === '23505' ? t('duplicate') : t('saveFailed'));
       return;
     }
     if (defs.length > 0) {
       try {
         await saveCustomValues(db, 'company', res.data.id, checked.values);
       } catch {
-        toast.error("The company was saved, but its custom details weren't.");
+        toast.error(t('customFailed'));
       }
     }
     setSaving(false);
-    toast.success(existing ? 'Company saved' : 'Company added');
+    toast.success(existing ? t('saved') : t('added'));
     onChanged();
     onClose();
   }
@@ -291,10 +294,10 @@ function CompanySheet({
     if (!existing) return;
     const { error } = await createClient().from('companies').delete().eq('id', existing.id);
     if (error) {
-      toast.error("Couldn't delete the company.");
+      toast.error(t('deleteFailed'));
       return;
     }
-    toast.success('Company deleted');
+    toast.success(t('deleted'));
     onChanged();
     onClose();
   }
@@ -307,9 +310,9 @@ function CompanySheet({
       <SheetContent side="right" className="w-full border-border bg-popover p-0 text-popover-foreground sm:max-w-md">
         <div className="flex h-full flex-col">
           <SheetHeader className="border-b border-border/50 p-4">
-            <SheetTitle className="text-foreground">{isNew ? 'Add company' : existing?.name}</SheetTitle>
+            <SheetTitle className="text-foreground">{isNew ? t('add') : existing?.name}</SheetTitle>
             <SheetDescription className="text-muted-foreground">
-              {isNew ? 'Contacts whose Company field matches this name join it automatically.' : `${count} ${count === 1 ? 'contact' : 'contacts'}`}
+              {isNew ? t('newHint') : t('contactCount', { count })}
             </SheetDescription>
           </SheetHeader>
           <form
@@ -321,12 +324,12 @@ function CompanySheet({
           >
             <fieldset disabled={!canEdit} className="space-y-4">
               <div className="space-y-1.5">
-                <Label htmlFor="co-name">Name</Label>
+                <Label htmlFor="co-name">{t('name')}</Label>
                 <Input id="co-name" value={draft.name} onChange={set('name')} maxLength={120} required />
-                {existing && <p className="text-xs text-muted-foreground">Renaming also updates the Company field on its contacts.</p>}
+                {existing && <p className="text-xs text-muted-foreground">{t('renameHint')}</p>}
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="co-web">Website</Label>
+                <Label htmlFor="co-web">{t('website')}</Label>
                 <div className="flex gap-2">
                   <Input id="co-web" value={draft.website ?? ''} onChange={set('website')} maxLength={300} placeholder="example.com" />
                   {href && (
@@ -334,7 +337,7 @@ function CompanySheet({
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label="Open website"
+                      aria-label={t('openWebsite')}
                       className="inline-flex size-9 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground hover:bg-muted hover:text-foreground"
                     >
                       <ExternalLink className="size-4" />
@@ -344,23 +347,23 @@ function CompanySheet({
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <Label htmlFor="co-ind">Industry</Label>
-                  <Input id="co-ind" value={draft.industry ?? ''} onChange={set('industry')} maxLength={80} placeholder="Real estate" />
+                  <Label htmlFor="co-ind">{t('industry')}</Label>
+                  <Input id="co-ind" value={draft.industry ?? ''} onChange={set('industry')} maxLength={80} placeholder={t('industryPlaceholder')} />
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="co-city">City</Label>
+                  <Label htmlFor="co-city">{t('city')}</Label>
                   <Input id="co-city" value={draft.city ?? ''} onChange={set('city')} maxLength={80} />
                 </div>
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="co-size">Employees</Label>
+                <Label htmlFor="co-size">{t('employees')}</Label>
                 <select
                   id="co-size"
                   value={draft.size ?? ''}
                   onChange={set('size')}
                   className="h-9 w-full rounded-md border border-border bg-background px-2 text-sm text-foreground"
                 >
-                  <option value="">Not set</option>
+                  <option value="">{t('notSet')}</option>
                   {SIZES.map((s) => (
                     <option key={s} value={s}>
                       {s}
@@ -369,7 +372,7 @@ function CompanySheet({
                 </select>
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="co-notes">Notes</Label>
+                <Label htmlFor="co-notes">{t('notes')}</Label>
                 <Textarea id="co-notes" value={draft.notes ?? ''} onChange={set('notes')} maxLength={2000} rows={3} />
               </div>
               {fieldDefs && fieldDefs.length > 0 && (
@@ -399,10 +402,10 @@ function CompanySheet({
               <div className="flex items-center gap-2">
                 <Button type="submit" disabled={!draft.name.trim() || saving}>
                   {saving && <Loader2 className="size-4 animate-spin" />}
-                  {isNew ? 'Add company' : 'Save changes'}
+                  {isNew ? t('add') : t('saveChanges')}
                 </Button>
                 <Button type="button" variant="outline" className="border-border" onClick={onClose}>
-                  Cancel
+                  {t('cancel')}
                 </Button>
               </div>
             )}
@@ -410,17 +413,17 @@ function CompanySheet({
             {existing && (
               <div className="space-y-2 border-t border-border pt-4">
                 <div className="flex items-center justify-between">
-                  <p className="text-sm font-medium text-foreground">Contacts</p>
+                  <p className="text-sm font-medium text-foreground">{t('contacts')}</p>
                   {count > 0 && (
                     <Link href={`/contacts?company=${existing.id}`} className="text-xs text-primary hover:underline">
-                      Open in Contacts
+                      {t('openInContacts')}
                     </Link>
                   )}
                 </div>
                 {contacts === null ? (
                   <Loader2 className="size-4 animate-spin text-primary" />
                 ) : contacts.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">No contacts yet.</p>
+                  <p className="text-sm text-muted-foreground">{t('noContacts')}</p>
                 ) : (
                   <ul className="divide-y divide-border rounded-lg border border-border">
                     {contacts.map((ct) => {
@@ -441,7 +444,7 @@ function CompanySheet({
                     })}
                   </ul>
                 )}
-                {count > 50 && <p className="text-xs text-muted-foreground">Showing the first 50.</p>}
+                {count > 50 && <p className="text-xs text-muted-foreground">{t('first50')}</p>}
               </div>
             )}
 
@@ -450,21 +453,21 @@ function CompanySheet({
                 {confirmDelete ? (
                   <div className="space-y-2">
                     <p className="text-sm text-foreground">
-                      Delete {existing.name}? Its contacts stay, with the Company field cleared.
+                      {t('deleteConfirm', { name: existing.name })}
                     </p>
                     <div className="flex gap-2">
                       <Button type="button" variant="outline" className="border-border" onClick={() => setConfirmDelete(false)}>
-                        Keep it
+                        {t('keep')}
                       </Button>
                       <Button type="button" className="bg-red-600 text-white hover:bg-red-700" onClick={remove}>
-                        Delete company
+                        {t('delete')}
                       </Button>
                     </div>
                   </div>
                 ) : (
                   <Button type="button" variant="ghost" className="text-red-600 hover:text-red-700" onClick={() => setConfirmDelete(true)}>
                     <Trash2 className="size-4" />
-                    Delete company
+                    {t('delete')}
                   </Button>
                 )}
               </div>

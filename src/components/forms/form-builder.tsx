@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowDown, ArrowUp, CircleAlert, Loader2, Plus, Rocket, Save, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
+import { useFormatter, useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -70,6 +71,8 @@ export function FormBuilder({ form, canEdit, onSaved }: { form: FormRow; canEdit
   const [tags, setTags] = useState<{ id: string; name: string }[]>([]);
   const fieldDefs = useFieldDefs('contact', { all: true });
   const dispositions = useDispositions();
+  const t = useTranslations('FormBuilder');
+  const format = useFormatter();
 
   useEffect(() => {
     createClient()
@@ -82,13 +85,13 @@ export function FormBuilder({ form, canEdit, onSaved }: { form: FormRow; canEdit
   const def = draft.definition;
   const errors = useMemo(() => {
     const list = validateForm(def);
-    if (!draft.name.trim()) list.unshift('Give the form a name.');
-    if (!draft.message_body.trim()) list.push('Add the chat message that carries the form.');
-    if (draft.message_body.trim().length > LIMITS.messageBody) list.push(`Keep the chat message to ${LIMITS.messageBody} characters.`);
-    if (!draft.button_label.trim()) list.push('Add a label for the chat button.');
-    if (draft.button_label.trim().length > LIMITS.buttonLabel) list.push(`Keep the chat button to ${LIMITS.buttonLabel} characters.`);
+    if (!draft.name.trim()) list.unshift(t('needName'));
+    if (!draft.message_body.trim()) list.push(t('needMessage'));
+    if (draft.message_body.trim().length > LIMITS.messageBody) list.push(t('messageTooLong', { max: LIMITS.messageBody }));
+    if (!draft.button_label.trim()) list.push(t('needButton'));
+    if (draft.button_label.trim().length > LIMITS.buttonLabel) list.push(t('buttonTooLong', { max: LIMITS.buttonLabel }));
     return list;
-  }, [def, draft.name, draft.message_body, draft.button_label]);
+  }, [def, draft.name, draft.message_body, draft.button_label, t]);
 
   const dirty = JSON.stringify(draft) !== JSON.stringify(toDraft(form));
   const needsPublish = form.status !== 'published' || hasUnpublishedChanges(form);
@@ -104,16 +107,16 @@ export function FormBuilder({ form, canEdit, onSaved }: { form: FormRow; canEdit
     setDef({ fields: list });
   };
   const addField = (type: FormFieldType) => {
-    const label = FORM_FIELD_TYPES.find((t) => t.type === type)?.label ?? 'Question';
+    const label = t(`types.${type}.label`);
     setDef({
       fields: [
         ...def.fields,
         {
           key: nextFieldKey(def.fields),
           type,
-          label: type === 'opt_in' ? 'I agree to be contacted on WhatsApp' : label,
+          label: type === 'opt_in' ? t('consentLabel') : label,
           required: type !== 'opt_in',
-          options: hasOptions(type) ? ['Option 1', 'Option 2'] : undefined,
+          options: hasOptions(type) ? [t('option', { n: 1 }), t('option', { n: 2 })] : undefined,
           target: null,
         },
       ],
@@ -137,7 +140,7 @@ export function FormBuilder({ form, canEdit, onSaved }: { form: FormRow; canEdit
       .eq('id', form.id);
     setSaving(false);
     if (error) {
-      toast.error("Couldn't save the form. Check the highlighted fields and try again.");
+      toast.error(t('saveFailed'));
       return false;
     }
     onSaved();
@@ -146,7 +149,7 @@ export function FormBuilder({ form, canEdit, onSaved }: { form: FormRow; canEdit
 
   async function publish() {
     if (errors.length) {
-      toast.error('Fix the items listed above first.');
+      toast.error(t('fixFirst'));
       return;
     }
     if (dirty && !(await save())) return;
@@ -154,8 +157,8 @@ export function FormBuilder({ form, canEdit, onSaved }: { form: FormRow; canEdit
     try {
       const res = await fetch(`/api/forms/${form.id}/publish`, { method: 'POST' });
       const body = (await res.json().catch(() => ({}))) as { error?: string };
-      if (!res.ok) toast.error(body.error ?? "Couldn't publish the form.");
-      else toast.success('Published. You can send it from any chat.');
+      if (!res.ok) toast.error(body.error ?? t('publishFailed'));
+      else toast.success(t('published'));
     } finally {
       setPublishing(false);
       onSaved();
@@ -172,20 +175,20 @@ export function FormBuilder({ form, canEdit, onSaved }: { form: FormRow; canEdit
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card p-3">
           <p className="text-sm text-muted-foreground">
             {form.status === 'published' && !needsPublish && !dirty
-              ? `Published ${form.published_at ? new Date(form.published_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : ''}. Ready to send from any chat.`
+              ? t('statusPublished', { date: form.published_at ? format.dateTime(new Date(form.published_at), { day: 'numeric', month: 'short' }) : '' })
               : form.status === 'published'
-                ? 'You have changes that aren\u2019t on WhatsApp yet. Publish to update the form.'
-                : 'Draft. Publish it to send it in chats.'}
+                ? t('statusChanged')
+                : t('statusDraft')}
           </p>
           {canEdit && (
             <div className="flex gap-2">
               <Button variant="outline" size="sm" onClick={save} disabled={saving || !dirty}>
                 {saving ? <Loader2 className="size-3.5 animate-spin" aria-hidden /> : <Save className="size-3.5" aria-hidden />}
-                Save
+                {t('save')}
               </Button>
               <Button size="sm" onClick={publish} disabled={publishing || (!dirty && !needsPublish)}>
                 {publishing ? <Loader2 className="size-3.5 animate-spin" aria-hidden /> : <Rocket className="size-3.5" aria-hidden />}
-                {form.status === 'published' ? 'Publish changes' : 'Publish'}
+                {form.status === 'published' ? t('publishChanges') : t('publish')}
               </Button>
             </div>
           )}
@@ -207,32 +210,32 @@ export function FormBuilder({ form, canEdit, onSaved }: { form: FormRow; canEdit
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">About the form</CardTitle>
+            <CardTitle className="text-base">{t('about')}</CardTitle>
           </CardHeader>
           <CardContent className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="form-name">Name (only your team sees this)</Label>
+              <Label htmlFor="form-name">{t('name')}</Label>
               <Input id="form-name" value={draft.name} maxLength={60} disabled={disabled} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="form-category">Type</Label>
+              <Label htmlFor="form-category">{t('type')}</Label>
               <select id="form-category" className={selectCls} value={draft.category} disabled={disabled} onChange={(e) => setDraft({ ...draft, category: e.target.value })}>
                 {FORM_CATEGORIES.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.label}
+                    {t(`categories.${c.id}`)}
                   </option>
                 ))}
               </select>
             </div>
             <div className="space-y-1.5 sm:col-span-2">
               <div className="flex items-center justify-between">
-                <Label htmlFor="form-title">Title at the top of the form</Label>
+                <Label htmlFor="form-title">{t('formTitle')}</Label>
                 <Counter value={def.title} max={LIMITS.title} />
               </div>
               <Input id="form-title" value={def.title} disabled={disabled} onChange={(e) => setDef({ title: e.target.value })} />
             </div>
             <div className="space-y-1.5 sm:col-span-2">
-              <Label htmlFor="form-intro">Intro text (optional)</Label>
+              <Label htmlFor="form-intro">{t('intro')}</Label>
               <Textarea id="form-intro" rows={2} value={def.intro} disabled={disabled} onChange={(e) => setDef({ intro: e.target.value })} />
             </div>
           </CardContent>
@@ -240,8 +243,8 @@ export function FormBuilder({ form, canEdit, onSaved }: { form: FormRow; canEdit
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Questions</CardTitle>
-            <CardDescription>Up to {LIMITS.fields}. Choose where each answer is saved on the contact.</CardDescription>
+            <CardTitle className="text-base">{t('questions')}</CardTitle>
+            <CardDescription>{t('questionsDesc', { max: LIMITS.fields })}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
             {def.fields.map((f, i) => {
@@ -251,31 +254,31 @@ export function FormBuilder({ form, canEdit, onSaved }: { form: FormRow; canEdit
                 <div key={f.key} className="space-y-3 rounded-lg border border-border p-3">
                   <div className="flex flex-wrap items-center gap-2">
                     <select
-                      aria-label="Question type"
+                      aria-label={t('questionType')}
                       className={cn(selectCls, 'w-auto')}
                       value={f.type}
                       disabled={disabled}
                       onChange={(e) => {
                         const type = e.target.value as FormFieldType;
-                        setField(i, { type, options: hasOptions(type) ? (f.options?.length ? f.options : ['Option 1', 'Option 2']) : undefined });
+                        setField(i, { type, options: hasOptions(type) ? (f.options?.length ? f.options : [t('option', { n: 1 }), t('option', { n: 2 })]) : undefined });
                       }}
                     >
-                      {FORM_FIELD_TYPES.map((t) => (
-                        <option key={t.type} value={t.type}>
-                          {t.label}
+                      {FORM_FIELD_TYPES.map((ft) => (
+                        <option key={ft.type} value={ft.type}>
+                          {t(`types.${ft.type}.label`)}
                         </option>
                       ))}
                     </select>
                     <label className="ml-auto flex items-center gap-2 text-xs text-muted-foreground">
-                      Required
-                      <Switch checked={f.required} disabled={disabled} onCheckedChange={(v) => setField(i, { required: v })} aria-label="Required" />
+                      {t('required')}
+                      <Switch checked={f.required} disabled={disabled} onCheckedChange={(v) => setField(i, { required: v })} aria-label={t('required')} />
                     </label>
                     {canEdit && (
                       <div className="flex">
-                        <Button variant="ghost" size="sm" className="size-8 p-0" onClick={() => moveField(i, -1)} disabled={i === 0} aria-label="Move up">
+                        <Button variant="ghost" size="sm" className="size-8 p-0" onClick={() => moveField(i, -1)} disabled={i === 0} aria-label={t('moveUp')}>
                           <ArrowUp className="size-3.5" />
                         </Button>
-                        <Button variant="ghost" size="sm" className="size-8 p-0" onClick={() => moveField(i, 1)} disabled={i === def.fields.length - 1} aria-label="Move down">
+                        <Button variant="ghost" size="sm" className="size-8 p-0" onClick={() => moveField(i, 1)} disabled={i === def.fields.length - 1} aria-label={t('moveDown')}>
                           <ArrowDown className="size-3.5" />
                         </Button>
                         <Button
@@ -283,7 +286,7 @@ export function FormBuilder({ form, canEdit, onSaved }: { form: FormRow; canEdit
                           size="sm"
                           className="size-8 p-0 text-muted-foreground hover:text-red-600"
                           onClick={() => setDef({ fields: def.fields.filter((_, j) => j !== i) })}
-                          aria-label="Remove question"
+                          aria-label={t('removeQuestion')}
                         >
                           <Trash2 className="size-3.5" />
                         </Button>
@@ -293,7 +296,7 @@ export function FormBuilder({ form, canEdit, onSaved }: { form: FormRow; canEdit
 
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <Label htmlFor={`label-${f.key}`}>Label</Label>
+                      <Label htmlFor={`label-${f.key}`}>{t('label')}</Label>
                       <Counter value={f.label} max={LIMITS.label[f.type]} />
                     </div>
                     <Input id={`label-${f.key}`} value={f.label} disabled={disabled} onChange={(e) => setField(i, { label: e.target.value })} />
@@ -301,7 +304,7 @@ export function FormBuilder({ form, canEdit, onSaved }: { form: FormRow; canEdit
 
                   {!hasOptions(f.type) && f.type !== 'opt_in' && (
                     <div className="space-y-1.5">
-                      <Label htmlFor={`helper-${f.key}`}>Hint under the field (optional)</Label>
+                      <Label htmlFor={`helper-${f.key}`}>{t('hint')}</Label>
                       <Input id={`helper-${f.key}`} value={f.helper ?? ''} maxLength={LIMITS.helper} disabled={disabled} onChange={(e) => setField(i, { helper: e.target.value })} />
                     </div>
                   )}
@@ -309,10 +312,10 @@ export function FormBuilder({ form, canEdit, onSaved }: { form: FormRow; canEdit
                   {hasOptions(f.type) && (
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between gap-2">
-                        <Label htmlFor={`options-${f.key}`}>Options, one per line</Label>
+                        <Label htmlFor={`options-${f.key}`}>{t('options')}</Label>
                         {linked && HAS_CHOICES.includes(linked.type) && linked.choices.length > 0 && canEdit && (
                           <button type="button" className="text-xs text-primary hover:underline" onClick={() => setField(i, { options: linked.choices })}>
-                            Use the options of {linked.name}
+                            {t('useOptionsOf', { name: linked.name })}
                           </button>
                         )}
                       </div>
@@ -327,7 +330,7 @@ export function FormBuilder({ form, canEdit, onSaved }: { form: FormRow; canEdit
                   )}
 
                   <div className="space-y-1.5">
-                    <Label htmlFor={`target-${f.key}`}>Save the answer to</Label>
+                    <Label htmlFor={`target-${f.key}`}>{t('saveTo')}</Label>
                     <select
                       id={`target-${f.key}`}
                       className={selectCls}
@@ -335,11 +338,11 @@ export function FormBuilder({ form, canEdit, onSaved }: { form: FormRow; canEdit
                       disabled={disabled}
                       onChange={(e) => setField(i, { target: (e.target.value || null) as FormField['target'] })}
                     >
-                      <option value="">Only keep it with the response</option>
-                      <option value="name">Contact name (if we don&apos;t have it)</option>
-                      <option value="email">Contact email</option>
+                      <option value="">{t('onlyResponse')}</option>
+                      <option value="name">{t('contactName')}</option>
+                      <option value="email">{t('contactEmail')}</option>
                       {customTargets.length > 0 && (
-                        <optgroup label="Your fields">
+                        <optgroup label={t('yourFields')}>
                           {customTargets.map((c) => (
                             <option key={c.id} value={`custom:${c.id}`}>
                               {c.name}
@@ -355,10 +358,10 @@ export function FormBuilder({ form, canEdit, onSaved }: { form: FormRow; canEdit
 
             {canEdit && def.fields.length < LIMITS.fields && (
               <div className="flex flex-wrap gap-1.5 pt-1">
-                {FORM_FIELD_TYPES.map((t) => (
-                  <Button key={t.type} variant="outline" size="sm" onClick={() => addField(t.type)} title={t.hint}>
+                {FORM_FIELD_TYPES.map((ft) => (
+                  <Button key={ft.type} variant="outline" size="sm" onClick={() => addField(ft.type)} title={t(`types.${ft.type}.hint`)}>
                     <Plus className="size-3.5" aria-hidden />
-                    {t.label}
+                    {t(`types.${ft.type}.label`)}
                   </Button>
                 ))}
               </div>
@@ -366,7 +369,7 @@ export function FormBuilder({ form, canEdit, onSaved }: { form: FormRow; canEdit
 
             <div className="space-y-1.5 border-t border-border pt-4">
               <div className="flex items-center justify-between">
-                <Label htmlFor="form-submit">Submit button</Label>
+                <Label htmlFor="form-submit">{t('submitButton')}</Label>
                 <Counter value={def.submit_label} max={LIMITS.submit} />
               </div>
               <Input id="form-submit" value={def.submit_label} disabled={disabled} onChange={(e) => setDef({ submit_label: e.target.value })} />
@@ -376,20 +379,20 @@ export function FormBuilder({ form, canEdit, onSaved }: { form: FormRow; canEdit
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Chat message</CardTitle>
-            <CardDescription>What the customer sees in the chat, with a button that opens the form.</CardDescription>
+            <CardTitle className="text-base">{t('chatMessage')}</CardTitle>
+            <CardDescription>{t('chatMessageDesc')}</CardDescription>
           </CardHeader>
           <CardContent className="grid gap-4">
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <Label htmlFor="form-message">Message</Label>
+                <Label htmlFor="form-message">{t('message')}</Label>
                 <Counter value={draft.message_body} max={LIMITS.messageBody} />
               </div>
               <Textarea id="form-message" rows={3} value={draft.message_body} disabled={disabled} onChange={(e) => setDraft({ ...draft, message_body: e.target.value })} />
             </div>
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <Label htmlFor="form-button">Button</Label>
+                <Label htmlFor="form-button">{t('button')}</Label>
                 <Counter value={draft.button_label} max={LIMITS.buttonLabel} />
               </div>
               <Input id="form-button" value={draft.button_label} disabled={disabled} onChange={(e) => setDraft({ ...draft, button_label: e.target.value })} />
@@ -399,12 +402,12 @@ export function FormBuilder({ form, canEdit, onSaved }: { form: FormRow; canEdit
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">After someone submits</CardTitle>
-            <CardDescription>Answers always appear in the chat and in Responses.</CardDescription>
+            <CardTitle className="text-base">{t('after')}</CardTitle>
+            <CardDescription>{t('afterDesc')}</CardDescription>
           </CardHeader>
           <CardContent className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="form-tag">Add tag</Label>
+              <Label htmlFor="form-tag">{t('addTag')}</Label>
               <select
                 id="form-tag"
                 className={selectCls}
@@ -412,16 +415,16 @@ export function FormBuilder({ form, canEdit, onSaved }: { form: FormRow; canEdit
                 disabled={disabled}
                 onChange={(e) => setDraft({ ...draft, on_submit_tag_id: e.target.value || null })}
               >
-                <option value="">No tag</option>
-                {tags.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {t.name}
+                <option value="">{t('noTag')}</option>
+                {tags.map((tag) => (
+                  <option key={tag.id} value={tag.id}>
+                    {tag.name}
                   </option>
                 ))}
               </select>
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="form-outcome">Set lead outcome</Label>
+              <Label htmlFor="form-outcome">{t('outcome')}</Label>
               <select
                 id="form-outcome"
                 className={selectCls}
@@ -429,7 +432,7 @@ export function FormBuilder({ form, canEdit, onSaved }: { form: FormRow; canEdit
                 disabled={disabled}
                 onChange={(e) => setDraft({ ...draft, on_submit_disposition_id: e.target.value || null })}
               >
-                <option value="">Leave as is</option>
+                <option value="">{t('leaveAsIs')}</option>
                 {(dispositions ?? []).map((d) => (
                   <option key={d.id} value={d.id}>
                     {d.label}
@@ -438,12 +441,12 @@ export function FormBuilder({ form, canEdit, onSaved }: { form: FormRow; canEdit
               </select>
             </div>
             <div className="space-y-1.5 sm:col-span-2">
-              <Label htmlFor="form-thanks">Thank-you reply (optional)</Label>
+              <Label htmlFor="form-thanks">{t('thanks')}</Label>
               <Textarea
                 id="form-thanks"
                 rows={2}
                 maxLength={1000}
-                placeholder="Thanks! We'll confirm your visit shortly."
+                placeholder={t('thanksPlaceholder')}
                 value={draft.thank_you_text}
                 disabled={disabled}
                 onChange={(e) => setDraft({ ...draft, thank_you_text: e.target.value })}
@@ -454,7 +457,7 @@ export function FormBuilder({ form, canEdit, onSaved }: { form: FormRow; canEdit
       </div>
 
       <div className="lg:sticky lg:top-4">
-        <p className="mb-2 text-center text-xs text-muted-foreground">Preview on a phone</p>
+        <p className="mb-2 text-center text-xs text-muted-foreground">{t('preview')}</p>
         <FormPreview def={def} messageBody={draft.message_body} buttonLabel={draft.button_label} />
       </div>
     </div>
