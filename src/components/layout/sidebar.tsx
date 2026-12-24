@@ -137,7 +137,7 @@ const navGroups: { label: string | null; items: NavItem[] }[] = [
       { href: "/automations", labelKey: "automations", icon: Zap },
       { href: "/flows", labelKey: "flows", icon: Workflow, beta: true },
       { href: "/agents", labelKey: "aiAgents", icon: Bot },
-      { href: "/integrations", labelKey: "integrations", label: "Integrations", icon: Plug },
+      { href: "/connections", labelKey: "integrations", label: "Integrations", icon: Plug },
     ],
   },
 ];

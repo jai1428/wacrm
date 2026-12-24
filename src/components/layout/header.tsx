@@ -42,7 +42,7 @@ const pageTitles: Record<string, string> = {
   "/templates": "templates",
   "/wallet": "wallet",
   "/forms": "forms",
-  "/integrations": "integrations",
+  "/connections": "integrations",
   "/pipelines": "pipelines",
   "/broadcasts": "broadcasts",
   "/automations": "automations",
