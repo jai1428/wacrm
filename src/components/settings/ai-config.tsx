@@ -352,7 +352,7 @@ export function AiConfig() {
                   wallet is empty.
                 </p>
                 <Link
-                  href="/settings?tab=wallets"
+                  href="/wallet"
                   className="mt-2 inline-block font-medium text-primary hover:underline"
                 >
                   See your AI wallet
