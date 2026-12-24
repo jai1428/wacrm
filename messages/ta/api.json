@@ -1,0 +1,180 @@
+{
+  "Api": {
+    "common": {
+      "notFound": "கிடைக்கவில்லை",
+      "invalidJson": "தவறான JSON",
+      "internalServerError": "சர்வர் உள் பிழை",
+      "profileNotLinked": "உங்கள் சுயவிவரம் எந்தக் கணக்குடனும் இணைக்கப்படவில்லை.",
+      "conversationNotFound": "உரையாடல் கிடைக்கவில்லை",
+      "failedToLoadConversation": "உரையாடலை ஏற்ற முடியவில்லை",
+      "whatsappNotConfigured": "WhatsApp அமைக்கப்படவில்லை",
+      "whatsappNotConfiguredDot": "WhatsApp அமைக்கப்படவில்லை.",
+      "whatsappNotConfiguredSetup": "WhatsApp அமைக்கப்படவில்லை. முதலில் உங்கள் WhatsApp இணைப்பை அமையுங்கள்.",
+      "whatsappNotConfiguredConnect": "WhatsApp அமைக்கப்படவில்லை. முதலில் அமைப்புகளில் உங்கள் WhatsApp Business கணக்கை இணையுங்கள்.",
+      "wabaIdMissing": "WABA (WhatsApp Business Account) ID இல்லை. அமைப்புகளில் உங்கள் கணக்கை மீண்டும் இணையுங்கள்.",
+      "unknownError": "தெரியாத பிழை",
+      "invalidRequestBody": "தவறான கோரிக்கை",
+      "titleEmpty": "தலைப்பு வெறுமையாக இருக்கக் கூடாது",
+      "insertFailed": "சேர்த்தல் தோல்வி"
+    },
+    "account": {
+      "invitations": {
+        "revokeFailed": "அழைப்பை ரத்துசெய்ய முடியவில்லை",
+        "notFound": "அழைப்பு கிடைக்கவில்லை",
+        "loadFailed": "அழைப்புகளை ஏற்ற முடியவில்லை",
+        "roleInvalid": "'role' admin, agent, viewer இவற்றில் ஒன்றாக இருக்க வேண்டும்",
+        "labelTooLong": "லேபிள் {max} எழுத்துகள் அல்லது குறைவாக இருக்க வேண்டும்",
+        "createFailed": "அழைப்பை உருவாக்க முடியவில்லை"
+      },
+      "members": {
+        "loadFailed": "உறுப்பினர்களை ஏற்ற முடியவில்லை",
+        "updateFailed": "உறுப்பினரைப் புதுப்பிக்க முடியவில்லை",
+        "roleInvalid": "'role' owner, admin, agent, viewer இவற்றில் ஒன்றாக இருக்க வேண்டும்",
+        "useTransferOwnership": "உறுப்பினரை உரிமையாளராக்க POST /api/account/transfer-ownership ஐப் பயன்படுத்துங்கள்"
+      },
+      "nameMustBeString": "'name' உரையாக இருக்க வேண்டும்",
+      "nameEmpty": "கணக்குப் பெயர் வெறுமையாக இருக்கக் கூடாது",
+      "nameTooLong": "கணக்குப் பெயர் {max} எழுத்துகள் அல்லது குறைவாக இருக்க வேண்டும்",
+      "updateFailed": "கணக்கைப் புதுப்பிக்க முடியவில்லை",
+      "transferFailed": "உரிமையை மாற்ற முடியவில்லை",
+      "newOwnerInvalid": "'newOwnerUserId' செல்லுபடியான UUID ஆக இருக்க வேண்டும்",
+      "leave": {
+        "ownerCannotLeave": "கணக்கு உரிமையாளர் வெளியேற முடியாது; முதலில் உரிமையை மாற்றுங்கள்",
+        "failed": "கணக்கை விட்டு வெளியேற முடியவில்லை"
+      }
+    },
+    "invitations": {
+      "redeemFailed": "அழைப்பைப் பயன்படுத்த முடியவில்லை"
+    },
+    "ai": {
+      "pausedRequired": "paused (boolean) அவசியம்",
+      "updateConversationFailed": "உரையாடலைப் புதுப்பிக்க முடியவில்லை",
+      "loadConfigFailed": "AI அமைப்பை ஏற்ற முடியவில்லை",
+      "providerInvalid": "provider \"openai\", \"anthropic\" அல்லது \"openai_compatible\" ஆக இருக்க வேண்டும்",
+      "baseUrlRequired": "openai_compatible க்கு base_url அவசியம்",
+      "baseUrlInvalid": "base_url செல்லுபடியான http(s) URL ஆக இருக்க வேண்டும்",
+      "modelRequired": "model அவசியம்",
+      "handoffNotMember": "handoff_agent_id இந்தக் கணக்கின் உறுப்பினராக இருக்க வேண்டும்",
+      "validateWithProviderFailed": "வழங்குநரிடம் API கீயைச் சரிபார்க்க முடியவில்லை.",
+      "validateEmbeddingsFailed": "எம்பெடிங் கீயைச் சரிபார்க்க முடியவில்லை.",
+      "saveConfigFailed": "AI அமைப்பைச் சேமிக்க முடியவில்லை",
+      "deleteConfigFailed": "AI அமைப்பை நீக்க முடியவில்லை",
+      "conversationIdRequired": "conversation_id அவசியம்",
+      "notConfigured": "AI உதவியாளர் அமைக்கப்படவில்லை. அமைப்புகள் → AI உதவியாளரில் இயக்குங்கள்.",
+      "noMessages": "வரைவு செய்ய இன்னும் செய்திகள் இல்லை.",
+      "messagesRequired": "messages அவசியம்",
+      "sendMessageToTest": "ஏஜென்டைச் சோதிக்க ஒரு செய்தியை அனுப்புங்கள்.",
+      "noAgentConfigured": "இன்னும் ஏஜென்ட் அமைக்கப்படவில்லை. அமைப்பில் உங்கள் வழங்குநர் கீயைச் சேருங்கள்.",
+      "validateFailed": "API கீயைச் சரிபார்க்க முடியவில்லை.",
+      "loadUsageFailed": "பயன்பாட்டை ஏற்ற முடியவில்லை",
+      "knowledge": {
+        "loadDocFailed": "ஆவணத்தை ஏற்ற முடியவில்லை",
+        "nothingToUpdate": "புதுப்பிக்க எதுவும் இல்லை",
+        "contentEmpty": "உள்ளடக்கம் வெறுமையாக இருக்கக் கூடாது",
+        "updateDocFailed": "ஆவணத்தைப் புதுப்பிக்க முடியவில்லை",
+        "indexingFailed": "அட்டவணைப்படுத்தல் தோல்வி",
+        "updatedIndexFailed": "புதுப்பிக்கப்பட்டது, ஆனால் பொருள்சார் அட்டவணை தோல்வி ({message}). சொல் தேடல் இன்னும் வேலை செய்கிறது; மீண்டும் முயல ரீஇண்டெக்ஸைப் பயன்படுத்துங்கள்.",
+        "updatedNotIndexed": "புதுப்பிக்கப்பட்டது, ஆனால் அட்டவணைப்படுத்தல் தோல்வி ({message}). ஆவணம் இன்னும் தேடக்கூடியதல்ல; மீண்டும் முயல ரீஇண்டெக்ஸைப் பயன்படுத்துங்கள்.",
+        "deleteDocFailed": "ஆவணத்தை நீக்க முடியவில்லை",
+        "loadDocsFailed": "ஆவணங்களை ஏற்ற முடியவில்லை",
+        "loadKbFailed": "அறிவுத் தளத்தை ஏற்ற முடியவில்லை",
+        "titleContentRequired": "தலைப்பும் உள்ளடக்கமும் அவசியம்",
+        "saveDocFailed": "ஆவணத்தைச் சேமிக்க முடியவில்லை",
+        "savedIndexFailed": "சேமிக்கப்பட்டது, ஆனால் பொருள்சார் அட்டவணை தோல்வி ({message}). சொல் தேடல் இன்னும் வேலை செய்கிறது; மீண்டும் முயல ரீஇண்டெக்ஸைப் பயன்படுத்துங்கள்.",
+        "savedNotIndexed": "சேமிக்கப்பட்டது, ஆனால் அட்டவணைப்படுத்தல் தோல்வி ({message}). ஆவணம் இன்னும் தேடக்கூடியதல்ல; மீண்டும் முயல ரீஇண்டெக்ஸைப் பயன்படுத்துங்கள்."
+      }
+    },
+    "automations": {
+      "copyName": "{name} (நகல்)",
+      "copyFailed": "நகல் தோல்வி",
+      "invalidActiveConfig": "தவறான அமைப்புடன் ஆட்டோமேஷனைச் செயலில் வைக்க முடியாது",
+      "invalidActivateConfig": "தவறான அமைப்புடன் ஆட்டோமேஷனைச் செயல்படுத்த முடியாது",
+      "nameTriggerRequired": "name மற்றும் trigger_type அவசியம்"
+    },
+    "contacts": {
+      "tagIdRequired": "tag_id அவசியம்"
+    },
+    "flows": {
+      "statusInvalid": "status 'draft' | 'active' | 'archived' இவற்றில் ஒன்றாக இருக்க வேண்டும்",
+      "cannotActivate": "ஃப்ளோவைச் செயல்படுத்த முடியாது — முதலில் கீழுள்ள சிக்கல்களைச் சரிசெய்யுங்கள்.",
+      "cannotSaveActive": "இந்த ஃப்ளோ நேரலையில் உள்ளது, எனவே இந்தச் சிக்கல்களுடன் சேமிக்க முடியாது. அவற்றைச் சரிசெய்யுங்கள் அல்லது முதலில் ஃப்ளோவை இடைநிறுத்துங்கள்.",
+      "timeoutHoursInvalid": "on_timeout_hours 0 ஐ விட அதிகமாகவும் அதிகபட்சம் {max} ஆகவும் உள்ள எண்ணாக இருக்க வேண்டும்.",
+      "nameEmpty": "பெயர் வெறுமையாக இருக்கக் கூடாது",
+      "unknownTemplate": "தெரியாத template_slug \"{slug}\"",
+      "insertFailed": "ஃப்ளோவைச் சேர்க்க முடியவில்லை",
+      "nameRequired": "பெயர் அவசியம்"
+    },
+    "quickReplies": {
+      "kindInvalid": "kind \"text\" அல்லது \"interactive\" ஆக இருக்க வேண்டும்",
+      "contentTextRequired": "உரை விரைவுப் பதில்களுக்கு content_text அவசியம்",
+      "titleRequired": "தலைப்பு அவசியம்"
+    },
+    "broadcast": {
+      "alreadyRunning": "இந்தப் பிராட்காஸ்டுக்கு ஏற்கனவே அனுப்புதல் நடக்கிறது. மீண்டும் தொடங்கும் முன் அது முடியட்டும்.",
+      "recipientsRequired": "`recipients` (விரும்பத்தக்கது) அல்லது `phone_numbers` கொடுங்கள் — வெறுமையில்லாத பட்டியலாக இருக்க வேண்டும்",
+      "templateNameRequired": "template_name அவசியம்",
+      "templateMalformed": "டெம்ப்ளேட் பதிவு இங்கே சிதைந்துள்ளது — பிராட்காஸ்ட் செய்யும் முன் சரிசெய்ய அமைப்புகளில் \"Meta இலிருந்து ஒத்திசை\" ஐ இயக்குங்கள்.",
+      "invalidPhoneFormat": "தவறான தொலைபேசி எண் வடிவம்"
+    },
+    "whatsappConfig": {
+      "fetchFailed": "அமைப்பைப் பெற முடியவில்லை",
+      "noConfig": "இன்னும் WhatsApp அமைப்பு சேமிக்கப்படவில்லை. படிவத்தை நிரப்பி அமைப்பைச் சேமி என்பதைக் கிளிக் செய்யுங்கள்.",
+      "phoneIdDigits": "Phone Number ID இல் எண்கள் மட்டுமே இருக்க வேண்டும் — அது Meta → WhatsApp → API Setup இல் காட்டப்படும் எண் id, தொலைபேசி எண் அல்ல.",
+      "wabaIdDigits": "WhatsApp Business Account ID இல் எண்கள் மட்டுமே இருக்க வேண்டும் — Meta → WhatsApp → API Setup இலிருந்து நகலெடுங்கள்.",
+      "validateFailed": "அமைப்பைச் சரிபார்க்க முடியவில்லை",
+      "numberLinkedElsewhere": "இந்த WhatsApp தொலைபேசி எண் இந்த நிறுவலில் ஏற்கனவே வேறொரு கணக்குடன் இணைக்கப்பட்டுள்ளது. ஒவ்வொரு தொலைபேசி எண்ணையும் ஒரே Metawox பயனருடன் மட்டுமே இணைக்க முடியும்.",
+      "updateFailed": "அமைப்பைப் புதுப்பிக்க முடியவில்லை",
+      "saveFailed": "அமைப்பைச் சேமிக்க முடியவில்லை",
+      "deleteFailed": "அமைப்பை நீக்க முடியவில்லை",
+      "noConfigShort": "இன்னும் WhatsApp அமைப்பு சேமிக்கப்படவில்லை.",
+      "phoneCheckFailed": "தொலைபேசி விவரச் சோதனை தோல்வி: {message}",
+      "wabaNoApps": "WABA க்கு எந்த ஆப்பும் சந்தா செலுத்தவில்லை. சந்தாவுக்கு அமைப்பை மீண்டும் சேமியுங்கள்.",
+      "wabaCheckFailed": "WABA சந்தாச் சோதனை தோல்வி: {message}",
+      "noWabaId": "WABA ID பதிவில் இல்லை — அது இல்லாமல் வெப்ஹூக்குகளை இணைக்க முடியாது. படிவத்தில் சேர்த்து மீண்டும் சேமியுங்கள்."
+    },
+    "media": {
+      "idRequired": "Media ID அவசியம்",
+      "fetchFailed": "மீடியாவைப் பெற முடியவில்லை",
+      "notFound": "மீடியா கிடைக்கவில்லை"
+    },
+    "react": {
+      "idEmojiRequired": "message_id மற்றும் emoji அவசியம்",
+      "messageNotFound": "செய்தி கிடைக்கவில்லை",
+      "notSent": "WhatsApp க்கு அனுப்பப்படாத செய்திக்கு எதிர்வினையாற்ற முடியாது",
+      "contactNoPhone": "தொடர்பிடம் தொலைபேசி எண் அல்லது WhatsApp user ID இல்லை",
+      "unknownMetaError": "தெரியாத Meta API பிழை",
+      "metaError": "Meta API பிழை: {message}",
+      "dbDeleteFailed": "எதிர்வினை Meta க்கு அனுப்பப்பட்டது ஆனால் DB இலிருந்து நீக்க முடியவில்லை",
+      "dbUpsertFailed": "எதிர்வினை Meta க்கு அனுப்பப்பட்டது ஆனால் DB இல் சேமிக்க முடியவில்லை"
+    },
+    "send": {
+      "idsRequired": "conversation_id அல்லது contact_id, மற்றும் message_type அவசியம்",
+      "contactNotFound": "தொடர்பு கிடைக்கவில்லை",
+      "openConversationFailed": "இந்தத் தொடர்புக்கு உரையாடலைத் திறக்க முடியவில்லை"
+    },
+    "templates": {
+      "invalidId": "தவறான டெம்ப்ளேட் id.",
+      "invalidJsonBody": "தவறான JSON.",
+      "notFound": "டெம்ப்ளேட் கிடைக்கவில்லை.",
+      "neverSubmitted": "இந்த டெம்ப்ளேட் ஒருபோதும் Meta க்குச் சமர்ப்பிக்கப்படவில்லை — பதிலாகச் சமர்ப்பிக்கப் புதிய டெம்ப்ளேட்டைப் பயன்படுத்துங்கள்.",
+      "statusNotEditable": "{status} நிலையில் உள்ள டெம்ப்ளேட்களைத் திருத்த முடியாது. அனுமதி: APPROVED, REJECTED, PAUSED.",
+      "categoryLockedApproved": "அங்கீகரிக்கப்பட்ட டெம்ப்ளேட்டின் வகையை மாற்ற Meta அனுமதிக்காது. பதிலாகப் புதிய டெம்ப்ளேட்டை உருவாக்குங்கள்.",
+      "validationFailed": "சரிபார்ப்பு தோல்வி.",
+      "headerUploadFailed": "தலைப்பு மீடியா பதிவேற்றம் தோல்வி.",
+      "metaEditFailed": "Meta திருத்தம் தோல்வி.",
+      "editedSaveFailed": "Meta இல் திருத்தப்பட்டது ஆனால் இங்கே சேமிக்க முடியவில்லை: {message}. சரிசெய்ய \"Meta இலிருந்து ஒத்திசை\" ஐ இயக்குங்கள்.",
+      "editFailed": "டெம்ப்ளேட்டைத் திருத்த முடியவில்லை.",
+      "notConfiguredDelete": "WhatsApp அமைக்கப்படவில்லை — Meta இல் நீக்க முடியாது.",
+      "metaDeleteFailed": "Meta நீக்கம் தோல்வி.",
+      "deletedLocalFailed": "Meta இல் நீக்கப்பட்டது ஆனால் இங்கிருந்து நீக்க முடியவில்லை: {message}.",
+      "deleteFailed": "டெம்ப்ளேட்டை நீக்க முடியவில்லை.",
+      "metaSubmitFailed": "Meta சமர்ப்பிப்பு தோல்வி.",
+      "rateLimit": "Meta வரம்பை எட்டியது (மணிநேரத்துக்கு 100 டெம்ப்ளேட் உருவாக்கங்கள்). பின்னர் மீண்டும் முயலுங்கள்.",
+      "submittedSaveFailed": "Meta க்குச் சமர்ப்பிக்கப்பட்டது ஆனால் இங்கே சேமிக்க முடியவில்லை: {message}. சரிசெய்ய \"Meta இலிருந்து ஒத்திசை\" ஐ இயக்குங்கள்.",
+      "alreadyExists": "{name} ({language}) என்ற டெம்ப்ளேட் இந்தக் கணக்கில் ஏற்கனவே உள்ளது. புதியதை உருவாக்குவதற்குப் பதிலாக அதைத் திருத்துங்கள் அல்லது மீண்டும் சமர்ப்பியுங்கள்.",
+      "submitFailed": "டெம்ப்ளேட்டைச் சமர்ப்பிக்க முடியவில்லை.",
+      "metaApiStatus": "Meta API பிழை: {status}",
+      "syncFailed": "டெம்ப்ளேட்களை ஒத்திசைக்க முடியவில்லை"
+    }
+  }
+}
