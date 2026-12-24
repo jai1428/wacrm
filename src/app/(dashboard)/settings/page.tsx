@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useMemo, type ReactNode } from 'react';
+import { Suspense, useEffect, useMemo, type ReactNode } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 
@@ -12,18 +12,15 @@ import { ProfileForm } from '@/components/settings/profile-form';
 import { SecurityPanel } from '@/components/settings/security-panel';
 import { AppearancePanel } from '@/components/settings/appearance-panel';
 import { WhatsAppConfig } from '@/components/settings/whatsapp-config';
-import { TemplateManager } from '@/components/settings/template-manager';
-import { QuickRepliesManager } from '@/components/settings/quick-replies-manager';
 import { FieldsAndTagsPanel } from '@/components/settings/fields-and-tags-panel';
 import { DealsSettings } from '@/components/settings/deals-settings';
 import { InboxSettings } from '@/components/settings/inbox-settings';
 import { MembersTab } from '@/components/settings/members-tab';
 import { ActivityLogPanel } from '@/components/settings/activity-log-panel';
 import { ApiKeysSettings } from '@/components/settings/api-keys-settings';
-import { WalletsPanel } from '@/components/settings/wallets-panel';
-import { LinksPanel } from '@/components/settings/links-panel';
 import { RoutingPanel } from '@/components/settings/routing-panel';
 import {
+  MOVED_SECTIONS,
   resolveSection,
   type SettingsSection,
 } from '@/components/settings/settings-sections';
@@ -55,7 +52,14 @@ function SettingsPageInner() {
   // section — deep-linkable, and it keeps the existing links in the
   // app sidebar/header working. Legacy tab values (tags, custom-fields)
   // resolve onto their new home; unknown/empty → the Overview landing.
-  const section = resolveSection(searchParams.get('tab'));
+  const rawTab = searchParams.get('tab');
+  const section = resolveSection(rawTab);
+  const movedTo = rawTab ? MOVED_SECTIONS[rawTab] : undefined;
+
+  // Templates, quick replies, links and wallets moved to their own pages.
+  useEffect(() => {
+    if (movedTo) router.replace(movedTo);
+  }, [movedTo, router]);
 
   const go = (next: SettingsSection) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -80,10 +84,6 @@ function SettingsPageInner() {
     security: <SecurityPanel />,
     appearance: <AppearancePanel />,
     whatsapp: <WhatsAppConfig />,
-    links: <LinksPanel />,
-    wallets: <WalletsPanel />,
-    templates: <TemplateManager />,
-    'quick-replies': <QuickRepliesManager />,
     fields: <FieldsAndTagsPanel />,
     inbox: <InboxSettings />,
     deals: <DealsSettings />,
@@ -92,6 +92,8 @@ function SettingsPageInner() {
     api: <ApiKeysSettings />,
     activity: <ActivityLogPanel />,
   };
+
+  if (movedTo) return null;
 
   return (
     <div>

@@ -1,20 +1,16 @@
 import {
   Coins,
   History,
-  FileText,
   Inbox,
   KeyRound,
   LayoutGrid,
   Palette,
   PlugZap,
-  QrCode,
   Shuffle,
   Shield,
   Tags,
   User,
   UsersRound,
-  Wallet,
-  Zap,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -32,10 +28,6 @@ export const SETTINGS_SECTIONS = [
   'security',
   'appearance',
   'whatsapp',
-  'links',
-  'wallets',
-  'templates',
-  'quick-replies',
   'inbox',
   'fields',
   'deals',
@@ -63,10 +55,6 @@ export const SECTION_META: Record<SettingsSection, SectionMeta> = {
   security: { id: 'security', label: 'Login & security', icon: Shield, group: 'account' },
   appearance: { id: 'appearance', label: 'Appearance', icon: Palette, group: 'account' },
   whatsapp: { id: 'whatsapp', label: 'WhatsApp', icon: PlugZap, group: 'workspace' },
-  links: { id: 'links', label: 'Links, QR & widget', icon: QrCode, group: 'workspace' },
-  wallets: { id: 'wallets', label: 'Wallets', icon: Wallet, group: 'workspace' },
-  templates: { id: 'templates', label: 'Templates', icon: FileText, group: 'workspace' },
-  'quick-replies': { id: 'quick-replies', label: 'Quick replies', icon: Zap, group: 'workspace' },
   inbox: { id: 'inbox', label: 'Inbox', icon: Inbox, group: 'workspace' },
   fields: { id: 'fields', label: 'Fields & tags', icon: Tags, group: 'workspace' },
   deals: { id: 'deals', label: 'Deals & currency', icon: Coins, group: 'workspace' },
@@ -92,6 +80,17 @@ function isSection(value: string | null): value is SettingsSection {
  * merged "Fields & tags" section). Anything unknown falls back to the
  * Overview landing.
  */
+/**
+ * Everyday tools that used to live in Settings and now have their own
+ * pages (roadmap #52). Old `?tab=` links forward here.
+ */
+export const MOVED_SECTIONS: Record<string, string> = {
+  templates: '/templates',
+  'quick-replies': '/templates?tab=quick-replies',
+  links: '/links',
+  wallets: '/wallet',
+};
+
 export function resolveSection(raw: string | null): SettingsSection {
   if (raw === 'tags' || raw === 'custom-fields') return 'fields';
   if (isSection(raw)) return raw;

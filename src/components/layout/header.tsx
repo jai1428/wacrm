@@ -18,6 +18,17 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { ModeToggle } from "@/components/layout/mode-toggle";
 
+// Titles for pages added after the translation files (plain English for now).
+const PLAIN_TITLES: Record<string, string> = {
+  companies: 'Companies',
+  help: 'Help',
+  ads: 'Ads',
+  links: 'Links & QR',
+  templates: 'Templates',
+  wallet: 'Wallet',
+  forms: 'Forms',
+};
+
 const pageTitles: Record<string, string> = {
   "/dashboard": "dashboard",
   "/inbox": "inbox",
@@ -26,6 +37,9 @@ const pageTitles: Record<string, string> = {
   "/companies": "companies",
   "/help": "help",
   "/ads": "ads",
+  "/links": "links",
+  "/templates": "templates",
+  "/wallet": "wallet",
   "/pipelines": "pipelines",
   "/broadcasts": "broadcasts",
   "/automations": "automations",
@@ -72,7 +86,7 @@ export function Header({ onOpenSidebar }: HeaderProps) {
           <Menu className="h-5 w-5" />
         </button>
         <h1 className="truncate text-base font-semibold text-foreground sm:text-lg">
-          {titleKey === 'companies' ? 'Companies' : titleKey === 'help' ? 'Help' : titleKey === 'ads' ? 'Ads' : t(titleKey as string)}
+          {PLAIN_TITLES[titleKey as string] ?? t(titleKey as string)}
         </h1>
       </div>
 
