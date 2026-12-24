@@ -14,6 +14,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { useCan } from '@/hooks/use-can';
 import { asMapping } from '@/lib/integrations/inbound';
 import { asShipping } from '@/lib/integrations/shipping';
+import { asStore } from '@/lib/integrations/store';
 import { createClient } from '@/lib/supabase/client';
 import { cn } from '@/lib/utils';
 
@@ -34,13 +35,14 @@ const TOOLS = [
   { name: 'Make', how: 'Add the "HTTP → Make a request" module, method POST, paste your URL, body type JSON.' },
   { name: 'n8n', how: 'Add an "HTTP Request" node, method POST, paste your URL, send body as JSON.' },
   { name: 'Google Sheets', how: 'Use Pabbly, Zapier or Make with a "New row" trigger, then post the row to your URL.' },
+  { name: 'Shopify and WooCommerce', how: 'Create a webhook, open it and pick Shopify or WooCommerce under Connect a source for order and abandoned-cart messages.' },
   { name: 'Website forms', how: 'Point your form plugin\u2019s webhook (Elementor, WPForms, Contact Form 7, Webflow) at your URL.' },
 ];
 
 function statusOf(h: HookListRow): { label: string; className: string } {
   if (!h.enabled) return { label: 'Off', className: 'bg-muted text-muted-foreground' };
   const m = asMapping(h.mapping);
-  if (!m.phone && !asShipping(m.shipping)?.status_path) return { label: 'Waiting for a sample', className: 'bg-amber-500/10 text-amber-700 dark:text-amber-400' };
+  if (!m.phone && !asShipping(m.shipping)?.status_path && !asStore(m.store)) return { label: 'Waiting for a sample', className: 'bg-amber-500/10 text-amber-700 dark:text-amber-400' };
   if (h.last_error) return { label: 'Last request had a problem', className: 'bg-red-500/10 text-red-700 dark:text-red-400' };
   return { label: 'Active', className: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400' };
 }

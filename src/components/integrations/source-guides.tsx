@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CalendarClock, Check, Copy, FileSpreadsheet, Loader2, Megaphone, Truck } from 'lucide-react';
+import { CalendarClock, Check, Copy, FileSpreadsheet, Loader2, Megaphone, ShoppingBag, Truck } from 'lucide-react';
 import { toast } from 'sonner';
 
 import { Button } from '@/components/ui/button';
@@ -17,6 +17,7 @@ export function SourceGuides({
   hookId,
   onConnected,
   onApplyShipping,
+  onApplyStore,
   shiprocketEmail,
 }: {
   url: string;
@@ -24,6 +25,8 @@ export function SourceGuides({
   onConnected: () => void;
   /** Fills in shipping settings for Shiprocket or a generic courier tool. */
   onApplyShipping: (kind: 'shiprocket' | 'generic') => void;
+  /** Turns this webhook into a Shopify or WooCommerce connection (roadmap #26). */
+  onApplyStore: (platform: 'shopify' | 'woocommerce') => void;
   shiprocketEmail: string | null;
 }) {
   const [srEmail, setSrEmail] = useState('');
@@ -99,7 +102,13 @@ export function SourceGuides({
       </CardHeader>
       <CardContent>
         <Tabs defaultValue="sheets">
-          <TabsList>
+          <TabsList className="h-auto flex-wrap">
+            <TabsTrigger value="shopify">
+              <ShoppingBag className="mr-1.5 h-4 w-4" aria-hidden /> Shopify
+            </TabsTrigger>
+            <TabsTrigger value="woocommerce">
+              <ShoppingBag className="mr-1.5 h-4 w-4" aria-hidden /> WooCommerce
+            </TabsTrigger>
             <TabsTrigger value="sheets">
               <FileSpreadsheet className="mr-1.5 h-4 w-4" aria-hidden /> Google Sheets
             </TabsTrigger>
@@ -116,6 +125,42 @@ export function SourceGuides({
               <CalendarClock className="mr-1.5 h-4 w-4" aria-hidden /> Calendly
             </TabsTrigger>
           </TabsList>
+
+          <TabsContent value="shopify" className="mt-4 space-y-4">
+            <p className="text-sm text-muted-foreground">
+              Order confirmations, shipping and cancellation messages, and abandoned-cart reminders on WhatsApp. No app to install.
+            </p>
+            <ol className="list-decimal space-y-1.5 pl-5 text-sm text-foreground">
+              <li>
+                Click <button type="button" className="font-medium text-primary hover:underline" onClick={() => onApplyStore('shopify')}>Use Shopify settings</button>, pick a template for each message below and Save.
+              </li>
+              <li>In Shopify admin, open Settings → Notifications → Webhooks and click Create webhook.</li>
+              <li>
+                Choose the event, format JSON, paste the URL above and the latest API version. Repeat for each event: Order creation, Order fulfillment,
+                Order cancellation, Checkout creation and Checkout update.
+              </li>
+              <li>Click Send test on one of them. It shows under Recent requests below.</li>
+            </ol>
+            <p className="text-xs text-muted-foreground">
+              Ask for the phone number at checkout (Settings → Checkout → Customer contact) so every order can get messages. Abandoned-cart reminders link to the
+              customer&apos;s checkout, or to your cart page if Shopify leaves the link out.
+            </p>
+          </TabsContent>
+
+          <TabsContent value="woocommerce" className="mt-4 space-y-4">
+            <p className="text-sm text-muted-foreground">Order confirmations, completion and cancellation messages on WhatsApp. No plugin to install.</p>
+            <ol className="list-decimal space-y-1.5 pl-5 text-sm text-foreground">
+              <li>
+                Click <button type="button" className="font-medium text-primary hover:underline" onClick={() => onApplyStore('woocommerce')}>Use WooCommerce settings</button>, pick a template for each message below and Save.
+              </li>
+              <li>In WordPress, open WooCommerce → Settings → Advanced → Webhooks and click Add webhook.</li>
+              <li>Status Active, topic Order created, paste the URL above as the Delivery URL, leave the secret empty and save. Add a second one with topic Order updated.</li>
+              <li>WooCommerce sends a test ping when you save. It shows under Recent requests below.</li>
+            </ol>
+            <p className="text-xs text-muted-foreground">
+              Messages use the billing phone. An order marked Completed sends the shipped message, with tracking if you use the Shipment Tracking extension.
+            </p>
+          </TabsContent>
 
           <TabsContent value="sheets" className="mt-4 space-y-4">
             <p className="text-sm text-muted-foreground">

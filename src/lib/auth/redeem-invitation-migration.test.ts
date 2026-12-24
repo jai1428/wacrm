@@ -56,6 +56,9 @@ const tablesWithoutDomainData = new Set([
   // API user is integration settings.
   "shipments",
   "shiprocket_accounts",
+  // Store orders and abandoned carts (093) only exist for webhooks and contacts, which are checked.
+  "store_orders",
+  "store_carts",
 ]);
 
 function accountScopedTables(): Set<string> {

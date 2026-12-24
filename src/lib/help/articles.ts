@@ -338,6 +338,48 @@ export const HELP_ARTICLES: HelpArticle[] = [
     links: [{ label: 'Open Integrations', href: '/connections' }],
   },
   {
+    slug: 'shopify-and-woocommerce',
+    title: 'Shopify and WooCommerce orders and abandoned carts',
+    category: 'Automation',
+    summary: 'Confirm orders, share shipping and win back abandoned checkouts on WhatsApp.',
+    sections: [
+      {
+        heading: 'Shopify',
+        steps: [
+          'Open Integrations and create a webhook, for example "My Shopify store".',
+          'Under Connect a source, pick Shopify and click Use Shopify settings.',
+          'Turn on the messages you want (Order placed, Order shipped, Order cancelled, Abandoned cart), pick an approved template for each, and Save.',
+          'In Shopify admin, open Settings → Notifications → Webhooks. Create one webhook per event, format JSON, with your URL: Order creation, Order fulfillment, Order cancellation, Checkout creation and Checkout update.',
+          'Click Send test in Shopify. It appears under Recent requests on the webhook page.',
+        ],
+      },
+      {
+        heading: 'WooCommerce',
+        steps: [
+          'Create a webhook in Integrations, pick WooCommerce under Connect a source and click Use WooCommerce settings.',
+          'Pick templates for Order placed, Order shipped and Order cancelled, and Save.',
+          'In WordPress, open WooCommerce → Settings → Advanced → Webhooks. Add one with topic Order created and one with Order updated, both pointing at your URL.',
+        ],
+      },
+      {
+        heading: 'Abandoned carts',
+        paragraphs: [
+          'When a Shopify customer enters a phone number at checkout and doesn\'t order, Metawox waits the time you choose (30 minutes to a day) and sends your reminder once. If they order first, nothing is sent.',
+          'The webhook page shows carts, reminders sent and how many ordered after the reminder. Use the "Checkout link" variable in your template, ideally as a button.',
+        ],
+      },
+      {
+        heading: 'Good to know',
+        paragraphs: [
+          'Customers become contacts with their phone, name and email. Each message goes once per order, and orders more than 2 days old get no order-placed message, so connecting a store doesn\'t message past customers.',
+          'Shiprocket and Shipway updates for these orders find the customer by order number, so their phone isn\'t needed again.',
+          'Messages are WhatsApp templates, charged from the message wallet.',
+        ],
+      },
+    ],
+    links: [{ label: 'Open Integrations', href: '/connections' }],
+  },
+  {
     slug: 'shipping-updates',
     title: 'Shipping updates from Shiprocket and Shipway',
     category: 'Automation',
