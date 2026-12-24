@@ -1,0 +1,180 @@
+{
+  "Api": {
+    "common": {
+      "notFound": "కనుగొనబడలేదు",
+      "invalidJson": "చెల్లని JSON",
+      "internalServerError": "అంతర్గత సర్వర్ లోపం",
+      "profileNotLinked": "మీ ప్రొఫైల్ ఏ ఖాతాకూ లింక్ కాలేదు.",
+      "conversationNotFound": "సంభాషణ కనుగొనబడలేదు",
+      "failedToLoadConversation": "సంభాషణను లోడ్ చేయడం విఫలమైంది",
+      "whatsappNotConfigured": "WhatsApp కాన్ఫిగర్ కాలేదు",
+      "whatsappNotConfiguredDot": "WhatsApp కాన్ఫిగర్ కాలేదు.",
+      "whatsappNotConfiguredSetup": "WhatsApp కాన్ఫిగర్ కాలేదు. ముందు మీ WhatsApp ఇంటిగ్రేషన్ సెటప్ చేయండి.",
+      "whatsappNotConfiguredConnect": "WhatsApp కాన్ఫిగర్ కాలేదు. ముందు సెట్టింగ్‌లలో మీ WhatsApp Business ఖాతాను కనెక్ట్ చేయండి.",
+      "wabaIdMissing": "WABA (WhatsApp Business Account) ID లేదు. సెట్టింగ్‌లలో మీ ఖాతాను మళ్లీ కనెక్ట్ చేయండి.",
+      "unknownError": "తెలియని లోపం",
+      "invalidRequestBody": "చెల్లని అభ్యర్థన బాడీ",
+      "titleEmpty": "శీర్షిక ఖాళీగా ఉండకూడదు",
+      "insertFailed": "చేర్పు విఫలమైంది"
+    },
+    "account": {
+      "invitations": {
+        "revokeFailed": "ఆహ్వానాన్ని రద్దు చేయడం విఫలమైంది",
+        "notFound": "ఆహ్వానం కనుగొనబడలేదు",
+        "loadFailed": "ఆహ్వానాలను లోడ్ చేయడం విఫలమైంది",
+        "roleInvalid": "'role' admin, agent, viewer లో ఒకటి అయి ఉండాలి",
+        "labelTooLong": "లేబుల్ {max} అక్షరాలు లేదా తక్కువ ఉండాలి",
+        "createFailed": "ఆహ్వానం సృష్టించడం విఫలమైంది"
+      },
+      "members": {
+        "loadFailed": "సభ్యులను లోడ్ చేయడం విఫలమైంది",
+        "updateFailed": "సభ్యుడిని అప్‌డేట్ చేయడం విఫలమైంది",
+        "roleInvalid": "'role' owner, admin, agent, viewer లో ఒకటి అయి ఉండాలి",
+        "useTransferOwnership": "సభ్యుడిని యజమానిగా పదోన్నతి చేయడానికి POST /api/account/transfer-ownership ఉపయోగించండి"
+      },
+      "nameMustBeString": "'name' స్ట్రింగ్ అయి ఉండాలి",
+      "nameEmpty": "ఖాతా పేరు ఖాళీగా ఉండకూడదు",
+      "nameTooLong": "ఖాతా పేరు {max} అక్షరాలు లేదా తక్కువ ఉండాలి",
+      "updateFailed": "ఖాతాను అప్‌డేట్ చేయడం విఫలమైంది",
+      "transferFailed": "యాజమాన్యాన్ని బదిలీ చేయడం విఫలమైంది",
+      "newOwnerInvalid": "'newOwnerUserId' చెల్లుబాటు అయ్యే UUID అయి ఉండాలి",
+      "leave": {
+        "ownerCannotLeave": "ఖాతా యజమాని నిష్క్రమించలేరు; ముందు యాజమాన్యాన్ని బదిలీ చేయండి",
+        "failed": "ఖాతా నుండి నిష్క్రమించడం విఫలమైంది"
+      }
+    },
+    "invitations": {
+      "redeemFailed": "ఆహ్వానాన్ని ఉపయోగించడం విఫలమైంది"
+    },
+    "ai": {
+      "pausedRequired": "paused (boolean) తప్పనిసరి",
+      "updateConversationFailed": "సంభాషణను అప్‌డేట్ చేయడం విఫలమైంది",
+      "loadConfigFailed": "AI కాన్ఫిగరేషన్‌ను లోడ్ చేయడం విఫలమైంది",
+      "providerInvalid": "provider \"openai\", \"anthropic\" లేదా \"openai_compatible\" అయి ఉండాలి",
+      "baseUrlRequired": "openai_compatible కోసం base_url తప్పనిసరి",
+      "baseUrlInvalid": "base_url చెల్లుబాటు అయ్యే http(s) URL అయి ఉండాలి",
+      "modelRequired": "model తప్పనిసరి",
+      "handoffNotMember": "handoff_agent_id ఈ ఖాతా సభ్యుడై ఉండాలి",
+      "validateWithProviderFailed": "ప్రొవైడర్‌తో API కీని ధృవీకరించలేకపోయాము.",
+      "validateEmbeddingsFailed": "ఎంబెడింగ్స్ కీని ధృవీకరించలేకపోయాము.",
+      "saveConfigFailed": "AI కాన్ఫిగరేషన్ సేవ్ చేయడం విఫలమైంది",
+      "deleteConfigFailed": "AI కాన్ఫిగరేషన్ తొలగించడం విఫలమైంది",
+      "conversationIdRequired": "conversation_id తప్పనిసరి",
+      "notConfigured": "AI అసిస్టెంట్ సెటప్ కాలేదు. సెట్టింగ్‌లు → AI అసిస్టెంట్‌లో ఆన్ చేయండి.",
+      "noMessages": "డ్రాఫ్ట్ చేయడానికి ఇంకా సందేశాలు లేవు.",
+      "messagesRequired": "messages తప్పనిసరి",
+      "sendMessageToTest": "ఏజెంట్‌ను పరీక్షించడానికి సందేశం పంపండి.",
+      "noAgentConfigured": "ఇంకా ఏజెంట్ కాన్ఫిగర్ కాలేదు. సెటప్‌లో మీ ప్రొవైడర్ కీ జోడించండి.",
+      "validateFailed": "API కీని ధృవీకరించలేకపోయాము.",
+      "loadUsageFailed": "వినియోగాన్ని లోడ్ చేయడం విఫలమైంది",
+      "knowledge": {
+        "loadDocFailed": "డాక్యుమెంట్‌ను లోడ్ చేయడం విఫలమైంది",
+        "nothingToUpdate": "అప్‌డేట్ చేయడానికి ఏమీ లేదు",
+        "contentEmpty": "కంటెంట్ ఖాళీగా ఉండకూడదు",
+        "updateDocFailed": "డాక్యుమెంట్‌ను అప్‌డేట్ చేయడం విఫలమైంది",
+        "indexingFailed": "ఇండెక్సింగ్ విఫలమైంది",
+        "updatedIndexFailed": "అప్‌డేట్ అయింది, కానీ అర్థ-ఆధారిత ఇండెక్సింగ్ విఫలమైంది ({message}). పద వెతుకులాట ఇప్పటికీ పనిచేస్తుంది; మళ్లీ ప్రయత్నించడానికి రీఇండెక్స్ ఉపయోగించండి.",
+        "updatedNotIndexed": "అప్‌డేట్ అయింది, కానీ ఇండెక్సింగ్ విఫలమైంది ({message}). డాక్యుమెంట్ ఇంకా వెతకదగినది కాదు; మళ్లీ ప్రయత్నించడానికి రీఇండెక్స్ ఉపయోగించండి.",
+        "deleteDocFailed": "డాక్యుమెంట్ తొలగించడం విఫలమైంది",
+        "loadDocsFailed": "డాక్యుమెంట్‌లను లోడ్ చేయడం విఫలమైంది",
+        "loadKbFailed": "నాలెడ్జ్ బేస్‌ను లోడ్ చేయడం విఫలమైంది",
+        "titleContentRequired": "title మరియు content తప్పనిసరి",
+        "saveDocFailed": "డాక్యుమెంట్ సేవ్ చేయడం విఫలమైంది",
+        "savedIndexFailed": "సేవ్ అయింది, కానీ అర్థ-ఆధారిత ఇండెక్సింగ్ విఫలమైంది ({message}). పద వెతుకులాట ఇప్పటికీ పనిచేస్తుంది; మళ్లీ ప్రయత్నించడానికి రీఇండెక్స్ ఉపయోగించండి.",
+        "savedNotIndexed": "సేవ్ అయింది, కానీ ఇండెక్సింగ్ విఫలమైంది ({message}). డాక్యుమెంట్ ఇంకా వెతకదగినది కాదు; మళ్లీ ప్రయత్నించడానికి రీఇండెక్స్ ఉపయోగించండి."
+      }
+    },
+    "automations": {
+      "copyName": "{name} (కాపీ)",
+      "copyFailed": "కాపీ విఫలమైంది",
+      "invalidActiveConfig": "చెల్లని కాన్ఫిగరేషన్‌తో ఆటోమేషన్‌ను యాక్టివ్‌గా ఉంచలేము",
+      "invalidActivateConfig": "చెల్లని కాన్ఫిగరేషన్‌తో ఆటోమేషన్‌ను యాక్టివేట్ చేయలేము",
+      "nameTriggerRequired": "name మరియు trigger_type తప్పనిసరి"
+    },
+    "contacts": {
+      "tagIdRequired": "tag_id అవసరం"
+    },
+    "flows": {
+      "statusInvalid": "status 'draft' | 'active' | 'archived' లో ఒకటి అయి ఉండాలి",
+      "cannotActivate": "ఫ్లోను యాక్టివేట్ చేయలేము — ముందు కింది సమస్యలను సరిచేయండి.",
+      "cannotSaveActive": "ఈ ఫ్లో లైవ్‌లో ఉంది, కాబట్టి ఈ సమస్యలతో సేవ్ చేయలేము. వాటిని సరిచేయండి లేదా ముందు ఫ్లోను పాజ్ చేయండి.",
+      "timeoutHoursInvalid": "on_timeout_hours 0 కంటే ఎక్కువ మరియు గరిష్టంగా {max} సంఖ్య అయి ఉండాలి.",
+      "nameEmpty": "name ఖాళీగా ఉండకూడదు",
+      "unknownTemplate": "తెలియని template_slug \"{slug}\"",
+      "insertFailed": "ఫ్లో చేర్పు విఫలమైంది",
+      "nameRequired": "name తప్పనిసరి"
+    },
+    "quickReplies": {
+      "kindInvalid": "kind \"text\" లేదా \"interactive\" అయి ఉండాలి",
+      "contentTextRequired": "టెక్స్ట్ క్విక్ రిప్లైలకు content_text తప్పనిసరి",
+      "titleRequired": "title తప్పనిసరి"
+    },
+    "broadcast": {
+      "alreadyRunning": "ఈ బ్రాడ్‌కాస్ట్ కోసం డెలివరీ ఇప్పటికే నడుస్తోంది. మళ్లీ కొనసాగించే ముందు అది పూర్తయ్యే వరకు ఆగండి.",
+      "recipientsRequired": "`recipients` (ప్రాధాన్యం) లేదా `phone_numbers` ఇవ్వండి — ఖాళీ కాని జాబితా అయి ఉండాలి",
+      "templateNameRequired": "template_name తప్పనిసరి",
+      "templateMalformed": "టెంప్లేట్ వరుస స్థానికంగా సరిగా లేదు — బ్రాడ్‌కాస్ట్ చేసే ముందు సరిచేయడానికి సెట్టింగ్‌లలో \"Meta నుండి సింక్\" నడపండి.",
+      "invalidPhoneFormat": "చెల్లని ఫోన్ నంబర్ ఫార్మాట్"
+    },
+    "whatsappConfig": {
+      "fetchFailed": "కాన్ఫిగరేషన్ పొందడం విఫలమైంది",
+      "noConfig": "ఇంకా WhatsApp కాన్ఫిగరేషన్ సేవ్ కాలేదు. ఫారం నింపి కాన్ఫిగరేషన్ సేవ్ చేయండి క్లిక్ చేయండి.",
+      "phoneIdDigits": "Phone Number ID లో అంకెలు మాత్రమే ఉండాలి — ఇది Meta → WhatsApp → API Setup కింద చూపే సంఖ్యా id, ఫోన్ నంబర్ కాదు.",
+      "wabaIdDigits": "WhatsApp Business Account ID లో అంకెలు మాత్రమే ఉండాలి — Meta → WhatsApp → API Setup నుండి కాపీ చేయండి.",
+      "validateFailed": "కాన్ఫిగరేషన్‌ను ధృవీకరించడం విఫలమైంది",
+      "numberLinkedElsewhere": "ఈ WhatsApp ఫోన్ నంబర్ ఈ ఇన్‌స్టాన్స్‌లో ఇప్పటికే మరో ఖాతాకు లింక్ అయింది. ప్రతి ఫోన్ నంబర్‌ను ఒక్క Metawox వినియోగదారుకు మాత్రమే కనెక్ట్ చేయవచ్చు.",
+      "updateFailed": "కాన్ఫిగరేషన్‌ను అప్‌డేట్ చేయడం విఫలమైంది",
+      "saveFailed": "కాన్ఫిగరేషన్ సేవ్ చేయడం విఫలమైంది",
+      "deleteFailed": "కాన్ఫిగరేషన్ తొలగించడం విఫలమైంది",
+      "noConfigShort": "ఇంకా WhatsApp కాన్ఫిగరేషన్ సేవ్ కాలేదు.",
+      "phoneCheckFailed": "ఫోన్ మెటాడేటా తనిఖీ విఫలమైంది: {message}",
+      "wabaNoApps": "WABA కి సబ్‌స్క్రైబ్ అయిన యాప్‌లు లేవు. సబ్‌స్క్రైబ్ చేయడానికి కాన్ఫిగరేషన్‌ను మళ్లీ సేవ్ చేయండి.",
+      "wabaCheckFailed": "WABA సబ్‌స్క్రిప్షన్ తనిఖీ విఫలమైంది: {message}",
+      "noWabaId": "WABA ID నమోదు కాలేదు — అది లేకుండా వెబ్‌హుక్‌లను కనెక్ట్ చేయలేము. ఫారంలో జోడించి మళ్లీ సేవ్ చేయండి."
+    },
+    "media": {
+      "idRequired": "మీడియా ID తప్పనిసరి",
+      "fetchFailed": "మీడియా పొందడం విఫలమైంది",
+      "notFound": "మీడియా కనుగొనబడలేదు"
+    },
+    "react": {
+      "idEmojiRequired": "message_id మరియు emoji తప్పనిసరి",
+      "messageNotFound": "సందేశం కనుగొనబడలేదు",
+      "notSent": "WhatsApp కి పంపని సందేశానికి రియాక్ట్ కాలేరు",
+      "contactNoPhone": "కాంటాక్ట్‌కి ఫోన్ నంబర్ లేదా WhatsApp యూజర్ ID లేదు",
+      "unknownMetaError": "తెలియని Meta API లోపం",
+      "metaError": "Meta API లోపం: {message}",
+      "dbDeleteFailed": "రియాక్షన్ Meta కి పంపబడింది కానీ DB తొలగింపు విఫలమైంది",
+      "dbUpsertFailed": "రియాక్షన్ Meta కి పంపబడింది కానీ DB upsert విఫలమైంది"
+    },
+    "send": {
+      "idsRequired": "conversation_id లేదా contact_id, అలాగే message_type తప్పనిసరి",
+      "contactNotFound": "కాంటాక్ట్ కనుగొనబడలేదు",
+      "openConversationFailed": "ఈ కాంటాక్ట్‌కి సంభాషణ తెరవడం విఫలమైంది"
+    },
+    "templates": {
+      "invalidId": "చెల్లని టెంప్లేట్ id.",
+      "invalidJsonBody": "చెల్లని JSON బాడీ.",
+      "notFound": "టెంప్లేట్ కనుగొనబడలేదు.",
+      "neverSubmitted": "ఈ టెంప్లేట్ ఎప్పుడూ Meta కి సమర్పించబడలేదు — బదులుగా సమర్పించడానికి కొత్త టెంప్లేట్ ఉపయోగించండి.",
+      "statusNotEditable": "{status} స్థితిలోని టెంప్లేట్‌లను ఎడిట్ చేయలేరు. అనుమతించినవి: APPROVED, REJECTED, PAUSED.",
+      "categoryLockedApproved": "ఆమోదించిన టెంప్లేట్ వర్గాన్ని మార్చడానికి Meta అనుమతించదు. బదులుగా కొత్త టెంప్లేట్ సృష్టించండి.",
+      "validationFailed": "ధృవీకరణ విఫలమైంది.",
+      "headerUploadFailed": "హెడర్ మీడియా అప్‌లోడ్ విఫలమైంది.",
+      "metaEditFailed": "Meta ఎడిట్ విఫలమైంది.",
+      "editedSaveFailed": "Meta లో ఎడిట్ అయింది కానీ స్థానికంగా సేవ్ కాలేదు: {message}. సరిచేయడానికి \"Meta నుండి సింక్\" నడపండి.",
+      "editFailed": "టెంప్లేట్ ఎడిట్ చేయడం విఫలమైంది.",
+      "notConfiguredDelete": "WhatsApp కాన్ఫిగర్ కాలేదు — Meta లో తొలగించలేము.",
+      "metaDeleteFailed": "Meta తొలగింపు విఫలమైంది.",
+      "deletedLocalFailed": "Meta లో తొలగించబడింది కానీ స్థానికంగా తొలగించడం విఫలమైంది: {message}.",
+      "deleteFailed": "టెంప్లేట్ తొలగించడం విఫలమైంది.",
+      "metaSubmitFailed": "Meta సమర్పణ విఫలమైంది.",
+      "rateLimit": "Meta రేట్ పరిమితి చేరింది (గంటకు 100 టెంప్లేట్ సృష్టింపులు). తర్వాత మళ్లీ ప్రయత్నించండి.",
+      "submittedSaveFailed": "Meta కి సమర్పించబడింది కానీ స్థానికంగా సేవ్ కాలేదు: {message}. సరిచేయడానికి \"Meta నుండి సింక్\" నడపండి.",
+      "alreadyExists": "{name} ({language}) అనే టెంప్లేట్ ఈ ఖాతాలో ఇప్పటికే ఉంది. కొత్తది సృష్టించకుండా ఆ టెంప్లేట్‌ను ఎడిట్ చేయండి లేదా మళ్లీ సమర్పించండి.",
+      "submitFailed": "టెంప్లేట్ సమర్పించడం విఫలమైంది.",
+      "metaApiStatus": "Meta API లోపం: {status}",
+      "syncFailed": "టెంప్లేట్‌లను సింక్ చేయడం విఫలమైంది"
+    }
+  }
+}
