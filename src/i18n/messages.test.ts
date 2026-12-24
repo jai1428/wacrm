@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { createTranslator } from 'next-intl';
 import { PARTS as HI_PARTS } from '../../messages/hi/index';
 import { PARTS as BN_PARTS } from '../../messages/bn/index';
+import { PARTS as MR_PARTS } from '../../messages/mr/index';
 import { mergeParts } from './load-messages';
 import { APP_LOCALES, SPLIT_LOCALES } from './locales';
 
@@ -17,7 +18,7 @@ import { APP_LOCALES, SPLIT_LOCALES } from './locales';
 const MESSAGES_DIR = join(process.cwd(), 'messages');
 const SOURCE_LOCALE = 'en';
 const TRANSLATED_LOCALES = APP_LOCALES.filter((l) => l !== SOURCE_LOCALE);
-const SPLIT_PARTS: Record<string, Record<string, unknown>[]> = { hi: HI_PARTS, bn: BN_PARTS };
+const SPLIT_PARTS: Record<string, Record<string, unknown>[]> = { hi: HI_PARTS, bn: BN_PARTS, mr: MR_PARTS };
 
 type Catalogue = Record<string, unknown>;
 
