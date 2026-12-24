@@ -7,6 +7,8 @@ import { sendMessageToConversation } from '@/lib/whatsapp/send-message'
 
 import { processShipping } from './shipping-process'
 import { asShipping } from './shipping'
+import { asStore, type StoreHeaders } from './store'
+import { processStore } from './store-process'
 import { asMapping, formatBookingTime, reminderTimes, resolveBooking, resolveParams, resolveRequest, type BookingContext } from './inbound'
 
 export interface HookRow {
@@ -28,7 +30,12 @@ export interface ProcessResult {
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 /** Handles one request to an incoming webhook (roadmap #29). */
-export async function processHookRequest(db: SupabaseClient, hook: HookRow, payload: unknown): Promise<ProcessResult> {
+export async function processHookRequest(
+  db: SupabaseClient,
+  hook: HookRow,
+  payload: unknown,
+  headers: StoreHeaders = { topic: '', shop: '' },
+): Promise<ProcessResult> {
   if (!hook.enabled) return { status: 'off', message: 'This webhook is turned off.', contactId: null }
 
   const mapping = asMapping(hook.mapping)
@@ -36,13 +43,17 @@ export async function processHookRequest(db: SupabaseClient, hook: HookRow, payl
   // requests are samples to map from.
   const listening = hook.listening_until ? new Date(hook.listening_until).getTime() > Date.now() : false
   const shipping = asShipping(mapping.shipping)
-  if ((!mapping.phone && !shipping?.status_path) || listening) {
+  const store = asStore(mapping.store)
+  if ((!mapping.phone && !shipping?.status_path && !store) || listening) {
     await db
       .from('inbound_hooks')
       .update({ sample_payload: payload, sample_at: new Date().toISOString(), listening_until: null })
       .eq('id', hook.id)
     return { status: 'sample', message: 'Sample received. Map its fields in Metawox.', contactId: null }
   }
+
+  // Shopify / WooCommerce: orders and abandoned checkouts.
+  if (store) return processStore(db, hook, payload, mapping, store, headers)
 
   // Shipping updates: phone optional, one message per stage.
   if (shipping) return processShipping(db, hook, payload, mapping, shipping)

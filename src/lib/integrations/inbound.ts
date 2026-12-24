@@ -19,7 +19,9 @@ export type ParamSource =
   | { kind: 'ship_courier' }
   | { kind: 'ship_status' }
   | { kind: 'ship_eta' }
-  | { kind: 'ship_link' };
+  | { kind: 'ship_link' }
+  // Store orders and carts (roadmap #26): order_number, cart_link, ...
+  | { kind: 'store'; key: string };
 
 /** Values for the ship_* variables. */
 export interface ShipContext {
@@ -73,6 +75,8 @@ export interface HookMapping {
   booking?: BookingConfig
   /** Shipping updates (roadmap #27): phone becomes optional. */
   shipping?: unknown
+  /** Shopify / WooCommerce (roadmap #26): phone is read from the order. */
+  store?: unknown
 }
 
 export const EMPTY_MAPPING: HookMapping = { country_code: '91', fields: [], tag_names: [], template: null }
@@ -89,6 +93,7 @@ export function asMapping(raw: unknown): HookMapping {
     template: m.template && typeof m.template === 'object' && typeof m.template.name === 'string' ? m.template : null,
     booking: asBooking(m.booking),
     shipping: m.shipping && typeof m.shipping === 'object' ? m.shipping : undefined,
+    store: m.store && typeof m.store === 'object' ? m.store : undefined,
   }
 }
 
@@ -161,7 +166,14 @@ export interface BookingContext {
 }
 
 /** Template variables for a template, from the request and the booking. */
-export function resolveParams(payload: unknown, params: ParamSource[], name: string, booking?: BookingContext, ship?: ShipContext): string[] {
+export function resolveParams(
+  payload: unknown,
+  params: ParamSource[],
+  name: string,
+  booking?: BookingContext,
+  ship?: ShipContext,
+  store?: Record<string, string>,
+): string[] {
   return params.map((p) => {
     let v = ''
     switch (p.kind) {
@@ -200,6 +212,9 @@ export function resolveParams(payload: unknown, params: ParamSource[], name: str
         break
       case 'ship_link':
         v = ship?.link ?? ''
+        break
+      case 'store':
+        v = store?.[p.key] ?? ''
         break
     }
     // Meta rejects an empty variable; a dash keeps the message readable.

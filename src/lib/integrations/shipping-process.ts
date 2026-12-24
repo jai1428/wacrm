@@ -49,6 +49,20 @@ export async function processShipping(
   let phone: string | null = null
   const rawPhone = getPath(payload, mapping.phone)
   if (rawPhone) phone = normalizePhone(rawPhone, mapping.country_code)
+  // An order from a connected Shopify or WooCommerce store (roadmap #26).
+  if (!phone && !contactId && s.order) {
+    const ref = s.order.replace(/^#/, '')
+    const { data } = await db
+      .from('store_orders')
+      .select('contact_id')
+      .eq('account_id', hook.account_id)
+      .in('order_number', [ref, `#${ref}`])
+      .not('contact_id', 'is', null)
+      .order('updated_at', { ascending: false })
+      .limit(1)
+      .maybeSingle()
+    contactId = (data?.contact_id as string | undefined) ?? null
+  }
   if (!phone && !contactId && cfg.phone_lookup === 'shiprocket' && s.providerOrder) {
     const p = await shiprocketOrderPhone(db, hook.account_id, s.providerOrder)
     if (p) phone = normalizePhone(p, mapping.country_code)
@@ -96,7 +110,7 @@ export async function processShipping(
     const why =
       cfg.phone_lookup === 'shiprocket'
         ? 'Shiprocket did not give a phone number for this order. Check the Shiprocket API user on this page.'
-        : 'This update has no phone number. Choose the phone field, or connect a Shiprocket API user.'
+        : 'This update has no phone number. Choose the phone field, connect your Shopify or WooCommerce store, or connect a Shiprocket API user.'
     return { status: 'partial', message: `${s.awb || s.order}: ${s.status}. ${why}`, contactId: null }
   }
 
