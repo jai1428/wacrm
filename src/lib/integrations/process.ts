@@ -5,7 +5,7 @@ import { checkFieldValue, type FieldType } from '@/lib/custom-fields/field-types
 import { resolveConversationByPhone } from '@/lib/whatsapp/resolve-conversation'
 import { sendMessageToConversation } from '@/lib/whatsapp/send-message'
 
-import { asMapping, resolveRequest } from './inbound'
+import { asMapping, formatBookingTime, reminderTimes, resolveBooking, resolveParams, resolveRequest, type BookingContext } from './inbound'
 
 export interface HookRow {
   id: string
@@ -41,12 +41,37 @@ export async function processHookRequest(db: SupabaseClient, hook: HookRow, payl
     return { status: 'sample', message: 'Sample received. Map its fields in Metawox.', contactId: null }
   }
 
-  const req = resolveRequest(payload, mapping)
-  if (req.problem || !req.phone) return { status: 'error', message: req.problem ?? 'No phone number.', contactId: null }
+  // A cancelled booking stops its reminders; no contact or phone needed.
+  if (mapping.booking) {
+    const early = resolveBooking(payload, mapping.booking, '')
+    if (early.canceled) {
+      if (!early.externalId) return { status: 'error', message: 'Cancellation without a booking ID.', contactId: null }
+      const { data: rows } = await db
+        .from('bookings')
+        .update({ status: 'canceled', canceled_at: new Date().toISOString(), updated_at: new Date().toISOString() })
+        .eq('account_id', hook.account_id)
+        .eq('external_id', early.externalId)
+        .select('id, contact_id')
+      const ids = (rows ?? []).map((r) => r.id as string)
+      if (ids.length) {
+        await db.from('booking_reminders').update({ status: 'skipped', last_error: 'Booking cancelled' }).in('booking_id', ids).eq('status', 'pending')
+      }
+      return {
+        status: 'ok',
+        message: ids.length ? 'Booking cancelled, reminders stopped' : 'Cancellation for a booking Metawox did not have',
+        contactId: (rows?.[0]?.contact_id as string | undefined) ?? null,
+      }
+    }
+  }
+
+  const pre = resolveRequest(payload, mapping)
+  if (pre.problem || !pre.phone) return { status: 'error', message: pre.problem ?? 'No phone number.', contactId: null }
+  const phone = pre.phone
+  let req = pre
 
   const auditUserId = await resolveAuditUserId(db, hook.account_id)
   const contact = await findOrCreateContact(db, hook.account_id, auditUserId, {
-    phone: req.phone,
+    phone,
     name: req.name || null,
     email: EMAIL.test(req.email) ? req.email.toLowerCase() : null,
   })
@@ -97,9 +122,64 @@ export async function processHookRequest(db: SupabaseClient, hook: HookRow, payl
     }
   }
 
+  // Bookings: keep the booking and queue its reminders.
+  let booking: BookingContext | undefined
+  if (mapping.booking) {
+    const b = resolveBooking(payload, mapping.booking, `${hook.id}:${phone}:${getStart(payload, mapping.booking.start_path)}`)
+    if (b.problem || !b.startAt) notes.push(b.problem ?? 'No booking time.')
+    else {
+      booking = { time: formatBookingTime(b.startAt, mapping.booking.time_zone), title: b.title, link: b.link }
+      const { data: row, error } = await db
+        .from('bookings')
+        .upsert(
+          {
+            account_id: hook.account_id,
+            hook_id: hook.id,
+            contact_id: contact.id,
+            external_id: b.externalId,
+            title: b.title || null,
+            start_at: b.startAt,
+            link: b.link || null,
+            time_zone: mapping.booking.time_zone,
+            status: 'booked',
+            canceled_at: null,
+            updated_at: new Date().toISOString(),
+          },
+          { onConflict: 'account_id,external_id' },
+        )
+        .select('id')
+        .single()
+      if (error || !row) notes.push('The booking could not be saved.')
+      else {
+        // Same booking sent again (or moved): replace what's still pending.
+        await db.from('booking_reminders').delete().eq('booking_id', row.id).eq('status', 'pending')
+        const due = reminderTimes(b.startAt, mapping.booking.reminders)
+        if (due.length) {
+          const { error: remErr } = await db.from('booking_reminders').insert(
+            due.map((d) => {
+              const r = mapping.booking!.reminders[d.index]
+              return {
+                account_id: hook.account_id,
+                booking_id: row.id,
+                send_at: d.sendAt,
+                minutes_before: r.minutes_before,
+                template_name: r.template.name,
+                template_language: r.template.language,
+                params: resolveParams(payload, r.template.params, req.name, booking),
+              }
+            }),
+          )
+          if (remErr) notes.push('Reminders could not be scheduled.')
+        }
+      }
+      // Template variables can now include the booking.
+      req = resolveRequest(payload, mapping, booking)
+    }
+  }
+
   if (mapping.template) {
     try {
-      const conv = await resolveConversationByPhone(db, hook.account_id, req.phone, req.name || null)
+      const conv = await resolveConversationByPhone(db, hook.account_id, phone, req.name || null)
       await sendMessageToConversation(db, hook.account_id, {
         conversationId: conv.conversationId,
         messageType: 'template',
@@ -113,10 +193,24 @@ export async function processHookRequest(db: SupabaseClient, hook: HookRow, payl
     }
   }
 
-  const did = [contact.created ? 'New contact' : 'Contact updated', mapping.template ? `sent "${mapping.template.name}"` : null]
+  const did = [
+    contact.created ? 'New contact' : 'Contact updated',
+    booking ? `booking ${booking.time}` : null,
+    mapping.template ? `sent "${mapping.template.name}"` : null,
+  ]
     .filter(Boolean)
     .join(', ')
   return notes.length
     ? { status: 'partial', message: `${did}. ${notes.join(' ')}`.slice(0, 500), contactId: contact.id }
     : { status: 'ok', message: did, contactId: contact.id }
+}
+
+function getStart(payload: unknown, path: string | undefined): string {
+  if (!path) return ''
+  let cur: unknown = payload
+  for (const key of path.split('.')) {
+    if (cur === null || cur === undefined || typeof cur !== 'object') return ''
+    cur = (cur as Record<string, unknown>)[key]
+  }
+  return typeof cur === 'string' || typeof cur === 'number' ? String(cur) : ''
 }

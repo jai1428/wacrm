@@ -120,3 +120,60 @@ describe('sheetsScript', async () => {
     expect(() => new Function(s)).not.toThrow()
   })
 })
+
+describe('bookings', async () => {
+  const { CALENDLY_PRESET, formatBookingTime, reminderTimes, resolveBooking, resolveParams } = await import('./inbound')
+  const created = {
+    event: 'invitee.created',
+    payload: {
+      uri: 'https://api.calendly.com/scheduled_events/E1/invitees/I1',
+      name: 'Asha Rao',
+      email: 'asha@example.com',
+      text_reminder_number: '+91 98765 43210',
+      scheduled_event: { name: 'Site visit', start_time: '2026-12-27T11:00:00.000000Z', location: { join_url: 'https://meet.example/abc' } },
+    },
+  }
+  const canceled = { event: 'invitee.canceled', payload: { uri: created.payload.uri, rescheduled: true } }
+
+  it('reads Calendly bookings and cancellations with the preset', () => {
+    const b = { ...CALENDLY_PRESET.booking, reminders: [] }
+    expect(resolveBooking(created, b, 'x')).toEqual({
+      externalId: created.payload.uri,
+      startAt: '2026-12-27T11:00:00.000Z',
+      title: 'Site visit',
+      link: 'https://meet.example/abc',
+      canceled: false,
+      problem: null,
+    })
+    const c = resolveBooking(canceled, b, 'x')
+    expect(c).toMatchObject({ externalId: created.payload.uri, canceled: true, problem: null })
+    expect(resolveBooking({ payload: { scheduled_event: { start_time: 'soon' } } }, b, 'fallback')).toMatchObject({
+      externalId: 'fallback',
+      problem: '"soon" isn\'t a date and time.',
+    })
+  })
+
+  it('formats times in the booking time zone', () => {
+    expect(formatBookingTime('2026-12-27T11:00:00.000Z')).toMatch(/Sun, 27 Dec, 4:30\s?pm/i)
+    expect(formatBookingTime('2026-12-27T11:00:00.000Z', 'Europe/London')).toMatch(/11:00\s?am/i)
+    expect(formatBookingTime(null)).toBe('')
+  })
+
+  it('fills booking variables', () => {
+    expect(
+      resolveParams(created, [{ kind: 'name' }, { kind: 'booking_title' }, { kind: 'booking_time' }, { kind: 'booking_link' }], 'Asha Rao', {
+        time: 'Sun, 27 Dec, 4:30 pm',
+        title: 'Site visit',
+        link: '',
+      }),
+    ).toEqual(['Asha', 'Site visit', 'Sun, 27 Dec, 4:30 pm', '-'])
+  })
+
+  it('schedules only reminders still ahead', () => {
+    const t = { id: 't', name: 'r', language: 'en', params: [] }
+    const now = Date.parse('2026-12-27T08:00:00.000Z')
+    expect(
+      reminderTimes('2026-12-27T11:00:00.000Z', [{ minutes_before: 1440, template: t }, { minutes_before: 60, template: t }, { minutes_before: 179, template: t }], now),
+    ).toEqual([{ index: 1, sendAt: '2026-12-27T10:00:00.000Z' }])
+  })
+})

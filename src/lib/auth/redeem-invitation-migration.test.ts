@@ -49,6 +49,9 @@ const tablesWithoutDomainData = new Set([
   "wa_form_responses",
   // Incoming webhook request log (090) only exists for hooks, which are checked.
   "inbound_hook_events",
+  // Bookings and their reminders (091) only exist for contacts, which are checked.
+  "bookings",
+  "booking_reminders",
 ]);
 
 function accountScopedTables(): Set<string> {
