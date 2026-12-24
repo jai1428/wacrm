@@ -39,6 +39,11 @@ const tablesWithoutDomainData = new Set([
   // which are already checked.
   "ai_features",
   "conversation_insights",
+  // Ad clicks and conversions (088) only exist for contacts, which are
+  // already checked; the settings are settings.
+  "ad_clicks",
+  "ad_conversion_settings",
+  "ad_conversion_events",
 ]);
 
 function accountScopedTables(): Set<string> {
