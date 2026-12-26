@@ -1,21 +1,72 @@
 {
   "PartnerAccess": {
+    "approved": "{name} હવે આ વર્કસ્પેસ સંભાળી શકે છે",
+    "declined": "વિનંતી નામંજૂર કરી",
+    "removed": "{name} હવે આ વર્કસ્પેસ સંભાળતા નથી",
+    "failed": "સેવ થઈ શક્યું નહીં. કૃપા કરી ફરી પ્રયાસ કરો.",
+    "removeTitle": "{name} ને તમારા પાર્ટનર તરીકે દૂર કરવા છે?",
     "removeBody": "{name} આ વર્કસ્પેસ સંભાળવાનું બંધ કરશે. તમારો ડેટા, વૉલેટ અને પ્લાન જેમ છે તેમ જ રહેશે.",
     "removeConfirm": "પાર્ટનર દૂર કરો",
     "cancel": "રદ કરો"
   },
-  "Sidebar": {
-    "groupCustomers": "ગ્રાહકો",
-    "groupGrow": "વૃદ્ધિ",
-    "groupAutomate": "ઑટોમેશન",
-    "companies": "કંપનીઓ",
-    "ads": "જાહેરાતો",
-    "forms": "ફોર્મ",
-    "links": "લિંક અને QR",
-    "templates": "ટેમ્પ્લેટ",
-    "integrations": "ઇન્ટિગ્રેશન",
-    "wallet": "વૉલેટ",
-    "help": "મદદ",
-    "clients": "ક્લાયન્ટ"
+  "Inbox": {
+    "conversationList": {
+      "filterWhatsApp": "WhatsApp",
+      "filterInstagram": "Instagram",
+      "channelInstagram": "Instagram"
+    },
+    "messageThread": {
+      "channelInstagram": "Instagram"
+    },
+    "composer": {
+      "instagramWindowHint": "Instagram પર ગ્રાહકના છેલ્લા મેસેજના 24 કલાકની અંદર જ જવાબ આપી શકાય છે. ગ્રાહક ફરી મેસેજ કરે ત્યારે તમે ફરી જવાબ આપી શકો છો.",
+      "instagramLimit": "{used}/{max} બાઇટ. Instagram મેસેજની મર્યાદા {max} બાઇટ છે.",
+      "instagramNoButtons": "બટન ફક્ત WhatsApp માટે છે. Instagram માટે કોઈ ટેક્સ્ટ ક્વિક રિપ્લાય પસંદ કરો."
+    }
+  },
+  "InstagramSettings": {
+    "title": "Instagram",
+    "desc": "Instagram ડાયરેક્ટ મેસેજનો જવાબ Metawox ઇનબોક્સમાંથી આપો, તમારી WhatsApp ચેટની સાથે જ.",
+    "notAdmin": "ફક્ત વર્કસ્પેસના ઓનર અને એડમિન જ Instagram કનેક્શન મેનેજ કરી શકે છે.",
+    "loading": "લોડ થઈ રહ્યું છે…",
+    "accountTitle": "Instagram એકાઉન્ટ",
+    "notConnected": "હજુ સુધી કોઈ Instagram એકાઉન્ટ કનેક્ટ નથી.",
+    "connectedAs": "{handle} તરીકે કનેક્ટ છે. નવા ડાયરેક્ટ મેસેજ ઇનબોક્સમાં આવે છે.",
+    "disconnectedAs": "{handle} ડિસ્કનેક્ટ છે. ફરી કનેક્ટ કરવા માટે નવો ટોકન ઉમેરો.",
+    "statusConnected": "કનેક્ટ છે",
+    "statusDisconnected": "ડિસ્કનેક્ટ છે",
+    "renewsBy": "કનેક્ટ છે. Metawox {date} પહેલાં ઍક્સેસ આપમેળે રિન્યૂ કરે છે.",
+    "lastError": "Instagram એ જણાવેલી છેલ્લી સમસ્યા: {message}",
+    "openChats": "Instagram ચેટ ખોલો",
+    "replaceAccess": "ટોકન બદલો",
+    "disconnect": "ડિસ્કનેક્ટ કરો",
+    "cancel": "રદ કરો",
+    "accessLabel": "Instagram ઍક્સેસ ટોકન",
+    "accessPlaceholder": "લાંબા ગાળાનો ટોકન પેસ્ટ કરો",
+    "accessHelp": "તેને તમારી Meta ઍપમાં Instagram → API setup with Instagram login માં બનાવો. Metawox તેને એન્ક્રિપ્ટ કરીને રાખે છે અને ફરી ક્યારેય બતાવતું નથી.",
+    "connect": "Instagram કનેક્ટ કરો",
+    "connecting": "કનેક્ટ થઈ રહ્યું છે…",
+    "connectedToast": "Instagram કનેક્ટ થયું",
+    "disconnectedToast": "Instagram ડિસ્કનેક્ટ થયું",
+    "setupTitle": "તમારી Meta ઍપમાં વેબહૂક સેટઅપ",
+    "setupDesc": "Instagram નવા મેસેજ વેબહૂક દ્વારા Metawox ને મોકલે છે. તમારી Meta ઍપમાં આ એક વાર સેટ કરો.",
+    "step1": "Meta for Developers માં તમારી ઍપ ખોલો અને Instagram પ્રોડક્ટ ઉમેરો.",
+    "step2": "વેબહૂકમાં નીચે બતાવેલ કૉલબૅક URL અને વેરિફાય ટોકન પેસ્ટ કરો, પછી વેરિફાય કરો.",
+    "step3": "messages ફીલ્ડ સબ્સ્ક્રાઇબ કરો.",
+    "step4": "તમારા Instagram પ્રોફેશનલ એકાઉન્ટ માટે ટોકન બનાવો અને ઉપર પેસ્ટ કરો.",
+    "callbackUrl": "કૉલબૅક URL",
+    "verifyCode": "વેરિફાય ટોકન",
+    "verifyCodeLater": "એકાઉન્ટ કનેક્ટ કર્યા પછી તમારો વેરિફાય ટોકન અહીં દેખાશે.",
+    "copy": "કૉપિ કરો",
+    "copied": "કૉપિ થયું",
+    "reviewNote": "Meta તમારી ઍપને Instagram મેસેજિંગ માટે મંજૂરી ન આપે ત્યાં સુધી, ફક્ત ઍપમાં રોલ ધરાવતા લોકો જ તેના દ્વારા તમને મેસેજ કરી શકે છે.",
+    "disconnectTitle": "Instagram ડિસ્કનેક્ટ કરવું છે?",
+    "disconnectDesc": "નવા Instagram મેસેજ આવવાનું બંધ થઈ જશે. તમારા હાલના Instagram કોન્ટેક્ટ અને ચેટ Metawox માં જ રહેશે.",
+    "errors": {
+      "bad_format": "આ Instagram ઍક્સેસ ટોકન જેવું લાગતું નથી. આખો ટોકન કૉપિ કરીને ફરી પ્રયાસ કરો.",
+      "in_use": "આ Instagram એકાઉન્ટ પહેલેથી બીજા Metawox વર્કસ્પેસ સાથે કનેક્ટ છે.",
+      "save_failed": "કનેક્શન સેવ ન થઈ શક્યું. કૃપા કરીને ફરી પ્રયાસ કરો.",
+      "generic": "કંઈક ખોટું થયું. કૃપા કરીને ફરી પ્રયાસ કરો."
+    }
   }
 }
