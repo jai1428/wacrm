@@ -87,3 +87,27 @@ describe('areas and export', () => {
     ]);
   });
 });
+
+describe('partner hub lines', () => {
+  const p = (action: string, label: string, details: Record<string, unknown> = {}) =>
+    describeActivity(row({ entity_type: 'partner', action, entity_label: label, details: details as ActivityRow['details'] }), 'Jai');
+
+  it('names the partner in the client log, whoever did it', () => {
+    expect(p('partner_created', 'Bright Agency')).toBe('Bright Agency set up this workspace and manages it as your partner');
+    expect(p('partner_recharged', 'Bright Agency', { wallet: 'message', amount: '₹500' })).toBe('Bright Agency added ₹500 to the message wallet');
+    expect(p('partner_plan', 'Bright Agency', { plan: 'Growth' })).toBe('Bright Agency moved this workspace to the Growth plan');
+    expect(p('partner_approved', 'Bright Agency')).toBe('Jai let Bright Agency manage this workspace');
+  });
+
+  it('names the client in the partner log', () => {
+    expect(p('client_added', 'Sharma Traders')).toBe('Jai set up a client workspace "Sharma Traders"');
+    expect(p('client_recharged', 'Sharma Traders', { wallet: 'ai', amount: '200 AI credits' })).toBe(
+      'Jai added 200 AI credits to the AI wallet of "Sharma Traders"'
+    );
+    expect(p('client_left', 'Sharma Traders')).toBe('"Sharma Traders" removed you as their partner');
+  });
+
+  it('has a Partner area', () => {
+    expect(ACTIVITY_AREAS.partner.area).toBe('Partner');
+  });
+});

@@ -38,6 +38,7 @@ export const ACTIVITY_AREAS: Record<string, { noun: string; area: string }> = {
   workspace: { noun: 'workspace settings', area: 'Workspace settings' },
   contact: { noun: 'contact', area: 'Contacts' },
   security: { noun: 'privacy & security settings', area: 'Privacy & security' },
+  partner: { noun: 'partner access', area: 'Partner' },
 };
 
 /** Filter options: one per area, each covering one or more record kinds. */
@@ -147,7 +148,53 @@ export function describeActivity(row: ActivityRow, actorName: string | null): st
     case 'erased':
       return `${who} erased a contact and all their data`;
     default:
-      return `${who} ${row.action.replace(/_/g, ' ')} ${noun}${label}`;
+      return describePartner(row, who) ?? `${who} ${row.action.replace(/_/g, ' ')} ${noun}${label}`;
+  }
+}
+
+/** Partner hub (roadmap #37) lines, for both the partner and the client. */
+function describePartner(row: ActivityRow, who: string): string | null {
+  if (row.entity_type !== 'partner') return null;
+  const name = row.entity_label ?? 'A partner';
+  const d = (row.details ?? {}) as Record<string, unknown>;
+  const wallet = d.wallet === 'ai' ? 'AI wallet' : 'message wallet';
+  const amount = typeof d.amount === 'string' ? d.amount : 'credit';
+  const plan = typeof d.plan === 'string' ? d.plan : 'another';
+  switch (row.action) {
+    // In the client's log
+    case 'partner_created':
+      return `${name} set up this workspace and manages it as your partner`;
+    case 'partner_requested':
+      return `${name} asked to manage this workspace`;
+    case 'partner_approved':
+      return `${who} let ${name} manage this workspace`;
+    case 'partner_declined':
+      return `${who} declined ${name}'s request to manage this workspace`;
+    case 'partner_removed':
+      return `${who} removed ${name} as this workspace's partner`;
+    case 'partner_left':
+      return `${name} stopped managing this workspace`;
+    case 'partner_plan':
+      return `${name} moved this workspace to the ${plan} plan`;
+    case 'partner_recharged':
+      return `${name} added ${amount} to the ${wallet}`;
+    // In the partner's log
+    case 'client_added':
+      return `${who} set up a client workspace "${name}"`;
+    case 'client_requested':
+      return `${who} asked to manage the workspace of ${name}`;
+    case 'client_approved':
+      return `"${name}" approved your request to manage their workspace`;
+    case 'client_removed':
+      return `${who} stopped managing "${name}"`;
+    case 'client_left':
+      return `"${name}" removed you as their partner`;
+    case 'client_plan':
+      return `${who} moved "${name}" to the ${plan} plan`;
+    case 'client_recharged':
+      return `${who} added ${amount} to the ${wallet} of "${name}"`;
+    default:
+      return null;
   }
 }
 
