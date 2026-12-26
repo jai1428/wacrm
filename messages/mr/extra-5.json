@@ -1,6 +1,10 @@
 {
   "Partner": {
     "errors": {
+      "plan": "यादीतून प्लॅन निवडा.",
+      "amount": "शून्यापेक्षा जास्त रक्कम टाका, 2 दशांशांपर्यंत (AI क्रेडिटसाठी पूर्ण संख्या).",
+      "amount_too_large": "हे एका रिचार्जच्या मर्यादेपेक्षा जास्त आहे. लहान भागांत विभागा.",
+      "wallet": "वॉलेट निवडा.",
       "price": "तुमची किंमत पूर्ण रुपयांमध्ये टाका.",
       "notes": "टिपा 500 अक्षरांपर्यंत असू शकतात.",
       "nothing_to_change": "काहीही बदलले नाही.",
@@ -42,18 +46,64 @@
     "removeConfirm": "पार्टनर काढा",
     "cancel": "रद्द करा"
   },
-  "Sidebar": {
-    "groupCustomers": "ग्राहक",
-    "groupGrow": "वाढ",
-    "groupAutomate": "ऑटोमेशन",
-    "companies": "कंपन्या",
-    "ads": "जाहिराती",
-    "forms": "फॉर्म",
-    "links": "लिंक आणि QR",
-    "templates": "टेम्पलेट",
-    "integrations": "इंटिग्रेशन",
-    "wallet": "वॉलेट",
-    "help": "मदत",
-    "clients": "क्लायंट"
+  "Inbox": {
+    "conversationList": {
+      "filterWhatsApp": "WhatsApp",
+      "filterInstagram": "Instagram",
+      "channelInstagram": "Instagram"
+    },
+    "messageThread": {
+      "channelInstagram": "Instagram"
+    },
+    "composer": {
+      "instagramWindowHint": "Instagram वर ग्राहकाच्या शेवटच्या मेसेजनंतर 24 तासांच्या आतच उत्तर देता येते. ग्राहकाने पुन्हा मेसेज केल्यावर तुम्ही पुन्हा उत्तर देऊ शकता.",
+      "instagramLimit": "{used}/{max} बाइट. Instagram मेसेजची मर्यादा {max} बाइट आहे.",
+      "instagramNoButtons": "बटणे फक्त WhatsApp साठी आहेत. Instagram साठी एखादा टेक्स्ट क्विक रिप्लाय निवडा."
+    }
+  },
+  "InstagramSettings": {
+    "title": "Instagram",
+    "desc": "Instagram डायरेक्ट मेसेजना Metawox इनबॉक्समधून उत्तर द्या, तुमच्या WhatsApp चॅटच्या शेजारी.",
+    "notAdmin": "फक्त वर्कस्पेसचे ओनर आणि अ‍ॅडमिन Instagram कनेक्शन व्यवस्थापित करू शकतात.",
+    "loading": "लोड होत आहे…",
+    "accountTitle": "Instagram अकाउंट",
+    "notConnected": "अजून कोणतेही Instagram अकाउंट कनेक्ट केलेले नाही.",
+    "connectedAs": "{handle} म्हणून कनेक्ट आहे. नवीन डायरेक्ट मेसेज इनबॉक्समध्ये येतात.",
+    "disconnectedAs": "{handle} डिसकनेक्ट आहे. पुन्हा कनेक्ट करण्यासाठी नवीन टोकन जोडा.",
+    "statusConnected": "कनेक्ट आहे",
+    "statusDisconnected": "डिसकनेक्ट आहे",
+    "renewsBy": "कनेक्ट आहे. Metawox {date} पूर्वी अ‍ॅक्सेस आपोआप रिन्यू करते.",
+    "lastError": "Instagram ने कळवलेली शेवटची अडचण: {message}",
+    "openChats": "Instagram चॅट उघडा",
+    "replaceAccess": "टोकन बदला",
+    "disconnect": "डिसकनेक्ट करा",
+    "cancel": "रद्द करा",
+    "accessLabel": "Instagram अ‍ॅक्सेस टोकन",
+    "accessPlaceholder": "दीर्घ मुदतीचा टोकन पेस्ट करा",
+    "accessHelp": "तुमच्या Meta अ‍ॅपमध्ये Instagram → API setup with Instagram login इथे तो तयार करा. Metawox तो एन्क्रिप्ट करून ठेवते आणि पुन्हा कधीही दाखवत नाही.",
+    "connect": "Instagram कनेक्ट करा",
+    "connecting": "कनेक्ट होत आहे…",
+    "connectedToast": "Instagram कनेक्ट झाले",
+    "disconnectedToast": "Instagram डिसकनेक्ट झाले",
+    "setupTitle": "तुमच्या Meta अ‍ॅपमध्ये वेबहुक सेटअप",
+    "setupDesc": "Instagram नवीन मेसेज वेबहुकद्वारे Metawox ला पाठवते. तुमच्या Meta अ‍ॅपमध्ये हे एकदाच सेट करा.",
+    "step1": "Meta for Developers मध्ये तुमचे अ‍ॅप उघडा आणि Instagram प्रॉडक्ट जोडा.",
+    "step2": "वेबहुकमध्ये खाली दिलेला कॉलबॅक URL आणि व्हेरिफाय टोकन पेस्ट करा, मग व्हेरिफाय करा.",
+    "step3": "messages फील्ड सबस्क्राइब करा.",
+    "step4": "तुमच्या Instagram प्रोफेशनल अकाउंटसाठी टोकन तयार करा आणि वर पेस्ट करा.",
+    "callbackUrl": "कॉलबॅक URL",
+    "verifyCode": "व्हेरिफाय टोकन",
+    "verifyCodeLater": "अकाउंट कनेक्ट केल्यानंतर तुमचा व्हेरिफाय टोकन इथे दिसेल.",
+    "copy": "कॉपी करा",
+    "copied": "कॉपी झाले",
+    "reviewNote": "Meta तुमच्या अ‍ॅपला Instagram मेसेजिंगसाठी मंजुरी देईपर्यंत, फक्त अ‍ॅपमध्ये रोल असलेले लोकच याद्वारे तुम्हाला मेसेज करू शकतात.",
+    "disconnectTitle": "Instagram डिसकनेक्ट करायचे?",
+    "disconnectDesc": "नवीन Instagram मेसेज येणे बंद होईल. तुमचे सध्याचे Instagram कॉन्टॅक्ट आणि चॅट Metawox मध्ये राहतील.",
+    "errors": {
+      "bad_format": "हा Instagram अ‍ॅक्सेस टोकन वाटत नाही. संपूर्ण टोकन कॉपी करून पुन्हा प्रयत्न करा.",
+      "in_use": "हे Instagram अकाउंट आधीच दुसऱ्या Metawox वर्कस्पेसशी कनेक्ट आहे.",
+      "save_failed": "कनेक्शन सेव्ह करता आले नाही. कृपया पुन्हा प्रयत्न करा.",
+      "generic": "काहीतरी चुकले. कृपया पुन्हा प्रयत्न करा."
+    }
   }
 }

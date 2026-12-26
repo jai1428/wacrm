@@ -499,3 +499,13 @@ describe('countAudience', () => {
     expect(await countAudience(db, { type: 'csv' })).toBeNull();
   });
 });
+
+describe('instagramOnly', () => {
+  it('leaves Instagram contacts without a phone out of broadcasts', async () => {
+    const { instagramOnly } = await import('./broadcast-audience');
+    const base = { id: 'c', user_id: 'u', account_id: 'a', created_at: '', updated_at: '' };
+    expect(instagramOnly({ ...base, phone: '', instagram_id: '123' })).toBe(true);
+    expect(instagramOnly({ ...base, phone: '+919800000000', instagram_id: '123' })).toBe(false);
+    expect(instagramOnly({ ...base, phone: '' })).toBe(false);
+  });
+});

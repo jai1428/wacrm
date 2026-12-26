@@ -49,6 +49,20 @@
     "testOk": "ఇది పనిచేస్తోంది. వర్క్‌స్పేస్: {workspace}, {count, plural, =0 {స్కోప్‌లు లేవు} one {# స్కోప్} other {# స్కోప్‌లు}}.",
     "testFailed": "ఇది పనిచేయలేదు: {reason}"
   },
+  "Sidebar": {
+    "groupCustomers": "కస్టమర్‌లు",
+    "groupGrow": "వృద్ధి",
+    "groupAutomate": "ఆటోమేషన్",
+    "companies": "కంపెనీలు",
+    "ads": "ప్రకటనలు",
+    "forms": "ఫారంలు",
+    "links": "లింక్‌లు & QR",
+    "templates": "టెంప్లేట్‌లు",
+    "integrations": "ఇంటిగ్రేషన్‌లు",
+    "wallet": "వాలెట్",
+    "help": "సహాయం",
+    "clients": "క్లయింట్‌లు"
+  },
   "Partner": {
     "title": "క్లయింట్‌లు",
     "description": "మీరు Metawox పార్ట్‌నర్‌గా నిర్వహించే క్లయింట్ వర్క్‌స్పేస్‌లు.",
@@ -222,18 +236,64 @@
     "removeConfirm": "పార్ట్‌నర్‌ను తొలగించు",
     "cancel": "రద్దు చేయి"
   },
-  "Sidebar": {
-    "groupCustomers": "కస్టమర్‌లు",
-    "groupGrow": "వృద్ధి",
-    "groupAutomate": "ఆటోమేషన్",
-    "companies": "కంపెనీలు",
-    "ads": "ప్రకటనలు",
-    "forms": "ఫారంలు",
-    "links": "లింక్‌లు & QR",
-    "templates": "టెంప్లేట్‌లు",
-    "integrations": "ఇంటిగ్రేషన్‌లు",
-    "wallet": "వాలెట్",
-    "help": "సహాయం",
-    "clients": "క్లయింట్‌లు"
+  "Inbox": {
+    "conversationList": {
+      "filterWhatsApp": "WhatsApp",
+      "filterInstagram": "Instagram",
+      "channelInstagram": "Instagram"
+    },
+    "messageThread": {
+      "channelInstagram": "Instagram"
+    },
+    "composer": {
+      "instagramWindowHint": "Instagramలో కస్టమర్ చివరి మెసేజ్ తర్వాత 24 గంటల్లోపు మాత్రమే జవాబు ఇవ్వగలరు. వారు మళ్లీ మెసేజ్ చేస్తే మీరు మళ్లీ జవాబు ఇవ్వవచ్చు.",
+      "instagramLimit": "{used}/{max} బైట్‌లు. Instagram మెసేజ్‌లకు {max} బైట్‌ల పరిమితి ఉంది.",
+      "instagramNoButtons": "బటన్‌లు WhatsAppకు మాత్రమే. Instagram కోసం ఒక టెక్స్ట్ క్విక్ రిప్లై ఎంచుకోండి."
+    }
+  },
+  "InstagramSettings": {
+    "title": "Instagram",
+    "desc": "Instagram డైరెక్ట్ మెసేజ్‌లకు Metawox ఇన్‌బాక్స్ నుంచే జవాబు ఇవ్వండి, మీ WhatsApp చాట్‌ల పక్కనే.",
+    "notAdmin": "వర్క్‌స్పేస్ ఓనర్‌లు, అడ్మిన్‌లు మాత్రమే Instagram కనెక్షన్‌ను నిర్వహించగలరు.",
+    "loading": "లోడ్ అవుతోంది…",
+    "accountTitle": "Instagram ఖాతా",
+    "notConnected": "ఇంకా ఏ Instagram ఖాతా కనెక్ట్ కాలేదు.",
+    "connectedAs": "{handle}గా కనెక్ట్ అయింది. కొత్త డైరెక్ట్ మెసేజ్‌లు ఇన్‌బాక్స్‌కు వస్తాయి.",
+    "disconnectedAs": "{handle} డిస్‌కనెక్ట్ అయింది. మళ్లీ కనెక్ట్ చేయడానికి కొత్త టోకెన్ జోడించండి.",
+    "statusConnected": "కనెక్ట్ అయింది",
+    "statusDisconnected": "డిస్‌కనెక్ట్ అయింది",
+    "renewsBy": "కనెక్ట్ అయింది. {date}కు ముందే Metawox యాక్సెస్‌ను ఆటోమేటిక్‌గా రిన్యూ చేస్తుంది.",
+    "lastError": "Instagram తెలిపిన చివరి సమస్య: {message}",
+    "openChats": "Instagram చాట్‌లు తెరవండి",
+    "replaceAccess": "టోకెన్ మార్చండి",
+    "disconnect": "డిస్‌కనెక్ట్ చేయండి",
+    "cancel": "రద్దు చేయండి",
+    "accessLabel": "Instagram యాక్సెస్ టోకెన్",
+    "accessPlaceholder": "దీర్ఘకాల టోకెన్‌ను పేస్ట్ చేయండి",
+    "accessHelp": "మీ Meta యాప్‌లో Instagram → API setup with Instagram login దగ్గర దీన్ని తయారు చేయండి. Metawox దీన్ని ఎన్‌క్రిప్ట్ చేసి ఉంచుతుంది, మళ్లీ ఎప్పుడూ చూపించదు.",
+    "connect": "Instagram కనెక్ట్ చేయండి",
+    "connecting": "కనెక్ట్ అవుతోంది…",
+    "connectedToast": "Instagram కనెక్ట్ అయింది",
+    "disconnectedToast": "Instagram డిస్‌కనెక్ట్ అయింది",
+    "setupTitle": "మీ Meta యాప్‌లో వెబ్‌హుక్ సెటప్",
+    "setupDesc": "Instagram కొత్త మెసేజ్‌లను వెబ్‌హుక్ ద్వారా Metawoxకు పంపుతుంది. మీ Meta యాప్‌లో దీన్ని ఒక్కసారి సెట్ చేయండి.",
+    "step1": "Meta for Developersలో మీ యాప్ తెరిచి Instagram ప్రోడక్ట్ జోడించండి.",
+    "step2": "వెబ్‌హుక్‌లలో కింద చూపిన కాల్‌బ్యాక్ URL, వెరిఫై టోకెన్ పేస్ట్ చేసి, వెరిఫై చేయండి.",
+    "step3": "messages ఫీల్డ్‌కు సబ్‌స్క్రైబ్ చేయండి.",
+    "step4": "మీ Instagram ప్రొఫెషనల్ ఖాతా కోసం టోకెన్ తయారు చేసి పైన పేస్ట్ చేయండి.",
+    "callbackUrl": "కాల్‌బ్యాక్ URL",
+    "verifyCode": "వెరిఫై టోకెన్",
+    "verifyCodeLater": "ఖాతా కనెక్ట్ చేసిన తర్వాత మీ వెరిఫై టోకెన్ ఇక్కడ కనిపిస్తుంది.",
+    "copy": "కాపీ చేయండి",
+    "copied": "కాపీ అయింది",
+    "reviewNote": "Instagram మెసేజింగ్‌కు Meta మీ యాప్‌ను ఆమోదించే వరకు, యాప్‌లో రోల్ ఉన్నవారు మాత్రమే దీని ద్వారా మీకు మెసేజ్ చేయగలరు.",
+    "disconnectTitle": "Instagram డిస్‌కనెక్ట్ చేయాలా?",
+    "disconnectDesc": "కొత్త Instagram మెసేజ్‌లు రావడం ఆగిపోతుంది. మీ ప్రస్తుత Instagram కాంటాక్ట్‌లు, చాట్‌లు Metawoxలోనే ఉంటాయి.",
+    "errors": {
+      "bad_format": "ఇది Instagram యాక్సెస్ టోకెన్‌లా కనిపించడం లేదు. పూర్తి టోకెన్ కాపీ చేసి మళ్లీ ప్రయత్నించండి.",
+      "in_use": "ఈ Instagram ఖాతా ఇప్పటికే మరో Metawox వర్క్‌స్పేస్‌కు కనెక్ట్ అయి ఉంది.",
+      "save_failed": "కనెక్షన్ సేవ్ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+      "generic": "ఏదో పొరపాటు జరిగింది. మళ్లీ ప్రయత్నించండి."
+    }
   }
 }

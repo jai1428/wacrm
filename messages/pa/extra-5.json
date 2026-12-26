@@ -1,6 +1,9 @@
 {
   "Partner": {
     "errors": {
+      "limit_reached": "ਤੁਸੀਂ ਆਪਣੀ ਕਲਾਇੰਟ ਸੀਮਾ ਤੱਕ ਪਹੁੰਚ ਗਏ ਹੋ।",
+      "email_taken": "ਇਸ ਈਮੇਲ ਦਾ ਪਹਿਲਾਂ ਹੀ Metawox ਲੌਗਇਨ ਹੈ। ਇਸਦੀ ਬਜਾਏ ਮੌਜੂਦਾ ਵਰਕਸਪੇਸ ਸੰਭਾਲੋ ਵਰਤੋ।",
+      "create_failed": "ਵਰਕਸਪੇਸ ਨਹੀਂ ਬਣ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
       "request_failed": "ਬੇਨਤੀ ਨਹੀਂ ਭੇਜੀ ਜਾ ਸਕੀ। ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
       "not_found": "ਇਹ ਕਲਾਇੰਟ ਹੁਣ ਤੁਹਾਡੀ ਸੂਚੀ ਵਿੱਚ ਨਹੀਂ ਹੈ।",
       "not_approved": "ਮਾਲਕ ਨੇ ਅਜੇ ਤੁਹਾਡੀ ਬੇਨਤੀ ਮਨਜ਼ੂਰ ਨਹੀਂ ਕੀਤੀ।",
@@ -36,18 +39,64 @@
     "removeConfirm": "ਪਾਰਟਨਰ ਹਟਾਓ",
     "cancel": "ਰੱਦ ਕਰੋ"
   },
-  "Sidebar": {
-    "groupCustomers": "ਗਾਹਕ",
-    "groupGrow": "ਵਾਧਾ",
-    "groupAutomate": "ਆਟੋਮੇਸ਼ਨ",
-    "companies": "ਕੰਪਨੀਆਂ",
-    "ads": "ਵਿਗਿਆਪਨ",
-    "forms": "ਫਾਰਮ",
-    "links": "ਲਿੰਕ ਅਤੇ QR",
-    "templates": "ਟੈਂਪਲੇਟ",
-    "integrations": "ਇੰਟੀਗ੍ਰੇਸ਼ਨ",
-    "wallet": "ਵਾਲਿਟ",
-    "help": "ਮਦਦ",
-    "clients": "ਕਲਾਇੰਟ"
+  "Inbox": {
+    "conversationList": {
+      "filterWhatsApp": "WhatsApp",
+      "filterInstagram": "Instagram",
+      "channelInstagram": "Instagram"
+    },
+    "messageThread": {
+      "channelInstagram": "Instagram"
+    },
+    "composer": {
+      "instagramWindowHint": "Instagram 'ਤੇ ਗਾਹਕ ਦੇ ਆਖਰੀ ਮੈਸੇਜ ਤੋਂ 24 ਘੰਟਿਆਂ ਦੇ ਅੰਦਰ ਹੀ ਜਵਾਬ ਦਿੱਤਾ ਜਾ ਸਕਦਾ ਹੈ। ਗਾਹਕ ਦੁਬਾਰਾ ਮੈਸੇਜ ਕਰੇ ਤਾਂ ਤੁਸੀਂ ਫਿਰ ਜਵਾਬ ਦੇ ਸਕਦੇ ਹੋ।",
+      "instagramLimit": "{used}/{max} ਬਾਈਟ। Instagram ਮੈਸੇਜ ਦੀ ਸੀਮਾ {max} ਬਾਈਟ ਹੈ।",
+      "instagramNoButtons": "ਬਟਨ ਸਿਰਫ਼ WhatsApp ਲਈ ਹਨ। Instagram ਲਈ ਕੋਈ ਟੈਕਸਟ ਕੁਇੱਕ ਰਿਪਲਾਈ ਚੁਣੋ।"
+    }
+  },
+  "InstagramSettings": {
+    "title": "Instagram",
+    "desc": "Instagram ਡਾਇਰੈਕਟ ਮੈਸੇਜਾਂ ਦਾ ਜਵਾਬ Metawox ਇਨਬਾਕਸ ਤੋਂ ਦਿਓ, ਆਪਣੀਆਂ WhatsApp ਚੈਟਾਂ ਦੇ ਨਾਲ ਹੀ।",
+    "notAdmin": "ਸਿਰਫ਼ ਵਰਕਸਪੇਸ ਦੇ ਮਾਲਕ ਅਤੇ ਐਡਮਿਨ ਹੀ Instagram ਕਨੈਕਸ਼ਨ ਸੰਭਾਲ ਸਕਦੇ ਹਨ।",
+    "loading": "ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…",
+    "accountTitle": "Instagram ਖਾਤਾ",
+    "notConnected": "ਅਜੇ ਕੋਈ Instagram ਖਾਤਾ ਕਨੈਕਟ ਨਹੀਂ ਹੈ।",
+    "connectedAs": "{handle} ਵਜੋਂ ਕਨੈਕਟ ਹੈ। ਨਵੇਂ ਡਾਇਰੈਕਟ ਮੈਸੇਜ ਇਨਬਾਕਸ ਵਿੱਚ ਆਉਂਦੇ ਹਨ।",
+    "disconnectedAs": "{handle} ਡਿਸਕਨੈਕਟ ਹੈ। ਦੁਬਾਰਾ ਕਨੈਕਟ ਕਰਨ ਲਈ ਨਵਾਂ ਟੋਕਨ ਜੋੜੋ।",
+    "statusConnected": "ਕਨੈਕਟ ਹੈ",
+    "statusDisconnected": "ਡਿਸਕਨੈਕਟ ਹੈ",
+    "renewsBy": "ਕਨੈਕਟ ਹੈ। Metawox {date} ਤੋਂ ਪਹਿਲਾਂ ਐਕਸੈਸ ਆਪਣੇ ਆਪ ਰੀਨਿਊ ਕਰਦਾ ਹੈ।",
+    "lastError": "Instagram ਵੱਲੋਂ ਦੱਸੀ ਆਖਰੀ ਸਮੱਸਿਆ: {message}",
+    "openChats": "Instagram ਚੈਟਾਂ ਖੋਲ੍ਹੋ",
+    "replaceAccess": "ਟੋਕਨ ਬਦਲੋ",
+    "disconnect": "ਡਿਸਕਨੈਕਟ ਕਰੋ",
+    "cancel": "ਰੱਦ ਕਰੋ",
+    "accessLabel": "Instagram ਐਕਸੈਸ ਟੋਕਨ",
+    "accessPlaceholder": "ਲੰਬੀ ਮਿਆਦ ਵਾਲਾ ਟੋਕਨ ਪੇਸਟ ਕਰੋ",
+    "accessHelp": "ਇਸਨੂੰ ਆਪਣੀ Meta ਐਪ ਵਿੱਚ Instagram → API setup with Instagram login ਵਿੱਚ ਬਣਾਓ। Metawox ਇਸਨੂੰ ਐਨਕ੍ਰਿਪਟ ਕਰਕੇ ਰੱਖਦਾ ਹੈ ਅਤੇ ਦੁਬਾਰਾ ਕਦੇ ਨਹੀਂ ਦਿਖਾਉਂਦਾ।",
+    "connect": "Instagram ਕਨੈਕਟ ਕਰੋ",
+    "connecting": "ਕਨੈਕਟ ਹੋ ਰਿਹਾ ਹੈ…",
+    "connectedToast": "Instagram ਕਨੈਕਟ ਹੋ ਗਿਆ",
+    "disconnectedToast": "Instagram ਡਿਸਕਨੈਕਟ ਹੋ ਗਿਆ",
+    "setupTitle": "ਆਪਣੀ Meta ਐਪ ਵਿੱਚ ਵੈੱਬਹੁੱਕ ਸੈੱਟਅੱਪ",
+    "setupDesc": "Instagram ਨਵੇਂ ਮੈਸੇਜ ਵੈੱਬਹੁੱਕ ਰਾਹੀਂ Metawox ਨੂੰ ਭੇਜਦਾ ਹੈ। ਇਸਨੂੰ ਆਪਣੀ Meta ਐਪ ਵਿੱਚ ਇੱਕ ਵਾਰ ਸੈੱਟ ਕਰੋ।",
+    "step1": "Meta for Developers ਵਿੱਚ ਆਪਣੀ ਐਪ ਖੋਲ੍ਹੋ ਅਤੇ Instagram ਪ੍ਰੋਡਕਟ ਜੋੜੋ।",
+    "step2": "ਵੈੱਬਹੁੱਕ ਵਿੱਚ ਹੇਠਾਂ ਦਿੱਤਾ ਕਾਲਬੈਕ URL ਅਤੇ ਵੈਰੀਫਾਈ ਟੋਕਨ ਪੇਸਟ ਕਰੋ, ਫਿਰ ਵੈਰੀਫਾਈ ਕਰੋ।",
+    "step3": "messages ਫੀਲਡ ਨੂੰ ਸਬਸਕ੍ਰਾਈਬ ਕਰੋ।",
+    "step4": "ਆਪਣੇ Instagram ਪ੍ਰੋਫੈਸ਼ਨਲ ਖਾਤੇ ਲਈ ਟੋਕਨ ਬਣਾਓ ਅਤੇ ਉੱਪਰ ਪੇਸਟ ਕਰੋ।",
+    "callbackUrl": "ਕਾਲਬੈਕ URL",
+    "verifyCode": "ਵੈਰੀਫਾਈ ਟੋਕਨ",
+    "verifyCodeLater": "ਖਾਤਾ ਕਨੈਕਟ ਕਰਨ ਤੋਂ ਬਾਅਦ ਤੁਹਾਡਾ ਵੈਰੀਫਾਈ ਟੋਕਨ ਇੱਥੇ ਦਿਖੇਗਾ।",
+    "copy": "ਕਾਪੀ ਕਰੋ",
+    "copied": "ਕਾਪੀ ਹੋ ਗਿਆ",
+    "reviewNote": "ਜਦੋਂ ਤੱਕ Meta ਤੁਹਾਡੀ ਐਪ ਨੂੰ Instagram ਮੈਸੇਜਿੰਗ ਲਈ ਮਨਜ਼ੂਰੀ ਨਹੀਂ ਦਿੰਦਾ, ਸਿਰਫ਼ ਐਪ ਵਿੱਚ ਰੋਲ ਵਾਲੇ ਲੋਕ ਹੀ ਇਸ ਰਾਹੀਂ ਤੁਹਾਨੂੰ ਮੈਸੇਜ ਕਰ ਸਕਦੇ ਹਨ।",
+    "disconnectTitle": "Instagram ਡਿਸਕਨੈਕਟ ਕਰਨਾ ਹੈ?",
+    "disconnectDesc": "ਨਵੇਂ Instagram ਮੈਸੇਜ ਆਉਣੇ ਬੰਦ ਹੋ ਜਾਣਗੇ। ਤੁਹਾਡੇ ਮੌਜੂਦਾ Instagram ਸੰਪਰਕ ਅਤੇ ਚੈਟਾਂ Metawox ਵਿੱਚ ਹੀ ਰਹਿਣਗੀਆਂ।",
+    "errors": {
+      "bad_format": "ਇਹ Instagram ਐਕਸੈਸ ਟੋਕਨ ਨਹੀਂ ਲੱਗਦਾ। ਪੂਰਾ ਟੋਕਨ ਕਾਪੀ ਕਰਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+      "in_use": "ਇਹ Instagram ਖਾਤਾ ਪਹਿਲਾਂ ਹੀ ਕਿਸੇ ਹੋਰ Metawox ਵਰਕਸਪੇਸ ਨਾਲ ਕਨੈਕਟ ਹੈ।",
+      "save_failed": "ਕਨੈਕਸ਼ਨ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+      "generic": "ਕੁਝ ਗਲਤ ਹੋ ਗਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+    }
   }
 }

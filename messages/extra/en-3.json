@@ -1,0 +1,67 @@
+{
+  "Inbox": {
+    "conversationList": {
+      "filterWhatsApp": "WhatsApp",
+      "filterInstagram": "Instagram",
+      "channelInstagram": "Instagram"
+    },
+    "messageThread": {
+      "channelInstagram": "Instagram"
+    },
+    "composer": {
+      "instagramWindowHint": "Instagram only allows replies within 24 hours of the customer's last message. You can reply again when they message you.",
+      "instagramLimit": "{used}/{max} bytes. Instagram messages are limited to {max} bytes.",
+      "instagramNoButtons": "Buttons are for WhatsApp only. Pick a text quick reply for Instagram."
+    }
+  },
+  "Settings": {
+    "sections": {
+      "instagram": "Instagram"
+    }
+  },
+  "InstagramSettings": {
+    "title": "Instagram",
+    "desc": "Answer Instagram direct messages from the Metawox inbox, next to your WhatsApp chats.",
+    "notAdmin": "Only workspace owners and admins can manage the Instagram connection.",
+    "loading": "Loading…",
+    "accountTitle": "Instagram account",
+    "notConnected": "No Instagram account is connected yet.",
+    "connectedAs": "Connected as {handle}. New direct messages arrive in the inbox.",
+    "disconnectedAs": "{handle} is disconnected. Add a new token to reconnect it.",
+    "statusConnected": "Connected",
+    "statusDisconnected": "Disconnected",
+    "renewsBy": "Connected. Metawox renews access automatically before {date}.",
+    "lastError": "Last problem reported by Instagram: {message}",
+    "openChats": "Open Instagram chats",
+    "replaceAccess": "Replace token",
+    "disconnect": "Disconnect",
+    "cancel": "Cancel",
+    "accessLabel": "Instagram access token",
+    "accessPlaceholder": "Paste the long-lived token",
+    "accessHelp": "Generate it in your Meta app under Instagram → API setup with Instagram login. Metawox stores it encrypted and never shows it again.",
+    "connect": "Connect Instagram",
+    "connecting": "Connecting…",
+    "connectedToast": "Instagram connected",
+    "disconnectedToast": "Instagram disconnected",
+    "setupTitle": "Webhook setup in your Meta app",
+    "setupDesc": "Instagram sends new messages to Metawox through a webhook. Set it up once in your Meta app.",
+    "step1": "Open your app in Meta for Developers and add the Instagram product.",
+    "step2": "Under webhooks, paste the callback URL and verify token shown below, then verify.",
+    "step3": "Subscribe to the messages field.",
+    "step4": "Generate a token for your Instagram professional account and paste it above.",
+    "callbackUrl": "Callback URL",
+    "verifyCode": "Verify token",
+    "verifyCodeLater": "Your verify token appears here after you connect an account.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "reviewNote": "Until Meta approves your app for Instagram messaging, only people with a role on the app can message you through it.",
+    "disconnectTitle": "Disconnect Instagram?",
+    "disconnectDesc": "New Instagram messages will stop arriving. Your existing Instagram contacts and chats stay in Metawox.",
+    "errors": {
+      "bad_format": "That doesn't look like an Instagram access token. Copy the whole token and try again.",
+      "in_use": "This Instagram account is already connected to another Metawox workspace.",
+      "save_failed": "Couldn't save the connection. Please try again.",
+      "generic": "Something went wrong. Please try again."
+    }
+  }
+}

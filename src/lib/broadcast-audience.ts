@@ -192,7 +192,7 @@ export async function resolveAudienceContacts(
 ): Promise<Contact[]> {
   if (hasUnknownCountry(audience)) return [];
   const excluded = await fetchExcludedIds(db, audience);
-  const keep = (contact: Contact) => !excluded.has(contact.id);
+  const keep = (contact: Contact) => !excluded.has(contact.id) && !instagramOnly(contact);
 
   if (audience.type === 'all') {
     const pattern = phoneCountryLikePattern(audience.countryCode);
@@ -211,7 +211,15 @@ export async function resolveAudienceContacts(
     (id) => !excluded.has(id) && (!inCountry || inCountry.has(id)),
   );
   if (wanted.length === 0) return [];
-  return fetchContactsByIds(db, wanted);
+  return (await fetchContactsByIds(db, wanted)).filter((c) => !instagramOnly(c));
+}
+
+/**
+ * Instagram contacts (roadmap #35) have no phone number, so a WhatsApp
+ * broadcast can't reach them. Leave them out of every audience.
+ */
+export function instagramOnly(contact: Contact): boolean {
+  return Boolean(contact.instagram_id) && !(contact.phone ?? '').trim();
 }
 
 export async function countAudience(

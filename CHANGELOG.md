@@ -9,6 +9,36 @@ Versions follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Pre-1.0, `MINOR` bumps cover new modules; `PATCH` bumps cover bug fixes
 and polish.
 
+## [Unreleased] — Instagram direct messages
+
+> **Migration required:** apply `supabase/migrations/100_instagram.sql`
+> (adds `instagram_accounts`, `contacts.instagram_id` /
+> `instagram_username`, `conversations.channel`, a daily token-refresh
+> job, and keeps workspaces with Instagram connected from being deleted
+> when someone joins a team).
+>
+> **New env vars:** `INSTAGRAM_APP_SECRET` (your Meta app's Instagram
+> app secret, used to check webhook signatures; comma-separate several)
+> and, optionally, `INSTAGRAM_VERIFY_TOKEN` (one app-wide webhook verify
+> token).
+
+### Added
+
+- **Instagram in the inbox** (Settings → Instagram): connect an
+  Instagram professional account and its direct messages arrive in the
+  inbox next to WhatsApp chats, with an Instagram badge and WhatsApp /
+  Instagram filters. Replies (text, photos, videos and files) go back
+  through Instagram. Messages sent from the Instagram app also show in
+  the thread.
+- Instagram senders become contacts with their name, handle and photo.
+  They are left out of WhatsApp broadcasts.
+- The composer follows Instagram's rules in Instagram threads: no
+  templates or buttons, a 1,000-byte text limit, and replies only within
+  24 hours of the customer's last message.
+- Access tokens are stored encrypted and renewed automatically every
+  day before they expire; an expired connection shows in Settings and
+  the activity log.
+
 ## [Unreleased] — Partner and reseller hub
 
 > **Migration required:** apply `supabase/migrations/099_partners.sql`

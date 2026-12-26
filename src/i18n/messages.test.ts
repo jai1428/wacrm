@@ -30,7 +30,7 @@ const SPLIT_PARTS: Record<string, Record<string, unknown>[]> = { hi: HI_PARTS, b
 type Catalogue = Record<string, unknown>;
 
 function loadCatalogue(locale: string): Catalogue {
-  if (locale === SOURCE_LOCALE) return mergeParts([readJson('en.json'), readJson('extra/en.json'), readJson('extra/en-2.json'), readJson('extra/en-x.json')]);
+  if (locale === SOURCE_LOCALE) return mergeParts([readJson('en.json'), readJson('extra/en.json'), readJson('extra/en-2.json'), readJson('extra/en-x.json'), readJson('extra/en-3.json')]);
   // Split catalogues live in messages/<code>/*.json; merge them.
   if ((SPLIT_LOCALES as readonly string[]).includes(locale)) {
     const parts = SPLIT_PARTS[locale];

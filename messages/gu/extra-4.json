@@ -169,7 +169,8 @@
   },
   "Settings": {
     "sections": {
-      "privacy": "પ્રાઇવસી અને સુરક્ષા"
+      "privacy": "પ્રાઇવસી અને સુરક્ષા",
+      "instagram": "Instagram"
     }
   },
   "TwoStep": {
@@ -308,6 +309,20 @@
     "testing": "તપાસી રહ્યા છીએ…",
     "testOk": "તે કામ કરે છે. વર્કસ્પેસ: {workspace}, {count, plural, =0 {કોઈ સ્કોપ નથી} one {# સ્કોપ} other {# સ્કોપ}}.",
     "testFailed": "તે કામ ન કર્યું: {reason}"
+  },
+  "Sidebar": {
+    "groupCustomers": "ગ્રાહકો",
+    "groupGrow": "વૃદ્ધિ",
+    "groupAutomate": "ઑટોમેશન",
+    "companies": "કંપનીઓ",
+    "ads": "જાહેરાતો",
+    "forms": "ફોર્મ",
+    "links": "લિંક અને QR",
+    "templates": "ટેમ્પ્લેટ",
+    "integrations": "ઇન્ટિગ્રેશન",
+    "wallet": "વૉલેટ",
+    "help": "મદદ",
+    "clients": "ક્લાયન્ટ"
   },
   "Partner": {
     "title": "ક્લાયન્ટ",
@@ -472,11 +487,6 @@
     "approve": "મંજૂર કરો",
     "decline": "નામંજૂર કરો",
     "remove": "પાર્ટનર દૂર કરો",
-    "ownerOnly": "ફક્ત વર્કસ્પેસના માલિક જ આ બદલી શકે છે.",
-    "approved": "{name} હવે આ વર્કસ્પેસ સંભાળી શકે છે",
-    "declined": "વિનંતી નામંજૂર કરી",
-    "removed": "{name} હવે આ વર્કસ્પેસ સંભાળતા નથી",
-    "failed": "સેવ થઈ શક્યું નહીં. કૃપા કરી ફરી પ્રયાસ કરો.",
-    "removeTitle": "{name} ને તમારા પાર્ટનર તરીકે દૂર કરવા છે?"
+    "ownerOnly": "ફક્ત વર્કસ્પેસના માલિક જ આ બદલી શકે છે."
   }
 }

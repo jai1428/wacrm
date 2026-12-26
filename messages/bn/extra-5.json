@@ -1,6 +1,11 @@
 {
   "Partner": {
     "errors": {
+      "not_partner": "এই পেজটি Metawox পার্টনারদের জন্য।",
+      "partner_paused": "আপনার পার্টনার অ্যাকাউন্ট বন্ধ রাখা হয়েছে।",
+      "business_name": "ব্যবসার নাম দিন (৮০ অক্ষর পর্যন্ত)।",
+      "owner_name": "মালিকের নাম দিন।",
+      "owner_email": "সঠিক ইমেল ঠিকানা দিন।",
       "industry": "তালিকা থেকে শিল্প বেছে নিন।",
       "plan": "তালিকা থেকে প্ল্যান বেছে নিন।",
       "amount": "শূন্যের বেশি পরিমাণ দিন, ২ দশমিক পর্যন্ত (AI ক্রেডিটের জন্য পূর্ণ সংখ্যা)।",
@@ -47,18 +52,64 @@
     "removeConfirm": "পার্টনার সরান",
     "cancel": "বাতিল"
   },
-  "Sidebar": {
-    "groupCustomers": "গ্রাহক",
-    "groupGrow": "বৃদ্ধি",
-    "groupAutomate": "অটোমেশন",
-    "companies": "কোম্পানি",
-    "ads": "বিজ্ঞাপন",
-    "forms": "ফর্ম",
-    "links": "লিঙ্ক ও QR",
-    "templates": "টেমপ্লেট",
-    "integrations": "ইন্টিগ্রেশন",
-    "wallet": "ওয়ালেট",
-    "help": "সাহায্য",
-    "clients": "ক্লায়েন্ট"
+  "Inbox": {
+    "conversationList": {
+      "filterWhatsApp": "WhatsApp",
+      "filterInstagram": "Instagram",
+      "channelInstagram": "Instagram"
+    },
+    "messageThread": {
+      "channelInstagram": "Instagram"
+    },
+    "composer": {
+      "instagramWindowHint": "Instagram-এ গ্রাহকের শেষ মেসেজের ২৪ ঘণ্টার মধ্যেই উত্তর দেওয়া যায়। গ্রাহক আবার মেসেজ করলে আপনি আবার উত্তর দিতে পারবেন।",
+      "instagramLimit": "{used}/{max} বাইট। Instagram মেসেজের সীমা {max} বাইট।",
+      "instagramNoButtons": "বাটন শুধু WhatsApp-এর জন্য। Instagram-এর জন্য একটি টেক্সট কুইক রিপ্লাই বেছে নিন।"
+    }
+  },
+  "InstagramSettings": {
+    "title": "Instagram",
+    "desc": "Metawox ইনবক্স থেকে Instagram ডাইরেক্ট মেসেজের উত্তর দিন, আপনার WhatsApp চ্যাটের পাশেই।",
+    "notAdmin": "শুধু ওয়ার্কস্পেসের ওনার ও অ্যাডমিনরা Instagram কানেকশন পরিচালনা করতে পারেন।",
+    "loading": "লোড হচ্ছে…",
+    "accountTitle": "Instagram অ্যাকাউন্ট",
+    "notConnected": "এখনও কোনো Instagram অ্যাকাউন্ট কানেক্ট করা হয়নি।",
+    "connectedAs": "{handle} হিসেবে কানেক্টেড। নতুন ডাইরেক্ট মেসেজ ইনবক্সে আসে।",
+    "disconnectedAs": "{handle} ডিসকানেক্টেড। আবার কানেক্ট করতে নতুন টোকেন যোগ করুন।",
+    "statusConnected": "কানেক্টেড",
+    "statusDisconnected": "ডিসকানেক্টেড",
+    "renewsBy": "কানেক্টেড। Metawox {date}-এর আগে নিজে থেকেই অ্যাক্সেস রিনিউ করে।",
+    "lastError": "Instagram-এর জানানো শেষ সমস্যা: {message}",
+    "openChats": "Instagram চ্যাট খুলুন",
+    "replaceAccess": "টোকেন বদলান",
+    "disconnect": "ডিসকানেক্ট করুন",
+    "cancel": "বাতিল",
+    "accessLabel": "Instagram অ্যাক্সেস টোকেন",
+    "accessPlaceholder": "দীর্ঘমেয়াদি টোকেনটি পেস্ট করুন",
+    "accessHelp": "আপনার Meta অ্যাপে Instagram → API setup with Instagram login-এ এটি তৈরি করুন। Metawox এটি এনক্রিপ্ট করে রাখে এবং আর কখনও দেখায় না।",
+    "connect": "Instagram কানেক্ট করুন",
+    "connecting": "কানেক্ট হচ্ছে…",
+    "connectedToast": "Instagram কানেক্ট হয়েছে",
+    "disconnectedToast": "Instagram ডিসকানেক্ট হয়েছে",
+    "setupTitle": "আপনার Meta অ্যাপে ওয়েবহুক সেটআপ",
+    "setupDesc": "Instagram নতুন মেসেজ ওয়েবহুকের মাধ্যমে Metawox-এ পাঠায়। আপনার Meta অ্যাপে এটি একবার সেট করুন।",
+    "step1": "Meta for Developers-এ আপনার অ্যাপ খুলুন এবং Instagram প্রোডাক্ট যোগ করুন।",
+    "step2": "ওয়েবহুকে নিচের কলব্যাক URL আর ভেরিফাই টোকেন পেস্ট করুন, তারপর ভেরিফাই করুন।",
+    "step3": "messages ফিল্ডে সাবস্ক্রাইব করুন।",
+    "step4": "আপনার Instagram প্রফেশনাল অ্যাকাউন্টের জন্য একটি টোকেন তৈরি করে ওপরে পেস্ট করুন।",
+    "callbackUrl": "কলব্যাক URL",
+    "verifyCode": "ভেরিফাই টোকেন",
+    "verifyCodeLater": "অ্যাকাউন্ট কানেক্ট করার পরে আপনার ভেরিফাই টোকেন এখানে দেখা যাবে।",
+    "copy": "কপি করুন",
+    "copied": "কপি হয়েছে",
+    "reviewNote": "Meta যতদিন আপনার অ্যাপকে Instagram মেসেজিংয়ের অনুমোদন না দেয়, ততদিন শুধু অ্যাপে রোল থাকা লোকেরাই এর মাধ্যমে আপনাকে মেসেজ করতে পারবেন।",
+    "disconnectTitle": "Instagram ডিসকানেক্ট করবেন?",
+    "disconnectDesc": "নতুন Instagram মেসেজ আসা বন্ধ হয়ে যাবে। আপনার আগের Instagram কন্টাক্ট ও চ্যাট Metawox-এ থেকে যাবে।",
+    "errors": {
+      "bad_format": "এটি Instagram অ্যাক্সেস টোকেন বলে মনে হচ্ছে না। পুরো টোকেন কপি করে আবার চেষ্টা করুন।",
+      "in_use": "এই Instagram অ্যাকাউন্ট ইতিমধ্যে অন্য একটি Metawox ওয়ার্কস্পেসে কানেক্ট করা আছে।",
+      "save_failed": "কানেকশন সেভ করা গেল না। আবার চেষ্টা করুন।",
+      "generic": "কিছু একটা ভুল হয়েছে। আবার চেষ্টা করুন।"
+    }
   }
 }

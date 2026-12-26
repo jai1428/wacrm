@@ -47,7 +47,8 @@
   },
   "Settings": {
     "sections": {
-      "privacy": "സ്വകാര്യതയും സുരക്ഷയും"
+      "privacy": "സ്വകാര്യതയും സുരക്ഷയും",
+      "instagram": "Instagram"
     }
   },
   "TwoStep": {
@@ -186,6 +187,20 @@
     "testing": "പരിശോധിക്കുന്നു…",
     "testOk": "ഇത് പ്രവർത്തിക്കുന്നു. വർക്ക്‌സ്‌പേസ്: {workspace}, {count, plural, =0 {സ്കോപ്പുകളില്ല} one {# സ്കോപ്പ്} other {# സ്കോപ്പുകൾ}}.",
     "testFailed": "ഇത് പ്രവർത്തിച്ചില്ല: {reason}"
+  },
+  "Sidebar": {
+    "groupCustomers": "ഉപഭോക്താക്കൾ",
+    "groupGrow": "വളർച്ച",
+    "groupAutomate": "ഓട്ടോമേഷൻ",
+    "companies": "കമ്പനികൾ",
+    "ads": "പരസ്യങ്ങൾ",
+    "forms": "ഫോമുകൾ",
+    "links": "ലിങ്കുകൾ & QR",
+    "templates": "ടെംപ്ലേറ്റുകൾ",
+    "integrations": "ഇന്റഗ്രേഷനുകൾ",
+    "wallet": "വാലറ്റ്",
+    "help": "സഹായം",
+    "clients": "ക്ലയന്റുകൾ"
   },
   "Partner": {
     "title": "ക്ലയന്റുകൾ",
@@ -360,18 +375,17 @@
     "removeConfirm": "പാർട്ണറെ നീക്കുക",
     "cancel": "റദ്ദാക്കുക"
   },
-  "Sidebar": {
-    "groupCustomers": "ഉപഭോക്താക്കൾ",
-    "groupGrow": "വളർച്ച",
-    "groupAutomate": "ഓട്ടോമേഷൻ",
-    "companies": "കമ്പനികൾ",
-    "ads": "പരസ്യങ്ങൾ",
-    "forms": "ഫോമുകൾ",
-    "links": "ലിങ്കുകൾ & QR",
-    "templates": "ടെംപ്ലേറ്റുകൾ",
-    "integrations": "ഇന്റഗ്രേഷനുകൾ",
-    "wallet": "വാലറ്റ്",
-    "help": "സഹായം",
-    "clients": "ക്ലയന്റുകൾ"
+  "Inbox": {
+    "conversationList": {
+      "filterWhatsApp": "WhatsApp",
+      "filterInstagram": "Instagram",
+      "channelInstagram": "Instagram"
+    },
+    "messageThread": {
+      "channelInstagram": "Instagram"
+    },
+    "composer": {
+      "instagramWindowHint": "Instagram-ൽ ഉപഭോക്താവിന്റെ അവസാന മെസേജിന് 24 മണിക്കൂറിനുള്ളിൽ മാത്രമേ മറുപടി അയയ്ക്കാനാകൂ. അവർ വീണ്ടും മെസേജ് ചെയ്യുമ്പോൾ നിങ്ങൾക്ക് വീണ്ടും മറുപടി അയയ്ക്കാം."
+    }
   }
 }

@@ -39,6 +39,7 @@ export const ACTIVITY_AREAS: Record<string, { noun: string; area: string }> = {
   contact: { noun: 'contact', area: 'Contacts' },
   security: { noun: 'privacy & security settings', area: 'Privacy & security' },
   partner: { noun: 'partner access', area: 'Partner' },
+  instagram: { noun: 'Instagram connection', area: 'Instagram' },
 };
 
 /** Filter options: one per area, each covering one or more record kinds. */
@@ -148,7 +149,23 @@ export function describeActivity(row: ActivityRow, actorName: string | null): st
     case 'erased':
       return `${who} erased a contact and all their data`;
     default:
-      return describePartner(row, who) ?? `${who} ${row.action.replace(/_/g, ' ')} ${noun}${label}`;
+      return describePartner(row, who) ?? describeInstagram(row, who) ?? `${who} ${row.action.replace(/_/g, ' ')} ${noun}${label}`;
+  }
+}
+
+/** Instagram channel (roadmap #35) lines. */
+function describeInstagram(row: ActivityRow, who: string): string | null {
+  if (row.entity_type !== 'instagram') return null;
+  const handle = row.entity_label ? `@${row.entity_label}` : 'Instagram';
+  switch (row.action) {
+    case 'instagram_connected':
+      return `${who} connected ${handle} to the inbox`;
+    case 'instagram_disconnected':
+      return `${who} disconnected ${handle}`;
+    case 'instagram_expired':
+      return `The ${handle} connection expired and needs reconnecting`;
+    default:
+      return null;
   }
 }
 

@@ -111,3 +111,15 @@ describe('partner hub lines', () => {
     expect(ACTIVITY_AREAS.partner.area).toBe('Partner');
   });
 });
+
+describe('instagram lines', () => {
+  const ig = (action: string) =>
+    describeActivity(row({ entity_type: 'instagram', action, entity_label: 'sharma.traders', details: {} }), 'Jai');
+
+  it('describes connecting, disconnecting and expiry', () => {
+    expect(ig('instagram_connected')).toBe('Jai connected @sharma.traders to the inbox');
+    expect(ig('instagram_disconnected')).toBe('Jai disconnected @sharma.traders');
+    expect(ig('instagram_expired')).toBe('The @sharma.traders connection expired and needs reconnecting');
+    expect(ACTIVITY_AREAS.instagram.area).toBe('Instagram');
+  });
+});

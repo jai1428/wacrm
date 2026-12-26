@@ -25,6 +25,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { ChannelAvatarBadge } from "@/components/inbox/channel-badge";
 import { GatedButton } from "@/components/ui/gated-button";
 import { useCan } from "@/hooks/use-can";
 
@@ -69,8 +70,16 @@ export function ConversationList({
     (key: string, fallback: string) => (t.has(key) ? t(key) : fallback),
     [t],
   );
+  // Channel filters appear once the workspace has an Instagram thread (#35).
+  const hasInstagram = conversations.some((c) => c.channel === "instagram");
   const FILTER_OPTIONS: { label: string; value: InboxFilter }[] = useMemo(() => [
     { label: t("filterAll"), value: "all" },
+    ...(hasInstagram || initialFilter === "instagram" || initialFilter === "whatsapp"
+      ? ([
+          { label: label("filterWhatsApp", "WhatsApp"), value: "whatsapp" },
+          { label: label("filterInstagram", "Instagram"), value: "instagram" },
+        ] as { label: string; value: InboxFilter }[])
+      : []),
     { label: label("filterMine", "Assigned to me"), value: "mine" },
     { label: label("filterPinned", "Pinned"), value: "pinned" },
     { label: label("filterMentions", "Mentions"), value: "mentions" },
@@ -81,7 +90,7 @@ export function ConversationList({
     { label: t("filterOpen"), value: "open" },
     { label: t("filterPending"), value: "pending" },
     { label: t("filterClosed"), value: "closed" },
-  ], [t, label]);
+  ], [t, label, hasInstagram, initialFilter]);
 
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<InboxFilter>(initialFilter);
@@ -657,7 +666,8 @@ function ConversationItem({
 }: ConversationItemProps) {
   const dateLocale = getDateLocale(useLocale());
   const contact = conversation.contact;
-  const displayName = contact?.name || contact?.phone || t("unknown");
+  const displayName =
+    contact?.name || contact?.phone || (contact?.instagram_username ? `@${contact.instagram_username}` : "") || t("unknown");
   const initials = displayName.charAt(0).toUpperCase();
 
   const handleClick = useCallback(() => {
@@ -682,7 +692,7 @@ function ConversationItem({
       )}
     >
       {/* Avatar */}
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-medium text-foreground">
+      <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-medium text-foreground">
         {contact?.avatar_url ? (
           <img
             src={contact.avatar_url}
@@ -692,6 +702,7 @@ function ConversationItem({
         ) : (
           initials
         )}
+        <ChannelAvatarBadge channel={conversation.channel} label={t.has("channelInstagram") ? t("channelInstagram") : "Instagram"} />
       </div>
 
       {/* Content */}

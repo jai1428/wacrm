@@ -1,5 +1,6 @@
 "use client";
 
+import { ChannelPill } from "./channel-badge";
 import { useState, useEffect, useLayoutEffect, useCallback, useRef, useMemo } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
@@ -1064,7 +1065,10 @@ export function MessageThread({
             {displayName.charAt(0).toUpperCase()}
           </div>
           <div className="min-w-0">
-            <h2 className="truncate text-sm font-semibold text-foreground">{displayName}</h2>
+            <h2 className="flex items-center gap-1.5 truncate text-sm font-semibold text-foreground">
+              <span className="truncate">{displayName}</span>
+              <ChannelPill channel={conversation.channel} label={t.has("channelInstagram") ? t("channelInstagram") : "Instagram"} />
+            </h2>
             <p className="truncate text-xs text-muted-foreground">
               {contactHandle(contact)}
             </p>
@@ -1341,6 +1345,7 @@ export function MessageThread({
         reopening={reopening}
         replyTo={replyTo}
         onClearReply={() => setReplyTo(null)}
+        channel={conversation.channel === "instagram" ? "instagram" : "whatsapp"}
       />
 
       <TemplatePicker

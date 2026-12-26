@@ -220,7 +220,8 @@
   },
   "Settings": {
     "sections": {
-      "privacy": "ਪ੍ਰਾਈਵੇਸੀ ਅਤੇ ਸੁਰੱਖਿਆ"
+      "privacy": "ਪ੍ਰਾਈਵੇਸੀ ਅਤੇ ਸੁਰੱਖਿਆ",
+      "instagram": "Instagram"
     }
   },
   "TwoStep": {
@@ -360,6 +361,20 @@
     "testOk": "ਇਹ ਕੰਮ ਕਰਦੀ ਹੈ। ਵਰਕਸਪੇਸ: {workspace}, {count, plural, =0 {ਕੋਈ ਸਕੋਪ ਨਹੀਂ} one {# ਸਕੋਪ} other {# ਸਕੋਪ}}।",
     "testFailed": "ਇਹ ਕੰਮ ਨਹੀਂ ਕੀਤਾ: {reason}"
   },
+  "Sidebar": {
+    "groupCustomers": "ਗਾਹਕ",
+    "groupGrow": "ਵਾਧਾ",
+    "groupAutomate": "ਆਟੋਮੇਸ਼ਨ",
+    "companies": "ਕੰਪਨੀਆਂ",
+    "ads": "ਵਿਗਿਆਪਨ",
+    "forms": "ਫਾਰਮ",
+    "links": "ਲਿੰਕ ਅਤੇ QR",
+    "templates": "ਟੈਂਪਲੇਟ",
+    "integrations": "ਇੰਟੀਗ੍ਰੇਸ਼ਨ",
+    "wallet": "ਵਾਲਿਟ",
+    "help": "ਮਦਦ",
+    "clients": "ਕਲਾਇੰਟ"
+  },
   "Partner": {
     "title": "ਕਲਾਇੰਟ",
     "description": "ਉਹ ਕਲਾਇੰਟ ਵਰਕਸਪੇਸ ਜੋ ਤੁਸੀਂ Metawox ਪਾਰਟਨਰ ਵਜੋਂ ਸੰਭਾਲਦੇ ਹੋ।",
@@ -494,10 +509,7 @@
       "wallet": "ਵਾਲਿਟ ਚੁਣੋ।",
       "price": "ਆਪਣੀ ਕੀਮਤ ਪੂਰੇ ਰੁਪਿਆਂ ਵਿੱਚ ਦਰਜ ਕਰੋ।",
       "notes": "ਨੋਟਸ 500 ਅੱਖਰਾਂ ਤੱਕ ਹੋ ਸਕਦੇ ਹਨ।",
-      "nothing_to_change": "ਕੁਝ ਨਹੀਂ ਬਦਲਿਆ।",
-      "limit_reached": "ਤੁਸੀਂ ਆਪਣੀ ਕਲਾਇੰਟ ਸੀਮਾ ਤੱਕ ਪਹੁੰਚ ਗਏ ਹੋ।",
-      "email_taken": "ਇਸ ਈਮੇਲ ਦਾ ਪਹਿਲਾਂ ਹੀ Metawox ਲੌਗਇਨ ਹੈ। ਇਸਦੀ ਬਜਾਏ ਮੌਜੂਦਾ ਵਰਕਸਪੇਸ ਸੰਭਾਲੋ ਵਰਤੋ।",
-      "create_failed": "ਵਰਕਸਪੇਸ ਨਹੀਂ ਬਣ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+      "nothing_to_change": "ਕੁਝ ਨਹੀਂ ਬਦਲਿਆ।"
     }
   }
 }

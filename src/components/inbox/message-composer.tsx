@@ -68,6 +68,8 @@ export const CHAT_MEDIA_BUCKET = "chat-media" as const;
 
 /** Meta caps media captions at 1024 chars. Enforced here and in the send route. */
 export const MEDIA_CAPTION_MAX = 1024;
+/** Instagram's text limit (roadmap #35). */
+const IG_TEXT_MAX_BYTES = 1000;
 
 /** Hard cap on a single voice recording so it can't blow the upload/
  *  transcode limits — auto-stops the recorder when reached. */
@@ -125,6 +127,8 @@ interface MessageComposerProps {
   reopening?: boolean;
   replyTo?: ReplyDraft | null;
   onClearReply?: () => void;
+  /** Instagram threads (roadmap #35) take text and media only. */
+  channel?: "whatsapp" | "instagram";
 }
 
 function formatDuration(seconds: number): string {
@@ -149,12 +153,17 @@ export function MessageComposer({
   reopening = false,
   replyTo,
   onClearReply,
+  channel = "whatsapp",
 }: MessageComposerProps) {
+  const isInstagram = channel === "instagram";
   const t = useTranslations("Inbox.composer");
   const tm = useTranslations("More.composer");
   const tGate = useTranslations("GatedButton");
 
   const [text, setText] = useState("");
+  // Instagram rejects texts over 1,000 bytes (UTF-8), so count bytes there.
+  const igBytes = isInstagram ? new TextEncoder().encode(text.trim()).length : 0;
+  const igTooLong = igBytes > IG_TEXT_MAX_BYTES;
   const [sending, setSending] = useState(false);
   const [drafting, setDrafting] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -248,7 +257,7 @@ export function MessageComposer({
 
   const handleSend = useCallback(async () => {
     const trimmed = text.trim();
-    if (!trimmed || sending || sessionExpired) return;
+    if (!trimmed || sending || sessionExpired || igTooLong) return;
 
     setSending(true);
     try {
@@ -260,7 +269,7 @@ export function MessageComposer({
     } finally {
       setSending(false);
     }
-  }, [text, sending, sessionExpired, onSend, replyTo?.id]);
+  }, [text, sending, sessionExpired, igTooLong, onSend, replyTo?.id]);
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent<HTMLTextAreaElement>) => {
@@ -386,6 +395,10 @@ export function MessageComposer({
     (qr: QuickReply) => {
       setQuickReplyOpen(false);
       if (qr.kind === "interactive" && qr.interactive_payload) {
+        if (isInstagram) {
+          toast.error(t.has("instagramNoButtons") ? t("instagramNoButtons") : "Buttons are for WhatsApp only.");
+          return;
+        }
         openInteractiveBuilder(qr.interactive_payload);
         return;
       }
@@ -404,7 +417,7 @@ export function MessageComposer({
         }
       });
     },
-    [openInteractiveBuilder, adjustHeight],
+    [openInteractiveBuilder, adjustHeight, isInstagram, t],
   );
 
   // Upload a captured file to chat-media and stage it as a draft.
@@ -574,7 +587,12 @@ export function MessageComposer({
           />
         </div>
       )}
-      {sessionExpired && (
+      {sessionExpired && isInstagram && (
+        <div className="mb-2 rounded-lg bg-amber-500/10 px-3 py-2">
+          <p className="text-xs text-amber-400">{t("instagramWindowHint")}</p>
+        </div>
+      )}
+      {sessionExpired && !isInstagram && (
         <div className="mb-2 flex items-center justify-between rounded-lg bg-amber-500/10 px-3 py-2">
           <p className="text-xs text-amber-400">
             {t("sessionExpiredHint")}
@@ -708,10 +726,13 @@ export function MessageComposer({
                 <FileText className="mr-2 h-4 w-4" />
                 {t("document")}
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => void startRecording()}>
-                <Mic className="mr-2 h-4 w-4" />
-                {t("voiceNote")}
-              </DropdownMenuItem>
+              {/* Instagram doesn't take our Ogg voice notes. */}
+              {!isInstagram && (
+                <DropdownMenuItem onClick={() => void startRecording()}>
+                  <Mic className="mr-2 h-4 w-4" />
+                  {t("voiceNote")}
+                </DropdownMenuItem>
+              )}
             </DropdownMenuContent>
           </DropdownMenu>
 
@@ -732,32 +753,38 @@ export function MessageComposer({
               <Plus className="h-4 w-4" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="border-border bg-popover">
-              <DropdownMenuItem onClick={() => openInteractiveBuilder()}>
-                <MessageSquareDashed className="mr-2 h-4 w-4" />
-                {t("interactiveMessage")}
-              </DropdownMenuItem>
+              {!isInstagram && (
+                <DropdownMenuItem onClick={() => openInteractiveBuilder()}>
+                  <MessageSquareDashed className="mr-2 h-4 w-4" />
+                  {t("interactiveMessage")}
+                </DropdownMenuItem>
+              )}
               <DropdownMenuItem onClick={() => setQuickReplyOpen(true)}>
                 <Zap className="mr-2 h-4 w-4" />
                 {t("quickReplies")}
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setFormPickerOpen(true)}>
-                <ClipboardList className="mr-2 h-4 w-4" />
-                {tm("form")}
-              </DropdownMenuItem>
+              {!isInstagram && (
+                <DropdownMenuItem onClick={() => setFormPickerOpen(true)}>
+                  <ClipboardList className="mr-2 h-4 w-4" />
+                  {tm("form")}
+                </DropdownMenuItem>
+              )}
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <GatedButton
-            variant="ghost"
-            size="sm"
-            canAct={!readOnly}
-            gateReason={tGate("reasons.sendMessages")}
-            title={readOnly ? undefined : t("sendTemplate")}
-            className="h-9 w-9 shrink-0 p-0 text-muted-foreground hover:text-foreground"
-            onClick={onOpenTemplates}
-          >
-            <LayoutTemplate className="h-4 w-4" />
-          </GatedButton>
+          {!isInstagram && (
+            <GatedButton
+              variant="ghost"
+              size="sm"
+              canAct={!readOnly}
+              gateReason={tGate("reasons.sendMessages")}
+              title={readOnly ? undefined : t("sendTemplate")}
+              className="h-9 w-9 shrink-0 p-0 text-muted-foreground hover:text-foreground"
+              onClick={onOpenTemplates}
+            >
+              <LayoutTemplate className="h-4 w-4" />
+            </GatedButton>
+          )}
 
           <GatedButton
             variant="ghost"
@@ -820,7 +847,7 @@ export function MessageComposer({
             size="sm"
             canAct={!readOnly}
             gateReason={tGate("reasons.sendMessages")}
-            disabled={!text.trim() || sessionExpired || sending}
+            disabled={!text.trim() || sessionExpired || sending || igTooLong}
             onClick={handleSend}
             className="order-1 h-9 w-9 shrink-0 bg-primary p-0 hover:bg-primary/90 disabled:opacity-40 sm:order-3"
           >
@@ -834,7 +861,13 @@ export function MessageComposer({
           under the textarea left edge. */}
       {!draft && !recording && (
         <p className="mt-1 pl-1 text-[10px] text-muted-foreground sm:pl-[5.5rem]">
-          {t("draftHint")}
+          {isInstagram && igBytes > IG_TEXT_MAX_BYTES * 0.8 ? (
+            <span className={cn(igTooLong && "font-medium text-destructive")}>
+              {t("instagramLimit", { used: igBytes, max: IG_TEXT_MAX_BYTES })}
+            </span>
+          ) : (
+            t("draftHint")
+          )}
         </p>
       )}
 
