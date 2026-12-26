@@ -1,0 +1,301 @@
+'use client';
+
+// Instagram comments (roadmap #35, phase 3): comments on the workspace's
+// posts and reels, with public replies, the one private reply (DM)
+// Instagram allows per comment, hiding, and auto-reply rules.
+
+import { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useFormatter, useTranslations } from 'next-intl';
+import { toast } from 'sonner';
+import { Bot, Check, ExternalLink, EyeOff, Loader2, MessageCircle, MessageSquareReply, RotateCcw, Send } from 'lucide-react';
+
+import { PageHeader } from '@/components/layout/page-header';
+import { Button, buttonVariants } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Textarea } from '@/components/ui/textarea';
+import { InstagramGlyph } from '@/components/inbox/channel-badge';
+import { cn } from '@/lib/utils';
+import { CommentRules } from './comment-rules';
+
+export interface IgComment {
+  id: string;
+  isReply: boolean;
+  mediaPermalink: string | null;
+  mediaCaption: string | null;
+  mediaThumb: string | null;
+  mediaType: string | null;
+  username: string | null;
+  text: string;
+  conversationId: string | null;
+  publicReply: string | null;
+  publicRepliedAt: string | null;
+  privateReply: string | null;
+  privateRepliedAt: string | null;
+  canPrivateReply: boolean;
+  hidden: boolean;
+  done: boolean;
+  lastError: string | null;
+  ruleName: string | null;
+  createdAt: string;
+}
+
+interface ListResponse {
+  connected: boolean;
+  username: string | null;
+  open: number;
+  comments: IgComment[];
+  nextBefore: string | null;
+}
+
+const IG_DM_MAX_BYTES = 1000;
+const bytes = (s: string) => new TextEncoder().encode(s).length;
+
+function CommentCard({ comment, onChanged }: { comment: IgComment; onChanged: (c: IgComment) => void }) {
+  const t = useTranslations('IgComments');
+  const format = useFormatter();
+  const [mode, setMode] = useState<'reply' | 'private' | null>(null);
+  const [text, setText] = useState('');
+  const [busy, setBusy] = useState<string | null>(null);
+
+  async function act(action: string, body?: string) {
+    setBusy(action);
+    const res = await fetch(`/api/instagram/comments/${comment.id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action, text: body }),
+    }).catch(() => null);
+    setBusy(null);
+    const data = (await res?.json().catch(() => ({}))) as { message?: string; conversationId?: string | null };
+    if (!res?.ok) {
+      toast.error(data?.message ?? t('error'));
+      return;
+    }
+    const now = new Date().toISOString();
+    const next: IgComment = { ...comment, lastError: null };
+    if (action === 'reply') Object.assign(next, { publicReply: body ?? '', publicRepliedAt: now, done: true });
+    if (action === 'private')
+      Object.assign(next, {
+        privateReply: body ?? '',
+        privateRepliedAt: now,
+        canPrivateReply: false,
+        done: true,
+        conversationId: data.conversationId ?? comment.conversationId,
+      });
+    if (action === 'hide' || action === 'unhide') next.hidden = action === 'hide';
+    if (action === 'done' || action === 'reopen') next.done = action === 'done';
+    onChanged(next);
+    setMode(null);
+    setText('');
+    if (action === 'reply') toast.success(t('repliedToast'));
+    if (action === 'private') toast.success(t('dmToast'));
+  }
+
+  const dmTooLong = mode === 'private' && bytes(text.trim()) > IG_DM_MAX_BYTES;
+
+  return (
+    <Card className={cn(comment.done && 'opacity-80')}>
+      <CardContent className="space-y-3 py-4">
+        <div className="flex items-start gap-3">
+          {comment.mediaThumb ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={comment.mediaThumb} alt="" className="h-12 w-12 shrink-0 rounded-md object-cover" />
+          ) : (
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-muted">
+              <InstagramGlyph className="h-5 w-5 text-muted-foreground" />
+            </div>
+          )}
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-baseline gap-x-2 text-sm">
+              <span className="font-medium text-foreground">{comment.username ? `@${comment.username}` : t('someone')}</span>
+              <span className="text-xs text-muted-foreground">{format.relativeTime(new Date(comment.createdAt))}</span>
+              {comment.isReply && <span className="text-xs text-muted-foreground">{t('replyInThread')}</span>}
+            </div>
+            <p className="mt-1 whitespace-pre-wrap break-words text-sm text-foreground">{comment.text || t('noText')}</p>
+            {(comment.mediaCaption || comment.mediaPermalink) && (
+              <p className="mt-1 truncate text-xs text-muted-foreground">
+                {t('onPost')}{' '}
+                {comment.mediaPermalink ? (
+                  <a href={comment.mediaPermalink} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 underline underline-offset-2">
+                    {comment.mediaCaption ? comment.mediaCaption.slice(0, 60) : t('viewPost')}
+                    <ExternalLink className="h-3 w-3" aria-hidden />
+                  </a>
+                ) : (
+                  comment.mediaCaption?.slice(0, 60)
+                )}
+              </p>
+            )}
+          </div>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5 text-[11px]">
+          {comment.ruleName && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-primary">
+              <Bot className="h-3 w-3" aria-hidden /> {t('autoReplied', { rule: comment.ruleName })}
+            </span>
+          )}
+          {comment.hidden && <span className="rounded-full bg-muted px-2 py-0.5 text-muted-foreground">{t('hiddenChip')}</span>}
+          {comment.done && <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-emerald-700 dark:text-emerald-400">{t('doneChip')}</span>}
+        </div>
+
+        {comment.publicReply && (
+          <p className="rounded-md bg-muted/60 px-3 py-2 text-xs text-foreground">
+            <span className="font-medium">{t('yourPublicReply')}</span> {comment.publicReply}
+          </p>
+        )}
+        {comment.privateReply && (
+          <p className="rounded-md bg-muted/60 px-3 py-2 text-xs text-foreground">
+            <span className="font-medium">{t('yourDm')}</span> {comment.privateReply}
+          </p>
+        )}
+        {comment.lastError && (
+          <p className="rounded-md bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-400">{comment.lastError}</p>
+        )}
+
+        {mode && (
+          <div className="space-y-2">
+            <Textarea
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              rows={3}
+              maxLength={mode === 'reply' ? 2200 : 1000}
+              placeholder={mode === 'reply' ? t('replyPlaceholder') : t('dmPlaceholder')}
+              autoFocus
+            />
+            {mode === 'private' && <p className={cn('text-xs text-muted-foreground', dmTooLong && 'text-destructive')}>{t('dmHint')}</p>}
+            <div className="flex gap-2">
+              <Button size="sm" disabled={!text.trim() || busy !== null || dmTooLong} onClick={() => void act(mode, text.trim())}>
+                {busy === mode ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <Send className="mr-1.5 h-3.5 w-3.5" />}
+                {mode === 'reply' ? t('postReply') : t('sendDm')}
+              </Button>
+              <Button size="sm" variant="ghost" onClick={() => setMode(null)}>
+                {t('cancel')}
+              </Button>
+            </div>
+          </div>
+        )}
+
+        {!mode && (
+          <div className="flex flex-wrap gap-1.5">
+            <Button size="sm" variant="outline" onClick={() => setMode('reply')}>
+              <MessageSquareReply className="mr-1.5 h-3.5 w-3.5" /> {t('replyPublicly')}
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={!comment.canPrivateReply}
+              title={comment.canPrivateReply ? undefined : comment.privateRepliedAt ? t('dmSentAlready') : t('dmTooLate')}
+              onClick={() => setMode('private')}
+            >
+              <MessageCircle className="mr-1.5 h-3.5 w-3.5" /> {t('replyByDm')}
+            </Button>
+            {comment.conversationId && (
+              <Link href={`/inbox?c=${comment.conversationId}`} className={buttonVariants({ size: 'sm', variant: 'ghost' })}>
+                {t('openChat')}
+              </Link>
+            )}
+            <Button size="sm" variant="ghost" disabled={busy !== null} onClick={() => void act(comment.hidden ? 'unhide' : 'hide')}>
+              <EyeOff className="mr-1.5 h-3.5 w-3.5" /> {comment.hidden ? t('unhide') : t('hide')}
+            </Button>
+            <Button size="sm" variant="ghost" disabled={busy !== null} onClick={() => void act(comment.done ? 'reopen' : 'done')}>
+              {comment.done ? <RotateCcw className="mr-1.5 h-3.5 w-3.5" /> : <Check className="mr-1.5 h-3.5 w-3.5" />}
+              {comment.done ? t('reopen') : t('markDone')}
+            </Button>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+export function CommentsPage() {
+  const t = useTranslations('IgComments');
+  const [status, setStatus] = useState<'open' | 'all'>('open');
+  const [data, setData] = useState<ListResponse | null>(null);
+  const [loadingMore, setLoadingMore] = useState(false);
+
+  const load = useCallback(async (s: 'open' | 'all') => {
+    const res = await fetch(`/api/instagram/comments?status=${s}`).catch(() => null);
+    if (res?.ok) setData((await res.json()) as ListResponse);
+  }, []);
+
+  useEffect(() => {
+    void (async () => {
+      await load(status);
+    })();
+  }, [load, status]);
+
+  async function more() {
+    if (!data?.nextBefore) return;
+    setLoadingMore(true);
+    const res = await fetch(`/api/instagram/comments?status=${status}&before=${encodeURIComponent(data.nextBefore)}`).catch(() => null);
+    setLoadingMore(false);
+    if (!res?.ok) return;
+    const next = (await res.json()) as ListResponse;
+    setData({ ...next, comments: [...data.comments, ...next.comments] });
+  }
+
+  function changed(c: IgComment) {
+    setData((d) => {
+      if (!d) return d;
+      const was = d.comments.find((x) => x.id === c.id);
+      const open = d.open + (was && was.done !== c.done ? (c.done ? -1 : 1) : 0);
+      const comments = d.comments.map((x) => (x.id === c.id ? c : x));
+      return { ...d, open, comments };
+    });
+  }
+
+  return (
+    <div>
+      <PageHeader icon={MessageCircle} title={t('title')} description={t('description')} />
+      {data && !data.connected && (
+        <Card className="mt-6">
+          <CardContent className="py-6 text-sm text-muted-foreground">
+            {t('notConnected')}{' '}
+            <Link href="/settings?tab=instagram" className="underline underline-offset-2">
+              {t('connectLink')}
+            </Link>
+          </CardContent>
+        </Card>
+      )}
+      <Tabs defaultValue="comments" className="mt-6">
+        <TabsList>
+          <TabsTrigger value="comments">{t('tabComments', { count: data?.open ?? 0 })}</TabsTrigger>
+          <TabsTrigger value="rules">{t('tabRules')}</TabsTrigger>
+        </TabsList>
+        <TabsContent value="comments" className="mt-4 space-y-3">
+          <div className="flex gap-1.5">
+            {(['open', 'all'] as const).map((s) => (
+              <Button key={s} size="sm" variant={status === s ? 'default' : 'outline'} onClick={() => setStatus(s)}>
+                {s === 'open' ? t('filterOpen') : t('filterAll')}
+              </Button>
+            ))}
+          </div>
+          {!data ? (
+            <div className="flex items-center gap-2 py-6 text-sm text-muted-foreground">
+              <Loader2 className="h-4 w-4 animate-spin" /> {t('loading')}
+            </div>
+          ) : data.comments.length === 0 ? (
+            <p className="py-8 text-center text-sm text-muted-foreground">{status === 'open' ? t('emptyOpen') : t('emptyAll')}</p>
+          ) : (
+            <>
+              {data.comments.map((c) => (
+                <CommentCard key={c.id} comment={c} onChanged={changed} />
+              ))}
+              {data.nextBefore && (
+                <Button variant="outline" size="sm" disabled={loadingMore} onClick={() => void more()}>
+                  {loadingMore && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
+                  {t('loadMore')}
+                </Button>
+              )}
+            </>
+          )}
+        </TabsContent>
+        <TabsContent value="rules" className="mt-4">
+          <CommentRules connected={data?.connected ?? false} />
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}
