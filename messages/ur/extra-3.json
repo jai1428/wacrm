@@ -663,13 +663,14 @@
     "integrations": "انٹیگریشنز",
     "wallet": "والیٹ",
     "help": "مدد",
-    "clients": "کلائنٹس"
+    "clients": "کلائنٹس",
+    "comments": "کمنٹس",
+    "openComments": "{count} کھلے {count, plural, =1 {کمنٹ} other {کمنٹس}}"
   },
   "Partner": {
     "title": "کلائنٹس",
     "description": "وہ کلائنٹ ورک اسپیس جنہیں آپ Metawox پارٹنر کے طور پر سنبھالتے ہیں۔",
     "descriptionNamed": "وہ کلائنٹ ورک اسپیس جنہیں {partner} Metawox پارٹنر کے طور پر سنبھالتا ہے۔",
-    "loading": "آپ کے کلائنٹس لوڈ ہو رہے ہیں",
-    "notPartner": "یہ صفحہ Metawox پارٹنرز کے لیے ہے۔ پارٹنر بننے کے لیے Metawox ٹیم سے رابطہ کریں۔"
+    "loading": "آپ کے کلائنٹس لوڈ ہو رہے ہیں"
   }
 }
