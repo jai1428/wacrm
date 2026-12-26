@@ -1003,5 +1003,19 @@
     "testing": "Testing…",
     "testOk": "It works. Workspace: {workspace}, {count, plural, =0 {no scopes} one {# scope} other {# scopes}}.",
     "testFailed": "It didn't work: {reason}"
+  },
+  "Sidebar": {
+    "groupCustomers": "Customers",
+    "groupGrow": "Grow",
+    "groupAutomate": "Automate",
+    "companies": "Companies",
+    "ads": "Ads",
+    "forms": "Forms",
+    "links": "Links & QR",
+    "templates": "Templates",
+    "integrations": "Integrations",
+    "wallet": "Wallet",
+    "help": "Help",
+    "clients": "Clients"
   }
 }
