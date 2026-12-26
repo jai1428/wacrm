@@ -1,5 +1,9 @@
 {
   "Partner": {
+    "paused": "آپ کا پارٹنر اکاؤنٹ روکا گیا ہے۔ آپ کے کلائنٹس کے ورک اسپیس چلتے رہیں گے۔ دوبارہ شروع کرنے کے لیے Metawox ٹیم سے رابطہ کریں۔",
+    "addClient": "کلائنٹ شامل کریں",
+    "linkExisting": "موجودہ ورک اسپیس سنبھالیں",
+    "full": "آپ {max} کلائنٹس کی حد تک پہنچ گئے ہیں۔ اسے بڑھانے کے لیے Metawox ٹیم سے رابطہ کریں۔",
     "nearlyFull": "جواب ملنے تک کھلی درخواستیں آپ کی کلائنٹ حد میں گنی جاتی ہیں۔",
     "clientsHeading": "آپ کے کلائنٹس",
     "search": "کلائنٹس تلاش کریں",
@@ -163,18 +167,64 @@
     "removeConfirm": "پارٹنر ہٹائیں",
     "cancel": "منسوخ کریں"
   },
-  "Sidebar": {
-    "groupCustomers": "کسٹمرز",
-    "groupGrow": "ترقی",
-    "groupAutomate": "آٹومیشن",
-    "companies": "کمپنیاں",
-    "ads": "اشتہارات",
-    "forms": "فارمز",
-    "links": "لنکس اور QR",
-    "templates": "ٹیمپلیٹس",
-    "integrations": "انٹیگریشنز",
-    "wallet": "والیٹ",
-    "help": "مدد",
-    "clients": "کلائنٹس"
+  "Inbox": {
+    "conversationList": {
+      "filterWhatsApp": "WhatsApp",
+      "filterInstagram": "Instagram",
+      "channelInstagram": "Instagram"
+    },
+    "messageThread": {
+      "channelInstagram": "Instagram"
+    },
+    "composer": {
+      "instagramWindowHint": "Instagram پر گاہک کے آخری میسج کے 24 گھنٹوں کے اندر ہی جواب دیا جا سکتا ہے۔ گاہک دوبارہ میسج کرے تو آپ پھر جواب دے سکتے ہیں۔",
+      "instagramLimit": "{used}/{max} بائٹ۔ Instagram میسج کی حد {max} بائٹ ہے۔",
+      "instagramNoButtons": "بٹن صرف WhatsApp کے لیے ہیں۔ Instagram کے لیے کوئی ٹیکسٹ کوئک ریپلائی چنیں۔"
+    }
+  },
+  "InstagramSettings": {
+    "title": "Instagram",
+    "desc": "Instagram ڈائریکٹ میسجز کا جواب Metawox ان باکس سے دیں، اپنی WhatsApp چیٹس کے ساتھ ہی۔",
+    "notAdmin": "صرف ورک اسپیس کے مالکان اور ایڈمن ہی Instagram کنکشن سنبھال سکتے ہیں۔",
+    "loading": "لوڈ ہو رہا ہے…",
+    "accountTitle": "Instagram اکاؤنٹ",
+    "notConnected": "ابھی کوئی Instagram اکاؤنٹ کنیکٹ نہیں ہے۔",
+    "connectedAs": "{handle} کے طور پر کنیکٹ ہے۔ نئے ڈائریکٹ میسجز ان باکس میں آتے ہیں۔",
+    "disconnectedAs": "{handle} ڈسکنیکٹ ہے۔ دوبارہ کنیکٹ کرنے کے لیے نیا ٹوکن شامل کریں۔",
+    "statusConnected": "کنیکٹ ہے",
+    "statusDisconnected": "ڈسکنیکٹ ہے",
+    "renewsBy": "کنیکٹ ہے۔ Metawox {date} سے پہلے رسائی خود بخود تجدید کر دیتا ہے۔",
+    "lastError": "Instagram کی بتائی ہوئی آخری مشکل: {message}",
+    "openChats": "Instagram چیٹس کھولیں",
+    "replaceAccess": "ٹوکن بدلیں",
+    "disconnect": "ڈسکنیکٹ کریں",
+    "cancel": "منسوخ کریں",
+    "accessLabel": "Instagram رسائی ٹوکن",
+    "accessPlaceholder": "طویل مدتی ٹوکن پیسٹ کریں",
+    "accessHelp": "اسے اپنی Meta ایپ میں Instagram → API setup with Instagram login میں بنائیں۔ Metawox اسے انکرپٹ کر کے رکھتا ہے اور دوبارہ کبھی نہیں دکھاتا۔",
+    "connect": "Instagram کنیکٹ کریں",
+    "connecting": "کنیکٹ ہو رہا ہے…",
+    "connectedToast": "Instagram کنیکٹ ہو گیا",
+    "disconnectedToast": "Instagram ڈسکنیکٹ ہو گیا",
+    "setupTitle": "اپنی Meta ایپ میں ویب ہک سیٹ اپ",
+    "setupDesc": "Instagram نئے میسجز ویب ہک کے ذریعے Metawox کو بھیجتا ہے۔ اسے اپنی Meta ایپ میں ایک بار سیٹ کریں۔",
+    "step1": "Meta for Developers میں اپنی ایپ کھولیں اور Instagram پروڈکٹ شامل کریں۔",
+    "step2": "ویب ہکس میں نیچے دیا گیا کال بیک URL اور ویریفائی ٹوکن پیسٹ کریں، پھر ویریفائی کریں۔",
+    "step3": "messages فیلڈ کو سبسکرائب کریں۔",
+    "step4": "اپنے Instagram پروفیشنل اکاؤنٹ کے لیے ٹوکن بنائیں اور اوپر پیسٹ کریں۔",
+    "callbackUrl": "کال بیک URL",
+    "verifyCode": "ویریفائی ٹوکن",
+    "verifyCodeLater": "اکاؤنٹ کنیکٹ کرنے کے بعد آپ کا ویریفائی ٹوکن یہاں دکھائی دے گا۔",
+    "copy": "کاپی کریں",
+    "copied": "کاپی ہو گیا",
+    "reviewNote": "جب تک Meta آپ کی ایپ کو Instagram میسجنگ کے لیے منظوری نہیں دیتا، صرف ایپ میں رول رکھنے والے لوگ ہی اس کے ذریعے آپ کو میسج کر سکتے ہیں۔",
+    "disconnectTitle": "Instagram ڈسکنیکٹ کریں؟",
+    "disconnectDesc": "نئے Instagram میسجز آنا بند ہو جائیں گے۔ آپ کے موجودہ Instagram رابطے اور چیٹس Metawox میں ہی رہیں گے۔",
+    "errors": {
+      "bad_format": "یہ Instagram رسائی ٹوکن نہیں لگتا۔ پورا ٹوکن کاپی کر کے دوبارہ کوشش کریں۔",
+      "in_use": "یہ Instagram اکاؤنٹ پہلے ہی کسی دوسرے Metawox ورک اسپیس سے کنیکٹ ہے۔",
+      "save_failed": "کنکشن محفوظ نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں۔",
+      "generic": "کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔"
+    }
   }
 }
