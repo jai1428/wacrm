@@ -16,6 +16,15 @@ import {
   sendWithPhoneVariants,
 } from '@/lib/whatsapp/engine-send'
 import { supabaseAdmin } from './admin-client'
+import type { IgOutgoing } from '@/lib/instagram/api'
+import {
+  buttonsToInstagram,
+  engineSendInstagram,
+  instagramTargetFor,
+  listToInstagram,
+  mediaToInstagram,
+  textToInstagram,
+} from '@/lib/instagram/engine'
 import { getT } from '@/lib/i18n/translate'
 
 const t = getT('LibErrors')
@@ -64,8 +73,23 @@ async function engineSendBase(
     row: Record<string, unknown>
     lastMessageText: string
   },
+  /** The same message for an Instagram conversation (roadmap #35). */
+  instagram?: { outgoing: IgOutgoing[]; rowExtra?: Record<string, unknown>; finalRow?: Record<string, unknown> },
 ): Promise<{ whatsapp_message_id: string }> {
   const db = supabaseAdmin()
+
+  const igTarget = await instagramTargetFor(db, args.accountId, args.conversationId)
+  if (igTarget) {
+    if (!instagram) throw new Error('This message type can\u2019t be sent on Instagram.')
+    return engineSendInstagram(db, igTarget, {
+      accountId: args.accountId,
+      conversationId: args.conversationId,
+      outgoing: instagram.outgoing,
+      rowExtra: instagram.rowExtra,
+      finalRow: instagram.finalRow,
+      lastMessageText: message('').lastMessageText,
+    })
+  }
 
   const recipient = await resolveEngineRecipient(db, args)
 
@@ -136,6 +160,7 @@ export async function engineSendText(
       },
       lastMessageText: args.text,
     }),
+    { outgoing: textToInstagram(args.text), rowExtra: { ai_generated: args.aiGenerated ?? false } },
   )
 }
 
@@ -189,6 +214,13 @@ export async function engineSendMedia(
         },
         lastMessageText: preview,
       }
+    },
+    {
+      outgoing: mediaToInstagram(
+        args.kind === 'image' || args.kind === 'video' || args.kind === 'audio' ? args.kind : 'document',
+        args.link,
+        args.caption,
+      ),
     },
   )
 }
@@ -306,6 +338,23 @@ async function sendInteractiveViaMeta(
         },
         lastMessageText: input.bodyText,
       }
+    },
+    {
+      outgoing: input.kind === 'buttons' ? buttonsToInstagram(input) : listToInstagram(input),
+      finalRow: {
+        content_type: 'interactive',
+        interactive_payload:
+          input.kind === 'buttons'
+            ? { kind: 'buttons', body: input.bodyText, header: input.headerText, footer: input.footerText, buttons: input.buttons }
+            : {
+                kind: 'list',
+                body: input.bodyText,
+                header: input.headerText,
+                footer: input.footerText,
+                button_label: input.buttonLabel,
+                sections: input.sections,
+              },
+      },
     },
   )
 }
