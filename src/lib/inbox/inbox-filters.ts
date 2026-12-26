@@ -2,6 +2,8 @@ import type { Conversation, ConversationStatus } from "@/types";
 
 export const INBOX_FILTERS = [
   "all",
+  "whatsapp",
+  "instagram",
   "mine",
   "pinned",
   "mentions",
@@ -57,6 +59,10 @@ export function applyInboxFilter(
   switch (filter) {
     case "all":
       return conversations;
+    case "whatsapp":
+      return conversations.filter((c) => (c.channel ?? "whatsapp") === "whatsapp");
+    case "instagram":
+      return conversations.filter((c) => c.channel === "instagram");
     case "mine":
       return viewer.userId
         ? conversations.filter((c) => c.assigned_agent_id === viewer.userId && c.status !== "closed")
