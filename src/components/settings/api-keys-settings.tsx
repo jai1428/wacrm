@@ -15,9 +15,9 @@
 // bug (same lesson as the invite-link flow).
 // ============================================================
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { toast } from 'sonner';
-import { Copy, KeyRound, Loader2, Plus, Trash2 } from 'lucide-react';
+import { BookOpen, Copy, ExternalLink, KeyRound, Loader2, Plus, Trash2 } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -153,6 +153,8 @@ export function ApiKeysSettings() {
           </RequireRole>
         }
       />
+
+      <DeveloperPortalCard />
 
       {keys.length === 0 ? (
         <Card>
@@ -383,6 +385,8 @@ function CreateKeyDialog({
               </div>
             </div>
 
+            <KeyTest apiKey={createdKey} />
+
             <DialogFooter>
               <Button
                 onClick={() => {
@@ -481,5 +485,142 @@ function CreateKeyDialog({
         )}
       </DialogContent>
     </Dialog>
+  );
+}
+
+const noopSubscribe = () => () => {};
+
+// Developer portal (roadmap #42): where the API lives and where the guides are.
+function DeveloperPortalCard() {
+  const t = useTranslations('DevPortal');
+  const origin = useSyncExternalStore(
+    noopSubscribe,
+    () => window.location.origin,
+    () => ''
+  );
+  const apiAddress = `${origin}/api/v1`;
+  const links = [
+    { href: '/developers', label: t('getStarted') },
+    { href: '/developers/reference', label: t('reference') },
+    { href: '/developers/webhooks', label: t('webhooks') },
+    { href: '/developers/postman.json', label: t('postman') },
+  ];
+
+  async function copyAddress() {
+    try {
+      await navigator.clipboard.writeText(apiAddress);
+      toast.success(t('addressCopied'));
+    } catch {
+      toast.error(t('copyAddress'));
+    }
+  }
+
+  return (
+    <Card>
+      <CardContent className="space-y-4 py-5">
+        <div className="flex items-start gap-3">
+          <BookOpen className="text-primary mt-0.5 size-5 shrink-0" aria-hidden />
+          <div>
+            <h3 className="font-semibold">{t('title')}</h3>
+            <p className="text-muted-foreground text-sm">{t('desc')}</p>
+          </div>
+        </div>
+        <div className="space-y-1.5">
+          <Label htmlFor="api-address" className="text-muted-foreground">
+            {t('apiAddress')}
+          </Label>
+          <div className="flex gap-2">
+            <Input
+              id="api-address"
+              readOnly
+              value={origin ? apiAddress : ''}
+              className="font-mono text-xs"
+              onFocus={(e) => e.currentTarget.select()}
+            />
+            <Button type="button" variant="outline" onClick={copyAddress} disabled={!origin}>
+              <Copy className="size-4" />
+              <span className="sr-only sm:not-sr-only">{t('copyAddress')}</span>
+            </Button>
+          </div>
+        </div>
+        <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          {links.map((l) => (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                target="_blank"
+                rel="noopener"
+                className="text-primary inline-flex items-center gap-1 font-medium hover:underline"
+              >
+                {l.label}
+                <ExternalLink className="size-3.5" aria-hidden />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </CardContent>
+    </Card>
+  );
+}
+
+// Calls GET /api/v1/me with the key that was just made, while it is
+// still on screen. The key never leaves this browser except to our API.
+function KeyTest({ apiKey }: { apiKey: string }) {
+  const t = useTranslations('DevPortal');
+  const [state, setState] = useState<
+    | { kind: 'idle' }
+    | { kind: 'testing' }
+    | { kind: 'ok'; workspace: string; count: number }
+    | { kind: 'failed'; reason: string }
+  >({ kind: 'idle' });
+
+  async function run() {
+    setState({ kind: 'testing' });
+    try {
+      const res = await fetch('/api/v1/me', {
+        headers: { Authorization: `Bearer ${apiKey}` },
+        credentials: 'omit',
+      });
+      const body = (await res.json().catch(() => null)) as {
+        data?: { account?: { name?: string | null }; key?: { scopes?: string[] } };
+        error?: { message?: string };
+      } | null;
+      if (res.ok && body?.data) {
+        setState({
+          kind: 'ok',
+          workspace: body.data.account?.name ?? '—',
+          count: body.data.key?.scopes?.length ?? 0,
+        });
+      } else {
+        setState({ kind: 'failed', reason: body?.error?.message ?? String(res.status) });
+      }
+    } catch (err) {
+      setState({ kind: 'failed', reason: err instanceof Error ? err.message : String(err) });
+    }
+  }
+
+  return (
+    <div className="space-y-2">
+      <Button type="button" variant="outline" size="sm" onClick={run} disabled={state.kind === 'testing'}>
+        {state.kind === 'testing' ? (
+          <>
+            <Loader2 className="size-4 animate-spin" />
+            {t('testing')}
+          </>
+        ) : (
+          t('test')
+        )}
+      </Button>
+      <p aria-live="polite" className="text-sm">
+        {state.kind === 'ok' && (
+          <span className="text-emerald-700 dark:text-emerald-400">
+            {t('testOk', { workspace: state.workspace, count: state.count })}
+          </span>
+        )}
+        {state.kind === 'failed' && (
+          <span className="text-destructive">{t('testFailed', { reason: state.reason })}</span>
+        )}
+      </p>
+    </div>
   );
 }

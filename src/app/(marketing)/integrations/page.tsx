@@ -41,9 +41,9 @@ const GROUPS: { id: string; heading: string; intro: string; items: Integration[]
     heading: "Developer integrations",
     intro: "Connect Metawox to your ERP, billing, website or internal tools.",
     items: [
-      { icon: Code2, name: "REST API", body: "Read and update contacts, conversations and deals with scoped, revocable API keys.", href: "/features/developer-api" },
-      { icon: Webhook, name: "Webhooks", body: "Call your own URL from an automation step when something happens in WhatsApp.", href: "/features/developer-api" },
-      { icon: Sparkles, name: "MCP server", body: "Let AI assistants that support the Model Context Protocol, such as Claude, work with your CRM.", href: "/features/developer-api" },
+      { icon: Code2, name: "REST API", body: "Send messages, manage contacts and conversations and run broadcasts with scoped, revocable API keys.", href: "/developers" },
+      { icon: Webhook, name: "Webhooks", body: "Get signed events when a customer writes or a message is delivered, or call your own URL from an automation step.", href: "/developers/webhooks" },
+      { icon: Sparkles, name: "MCP server", body: "Let AI assistants that support the Model Context Protocol, such as Claude, work with your CRM.", href: "/developers#mcp" },
     ],
   },
   {
