@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Check } from "lucide-react";
 import { SITE_NAME, SITE_URL, type MarketingPage } from "@/content/marketing";
 import {
@@ -60,6 +61,14 @@ export function FeaturePage({ page, crumbs }: { page: MarketingPage; crumbs: Cru
           <div className="mt-8 flex flex-wrap gap-3">
             <TrialButton />
             <DemoButton />
+            {page.slug === "developer-api" && (
+              <Link
+                href="/developers"
+                className="inline-flex h-11 items-center justify-center rounded-lg px-3 text-sm font-semibold text-primary hover:underline"
+              >
+                Read the developer docs
+              </Link>
+            )}
           </div>
         </div>
       </section>

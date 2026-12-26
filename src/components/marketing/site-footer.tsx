@@ -25,8 +25,8 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     links: [
       { href: "/integrations#whatsapp", label: "WhatsApp Business Platform" },
       { href: "/integrations#ai", label: "OpenAI and Anthropic" },
-      { href: "/integrations#developers", label: "REST API and webhooks" },
-      { href: "/integrations#developers", label: "MCP server" },
+      { href: "/developers", label: "REST API and webhooks" },
+      { href: "/developers#mcp", label: "MCP server" },
       { href: "/integrations#data", label: "CSV import" },
       { href: "/integrations", label: "All integrations" },
     ],
@@ -38,6 +38,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       { href: "/pricing", label: "Pricing" },
       { href: "/pricing#message-charges", label: "WhatsApp API charges" },
       { href: "/features/developer-api", label: "Developer API" },
+      { href: "/developers", label: "Developer portal" },
     ],
   },
   {
