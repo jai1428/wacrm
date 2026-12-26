@@ -10,7 +10,8 @@ import { supabaseAdmin } from '@/lib/ai/admin-client'
 import { decrypt } from '@/lib/whatsapp/encryption'
 import { readCappedBody } from '@/lib/whatsapp/webhook-body'
 import { parseAppSecrets, verifyMetaWebhookSignature, verifyTokenMatches } from '@/lib/whatsapp/webhook-signature'
-import { parseInstagramWebhook } from '@/lib/instagram/webhook'
+import { parseInstagramComments, parseInstagramWebhook } from '@/lib/instagram/webhook'
+import { processIgComment } from '@/lib/instagram/comments'
 import { loadIgAccountByIgId, processIgEvent, type IgAccountRow } from '@/lib/instagram/server'
 import { dispatchInstagramInbound } from '@/lib/instagram/inbound'
 
@@ -66,7 +67,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 })
   }
   const events = parseInstagramWebhook(body)
-  if (events.length > 0) {
+  const comments = parseInstagramComments(body)
+  if (events.length > 0 || comments.length > 0) {
     after(async () => {
       const db = supabaseAdmin()
       const accounts = new Map<string, IgAccountRow | null>()
@@ -79,6 +81,16 @@ export async function POST(request: Request) {
           if (outcome.inbound) await dispatchInstagramInbound(db, ig, outcome.inbound)
         } catch (err) {
           console.error('[instagram] event failed:', err instanceof Error ? err.message : err)
+        }
+      }
+      for (const ev of comments) {
+        try {
+          if (!accounts.has(ev.accountIgId)) accounts.set(ev.accountIgId, await loadIgAccountByIgId(db, ev.accountIgId))
+          const ig = accounts.get(ev.accountIgId)
+          if (!ig || ig.status !== 'connected') continue
+          await processIgComment(db, ig, ev)
+        } catch (err) {
+          console.error('[instagram] comment failed:', err instanceof Error ? err.message : err)
         }
       }
     })

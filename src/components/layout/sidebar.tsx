@@ -9,6 +9,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useTotalUnread } from "@/hooks/use-total-unread";
 import { useUnreadNotifications } from "@/hooks/use-unread-notifications";
 import { useIsPartner } from "@/hooks/use-is-partner";
+import { useInstagramComments } from "@/hooks/use-instagram-comments";
 import {
   Bell,
   Bot,
@@ -25,6 +26,7 @@ import {
   Users,
   Building2,
   Megaphone,
+  MessageCircle,
   Plug,
   ClipboardList,
   QrCode,
@@ -98,6 +100,8 @@ interface NavItem {
    * Purely informational — doesn't affect routing or access.
    */
   beta?: boolean;
+  /** Only shown when the workspace has Instagram connected (roadmap #35). */
+  instagramOnly?: boolean;
 }
 
 /**
@@ -110,6 +114,7 @@ const navGroups: { labelKey: string | null; items: NavItem[] }[] = [
     items: [
       { href: "/dashboard", labelKey: "dashboard", icon: LayoutDashboard },
       { href: "/inbox", labelKey: "inbox", icon: MessageSquare },
+      { href: "/inbox/comments", labelKey: "comments", icon: MessageCircle, instagramOnly: true },
       { href: "/notifications", labelKey: "notifications", icon: Bell },
     ],
   },
@@ -164,6 +169,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
   const totalUnread = useTotalUnread();
   const unreadNotifications = useUnreadNotifications();
   const showPartner = useIsPartner();
+  const igComments = useInstagramComments();
   // Only surface the account-name strip when it actually carries
   // information. A solo user's personal account is named after them
   // (the 017 signup trigger seeds it from `full_name`), so showing it
@@ -253,10 +259,14 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
                 <p className="mb-1 px-3 text-xs font-medium text-muted-foreground/80">{t(group.labelKey)}</p>
               )}
               <ul className="flex flex-col gap-1">
-            {group.items.map((item) => {
+            {group.items.filter((item) => !item.instagramOnly || igComments.show).map((item) => {
+              // The most specific matching item is the active one, so
+              // /inbox/comments doesn't also light up Inbox.
+              const matches = (href: string) =>
+                pathname === href || (href !== "/dashboard" && pathname.startsWith(href));
               const isActive =
-                pathname === item.href ||
-                (item.href !== "/dashboard" && pathname.startsWith(item.href));
+                matches(item.href) &&
+                !group.items.some((other) => other.href.length > item.href.length && other.href.startsWith(item.href) && matches(other.href));
 
               const showUnreadDot =
                 item.href === "/inbox" && totalUnread > 0 && !isActive;
@@ -267,6 +277,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
               // viewing this section".
               const showNotificationBadge =
                 item.href === "/notifications" && unreadNotifications > 0;
+              const commentsCount = item.href === "/inbox/comments" ? igComments.open : 0;
 
               return (
                 <li key={item.href}>
@@ -297,6 +308,14 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
                       >
                         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
                         <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+                      </span>
+                    )}
+                    {commentsCount > 0 && (
+                      <span
+                        aria-label={t("openComments", { count: commentsCount })}
+                        className="flex h-5 min-w-5 items-center justify-center rounded-full bg-muted px-1 text-[10px] font-semibold text-foreground"
+                      >
+                        {commentsCount > 99 ? "99+" : commentsCount}
                       </span>
                     )}
                     {showNotificationBadge && (

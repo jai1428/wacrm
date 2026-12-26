@@ -377,7 +377,9 @@
     "integrations": "इंटिग्रेशन",
     "wallet": "वॉलेट",
     "help": "मदत",
-    "clients": "क्लायंट"
+    "clients": "क्लायंट",
+    "comments": "कमेंट",
+    "openComments": "{count} उघडे {count, plural, =1 {कमेंट} other {कमेंट}}"
   },
   "Partner": {
     "title": "क्लायंट",
@@ -504,9 +506,7 @@
       "not_partner": "हे पेज Metawox पार्टनरसाठी आहे.",
       "partner_paused": "तुमचे पार्टनर खाते थांबवले आहे.",
       "business_name": "व्यवसायाचे नाव टाका (80 अक्षरांपर्यंत).",
-      "owner_name": "मालकाचे नाव टाका.",
-      "owner_email": "योग्य ईमेल पत्ता टाका.",
-      "industry": "यादीतून उद्योग निवडा."
+      "owner_name": "मालकाचे नाव टाका."
     }
   }
 }

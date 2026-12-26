@@ -156,6 +156,10 @@ export function describeActivity(row: ActivityRow, actorName: string | null): st
 /** Instagram channel (roadmap #35) lines. */
 function describeInstagram(row: ActivityRow, who: string): string | null {
   if (row.entity_type !== 'instagram') return null;
+  const rule = `"${row.entity_label ?? 'comment rule'}"`;
+  if (row.action === 'instagram_rule_added') return `${who} added the comment auto-reply ${rule}`;
+  if (row.action === 'instagram_rule_changed') return `${who} changed the comment auto-reply ${rule}`;
+  if (row.action === 'instagram_rule_removed') return `${who} deleted the comment auto-reply ${rule}`;
   const handle = row.entity_label ? `@${row.entity_label}` : 'Instagram';
   switch (row.action) {
     case 'instagram_connected':
