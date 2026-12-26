@@ -375,7 +375,8 @@
     "help": "ਮਦਦ",
     "clients": "ਕਲਾਇੰਟ",
     "comments": "ਕਮੈਂਟ",
-    "openComments": "{count} ਖੁੱਲ੍ਹੇ {count, plural, =1 {ਕਮੈਂਟ} other {ਕਮੈਂਟ}}"
+    "openComments": "{count} ਖੁੱਲ੍ਹੇ {count, plural, =1 {ਕਮੈਂਟ} other {ਕਮੈਂਟ}}",
+    "calls": "ਕਾਲਾਂ"
   },
   "Partner": {
     "title": "ਕਲਾਇੰਟ",

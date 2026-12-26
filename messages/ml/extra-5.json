@@ -202,7 +202,8 @@
     "help": "സഹായം",
     "clients": "ക്ലയന്റുകൾ",
     "comments": "കമന്റുകൾ",
-    "openComments": "{count} തുറന്ന {count, plural, =1 {കമന്റ്} other {കമന്റുകൾ}}"
+    "openComments": "{count} തുറന്ന {count, plural, =1 {കമന്റ്} other {കമന്റുകൾ}}",
+    "calls": "കോളുകൾ"
   },
   "Partner": {
     "title": "ക്ലയന്റുകൾ",

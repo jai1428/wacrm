@@ -50,6 +50,10 @@ const TEMPLATE_WEBHOOK_FIELDS = new Set([
   'message_template_status_update',
   'message_template_quality_update',
   'message_template_components_update',
+  // WhatsApp Calling (roadmap #33). Not a template event, but it is a
+  // non-message change field routed the same way, so the webhook route
+  // hands it here and it goes to the calls handler below.
+  'calls',
 ])
 
 export function isTemplateWebhookField(field: string): boolean {
@@ -109,6 +113,11 @@ export async function handleTemplateWebhookChange(
   supabase: SupabaseClient,
 ): Promise<void> {
   switch (change.field) {
+    case 'calls': {
+      const { handleCallsWebhook } = await import('@/lib/calls/server')
+      await handleCallsWebhook(change.value, supabase)
+      return
+    }
     case 'message_template_status_update':
       await handleStatusUpdate(
         change.value as TemplateStatusUpdateValue,

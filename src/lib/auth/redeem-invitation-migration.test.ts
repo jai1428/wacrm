@@ -73,6 +73,8 @@ const tablesWithoutDomainData = new Set([
   // which is checked; auto-reply rules are settings.
   "instagram_comments",
   "instagram_comment_rules",
+  // WhatsApp calls (103) only exist for a WhatsApp connection, which is checked.
+  "whatsapp_calls",
 ]);
 
 function accountScopedTables(): Set<string> {

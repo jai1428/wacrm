@@ -1,6 +1,7 @@
 "use client";
 
 import { ChannelPill } from "./channel-badge";
+import { CallButton } from "@/components/calls/call-dock";
 import { useState, useEffect, useLayoutEffect, useCallback, useRef, useMemo } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
@@ -1088,6 +1089,9 @@ export function MessageThread({
         </div>
 
         <div className="flex items-center gap-2">
+          {conversation.channel !== "instagram" && (
+            <CallButton conversationId={conversation.id} name={displayName} hasPhone={!!contact.phone?.trim()} />
+          )}
           {/* Contact-panel toggle — desktop only. The contact sidebar
               eats a chunk of horizontal width that crowds the thread on
               smaller laptops; this lets agents reclaim it when they just

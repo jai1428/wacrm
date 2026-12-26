@@ -13,6 +13,7 @@ import { DeletionBanner } from "@/components/layout/deletion-banner";
 import { PresenceHeartbeat } from "@/components/presence/presence-heartbeat";
 import { BrowserNotificationsListener } from "@/components/notifications/browser-notifications-listener";
 import { AppInstallBanner, AppServiceWorker } from "@/components/layout/app-install";
+import { CallDock } from "@/components/calls/call-dock";
 
 // Auth-gated dashboard shell. Extracted from the layout so the layout
 // itself can stay a server component and export metadata (noindex) —
@@ -57,6 +58,8 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
       <BrowserNotificationsListener />
       {/* Installable app: service worker for push and the install prompt. */}
       <AppServiceWorker />
+      {/* WhatsApp Calling (roadmap #33): rings and holds calls on every page. */}
+      <CallDock />
       <Sidebar open={sidebarOpen} onClose={closeSidebar} />
       <div className="flex flex-1 flex-col overflow-hidden">
         <Header onOpenSidebar={() => setSidebarOpen(true)} />
