@@ -112,6 +112,12 @@ describe('partner hub lines', () => {
   });
 });
 
+describe('calling lines', () => {
+  it('describes the calling switch', () => {
+    expect(describeActivity(row({ entity_type: 'whatsapp', action: 'calling_on', entity_label: 'WhatsApp Calling', details: {} }), 'Jai')).toBe('Jai turned on WhatsApp Calling');
+  });
+});
+
 describe('instagram lines', () => {
   const ig = (action: string) =>
     describeActivity(row({ entity_type: 'instagram', action, entity_label: 'sharma.traders', details: {} }), 'Jai');
