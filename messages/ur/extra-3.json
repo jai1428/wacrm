@@ -510,7 +510,8 @@
   },
   "Settings": {
     "sections": {
-      "privacy": "پرائیویسی اور سیکیورٹی"
+      "privacy": "پرائیویسی اور سیکیورٹی",
+      "instagram": "Instagram"
     }
   },
   "TwoStep": {
@@ -650,15 +651,25 @@
     "testOk": "یہ کام کر رہی ہے۔ ورک اسپیس: {workspace}، {count, plural, =0 {کوئی اسکوپ نہیں} one {# اسکوپ} other {# اسکوپس}}۔",
     "testFailed": "یہ کام نہیں کیا: {reason}"
   },
+  "Sidebar": {
+    "groupCustomers": "کسٹمرز",
+    "groupGrow": "ترقی",
+    "groupAutomate": "آٹومیشن",
+    "companies": "کمپنیاں",
+    "ads": "اشتہارات",
+    "forms": "فارمز",
+    "links": "لنکس اور QR",
+    "templates": "ٹیمپلیٹس",
+    "integrations": "انٹیگریشنز",
+    "wallet": "والیٹ",
+    "help": "مدد",
+    "clients": "کلائنٹس"
+  },
   "Partner": {
     "title": "کلائنٹس",
     "description": "وہ کلائنٹ ورک اسپیس جنہیں آپ Metawox پارٹنر کے طور پر سنبھالتے ہیں۔",
     "descriptionNamed": "وہ کلائنٹ ورک اسپیس جنہیں {partner} Metawox پارٹنر کے طور پر سنبھالتا ہے۔",
     "loading": "آپ کے کلائنٹس لوڈ ہو رہے ہیں",
-    "notPartner": "یہ صفحہ Metawox پارٹنرز کے لیے ہے۔ پارٹنر بننے کے لیے Metawox ٹیم سے رابطہ کریں۔",
-    "paused": "آپ کا پارٹنر اکاؤنٹ روکا گیا ہے۔ آپ کے کلائنٹس کے ورک اسپیس چلتے رہیں گے۔ دوبارہ شروع کرنے کے لیے Metawox ٹیم سے رابطہ کریں۔",
-    "addClient": "کلائنٹ شامل کریں",
-    "linkExisting": "موجودہ ورک اسپیس سنبھالیں",
-    "full": "آپ {max} کلائنٹس کی حد تک پہنچ گئے ہیں۔ اسے بڑھانے کے لیے Metawox ٹیم سے رابطہ کریں۔"
+    "notPartner": "یہ صفحہ Metawox پارٹنرز کے لیے ہے۔ پارٹنر بننے کے لیے Metawox ٹیم سے رابطہ کریں۔"
   }
 }
