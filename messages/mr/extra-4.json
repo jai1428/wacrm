@@ -379,7 +379,8 @@
     "help": "मदत",
     "clients": "क्लायंट",
     "comments": "कमेंट",
-    "openComments": "{count} उघडे {count, plural, =1 {कमेंट} other {कमेंट}}"
+    "openComments": "{count} उघडे {count, plural, =1 {कमेंट} other {कमेंट}}",
+    "calls": "कॉल"
   },
   "Partner": {
     "title": "क्लायंट",
