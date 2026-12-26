@@ -9,6 +9,24 @@ Versions follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Pre-1.0, `MINOR` bumps cover new modules; `PATCH` bumps cover bug fixes
 and polish.
 
+## [Unreleased] — Security and privacy controls
+
+> **Migration required:** apply `supabase/migrations/098_security_privacy.sql`
+> (adds the `account_security` table, the 2-step login rule inside
+> `is_account_member()`, contact erasure helpers and the hourly
+> `metawox-privacy-cron` job).
+
+### Added
+
+- **Require 2-step login** for everyone in a workspace, with a setup page
+  for people who haven't turned it on yet.
+- **IP allow list** (owner only), optionally applied to API keys too.
+- **Retention rules** that delete messages and media older than a chosen
+  number of days.
+- **Workspace export** as a ZIP of CSV files, and **workspace deletion**
+  with a 14-day grace period that can be cancelled.
+- **Erase a contact** and everything linked to them, for privacy requests.
+
 ## [0.8.1] — 2026-07-10
 
 Fixes inbound chats fragmenting into multiple threads for the same
