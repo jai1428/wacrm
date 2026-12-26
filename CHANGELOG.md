@@ -9,6 +9,28 @@ Versions follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Pre-1.0, `MINOR` bumps cover new modules; `PATCH` bumps cover bug fixes
 and polish.
 
+## [Unreleased] — Instagram comments
+
+> **Migration required:** apply `supabase/migrations/102_instagram_comments.sql`
+> (adds `instagram_comments` and `instagram_comment_rules`).
+>
+> In your Meta app, also subscribe the Instagram webhook to the
+> **comments** field (Metawox now subscribes connected accounts to
+> messages and comments when you connect).
+
+### Added
+
+- **Inbox → Comments** (shown when Instagram is connected, with a count
+  of open comments): comments on your Instagram posts and reels, with
+  the post they're on. Reply publicly, send the one private reply (DM)
+  Instagram allows within 7 days, hide or show a comment, mark it done,
+  or open the chat once the person answers.
+- **Comment auto-replies**: answer every comment, or ones containing
+  words you choose, on all posts or one post, with a public reply, a DM,
+  or both ({username} becomes their @name). Replies to replies are left
+  alone. Rules can be switched off and show how often they were used;
+  changes are in the activity log.
+
 ## [Unreleased] — Instagram: AI agent, flows and automations
 
 > **Migration required:** apply `supabase/migrations/101_instagram_automation.sql`
