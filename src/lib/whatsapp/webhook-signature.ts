@@ -54,8 +54,14 @@ function signatureMatches(rawBody: string, signatureHeader: string, secret: stri
 export function verifyMetaWebhookSignature(
   rawBody: string,
   signatureHeader: string | null,
+  /**
+   * Secrets to accept instead of META_APP_SECRET. The Instagram webhook
+   * (roadmap #35) passes INSTAGRAM_APP_SECRET plus META_APP_SECRET,
+   * because Instagram Login apps sign with their own Instagram secret.
+   */
+  secretsOverride?: string[],
 ): boolean {
-  const secrets = parseAppSecrets(process.env.META_APP_SECRET)
+  const secrets = secretsOverride ?? parseAppSecrets(process.env.META_APP_SECRET)
   if (secrets.length === 0) {
     console.error(
       '[webhook] META_APP_SECRET is not set — rejecting request. ' +
