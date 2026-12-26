@@ -9,6 +9,31 @@ Versions follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Pre-1.0, `MINOR` bumps cover new modules; `PATCH` bumps cover bug fixes
 and polish.
 
+## [Unreleased] — Partner and reseller hub
+
+> **Migration required:** apply `supabase/migrations/099_partners.sql`
+> (adds `partners`, `partner_clients` and `partner_requests`, the
+> `partner_client_stats()` and `partner_transfer()` functions, the
+> `partner_request` notification type, and keeps partner workspaces and
+> their clients from being deleted when someone joins a team).
+
+### Added
+
+- **Partners** (set in Admin → Customers → Partner): agencies and
+  resellers get a **Clients** page to set up client workspaces (with a
+  set-password link to share), ask to manage existing workspaces (the
+  owner approves in Settings → Privacy & security), move message and AI
+  wallet credit to clients, choose their plan, and record their own
+  price and margin. Partners never see clients' chats or contacts and
+  can't sign in to their workspaces.
+- Both workspaces' activity logs record what a partner does.
+
+### Fixed
+
+- Sidebar items added after the translations (Companies, Ads, Forms,
+  Links & QR, Templates, Integrations, Wallet, Help) and the group
+  headings now show in the chosen app language.
+
 ## [Unreleased] — Developer portal
 
 No migration needed.
