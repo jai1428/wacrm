@@ -39,7 +39,7 @@ export async function GET(request: Request) {
     let q = db
       .from('instagram_comments')
       .select(
-        'id, comment_id, parent_id, media_id, media_type, media_permalink, media_caption, media_thumb_url, from_username, text, conversation_id, public_reply_text, public_replied_at, private_reply_text, private_replied_at, hidden, done, last_error, created_at, rule:instagram_comment_rules(name)'
+        'id, comment_id, parent_id, media_id, media_type, media_permalink, media_caption, media_thumb_url, from_username, text, conversation_id, public_reply_text, public_replied_at, private_reply_text, private_replied_at, hidden, done, last_error, rule_id, created_at'
       )
       .eq('account_id', ctx.accountId)
       .order('created_at', { ascending: false })
@@ -48,10 +48,24 @@ export async function GET(request: Request) {
     const before = url.searchParams.get('before')
     if (before && !Number.isNaN(Date.parse(before))) q = q.lt('created_at', before)
     const { data, error } = await q
-    if (error) return NextResponse.json({ error: 'load_failed' }, { status: 500 })
+    if (error) {
+      console.error('[instagram] comments load failed:', error.message)
+      return NextResponse.json({ error: 'load_failed' }, { status: 500 })
+    }
+
+    // Rule names for comments an auto-reply answered.
+    const ruleIds = [...new Set((data ?? []).map((r) => r.rule_id as string | null).filter((x): x is string => !!x))]
+    const ruleNames = new Map<string, string>()
+    if (ruleIds.length) {
+      const { data: rules } = await db
+        .from('instagram_comment_rules')
+        .select('id, name')
+        .eq('account_id', ctx.accountId)
+        .in('id', ruleIds)
+      for (const rule of rules ?? []) ruleNames.set(rule.id as string, rule.name as string)
+    }
 
     const rows = (data ?? []).slice(0, PAGE).map((r) => {
-      const rule = (Array.isArray(r.rule) ? r.rule[0] : r.rule) as { name: string } | null
       return {
         id: r.id as string,
         isReply: !!r.parent_id,
@@ -70,7 +84,7 @@ export async function GET(request: Request) {
         hidden: !!r.hidden,
         done: !!r.done,
         lastError: (r.last_error as string | null) ?? null,
-        ruleName: rule?.name ?? null,
+        ruleName: r.rule_id ? (ruleNames.get(r.rule_id as string) ?? null) : null,
         createdAt: r.created_at as string,
       }
     })

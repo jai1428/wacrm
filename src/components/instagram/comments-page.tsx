@@ -213,11 +213,17 @@ export function CommentsPage() {
   const t = useTranslations('IgComments');
   const [status, setStatus] = useState<'open' | 'all'>('open');
   const [data, setData] = useState<ListResponse | null>(null);
+  const [failed, setFailed] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
 
   const load = useCallback(async (s: 'open' | 'all') => {
     const res = await fetch(`/api/instagram/comments?status=${s}`).catch(() => null);
-    if (res?.ok) setData((await res.json()) as ListResponse);
+    if (res?.ok) {
+      setData((await res.json()) as ListResponse);
+      setFailed(false);
+    } else {
+      setFailed(true);
+    }
   }, []);
 
   useEffect(() => {
@@ -272,7 +278,9 @@ export function CommentsPage() {
               </Button>
             ))}
           </div>
-          {!data ? (
+          {!data && failed ? (
+            <p className="py-8 text-center text-sm text-muted-foreground">{t('error')}</p>
+          ) : !data ? (
             <div className="flex items-center gap-2 py-6 text-sm text-muted-foreground">
               <Loader2 className="h-4 w-4 animate-spin" /> {t('loading')}
             </div>
