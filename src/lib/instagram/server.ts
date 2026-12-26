@@ -70,7 +70,7 @@ export async function loadIgAccountForWorkspace(db: SupabaseClient, accountId: s
   return hydrate(db, data)
 }
 
-async function findOrCreateContact(
+export async function findOrCreateContact(
   db: SupabaseClient,
   ig: IgAccountRow,
   igsid: string
@@ -134,7 +134,7 @@ async function findOrCreateContact(
 
 type ConversationRow = { id: string; status: string | null; assigned_agent_id: string | null; first_inbound_at: string | null }
 
-async function findOrCreateConversation(
+export async function findOrCreateConversation(
   db: SupabaseClient,
   ig: IgAccountRow,
   contactId: string
