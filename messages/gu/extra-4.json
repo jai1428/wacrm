@@ -322,7 +322,9 @@
     "integrations": "ઇન્ટિગ્રેશન",
     "wallet": "વૉલેટ",
     "help": "મદદ",
-    "clients": "ક્લાયન્ટ"
+    "clients": "ક્લાયન્ટ",
+    "comments": "કોમેન્ટ",
+    "openComments": "{count} ખુલ્લી {count, plural, =1 {કોમેન્ટ} other {કોમેન્ટ}}"
   },
   "Partner": {
     "title": "ક્લાયન્ટ",
@@ -486,7 +488,6 @@
     "contact": "તેમનો સંપર્ક કરો:",
     "approve": "મંજૂર કરો",
     "decline": "નામંજૂર કરો",
-    "remove": "પાર્ટનર દૂર કરો",
-    "ownerOnly": "ફક્ત વર્કસ્પેસના માલિક જ આ બદલી શકે છે."
+    "remove": "પાર્ટનર દૂર કરો"
   }
 }
