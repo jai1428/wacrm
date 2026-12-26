@@ -222,7 +222,9 @@
     "integrations": "இணைப்புகள்",
     "wallet": "வாலட்",
     "help": "உதவி",
-    "clients": "கிளையன்ட்கள்"
+    "clients": "கிளையன்ட்கள்",
+    "comments": "கமென்ட்கள்",
+    "openComments": "{count} திறந்த {count, plural, =1 {கமென்ட்} other {கமென்ட்கள்}}"
   },
   "Partner": {
     "title": "கிளையன்ட்கள்",
