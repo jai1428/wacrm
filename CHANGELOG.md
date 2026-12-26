@@ -9,6 +9,23 @@ Versions follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Pre-1.0, `MINOR` bumps cover new modules; `PATCH` bumps cover bug fixes
 and polish.
 
+## [Unreleased] — Developer portal
+
+No migration needed.
+
+### Added
+
+- **Developer portal** at `/developers`: quick start, API keys, scopes,
+  errors, rate limits and pagination; a full API reference with examples
+  in curl, Node.js, Python and PHP; and a webhooks guide with signature
+  checks in each language.
+- **OpenAPI 3.1 file** (`/developers/openapi.json`) and **Postman
+  collection** (`/developers/postman.json`), built from the same source
+  as the pages (`src/lib/developers/spec.ts`). A test fails if an
+  `/api/v1` route is missing from it or its scope doesn't match.
+- **Settings → API keys** shows the API address, links to the guides,
+  and a "Test this key" button when a key is created.
+
 ## [Unreleased] — Security and privacy controls
 
 > **Migration required:** apply `supabase/migrations/098_security_privacy.sql`
