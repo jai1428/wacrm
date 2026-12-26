@@ -155,6 +155,10 @@ export function describeActivity(row: ActivityRow, actorName: string | null): st
 
 /** Instagram channel (roadmap #35) lines. */
 function describeInstagram(row: ActivityRow, who: string): string | null {
+  // WhatsApp Calling switch (roadmap #33) lives with the WhatsApp area.
+  if (row.entity_type === 'whatsapp' && row.action === 'calling_on') return `${who} turned on WhatsApp Calling`;
+  if (row.entity_type === 'whatsapp' && row.action === 'calling_off') return `${who} turned off WhatsApp Calling`;
+  if (row.entity_type === 'whatsapp' && row.action === 'calling_changed') return `${who} changed the WhatsApp Calling settings`;
   if (row.entity_type !== 'instagram') return null;
   const rule = `"${row.entity_label ?? 'comment rule'}"`;
   if (row.action === 'instagram_rule_added') return `${who} added the comment auto-reply ${rule}`;
