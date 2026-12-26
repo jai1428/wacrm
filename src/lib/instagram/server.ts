@@ -22,6 +22,10 @@ export interface IgAccountRow {
   token: string
   /** Who created contacts and conversations are attributed to. */
   ownerUserId: string
+  /** The AI agent may answer Instagram DMs (migration 101). */
+  aiReplies: boolean
+  /** Flows and automations run on Instagram DMs (migration 101). */
+  automations: boolean
 }
 
 const isUnique = (e: { code?: string } | null) => e?.code === '23505'
@@ -49,10 +53,12 @@ async function hydrate(db: SupabaseClient, row: Record<string, unknown> | null):
     status: row.status === 'connected' ? 'connected' : 'disconnected',
     token,
     ownerUserId,
+    aiReplies: row.ai_replies !== false,
+    automations: row.automations !== false,
   }
 }
 
-const IG_COLUMNS = 'id, account_id, ig_user_id, username, status, access_token, connected_by'
+const IG_COLUMNS = 'id, account_id, ig_user_id, username, status, access_token, connected_by, ai_replies, automations'
 
 export async function loadIgAccountByIgId(db: SupabaseClient, igUserId: string): Promise<IgAccountRow | null> {
   const { data } = await db.from('instagram_accounts').select(IG_COLUMNS).eq('ig_user_id', igUserId).maybeSingle()
@@ -163,12 +169,28 @@ async function findOrCreateConversation(
 
 export type IgProcessResult = 'stored' | 'duplicate' | 'skipped'
 
+/** A newly stored customer message, for flows, automations and the AI agent. */
+export interface IgInbound {
+  contactId: string
+  contactCreated: boolean
+  conversationId: string
+  firstInbound: boolean
+  text: string
+  replyId: string | null
+  mid: string
+}
+
+export interface IgProcessOutcome {
+  result: IgProcessResult
+  inbound?: IgInbound
+}
+
 /** Store one Instagram message event. Safe to call twice for the same message. */
-export async function processIgEvent(db: SupabaseClient, ig: IgAccountRow, ev: IgMessageEvent): Promise<IgProcessResult> {
+export async function processIgEvent(db: SupabaseClient, ig: IgAccountRow, ev: IgMessageEvent): Promise<IgProcessOutcome> {
   const contact = await findOrCreateContact(db, ig, ev.customerId)
-  if (!contact) return 'skipped'
+  if (!contact) return { result: 'skipped' }
   const conv = await findOrCreateConversation(db, ig, contact.id)
-  if (!conv) return 'skipped'
+  if (!conv) return { result: 'skipped' }
   const conversation = conv.conversation
 
   if (conv.created) {
@@ -205,15 +227,16 @@ export async function processIgEvent(db: SupabaseClient, ig: IgAccountRow, ev: I
         status: ev.isEcho ? 'sent' : 'delivered',
         created_at: ev.sentAt,
         reply_to_message_id: replyTo,
+        interactive_reply_id: ev.isEcho ? null : ev.quickReplyPayload,
       },
       { onConflict: 'conversation_id,message_id', ignoreDuplicates: true }
     )
     .select('id')
   if (error) {
     console.error('[instagram] message insert failed:', error.message)
-    return 'skipped'
+    return { result: 'skipped' }
   }
-  if (!inserted || inserted.length === 0) return 'duplicate'
+  if (!inserted || inserted.length === 0) return { result: 'duplicate' }
 
   // Extra attachments arrive as further rows so each shows in the thread.
   for (const [i, a] of ev.attachments.entries()) {
@@ -238,10 +261,10 @@ export async function processIgEvent(db: SupabaseClient, ig: IgAccountRow, ev: I
       .from('conversations')
       .update({ last_message_text: preview, last_message_at: ev.sentAt })
       .eq('id', conversation.id)
-    return 'stored'
+    return { result: 'stored' }
   }
 
-  await claimFirstInboundMessage(db, conversation, ev.sentAt)
+  const firstInbound = await claimFirstInboundMessage(db, conversation, ev.sentAt)
   const { error: bumpError } = await db.rpc('bump_conversation_on_inbound', {
     p_conversation_id: conversation.id,
     p_last_message_text: preview,
@@ -262,7 +285,18 @@ export async function processIgEvent(db: SupabaseClient, ig: IgAccountRow, ev: I
     content_type: contentType,
     text: ev.text,
   })
-  return 'stored'
+  return {
+    result: 'stored',
+    inbound: {
+      contactId: contact.id,
+      contactCreated: contact.created,
+      conversationId: conversation.id,
+      firstInbound,
+      text: ev.text ?? '',
+      replyId: ev.quickReplyPayload,
+      mid: ev.mid,
+    },
+  }
 }
 
 export async function logInstagramActivity(
