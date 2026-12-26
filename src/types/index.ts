@@ -116,6 +116,11 @@ export interface Contact {
   /** WhatsApp username without the leading @. Display only: usernames
    *  are user-changeable, so they must never key a contact. */
   wa_username?: string | null;
+  /** Instagram-scoped user id (roadmap #35, migration 100). Set for
+   *  people who messaged the workspace's Instagram account. */
+  instagram_id?: string | null;
+  /** Instagram handle without the @. Display only. */
+  instagram_username?: string | null;
   name?: string;
   email?: string;
   company?: string;
@@ -241,6 +246,8 @@ export interface Conversation {
   last_message_text?: string;
   last_message_at?: string;
   unread_count: number;
+  /** Which channel the thread is on (migration 100). */
+  channel?: 'whatsapp' | 'instagram';
   last_inbound_at?: string | null;
   last_reply_at?: string | null;
   closed_at?: string | null;
