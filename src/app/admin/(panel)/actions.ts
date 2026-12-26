@@ -457,6 +457,78 @@ export async function setInternalWorkspace(_: ActionResult | null, fd: FormData)
 }
 
 // ------------------------------------------------------------
+// Partners (roadmap #37)
+// ------------------------------------------------------------
+
+/** Make a workspace a partner, or change its partner details. */
+export async function savePartner(_: ActionResult | null, fd: FormData): Promise<ActionResult> {
+  const session = await requireAdmin('manage_customers')
+  const accountId = accountIdFrom(fd)
+  const displayName = str(fd, 'displayName').slice(0, 80)
+  if (!displayName) return { ok: false, message: 'Enter the partner name customers will see.' }
+  const discount = intOrNull(str(fd, 'discount'))
+  if (discount === 'invalid' || (discount !== null && discount > 90)) return { ok: false, message: 'Discount must be 0 to 90.' }
+  const maxClients = intOrNull(str(fd, 'maxClients'))
+  if (maxClients === 'invalid' || maxClients === null || maxClients < 1 || maxClients > 1000) {
+    return { ok: false, message: 'Client limit must be 1 to 1000.' }
+  }
+  const email = str(fd, 'contactEmail').slice(0, 200) || null
+  const phone = str(fd, 'contactPhone').slice(0, 30) || null
+
+  const db = supabaseAdmin()
+  const { data: existing } = await db.from('partners').select('account_id').eq('account_id', accountId).maybeSingle()
+  const row = {
+    display_name: displayName,
+    discount_pct: discount ?? 0,
+    max_clients: maxClients,
+    contact_email: email,
+    contact_phone: phone,
+  }
+  const { error } = existing
+    ? await db.from('partners').update(row).eq('account_id', accountId)
+    : await db.from('partners').insert({ account_id: accountId, ...row })
+  if (error) {
+    if (/partner's client/.test(error.message)) {
+      return { ok: false, message: 'This workspace is managed by a partner. Remove that link first.' }
+    }
+    return { ok: false, message: error.message }
+  }
+  await audit(session, existing ? 'updated partner' : 'made partner', accountId, { displayName, discount: discount ?? 0, maxClients })
+  refreshCustomer(accountId)
+  return { ok: true, message: existing ? 'Partner details saved.' : `${displayName} is now a partner. They see Clients in their sidebar.` }
+}
+
+/** Pause or resume a partner. Paused partners can't open the hub; their clients keep working. */
+export async function setPartnerStatus(_: ActionResult | null, fd: FormData): Promise<ActionResult> {
+  const session = await requireAdmin('manage_customers')
+  const accountId = accountIdFrom(fd)
+  const status = str(fd, 'status') === 'paused' ? 'paused' : 'active'
+  const { error } = await supabaseAdmin().from('partners').update({ status }).eq('account_id', accountId)
+  if (error) return { ok: false, message: error.message }
+  await audit(session, status === 'paused' ? 'paused partner' : 'resumed partner', accountId, {})
+  refreshCustomer(accountId)
+  return { ok: true, message: status === 'paused' ? 'Partner paused.' : 'Partner resumed.' }
+}
+
+/** End a partner-client link from the admin side. The client's workspace is untouched. */
+export async function removePartnerClient(_: ActionResult | null, fd: FormData): Promise<ActionResult> {
+  const session = await requireAdmin('manage_customers')
+  const accountId = accountIdFrom(fd)
+  const { data: link } = await supabaseAdmin()
+    .from('partner_clients')
+    .select('partner_account_id')
+    .eq('client_account_id', accountId)
+    .maybeSingle()
+  if (!link) return { ok: false, message: 'This workspace has no partner.' }
+  const { error } = await supabaseAdmin().from('partner_clients').delete().eq('client_account_id', accountId)
+  if (error) return { ok: false, message: error.message }
+  await audit(session, 'removed partner link', accountId, { partner: link.partner_account_id })
+  refreshCustomer(accountId)
+  refreshCustomer(link.partner_account_id as string)
+  return { ok: true, message: 'Partner link removed.' }
+}
+
+// ------------------------------------------------------------
 // Admin team
 // ------------------------------------------------------------
 

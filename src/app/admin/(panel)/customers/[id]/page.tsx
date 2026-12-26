@@ -21,6 +21,9 @@ import { WalletPanel } from './wallet-panel'
 import {
   addNote,
   changePlan,
+  removePartnerClient,
+  savePartner,
+  setPartnerStatus,
   extendDays,
   setDiscount,
   setLimitOverride,
@@ -48,7 +51,7 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
   if (!UUID.test(id)) notFound()
 
   const db = supabaseAdmin()
-  const [workspace, plans, members, notes, activity, payments, automations, flows] = await Promise.all([
+  const [workspace, plans, members, notes, activity, payments, automations, flows, partnerRow, clientOf, partnerClients] = await Promise.all([
     loadWorkspace(id),
     loadPlans(),
     db.from('profiles').select('user_id, full_name, email, account_role, created_at').eq('account_id', id).order('created_at'),
@@ -57,6 +60,9 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
     db.from('payments').select('id, invoice_number, amount_paise, status, method, created_at').eq('account_id', id).order('created_at', { ascending: false }).limit(10),
     db.from('automations').select('id', { count: 'exact', head: true }).eq('account_id', id).eq('is_active', true),
     db.from('flows').select('id', { count: 'exact', head: true }).eq('account_id', id).eq('status', 'active'),
+    db.from('partners').select('display_name, contact_email, contact_phone, discount_pct, max_clients, status').eq('account_id', id).maybeSingle(),
+    db.from('partner_clients').select('status, origin, created_at, partner_account_id, partners:partner_account_id(display_name)').eq('client_account_id', id).maybeSingle(),
+    db.from('partner_clients').select('client_account_id, status, origin, accounts:client_account_id(name)').eq('partner_account_id', id).order('created_at'),
   ])
   if (!workspace) notFound()
 
@@ -282,6 +288,14 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
               Check quality rating on WhatsApp health
             </Link>
           </Panel>
+
+          <PartnerPanel
+            id={id}
+            manage={manage}
+            partner={partnerRow.data}
+            clientOf={clientOf.data}
+            clients={partnerClients.data ?? []}
+          />
         </div>
 
         <div className="flex flex-col gap-4">
@@ -395,5 +409,114 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
         </div>
       </div>
     </>
+  )
+}
+
+type One<T> = T | T[] | null
+
+function first<T>(v: One<T>): T | null {
+  return Array.isArray(v) ? v[0] ?? null : v
+}
+
+/** Partner and reseller hub (roadmap #37): make this workspace a partner, or see who manages it. */
+function PartnerPanel({
+  id,
+  manage,
+  partner,
+  clientOf,
+  clients,
+}: {
+  id: string
+  manage: boolean
+  partner: { display_name: string; contact_email: string | null; contact_phone: string | null; discount_pct: number; max_clients: number; status: string } | null
+  clientOf: { status: string; origin: string; created_at: string; partner_account_id: string; partners: One<{ display_name: string }> } | null
+  clients: { client_account_id: string; status: string; origin: string; accounts: One<{ name: string }> }[]
+}) {
+  if (clientOf) {
+    const name = first(clientOf.partners)?.display_name ?? 'a partner'
+    return (
+      <Panel title="Partner">
+        <p className="text-sm">
+          {clientOf.status === 'active' ? 'Managed by ' : 'Request pending from '}
+          <Link href={`/admin/customers/${clientOf.partner_account_id}`} className="font-semibold text-primary hover:underline">
+            {name}
+          </Link>
+          {clientOf.origin === 'created' ? ', who set up this workspace' : ''} since {formatDate(clientOf.created_at)}.
+        </p>
+        {manage && (
+          <ActionForm action={removePartnerClient} confirm={`Remove ${name} as this workspace's partner?`}>
+            <input type="hidden" name="accountId" value={id} />
+            <SubmitButton className={buttonClass}>Remove partner link</SubmitButton>
+          </ActionForm>
+        )}
+      </Panel>
+    )
+  }
+
+  const active = clients.filter((c) => c.status === 'active')
+  return (
+    <Panel title="Partner" aside={partner ? (partner.status === 'active' ? 'Active partner' : 'Paused') : 'Agencies and resellers'}>
+      {!partner && (
+        <p className="text-sm text-muted-foreground">
+          Make this workspace a partner to let its owners and admins set up and manage client workspaces from a Clients page.
+        </p>
+      )}
+      {manage && (
+        <ActionForm action={savePartner} className="grid gap-2 sm:grid-cols-2">
+          <input type="hidden" name="accountId" value={id} />
+          <label className="flex flex-col gap-1 text-[13px] font-medium sm:col-span-2">
+            Partner name customers see
+            <input name="displayName" required maxLength={80} defaultValue={partner?.display_name ?? ''} className={inputClass} />
+          </label>
+          <label className="flex flex-col gap-1 text-[13px] font-medium">
+            Discount on list prices, %
+            <input name="discount" type="number" min={0} max={90} defaultValue={partner?.discount_pct ?? 0} className={inputClass} />
+          </label>
+          <label className="flex flex-col gap-1 text-[13px] font-medium">
+            Client limit
+            <input name="maxClients" type="number" min={1} max={1000} defaultValue={partner?.max_clients ?? 25} className={inputClass} />
+          </label>
+          <label className="flex flex-col gap-1 text-[13px] font-medium">
+            Contact email for clients
+            <input name="contactEmail" type="email" defaultValue={partner?.contact_email ?? ''} className={inputClass} />
+          </label>
+          <label className="flex flex-col gap-1 text-[13px] font-medium">
+            Contact phone for clients
+            <input name="contactPhone" defaultValue={partner?.contact_phone ?? ''} className={inputClass} />
+          </label>
+          <div className="sm:col-span-2">
+            <SubmitButton className={primaryButtonClass}>{partner ? 'Save partner details' : 'Make partner'}</SubmitButton>
+          </div>
+        </ActionForm>
+      )}
+      {partner && manage && (
+        <ActionForm action={setPartnerStatus} confirm={partner.status === 'active' ? 'Pause this partner? Their clients keep working; the partner loses the Clients page.' : undefined}>
+          <input type="hidden" name="accountId" value={id} />
+          <input type="hidden" name="status" value={partner.status === 'active' ? 'paused' : 'active'} />
+          <SubmitButton className={buttonClass}>{partner.status === 'active' ? 'Pause partner' : 'Resume partner'}</SubmitButton>
+        </ActionForm>
+      )}
+      {partner && (
+        <div className="text-sm">
+          <p className="font-semibold">
+            Clients, {active.length} of {partner.max_clients}
+          </p>
+          {active.length === 0 ? (
+            <Empty>No clients yet.</Empty>
+          ) : (
+            <ul className="mt-1 space-y-1">
+              {active.map((c) => (
+                <li key={c.client_account_id}>
+                  <Link href={`/admin/customers/${c.client_account_id}`} className="text-primary hover:underline">
+                    {first(c.accounts)?.name ?? c.client_account_id}
+                  </Link>
+                  <span className="text-muted-foreground">{c.origin === 'created' ? ', set up by partner' : ', linked'}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+    </Panel>
   )
 }
