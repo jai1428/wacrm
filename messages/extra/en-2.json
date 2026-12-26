@@ -988,5 +988,20 @@
       "done": "Contact erased",
       "failed": "Couldn't erase this contact. Please try again."
     }
+  },
+  "DevPortal": {
+    "title": "Developer portal",
+    "desc": "Guides and ready-to-copy examples for connecting your own systems to Metawox.",
+    "apiAddress": "Your API address",
+    "copyAddress": "Copy address",
+    "addressCopied": "API address copied",
+    "getStarted": "Get started",
+    "reference": "API reference",
+    "webhooks": "Webhooks guide",
+    "postman": "Postman collection",
+    "test": "Test this key",
+    "testing": "Testing…",
+    "testOk": "It works. Workspace: {workspace}, {count, plural, =0 {no scopes} one {# scope} other {# scopes}}.",
+    "testFailed": "It didn't work: {reason}"
   }
 }
