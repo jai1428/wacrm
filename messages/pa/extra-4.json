@@ -344,5 +344,20 @@
       "done": "ਸੰਪਰਕ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ",
       "failed": "ਇਹ ਸੰਪਰਕ ਮਿਟਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
     }
+  },
+  "DevPortal": {
+    "title": "ਡਿਵੈਲਪਰ ਪੋਰਟਲ",
+    "desc": "ਆਪਣੇ ਸਿਸਟਮਾਂ ਨੂੰ Metawox ਨਾਲ ਜੋੜਨ ਲਈ ਗਾਈਡਾਂ ਅਤੇ ਕਾਪੀ ਕਰਨ ਯੋਗ ਉਦਾਹਰਣਾਂ।",
+    "apiAddress": "ਤੁਹਾਡਾ API ਪਤਾ",
+    "copyAddress": "ਪਤਾ ਕਾਪੀ ਕਰੋ",
+    "addressCopied": "API ਪਤਾ ਕਾਪੀ ਹੋ ਗਿਆ",
+    "getStarted": "ਸ਼ੁਰੂ ਕਰੋ",
+    "reference": "API ਹਵਾਲਾ",
+    "webhooks": "ਵੈੱਬਹੁੱਕ ਗਾਈਡ",
+    "postman": "Postman ਕਲੈਕਸ਼ਨ",
+    "test": "ਇਹ ਕੀ ਜਾਂਚੋ",
+    "testing": "ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ…",
+    "testOk": "ਇਹ ਕੰਮ ਕਰਦੀ ਹੈ। ਵਰਕਸਪੇਸ: {workspace}, {count, plural, =0 {ਕੋਈ ਸਕੋਪ ਨਹੀਂ} one {# ਸਕੋਪ} other {# ਸਕੋਪ}}।",
+    "testFailed": "ਇਹ ਕੰਮ ਨਹੀਂ ਕੀਤਾ: {reason}"
   }
 }
