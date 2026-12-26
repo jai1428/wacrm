@@ -63,7 +63,8 @@
     "help": "సహాయం",
     "clients": "క్లయింట్‌లు",
     "comments": "కామెంట్‌లు",
-    "openComments": "{count} ఓపెన్ {count, plural, =1 {కామెంట్} other {కామెంట్‌లు}}"
+    "openComments": "{count} ఓపెన్ {count, plural, =1 {కామెంట్} other {కామెంట్‌లు}}",
+    "calls": "కాల్స్"
   },
   "Partner": {
     "title": "క్లయింట్‌లు",
@@ -383,5 +384,37 @@
       "private_too_long": "DM Instagramకు చాలా పొడవుగా ఉంది (1,000 బైట్‌లు).",
       "too_many": "గరిష్ఠంగా 50 ఆటో-రిప్లైలు ఉంచుకోవచ్చు."
     }
+  },
+  "Calls": {
+    "title": "WhatsApp కాల్స్",
+    "description": "కస్టమర్లతో ప్రతి WhatsApp వాయిస్ కాల్, ఇన్‌కమింగ్ మరియు అవుట్‌గోయింగ్. మిస్డ్ కాల్స్‌కు ఇక్కడి నుంచే తిరిగి కాల్ చేయండి.",
+    "filterAll": "అన్ని కాల్స్",
+    "filterMissed": "మిస్డ్",
+    "settingsLink": "కాలింగ్ సెట్టింగ్స్",
+    "loading": "లోడ్ అవుతోంది…",
+    "empty": "ఇంకా కాల్స్ లేవు. కస్టమర్లు మీ WhatsApp నంబర్‌కు కాల్ చేసినప్పుడు, లేదా మీరు చాట్ నుంచి వారికి కాల్ చేసినప్పుడు, కాల్స్ ఇక్కడ కనిపిస్తాయి.",
+    "emptyMissed": "మిస్డ్ కాల్స్ లేవు.",
+    "loadMore": "మరిన్ని చూపించు",
+    "unknownCaller": "తెలియని కాలర్",
+    "incoming": "ఇన్‌కమింగ్",
+    "outgoing": "అవుట్‌గోయింగ్",
+    "statusAnswered": "సమాధానం ఇచ్చారు",
+    "statusConnected": "కనెక్ట్ అయింది",
+    "statusMissed": "మిస్ అయింది",
+    "statusNoAnswer": "సమాధానం లేదు",
+    "statusDeclined": "తిరస్కరించారు",
+    "statusFailed": "విఫలమైంది",
+    "statusLive": "కొనసాగుతోంది",
+    "callBack": "తిరిగి కాల్ చేయండి",
+    "openChat": "చాట్ తెరవండి",
+    "incomingTitle": "WhatsApp కాల్ వస్తోంది",
+    "answer": "సమాధానం ఇవ్వండి",
+    "decline": "తిరస్కరించండి",
+    "moreWaiting": "{count, plural, =1 {మరో 1 కాల్ వేచి ఉంది} other {మరో # కాల్స్ వేచి ఉన్నాయి}}",
+    "calling": "కాల్ చేస్తోంది…",
+    "connecting": "కనెక్ట్ అవుతోంది…",
+    "mute": "మ్యూట్ చేయండి",
+    "unmute": "అన్‌మ్యూట్ చేయండి",
+    "hangUp": "కాల్ కట్ చేయండి"
   }
 }
