@@ -22,7 +22,7 @@ export class InstagramApiError extends Error {
   }
 }
 
-type FetchLike = typeof fetch
+export type FetchLike = typeof fetch
 
 /**
  * Instagram ids can be longer than a JavaScript number holds exactly
@@ -38,7 +38,7 @@ export function parseJsonKeepingBigIds(text: string): Record<string, unknown> {
   }
 }
 
-async function call<T>(url: string, init: RequestInit, fetchImpl: FetchLike): Promise<T> {
+export async function call<T>(url: string, init: RequestInit, fetchImpl: FetchLike): Promise<T> {
   let res: Response
   try {
     res = await fetchImpl(url, { ...init, signal: AbortSignal.timeout(15_000) })
@@ -77,10 +77,10 @@ export async function fetchIgProfile(token: string, fetchImpl: FetchLike = fetch
   }
 }
 
-/** Ask Instagram to send this account's messages to our webhook. */
+/** Ask Instagram to send this account's messages and comments to our webhook. */
 export async function subscribeToMessages(token: string, fetchImpl: FetchLike = fetch): Promise<void> {
   await call<{ success?: boolean }>(
-    `${igApiBase()}/me/subscribed_apps?subscribed_fields=messages`,
+    `${igApiBase()}/me/subscribed_apps?subscribed_fields=messages,comments`,
     { method: 'POST', headers: { Authorization: `Bearer ${token}` } },
     fetchImpl
   )
