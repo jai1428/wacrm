@@ -22,13 +22,14 @@ export function mergeParts(parts: Parts): Catalogue {
 
 /** English: the original catalogue plus text moved out of newer screens. */
 export async function englishParts(): Promise<Parts> {
-  const [base, extra, extra2, extraX] = await Promise.all([
+  const [base, extra, extra2, extraX, extra3] = await Promise.all([
     import('../../messages/en.json'),
     import('../../messages/extra/en.json'),
     import('../../messages/extra/en-2.json'),
     import('../../messages/extra/en-x.json'),
+    import('../../messages/extra/en-3.json'),
   ])
-  return [base.default, extra.default, extra2.default, extraX.default]
+  return [base.default, extra.default, extra2.default, extraX.default, extra3.default]
 }
 
 /**
