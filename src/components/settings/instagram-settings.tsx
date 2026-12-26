@@ -26,6 +26,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { InstagramGlyph } from '@/components/inbox/channel-badge';
 import { SettingsPanelHead } from './settings-panel-head';
+import { InstagramOptionsCard } from './instagram-options-card';
 
 interface IgStatus {
   webhookUrl: string;
@@ -231,6 +232,8 @@ export function InstagramSettings() {
               )}
             </CardContent>
           </Card>
+
+          {connected && <InstagramOptionsCard />}
 
           <Card>
             <CardHeader>

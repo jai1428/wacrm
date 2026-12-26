@@ -29,6 +29,7 @@ describe('parseInstagramWebhook', () => {
         text: 'Price of the blue kurta?',
         attachments: [],
         replyToMid: null,
+        quickReplyPayload: null,
         sentAt: new Date(1766745000123).toISOString(),
       },
     ])
@@ -93,6 +94,21 @@ describe('parseInstagramWebhook', () => {
     expect(parseInstagramWebhook({ object: 'whatsapp_business_account', entry: [] })).toEqual([])
     expect(parseInstagramWebhook(null)).toEqual([])
   })
+})
+
+it('reads a tapped quick reply', () => {
+  const [e] = parseInstagramWebhook(
+    delivery([
+      {
+        sender: { id: CUSTOMER },
+        recipient: { id: ACCOUNT },
+        timestamp: 1766745003000,
+        message: { mid: 'aWdfZAG4', text: 'Book a visit', quick_reply: { payload: 'btn_visit' } },
+      },
+    ])
+  )
+  expect(e.quickReplyPayload).toBe('btn_visit')
+  expect(e.text).toBe('Book a visit')
 })
 
 describe('fitsInstagramText', () => {

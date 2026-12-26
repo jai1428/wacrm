@@ -28,6 +28,8 @@ export interface IgMessageEvent {
   text: string | null
   attachments: IgAttachment[]
   replyToMid: string | null
+  /** Payload of a tapped quick reply (the button id we sent). */
+  quickReplyPayload: string | null
   /** ISO time Meta gives for the message. */
   sentAt: string
 }
@@ -94,6 +96,7 @@ export function parseInstagramWebhook(body: unknown): IgMessageEvent[] {
         text,
         attachments,
         replyToMid: isObj(m.reply_to) ? str(m.reply_to.mid) : null,
+        quickReplyPayload: isObj(m.quick_reply) ? str(m.quick_reply.payload) : null,
         sentAt: toIso(ev.timestamp),
       })
     }
