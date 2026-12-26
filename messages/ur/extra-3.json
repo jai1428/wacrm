@@ -665,12 +665,12 @@
     "help": "مدد",
     "clients": "کلائنٹس",
     "comments": "کمنٹس",
-    "openComments": "{count} کھلے {count, plural, =1 {کمنٹ} other {کمنٹس}}"
+    "openComments": "{count} کھلے {count, plural, =1 {کمنٹ} other {کمنٹس}}",
+    "calls": "کالز"
   },
   "Partner": {
     "title": "کلائنٹس",
     "description": "وہ کلائنٹ ورک اسپیس جنہیں آپ Metawox پارٹنر کے طور پر سنبھالتے ہیں۔",
-    "descriptionNamed": "وہ کلائنٹ ورک اسپیس جنہیں {partner} Metawox پارٹنر کے طور پر سنبھالتا ہے۔",
-    "loading": "آپ کے کلائنٹس لوڈ ہو رہے ہیں"
+    "descriptionNamed": "وہ کلائنٹ ورک اسپیس جنہیں {partner} Metawox پارٹنر کے طور پر سنبھالتا ہے۔"
   }
 }
