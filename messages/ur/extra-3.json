@@ -634,5 +634,20 @@
       "done": "رابطہ مٹا دیا گیا",
       "failed": "یہ رابطہ مٹایا نہیں جا سکا۔ براہ کرم دوبارہ کوشش کریں۔"
     }
+  },
+  "DevPortal": {
+    "title": "ڈیولپر پورٹل",
+    "desc": "اپنے سسٹمز کو Metawox سے جوڑنے کے لیے گائیڈز اور کاپی کرنے کے قابل مثالیں۔",
+    "apiAddress": "آپ کا API پتہ",
+    "copyAddress": "پتہ کاپی کریں",
+    "addressCopied": "API پتہ کاپی ہو گیا",
+    "getStarted": "شروع کریں",
+    "reference": "API حوالہ",
+    "webhooks": "ویب ہک گائیڈ",
+    "postman": "Postman کلیکشن",
+    "test": "یہ کی جانچیں",
+    "testing": "جانچ ہو رہی ہے…",
+    "testOk": "یہ کام کر رہی ہے۔ ورک اسپیس: {workspace}، {count, plural, =0 {کوئی اسکوپ نہیں} one {# اسکوپ} other {# اسکوپس}}۔",
+    "testFailed": "یہ کام نہیں کیا: {reason}"
   }
 }
