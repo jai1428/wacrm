@@ -16,6 +16,7 @@ import {
   templateHeaderMediaUrl,
 } from '@/lib/whatsapp/template-body'
 import { supabaseAdmin } from './admin-client'
+import { engineSendInstagram, instagramTargetFor, textToInstagram } from '@/lib/instagram/engine'
 import { getT } from '@/lib/i18n/translate'
 
 const t = getT('LibErrors')
@@ -114,6 +115,21 @@ type SendInput =
 
 async function sendViaMeta(input: SendInput): Promise<{ whatsapp_message_id: string }> {
   const db = supabaseAdmin()
+
+  // Instagram conversations (roadmap #35): text goes through Instagram;
+  // WhatsApp templates don't exist there.
+  const igTarget = await instagramTargetFor(db, input.accountId, input.conversationId)
+  if (igTarget) {
+    if (input.kind === 'template') {
+      throw new Error('WhatsApp templates can\u2019t be sent on Instagram. Use a Send message step for Instagram contacts.')
+    }
+    return engineSendInstagram(db, igTarget, {
+      accountId: input.accountId,
+      conversationId: input.conversationId,
+      outgoing: textToInstagram(input.text),
+      lastMessageText: input.text,
+    })
+  }
 
   const recipient = await resolveEngineRecipient(db, input)
 
