@@ -9,6 +9,31 @@ Versions follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Pre-1.0, `MINOR` bumps cover new modules; `PATCH` bumps cover bug fixes
 and polish.
 
+## [Unreleased] — WhatsApp calling
+
+> **Migration required:** apply `supabase/migrations/103_whatsapp_calls.sql`
+> (adds `whatsapp_calls` and puts it on realtime).
+>
+> In your Meta app, subscribe the WhatsApp webhook to the **calls** field.
+
+### Added
+
+- **WhatsApp voice calls in the browser.** Customers can call your
+  WhatsApp number; the call rings for every signed-in teammate and the
+  first to answer takes it (mute, hang up, open the chat). No phone or
+  extra software needed — the call runs over the browser's microphone.
+- **Call customers from a chat** with the phone button in the chat
+  header. If the customer hasn't allowed calls yet, Metawox offers to send
+  WhatsApp's call permission request (inside the 24-hour window).
+  Outgoing calls are charged by Meta; incoming calls are free.
+- **Inbox → Calls**: history of every call with status and length,
+  a Missed filter, Call back and Open chat.
+- **Settings → WhatsApp → Calling** (owners and admins): turn calling
+  on or off, show or hide the call button to customers, ask for
+  permission to call back after calls, and set calling hours per day.
+  Changes are written to the WhatsApp number at Meta and logged in
+  Activity.
+
 ## [Unreleased] — Instagram comments
 
 > **Migration required:** apply `supabase/migrations/102_instagram_comments.sql`
