@@ -69,6 +69,10 @@ const tablesWithoutDomainData = new Set([
   "web_chat_sessions",
   // Push devices (096) belong to a person; they are removed with the account.
   "push_subscriptions",
+  // Instagram comments (102) only exist for a connected Instagram account,
+  // which is checked; auto-reply rules are settings.
+  "instagram_comments",
+  "instagram_comment_rules",
 ]);
 
 function accountScopedTables(): Set<string> {

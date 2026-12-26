@@ -123,5 +123,8 @@ describe('instagram lines', () => {
     expect(ig('instagram_ai_off')).toBe('Jai stopped the AI agent answering @sharma.traders messages');
     expect(ig('instagram_automations_on')).toBe('Jai turned on flows and automations for @sharma.traders');
     expect(ACTIVITY_AREAS.instagram.area).toBe('Instagram');
+    expect(
+      describeActivity(row({ entity_type: 'instagram', action: 'instagram_rule_added', entity_label: 'Price DM', details: {} }), 'Jai'),
+    ).toBe('Jai added the comment auto-reply "Price DM"');
   });
 });

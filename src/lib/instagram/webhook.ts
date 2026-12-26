@@ -117,3 +117,98 @@ export const IG_TEXT_MAX_BYTES = 1000
 export function fitsInstagramText(text: string): boolean {
   return new TextEncoder().encode(text).length <= IG_TEXT_MAX_BYTES
 }
+
+// ---- Comments (roadmap #35, phase 3) ------------------------------------
+//
+// Comment deliveries come as `changes`:
+//   { object: 'instagram', entry: [{ id: <our IG id>, time, changes: [{
+//       field: 'comments', value: { id, text, parent_id?, from: { id, username },
+//       media: { id, media_product_type } } }] }] }
+
+export interface IgCommentEvent {
+  accountIgId: string
+  commentId: string
+  parentId: string | null
+  mediaId: string | null
+  mediaType: string | null
+  fromId: string
+  fromUsername: string | null
+  text: string
+  sentAt: string
+}
+
+export function parseInstagramComments(body: unknown): IgCommentEvent[] {
+  if (!isObj(body) || body.object !== 'instagram' || !Array.isArray(body.entry)) return []
+  const out: IgCommentEvent[] = []
+  for (const entry of body.entry) {
+    if (!isObj(entry) || !Array.isArray(entry.changes)) continue
+    const accountIgId = str(entry.id)
+    if (!accountIgId) continue
+    for (const change of entry.changes) {
+      if (!isObj(change) || change.field !== 'comments' || !isObj(change.value)) continue
+      const v = change.value
+      const commentId = str(v.id)
+      const from = isObj(v.from) ? v.from : null
+      const fromId = from ? str(from.id) : null
+      if (!commentId || !fromId) continue
+      // Our own replies come back as comments too.
+      if (fromId === accountIgId) continue
+      const media = isObj(v.media) ? v.media : null
+      out.push({
+        accountIgId,
+        commentId,
+        parentId: str(v.parent_id),
+        mediaId: media ? str(media.id) : null,
+        mediaType: media ? str(media.media_product_type) : null,
+        fromId,
+        fromUsername: from ? str(from.username) : null,
+        text: typeof v.text === 'string' ? v.text : '',
+        sentAt: toIso(entry.time),
+      })
+    }
+  }
+  return out
+}
+
+/** Lowercase, trim and drop empty or repeated keywords. */
+export function normalizeKeywords(raw: readonly string[]): string[] {
+  const seen = new Set<string>()
+  for (const k of raw) {
+    const t = k.trim().toLowerCase()
+    if (t && t.length <= 60) seen.add(t)
+  }
+  return [...seen].slice(0, 20)
+}
+
+export interface IgCommentRule {
+  id: string
+  keywords: string[]
+  media_id: string | null
+  is_active: boolean
+}
+
+/**
+ * The first active rule that fits a comment: right post (or all posts)
+ * and, when it has keywords, one of them appears in the comment.
+ * Keywords match whole words or phrases, ignoring case.
+ */
+export function matchCommentRule<R extends IgCommentRule>(rules: readonly R[], comment: { text: string; mediaId: string | null }): R | null {
+  const text = ` ${comment.text.toLowerCase().replace(/[^\p{L}\p{N}#@]+/gu, ' ')} `
+  for (const rule of rules) {
+    if (!rule.is_active) continue
+    if (rule.media_id && rule.media_id !== comment.mediaId) continue
+    if (rule.keywords.length === 0) return rule
+    const hit = rule.keywords.some((k) => {
+      const kw = k.toLowerCase().replace(/[^\p{L}\p{N}#@]+/gu, ' ').trim()
+      return kw && text.includes(` ${kw} `)
+    })
+    if (hit) return rule
+  }
+  return null
+}
+
+/** Fill {username} in a reply. */
+export function fillCommentReply(template: string, username: string | null): string {
+  if (username) return template.replace(/\{username\}/g, `@${username}`).trim()
+  return template.replace(/\s*\{username\}/g, '').replace(/[ \t]{2,}/g, ' ').trim()
+}

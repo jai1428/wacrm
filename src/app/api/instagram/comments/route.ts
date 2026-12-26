@@ -1,0 +1,87 @@
+// /api/instagram/comments — comments on the workspace's Instagram posts
+// (roadmap #35, phase 3). Agents and up.
+//   GET ?status=open|all&before=<iso>   list, newest first (30 a page)
+//   GET ?summary=1                      { connected, open } for the sidebar
+
+import { NextResponse } from 'next/server'
+
+import { requireRole, toErrorResponse } from '@/lib/auth/account'
+import { supabaseAdmin } from '@/lib/ai/admin-client'
+import { privateReplyOpen } from '@/lib/instagram/comments-api'
+
+export const dynamic = 'force-dynamic'
+
+const PAGE = 30
+
+export async function GET(request: Request) {
+  try {
+    const ctx = await requireRole('agent')
+    const db = supabaseAdmin()
+    const url = new URL(request.url)
+
+    const { data: ig } = await db
+      .from('instagram_accounts')
+      .select('username, status')
+      .eq('account_id', ctx.accountId)
+      .maybeSingle()
+    const connected = ig?.status === 'connected'
+
+    const { count } = await db
+      .from('instagram_comments')
+      .select('id', { count: 'exact', head: true })
+      .eq('account_id', ctx.accountId)
+      .eq('done', false)
+    const open = count ?? 0
+    if (url.searchParams.get('summary') === '1') {
+      return NextResponse.json({ connected, hasAccount: !!ig, open })
+    }
+
+    let q = db
+      .from('instagram_comments')
+      .select(
+        'id, comment_id, parent_id, media_id, media_type, media_permalink, media_caption, media_thumb_url, from_username, text, conversation_id, public_reply_text, public_replied_at, private_reply_text, private_replied_at, hidden, done, last_error, created_at, rule:instagram_comment_rules(name)'
+      )
+      .eq('account_id', ctx.accountId)
+      .order('created_at', { ascending: false })
+      .limit(PAGE + 1)
+    if (url.searchParams.get('status') !== 'all') q = q.eq('done', false)
+    const before = url.searchParams.get('before')
+    if (before && !Number.isNaN(Date.parse(before))) q = q.lt('created_at', before)
+    const { data, error } = await q
+    if (error) return NextResponse.json({ error: 'load_failed' }, { status: 500 })
+
+    const rows = (data ?? []).slice(0, PAGE).map((r) => {
+      const rule = (Array.isArray(r.rule) ? r.rule[0] : r.rule) as { name: string } | null
+      return {
+        id: r.id as string,
+        isReply: !!r.parent_id,
+        mediaPermalink: (r.media_permalink as string | null) ?? null,
+        mediaCaption: (r.media_caption as string | null) ?? null,
+        mediaThumb: (r.media_thumb_url as string | null) ?? null,
+        mediaType: (r.media_type as string | null) ?? null,
+        username: (r.from_username as string | null) ?? null,
+        text: r.text as string,
+        conversationId: (r.conversation_id as string | null) ?? null,
+        publicReply: (r.public_reply_text as string | null) ?? null,
+        publicRepliedAt: (r.public_replied_at as string | null) ?? null,
+        privateReply: (r.private_reply_text as string | null) ?? null,
+        privateRepliedAt: (r.private_replied_at as string | null) ?? null,
+        canPrivateReply: !r.private_replied_at && privateReplyOpen(r.created_at as string),
+        hidden: !!r.hidden,
+        done: !!r.done,
+        lastError: (r.last_error as string | null) ?? null,
+        ruleName: rule?.name ?? null,
+        createdAt: r.created_at as string,
+      }
+    })
+    return NextResponse.json({
+      connected,
+      username: (ig?.username as string | null) ?? null,
+      open,
+      comments: rows,
+      nextBefore: (data ?? []).length > PAGE ? rows[rows.length - 1]?.createdAt ?? null : null,
+    })
+  } catch (err) {
+    return toErrorResponse(err)
+  }
+}
