@@ -26,6 +26,7 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { SettingsPanelHead } from './settings-panel-head';
+import { PartnerAccessCard } from './partner-access-card';
 
 interface Loaded {
   settings: SecuritySettings;
@@ -110,6 +111,7 @@ export function PrivacyPanel() {
         <Loader2 className="size-5 animate-spin text-muted-foreground" aria-label={t('loading')} />
       ) : (
         <div className="space-y-4">
+          <PartnerAccessCard />
           <TwoStepRequired settings={data.settings} save={save} />
           <AllowedIps data={data} save={save} />
           <Retention settings={data.settings} save={save} />
