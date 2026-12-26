@@ -164,6 +164,14 @@ function describeInstagram(row: ActivityRow, who: string): string | null {
       return `${who} disconnected ${handle}`;
     case 'instagram_expired':
       return `The ${handle} connection expired and needs reconnecting`;
+    case 'instagram_ai_on':
+      return `${who} let the AI agent answer ${handle} messages`;
+    case 'instagram_ai_off':
+      return `${who} stopped the AI agent answering ${handle} messages`;
+    case 'instagram_automations_on':
+      return `${who} turned on flows and automations for ${handle}`;
+    case 'instagram_automations_off':
+      return `${who} turned off flows and automations for ${handle}`;
     default:
       return null;
   }
