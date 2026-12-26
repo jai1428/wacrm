@@ -238,6 +238,13 @@ export async function sendMessageToConversation(
 
   const contact = conversation.contact;
 
+  // Instagram conversations (roadmap #35) are answered through Instagram,
+  // never WhatsApp, whoever is sending (inbox, API, automations, AI).
+  if (conversation.channel === 'instagram') {
+    const { sendInstagramInConversation } = await import('@/lib/instagram/send');
+    return sendInstagramInConversation(db, accountId, conversation, params);
+  }
+
   // A contact is addressable by phone number OR by business-scoped user
   // ID. Meta withholds the phone number for a customer who has adopted
   // a WhatsApp username, so those contacts carry only a BSUID and are
