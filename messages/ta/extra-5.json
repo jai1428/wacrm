@@ -224,7 +224,8 @@
     "help": "உதவி",
     "clients": "கிளையன்ட்கள்",
     "comments": "கமென்ட்கள்",
-    "openComments": "{count} திறந்த {count, plural, =1 {கமென்ட்} other {கமென்ட்கள்}}"
+    "openComments": "{count} திறந்த {count, plural, =1 {கமென்ட்} other {கமென்ட்கள்}}",
+    "calls": "அழைப்புகள்"
   },
   "Partner": {
     "title": "கிளையன்ட்கள்",
