@@ -336,10 +336,10 @@ export const PRODUCT_PAGES: MarketingPage[] = [
     sections: [
       {
         heading: "Public REST API",
-        body: "Read and update your CRM data from your own systems.",
+        body: "Read and update your CRM data from your own systems. The developer portal at metawox.com/developers has every call with examples.",
         points: [
           { title: "Scoped API keys", body: "Create keys with only the permissions each integration needs, and revoke them any time." },
-          { title: "Contacts, conversations and deals", body: "Work with the same data your team sees in the app." },
+          { title: "Messages, contacts and broadcasts", body: "Send WhatsApp messages and templates, keep contacts in step and launch broadcasts from your own systems." },
           { title: "Account-scoped", body: "Every key belongs to one business and sees only its data." },
         ],
       },
@@ -347,7 +347,7 @@ export const PRODUCT_PAGES: MarketingPage[] = [
         heading: "Webhooks for real-time events",
         body: "Send events to your own systems as they happen, and verify them with signatures.",
         points: [
-          { title: "Automation webhooks", body: "Call any URL from an automation step." },
+          { title: "Event webhooks", body: "Get new messages, delivery updates and new conversations as they happen." },
           { title: "Signed requests", body: "Check that each request really came from Metawox." },
           { title: "Your stack", body: "Connect Metawox to your ERP, billing or internal tools." },
         ],
