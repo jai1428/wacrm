@@ -1,0 +1,21 @@
+{
+  "PartnerAccess": {
+    "removeBody": "{name} આ વર્કસ્પેસ સંભાળવાનું બંધ કરશે. તમારો ડેટા, વૉલેટ અને પ્લાન જેમ છે તેમ જ રહેશે.",
+    "removeConfirm": "પાર્ટનર દૂર કરો",
+    "cancel": "રદ કરો"
+  },
+  "Sidebar": {
+    "groupCustomers": "ગ્રાહકો",
+    "groupGrow": "વૃદ્ધિ",
+    "groupAutomate": "ઑટોમેશન",
+    "companies": "કંપનીઓ",
+    "ads": "જાહેરાતો",
+    "forms": "ફોર્મ",
+    "links": "લિંક અને QR",
+    "templates": "ટેમ્પ્લેટ",
+    "integrations": "ઇન્ટિગ્રેશન",
+    "wallet": "વૉલેટ",
+    "help": "મદદ",
+    "clients": "ક્લાયન્ટ"
+  }
+}
