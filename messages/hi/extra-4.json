@@ -382,7 +382,9 @@
     "integrations": "इंटीग्रेशन",
     "wallet": "वॉलेट",
     "help": "मदद",
-    "clients": "क्लाइंट"
+    "clients": "क्लाइंट",
+    "comments": "कमेंट",
+    "openComments": "{count} खुले {count, plural, =1 {कमेंट} other {कमेंट}}"
   },
   "Partner": {
     "title": "क्लाइंट",
