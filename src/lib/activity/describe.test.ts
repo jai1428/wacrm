@@ -120,6 +120,8 @@ describe('instagram lines', () => {
     expect(ig('instagram_connected')).toBe('Jai connected @sharma.traders to the inbox');
     expect(ig('instagram_disconnected')).toBe('Jai disconnected @sharma.traders');
     expect(ig('instagram_expired')).toBe('The @sharma.traders connection expired and needs reconnecting');
+    expect(ig('instagram_ai_off')).toBe('Jai stopped the AI agent answering @sharma.traders messages');
+    expect(ig('instagram_automations_on')).toBe('Jai turned on flows and automations for @sharma.traders');
     expect(ACTIVITY_AREAS.instagram.area).toBe('Instagram');
   });
 });

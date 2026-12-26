@@ -9,6 +9,27 @@ Versions follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Pre-1.0, `MINOR` bumps cover new modules; `PATCH` bumps cover bug fixes
 and polish.
 
+## [Unreleased] — Instagram: AI agent, flows and automations
+
+> **Migration required:** apply `supabase/migrations/101_instagram_automation.sql`
+> (adds the `ai_replies` and `automations` switches to `instagram_accounts`).
+
+### Added
+
+- **The AI agent answers Instagram DMs** when AI auto-reply is on, with
+  the same instructions, knowledge base, hand-off and reply limits as on
+  WhatsApp. It shows "typing…" on Instagram and splits long answers to
+  fit Instagram's limit.
+- **Flows and automations run on Instagram DMs**: keyword replies,
+  welcome messages, first-message and new-contact triggers, sequences
+  (stopped when the customer replies) and wait-for-reply steps. Reply
+  buttons and lists are sent as Instagram quick-reply chips, and a tap
+  continues the flow like a WhatsApp button tap. WhatsApp templates
+  can't be sent on Instagram; such steps fail with a clear message.
+- Settings → Instagram → **What answers Instagram messages**: switch
+  the AI agent and flows/automations on or off for Instagram. Changes
+  are recorded in the activity log.
+
 ## [Unreleased] — Instagram direct messages
 
 > **Migration required:** apply `supabase/migrations/100_instagram.sql`

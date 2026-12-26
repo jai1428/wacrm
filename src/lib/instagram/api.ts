@@ -119,8 +119,15 @@ export async function fetchIgUser(token: string, igsid: string, fetchImpl: Fetch
   }
 }
 
+export interface IgQuickReply {
+  /** Shown on the chip (Instagram allows 20 characters). */
+  title: string
+  /** Sent back in the webhook when tapped. */
+  payload: string
+}
+
 export type IgOutgoing =
-  | { kind: 'text'; text: string }
+  | { kind: 'text'; text: string; quickReplies?: IgQuickReply[] }
   | { kind: 'image' | 'video' | 'audio' | 'file'; url: string }
 
 /** Send a DM. Returns Instagram's message id. */
@@ -132,7 +139,12 @@ export async function sendIgMessage(
 ): Promise<string> {
   const payload =
     message.kind === 'text'
-      ? { text: message.text }
+      ? message.quickReplies?.length
+        ? {
+            text: message.text,
+            quick_replies: message.quickReplies.map((q) => ({ content_type: 'text', title: q.title, payload: q.payload })),
+          }
+        : { text: message.text }
       : { attachment: { type: message.kind, payload: { url: message.url } } }
   const body = await call<{ message_id?: string; recipient_id?: string }>(
     `${igApiBase()}/me/messages`,
@@ -145,6 +157,23 @@ export async function sendIgMessage(
   )
   if (!body.message_id) throw new InstagramApiError('Instagram did not return a message id', 502)
   return body.message_id
+}
+
+/** Show "typing…" in the customer's Instagram chat. Best effort. */
+export async function sendIgTyping(token: string, recipientIgsid: string, fetchImpl: FetchLike = fetch): Promise<void> {
+  try {
+    await call<{ recipient_id?: string }>(
+      `${igApiBase()}/me/messages`,
+      {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ recipient: { id: recipientIgsid }, sender_action: 'typing_on' }),
+      },
+      fetchImpl
+    )
+  } catch {
+    // Typing is cosmetic.
+  }
 }
 
 /**

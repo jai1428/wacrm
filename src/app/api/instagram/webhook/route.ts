@@ -12,6 +12,7 @@ import { readCappedBody } from '@/lib/whatsapp/webhook-body'
 import { parseAppSecrets, verifyMetaWebhookSignature, verifyTokenMatches } from '@/lib/whatsapp/webhook-signature'
 import { parseInstagramWebhook } from '@/lib/instagram/webhook'
 import { loadIgAccountByIgId, processIgEvent, type IgAccountRow } from '@/lib/instagram/server'
+import { dispatchInstagramInbound } from '@/lib/instagram/inbound'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
@@ -74,7 +75,8 @@ export async function POST(request: Request) {
           if (!accounts.has(ev.accountIgId)) accounts.set(ev.accountIgId, await loadIgAccountByIgId(db, ev.accountIgId))
           const ig = accounts.get(ev.accountIgId)
           if (!ig || ig.status !== 'connected') continue
-          await processIgEvent(db, ig, ev)
+          const outcome = await processIgEvent(db, ig, ev)
+          if (outcome.inbound) await dispatchInstagramInbound(db, ig, outcome.inbound)
         } catch (err) {
           console.error('[instagram] event failed:', err instanceof Error ? err.message : err)
         }
