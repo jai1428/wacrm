@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/use-auth";
 import { useTotalUnread } from "@/hooks/use-total-unread";
 import { useUnreadNotifications } from "@/hooks/use-unread-notifications";
+import { useIsPartner } from "@/hooks/use-is-partner";
 import {
   Bell,
   Bot,
@@ -29,6 +30,7 @@ import {
   QrCode,
   FileText,
   Wallet,
+  Handshake,
   CircleHelp,
   UsersRound,
   Workflow,
@@ -90,8 +92,6 @@ import {
 interface NavItem {
   href: string;
   labelKey: string;
-  /** Plain label for items added after the translations (shown as is). */
-  label?: string;
   icon: typeof LayoutDashboard;
   /**
    * When true, the nav row renders a small "Beta" chip after the label.
@@ -104,9 +104,9 @@ interface NavItem {
  * Main navigation, grouped by job (roadmap #52): talk to customers, keep
  * track of them, grow, and automate. Settings holds only setup.
  */
-const navGroups: { label: string | null; items: NavItem[] }[] = [
+const navGroups: { labelKey: string | null; items: NavItem[] }[] = [
   {
-    label: null,
+    labelKey: null,
     items: [
       { href: "/dashboard", labelKey: "dashboard", icon: LayoutDashboard },
       { href: "/inbox", labelKey: "inbox", icon: MessageSquare },
@@ -114,37 +114,38 @@ const navGroups: { label: string | null; items: NavItem[] }[] = [
     ],
   },
   {
-    label: "Customers",
+    labelKey: "groupCustomers",
     items: [
       { href: "/contacts", labelKey: "contacts", icon: Users },
-      { href: "/companies", labelKey: "companies", label: "Companies", icon: Building2 },
+      { href: "/companies", labelKey: "companies", icon: Building2 },
       { href: "/pipelines", labelKey: "pipelines", icon: GitBranch },
     ],
   },
   {
-    label: "Grow",
+    labelKey: "groupGrow",
     items: [
       { href: "/broadcasts", labelKey: "broadcasts", icon: Radio },
-      { href: "/ads", labelKey: "ads", label: "Ads", icon: Megaphone },
-      { href: "/forms", labelKey: "forms", label: "Forms", icon: ClipboardList },
-      { href: "/links", labelKey: "links", label: "Links & QR", icon: QrCode },
-      { href: "/templates", labelKey: "templates", label: "Templates", icon: FileText },
+      { href: "/ads", labelKey: "ads", icon: Megaphone },
+      { href: "/forms", labelKey: "forms", icon: ClipboardList },
+      { href: "/links", labelKey: "links", icon: QrCode },
+      { href: "/templates", labelKey: "templates", icon: FileText },
     ],
   },
   {
-    label: "Automate",
+    labelKey: "groupAutomate",
     items: [
       { href: "/automations", labelKey: "automations", icon: Zap },
       { href: "/flows", labelKey: "flows", icon: Workflow, beta: true },
       { href: "/agents", labelKey: "aiAgents", icon: Bot },
-      { href: "/connections", labelKey: "integrations", label: "Integrations", icon: Plug },
+      { href: "/connections", labelKey: "integrations", icon: Plug },
     ],
   },
 ];
 
-const bottomNavItems: { href: string; labelKey: string; label?: string; icon: typeof Settings }[] = [
-  { href: "/wallet", labelKey: "wallet", label: "Wallet", icon: Wallet },
-  { href: "/help", labelKey: "help", label: "Help", icon: CircleHelp },
+const bottomNavItems: { href: string; labelKey: string; icon: typeof Settings; partnerOnly?: boolean }[] = [
+  { href: "/partner", labelKey: "clients", icon: Handshake, partnerOnly: true },
+  { href: "/wallet", labelKey: "wallet", icon: Wallet },
+  { href: "/help", labelKey: "help", icon: CircleHelp },
   { href: "/settings", labelKey: "settings", icon: Settings },
 ];
 
@@ -162,6 +163,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
   const { profile, profileLoading, account, accountRole, signOut } = useAuth();
   const totalUnread = useTotalUnread();
   const unreadNotifications = useUnreadNotifications();
+  const showPartner = useIsPartner();
   // Only surface the account-name strip when it actually carries
   // information. A solo user's personal account is named after them
   // (the 017 signup trigger seeds it from `full_name`), so showing it
@@ -246,9 +248,9 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
         {/* Main navigation */}
         <nav className="flex-1 overflow-y-auto px-3 py-4">
           {navGroups.map((group, gi) => (
-            <div key={group.label ?? "main"} className={cn(gi > 0 && "mt-4")}>
-              {group.label && (
-                <p className="mb-1 px-3 text-xs font-medium text-muted-foreground/80">{group.label}</p>
+            <div key={group.labelKey ?? "main"} className={cn(gi > 0 && "mt-4")}>
+              {group.labelKey && (
+                <p className="mb-1 px-3 text-xs font-medium text-muted-foreground/80">{t(group.labelKey)}</p>
               )}
               <ul className="flex flex-col gap-1">
             {group.items.map((item) => {
@@ -279,7 +281,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
                     )}
                   >
                     <item.icon className="h-4 w-4" />
-                    <span className="flex-1">{item.label ?? t(item.labelKey as string)}</span>
+                    <span className="flex-1">{t(item.labelKey as string)}</span>
                     {item.beta && (
                       <span
                         aria-label={t("beta")}
@@ -316,7 +318,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
           <div className="my-4 border-t border-border" />
 
           <ul className="flex flex-col gap-1">
-            {bottomNavItems.map((item) => {
+            {bottomNavItems.filter((item) => !item.partnerOnly || showPartner).map((item) => {
               const isActive = pathname.startsWith(item.href);
               return (
                 <li key={item.href}>
@@ -330,7 +332,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
                     )}
                   >
                     <item.icon className="h-4 w-4" />
-                    {item.label ?? t(item.labelKey as string)}
+                    {t(item.labelKey)}
                   </Link>
                 </li>
               );

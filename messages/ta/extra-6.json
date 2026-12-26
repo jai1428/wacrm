@@ -1,0 +1,16 @@
+{
+  "Sidebar": {
+    "groupCustomers": "வாடிக்கையாளர்கள்",
+    "groupGrow": "வளர்ச்சி",
+    "groupAutomate": "ஆட்டோமேஷன்",
+    "companies": "நிறுவனங்கள்",
+    "ads": "விளம்பரங்கள்",
+    "forms": "படிவங்கள்",
+    "links": "இணைப்புகளும் QR உம்",
+    "templates": "டெம்ப்ளேட்கள்",
+    "integrations": "இணைப்புகள்",
+    "wallet": "வாலட்",
+    "help": "உதவி",
+    "clients": "கிளையன்ட்கள்"
+  }
+}
