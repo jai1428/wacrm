@@ -240,7 +240,8 @@
   "Settings": {
     "sections": {
       "privacy": "প্রাইভেসি ও নিরাপত্তা",
-      "instagram": "Instagram"
+      "instagram": "Instagram",
+      "messenger": "Messenger"
     }
   },
   "TwoStep": {
