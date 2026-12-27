@@ -28,7 +28,7 @@ export async function POST(request: Request) {
       .maybeSingle()
     const contact = (Array.isArray(conv?.contact) ? conv?.contact[0] : conv?.contact) as { id: string; name: string | null; phone: string | null } | null
     if (!conv || !contact) return NextResponse.json({ error: 'not_found' }, { status: 404 })
-    if (conv.channel === 'instagram') return NextResponse.json({ error: 'instagram' }, { status: 400 })
+    if (conv.channel === 'instagram' || conv.channel === 'messenger') return NextResponse.json({ error: conv.channel }, { status: 400 })
     const to = normalizePhone(contact.phone ?? '')
     if (!to) return NextResponse.json({ error: 'no_phone' }, { status: 400 })
 
