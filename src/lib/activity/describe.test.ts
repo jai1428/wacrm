@@ -118,6 +118,14 @@ describe('calling lines', () => {
   });
 });
 
+describe('messenger lines', () => {
+  it('describes connecting a Facebook Page', () => {
+    expect(describeActivity(row({ entity_type: 'messenger', action: 'messenger_connected', entity_label: 'Growwlisting', details: {} }), 'Jai')).toBe(
+      'Jai connected the Facebook Page "Growwlisting" to the inbox (Messenger)'
+    );
+  });
+});
+
 describe('instagram lines', () => {
   const ig = (action: string) =>
     describeActivity(row({ entity_type: 'instagram', action, entity_label: 'sharma.traders', details: {} }), 'Jai');
