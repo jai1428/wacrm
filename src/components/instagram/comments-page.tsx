@@ -1,8 +1,9 @@
 'use client';
 
-// Instagram comments (roadmap #35, phase 3): comments on the workspace's
-// posts and reels, with public replies, the one private reply (DM)
-// Instagram allows per comment, hiding, and auto-reply rules.
+// Comments on the workspace's Instagram posts and reels (roadmap #35,
+// phase 3) and Facebook Page posts (#53, part 3): public replies, the one
+// private reply (Instagram DM or Messenger message) each allows per
+// comment, hiding, and auto-reply rules.
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -15,12 +16,13 @@ import { Button, buttonVariants } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
-import { InstagramGlyph } from '@/components/inbox/channel-badge';
+import { InstagramGlyph, MessengerGlyph } from '@/components/inbox/channel-badge';
 import { cn } from '@/lib/utils';
 import { CommentRules } from './comment-rules';
 
 export interface IgComment {
   id: string;
+  channel: 'instagram' | 'facebook';
   isReply: boolean;
   mediaPermalink: string | null;
   mediaCaption: string | null;
@@ -43,6 +45,8 @@ export interface IgComment {
 
 interface ListResponse {
   connected: boolean;
+  instagram?: boolean;
+  facebook?: boolean;
   username: string | null;
   open: number;
   /** Every comment, open or done. */
@@ -52,6 +56,16 @@ interface ListResponse {
 }
 
 const IG_DM_MAX_BYTES = 1000;
+const FB_DM_MAX_CHARS = 2000;
+
+/** Facebook post icon: the Messenger glyph is the Page's brand mark here. */
+function ChannelMark({ channel, className }: { channel: 'instagram' | 'facebook'; className?: string }) {
+  return channel === 'facebook' ? (
+    <MessengerGlyph className={cn('text-[#0866ff]', className)} />
+  ) : (
+    <InstagramGlyph className={cn('text-pink-500', className)} />
+  );
+}
 const bytes = (s: string) => new TextEncoder().encode(s).length;
 
 function CommentCard({ comment, onChanged }: { comment: IgComment; onChanged: (c: IgComment) => void }) {
@@ -91,10 +105,11 @@ function CommentCard({ comment, onChanged }: { comment: IgComment; onChanged: (c
     setMode(null);
     setText('');
     if (action === 'reply') toast.success(t('repliedToast'));
-    if (action === 'private') toast.success(t('dmToast'));
+    if (action === 'private') toast.success(comment.channel === 'facebook' ? t('messengerToast') : t('dmToast'));
   }
 
-  const dmTooLong = mode === 'private' && bytes(text.trim()) > IG_DM_MAX_BYTES;
+  const isFb = comment.channel === 'facebook';
+  const dmTooLong = mode === 'private' && (isFb ? text.trim().length > FB_DM_MAX_CHARS : bytes(text.trim()) > IG_DM_MAX_BYTES);
 
   return (
     <Card className={cn(comment.done && 'opacity-80')}>
@@ -105,12 +120,15 @@ function CommentCard({ comment, onChanged }: { comment: IgComment; onChanged: (c
             <img src={comment.mediaThumb} alt="" className="h-12 w-12 shrink-0 rounded-md object-cover" />
           ) : (
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-muted">
-              <InstagramGlyph className="h-5 w-5 text-muted-foreground" />
+              <ChannelMark channel={comment.channel} className="h-5 w-5" />
             </div>
           )}
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-baseline gap-x-2 text-sm">
-              <span className="font-medium text-foreground">{comment.username ? `@${comment.username}` : t('someone')}</span>
+              <ChannelMark channel={comment.channel} className="h-3.5 w-3.5 self-center" />
+              <span className="font-medium text-foreground">
+                {comment.username ? (isFb ? comment.username : `@${comment.username}`) : t('someone')}
+              </span>
               <span className="text-xs text-muted-foreground">{format.relativeTime(new Date(comment.createdAt))}</span>
               {comment.isReply && <span className="text-xs text-muted-foreground">{t('replyInThread')}</span>}
             </div>
@@ -148,7 +166,7 @@ function CommentCard({ comment, onChanged }: { comment: IgComment; onChanged: (c
         )}
         {comment.privateReply && (
           <p className="rounded-md bg-muted/60 px-3 py-2 text-xs text-foreground">
-            <span className="font-medium">{t('yourDm')}</span> {comment.privateReply}
+            <span className="font-medium">{isFb ? t('yourMessengerReply') : t('yourDm')}</span> {comment.privateReply}
           </p>
         )}
         {comment.lastError && (
@@ -161,15 +179,17 @@ function CommentCard({ comment, onChanged }: { comment: IgComment; onChanged: (c
               value={text}
               onChange={(e) => setText(e.target.value)}
               rows={3}
-              maxLength={mode === 'reply' ? 2200 : 1000}
-              placeholder={mode === 'reply' ? t('replyPlaceholder') : t('dmPlaceholder')}
+              maxLength={mode === 'reply' ? (isFb ? 8000 : 2200) : isFb ? FB_DM_MAX_CHARS : 1000}
+              placeholder={mode === 'reply' ? t('replyPlaceholder') : isFb ? t('fbDmPlaceholder') : t('dmPlaceholder')}
               autoFocus
             />
-            {mode === 'private' && <p className={cn('text-xs text-muted-foreground', dmTooLong && 'text-destructive')}>{t('dmHint')}</p>}
+            {mode === 'private' && (
+              <p className={cn('text-xs text-muted-foreground', dmTooLong && 'text-destructive')}>{isFb ? t('fbDmHint') : t('dmHint')}</p>
+            )}
             <div className="flex gap-2">
               <Button size="sm" disabled={!text.trim() || busy !== null || dmTooLong} onClick={() => void act(mode, text.trim())}>
                 {busy === mode ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <Send className="mr-1.5 h-3.5 w-3.5" />}
-                {mode === 'reply' ? t('postReply') : t('sendDm')}
+                {mode === 'reply' ? t('postReply') : isFb ? t('sendMessenger') : t('sendDm')}
               </Button>
               <Button size="sm" variant="ghost" onClick={() => setMode(null)}>
                 {t('cancel')}
@@ -190,7 +210,7 @@ function CommentCard({ comment, onChanged }: { comment: IgComment; onChanged: (c
               title={comment.canPrivateReply ? undefined : comment.privateRepliedAt ? t('dmSentAlready') : t('dmTooLate')}
               onClick={() => setMode('private')}
             >
-              <MessageCircle className="mr-1.5 h-3.5 w-3.5" /> {t('replyByDm')}
+              <MessageCircle className="mr-1.5 h-3.5 w-3.5" /> {isFb ? t('replyInMessenger') : t('replyByDm')}
             </Button>
             {comment.conversationId && (
               <Link href={`/inbox?c=${comment.conversationId}`} className={buttonVariants({ size: 'sm', variant: 'ghost' })}>
@@ -214,12 +234,13 @@ function CommentCard({ comment, onChanged }: { comment: IgComment; onChanged: (c
 export function CommentsPage() {
   const t = useTranslations('IgComments');
   const [status, setStatus] = useState<'open' | 'all'>('open');
+  const [channel, setChannel] = useState<'all' | 'instagram' | 'facebook'>('all');
   const [data, setData] = useState<ListResponse | null>(null);
   const [failed, setFailed] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
 
-  const load = useCallback(async (s: 'open' | 'all') => {
-    const res = await fetch(`/api/instagram/comments?status=${s}`).catch(() => null);
+  const load = useCallback(async (s: 'open' | 'all', ch: 'all' | 'instagram' | 'facebook') => {
+    const res = await fetch(`/api/instagram/comments?status=${s}${ch === 'all' ? '' : `&channel=${ch}`}`).catch(() => null);
     if (res?.ok) {
       setData((await res.json()) as ListResponse);
       setFailed(false);
@@ -230,14 +251,15 @@ export function CommentsPage() {
 
   useEffect(() => {
     void (async () => {
-      await load(status);
+      await load(status, channel);
     })();
-  }, [load, status]);
+  }, [load, status, channel]);
 
   async function more() {
     if (!data?.nextBefore) return;
     setLoadingMore(true);
-    const res = await fetch(`/api/instagram/comments?status=${status}&before=${encodeURIComponent(data.nextBefore)}`).catch(() => null);
+    const ch = channel === 'all' ? '' : `&channel=${channel}`;
+    const res = await fetch(`/api/instagram/comments?status=${status}${ch}&before=${encodeURIComponent(data.nextBefore)}`).catch(() => null);
     setLoadingMore(false);
     if (!res?.ok) return;
     const next = (await res.json()) as ListResponse;
@@ -263,6 +285,10 @@ export function CommentsPage() {
             {t('notConnected')}{' '}
             <Link href="/settings?tab=instagram" className="underline underline-offset-2">
               {t('connectLink')}
+            </Link>{' '}
+            ·{' '}
+            <Link href="/settings?tab=messenger" className="underline underline-offset-2">
+              {t('connectFacebookLink')}
             </Link>
           </CardContent>
         </Card>
@@ -273,7 +299,19 @@ export function CommentsPage() {
           <TabsTrigger value="rules">{t('tabRules')}</TabsTrigger>
         </TabsList>
         <TabsContent value="comments" className="mt-4 space-y-3">
-          <div className="flex gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {data?.instagram && data?.facebook && (
+              <select
+                value={channel}
+                onChange={(e) => setChannel(e.target.value as 'all' | 'instagram' | 'facebook')}
+                aria-label={t('channelLabel')}
+                className="h-8 rounded-md border border-border bg-card px-2 text-sm text-foreground"
+              >
+                <option value="all">{t('channelAll')}</option>
+                <option value="instagram">Instagram</option>
+                <option value="facebook">Facebook</option>
+              </select>
+            )}
             {(['open', 'all'] as const).map((s) => (
               <Button key={s} size="sm" variant={status === s ? 'default' : 'outline'} onClick={() => setStatus(s)}>
                 {s === 'open' ? t('filterOpen') : t('filterAll')}
@@ -304,7 +342,7 @@ export function CommentsPage() {
           )}
         </TabsContent>
         <TabsContent value="rules" className="mt-4">
-          <CommentRules connected={data?.connected ?? false} />
+          <CommentRules connected={data?.connected ?? false} instagram={data?.instagram ?? false} facebook={data?.facebook ?? false} />
         </TabsContent>
       </Tabs>
     </div>

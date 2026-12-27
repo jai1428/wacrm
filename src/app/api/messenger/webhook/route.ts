@@ -12,6 +12,8 @@ import { parseAppSecrets, verifyMetaWebhookSignature, verifyTokenMatches } from 
 import { parseMessengerWebhook } from '@/lib/messenger/webhook'
 import { loadPageByPageId, processMessengerEvent, type MessengerPageRow } from '@/lib/messenger/server'
 import { dispatchMessengerInbound } from '@/lib/messenger/inbound'
+import { parseFbFeedComments } from '@/lib/messenger/feed'
+import { processFbComment } from '@/lib/messenger/comments'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
@@ -97,6 +99,17 @@ export async function POST(request: Request) {
           const message = err instanceof Error ? err.message : String(err)
           console.error('[messenger] event failed:', message)
           await db.from('messenger_pages').update({ last_error: message.slice(0, 500) }).eq('page_id', ev.pageId)
+        }
+      }
+      // Comments on the Page's posts (feed).
+      for (const c of parseFbFeedComments(body)) {
+        try {
+          if (!pages.has(c.pageId)) pages.set(c.pageId, await loadPageByPageId(db, c.pageId))
+          const page = pages.get(c.pageId)
+          if (!page || page.status !== 'connected') continue
+          await processFbComment(db, page, c)
+        } catch (err) {
+          console.error('[messenger] comment failed:', err instanceof Error ? err.message : err)
         }
       }
     })

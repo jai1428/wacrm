@@ -60,13 +60,30 @@ export async function fetchPageProfile(token: string, fetchImpl: FetchLike = fet
   }
 }
 
-/** Ask Facebook to send this Page's Messenger events to our webhook. */
-export async function subscribePage(token: string, pageId: string, fetchImpl: FetchLike = fetch): Promise<void> {
-  await call<{ success?: boolean }>(
-    `${fbApiBase()}/${pageId}/subscribed_apps?subscribed_fields=messages,messaging_postbacks,message_echoes`,
-    { method: 'POST', headers: auth(token) },
-    fetchImpl
-  )
+const MESSAGE_FIELDS = 'messages,messaging_postbacks,message_echoes'
+
+/**
+ * Ask Facebook to send this Page's Messenger events, and comments on its
+ * posts (feed), to our webhook. Without the permissions for the feed the
+ * Page is still subscribed to messages.
+ */
+export async function subscribePage(token: string, pageId: string, fetchImpl: FetchLike = fetch): Promise<{ feed: boolean }> {
+  try {
+    await call<{ success?: boolean }>(
+      `${fbApiBase()}/${pageId}/subscribed_apps?subscribed_fields=${MESSAGE_FIELDS},feed`,
+      { method: 'POST', headers: auth(token) },
+      fetchImpl
+    )
+    return { feed: true }
+  } catch (err) {
+    if (err instanceof MetaApiError && err.code === 190) throw err
+    await call<{ success?: boolean }>(
+      `${fbApiBase()}/${pageId}/subscribed_apps?subscribed_fields=${MESSAGE_FIELDS}`,
+      { method: 'POST', headers: auth(token) },
+      fetchImpl
+    )
+    return { feed: false }
+  }
 }
 
 /** Apps subscribed to the Page's webhooks, and their fields (for diagnostics). */

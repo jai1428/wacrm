@@ -306,6 +306,7 @@ export function MessengerSettings() {
                 <li>{t('step2')}</li>
                 <li>{t('step3')}</li>
                 <li>{t('step4')}</li>
+                <li>{t('step5')}</li>
               </ol>
               <CopyField label={t('callbackUrl')} value={data.webhookUrl} copyLabel={t('copy')} copiedLabel={t('copied')} />
               {account?.verifyToken ? (

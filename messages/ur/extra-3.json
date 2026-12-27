@@ -669,10 +669,10 @@
     "clients": "کلائنٹس",
     "comments": "کمنٹس",
     "openComments": "{count} کھلے {count, plural, =1 {کمنٹ} other {کمنٹس}}",
-    "calls": "کالز"
+    "calls": "کالز",
+    "insights": "سوشل انسائٹس"
   },
   "Partner": {
-    "title": "کلائنٹس",
-    "description": "وہ کلائنٹ ورک اسپیس جنہیں آپ Metawox پارٹنر کے طور پر سنبھالتے ہیں۔"
+    "title": "کلائنٹس"
   }
 }
