@@ -25,6 +25,7 @@ import {
   mediaToInstagram,
   textToInstagram,
 } from '@/lib/instagram/engine'
+import { engineSendMessenger, messengerTargetFor } from '@/lib/messenger/engine'
 import { getT } from '@/lib/i18n/translate'
 
 const t = getT('LibErrors')
@@ -82,6 +83,19 @@ async function engineSendBase(
   if (igTarget) {
     if (!instagram) throw new Error('This message type can\u2019t be sent on Instagram.')
     return engineSendInstagram(db, igTarget, {
+      accountId: args.accountId,
+      conversationId: args.conversationId,
+      outgoing: instagram.outgoing,
+      rowExtra: instagram.rowExtra,
+      finalRow: instagram.finalRow,
+      lastMessageText: message('').lastMessageText,
+    })
+  }
+
+  const fbTarget = await messengerTargetFor(db, args.accountId, args.conversationId)
+  if (fbTarget) {
+    if (!instagram) throw new Error('This message type can\u2019t be sent on Messenger.')
+    return engineSendMessenger(db, fbTarget, {
       accountId: args.accountId,
       conversationId: args.conversationId,
       outgoing: instagram.outgoing,
