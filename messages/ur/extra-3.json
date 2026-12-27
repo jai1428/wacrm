@@ -511,7 +511,8 @@
   "Settings": {
     "sections": {
       "privacy": "پرائیویسی اور سیکیورٹی",
-      "instagram": "Instagram"
+      "instagram": "Instagram",
+      "messenger": "Messenger"
     }
   },
   "TwoStep": {
