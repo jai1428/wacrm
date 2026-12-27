@@ -390,5 +390,23 @@
       "REELS": "रील",
       "POST": "पोस्ट"
     }
+  },
+  "ChannelsCard": {
+    "title": "चैनल के अनुसार चैट",
+    "description": "पिछले {days, plural, =1 {दिन} other {# दिनों}} में WhatsApp, Instagram और Messenger।",
+    "inbox": "इनबॉक्स",
+    "colChannel": "चैनल",
+    "colChats": "चैट",
+    "colNew": "नई",
+    "colMessages": "मैसेज आए / भेजे",
+    "colReplied": "जवाब दिया",
+    "colReplyTime": "आम जवाब समय",
+    "repliedHelp": "ग्राहक के कितने मैसेज को टीम, AI या बॉट से जवाब मिला।",
+    "replyTimeHelp": "ग्राहक के मैसेज से पहले जवाब तक के समय का बीच वाला मान।",
+    "none": "—",
+    "footnote": "चैट वे बातचीत हैं जिनमें इस अवधि में कोई मैसेज आया या गया; नई वे हैं जो इसी अवधि में शुरू हुईं। आम जवाब समय बीच वाला मान है, इसलिए एक धीमा जवाब इसे नहीं बिगाड़ता।",
+    "channel": {
+      "whatsapp": "WhatsApp"
+    }
   }
 }
