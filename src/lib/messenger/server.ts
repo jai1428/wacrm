@@ -100,7 +100,7 @@ export async function findOrCreateContact(
       name,
       messenger_id: psid,
       avatar_url: profile?.profilePic ?? null,
-      lead_source: 'Messenger',
+      lead_source: 'messenger',
     })
     .select('id')
     .single()

@@ -11,6 +11,7 @@ import { readCappedBody } from '@/lib/whatsapp/webhook-body'
 import { parseAppSecrets, verifyMetaWebhookSignature, verifyTokenMatches } from '@/lib/whatsapp/webhook-signature'
 import { parseMessengerWebhook } from '@/lib/messenger/webhook'
 import { loadPageByPageId, processMessengerEvent, type MessengerPageRow } from '@/lib/messenger/server'
+import { dispatchMessengerInbound } from '@/lib/messenger/inbound'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
@@ -85,6 +86,7 @@ export async function POST(request: Request) {
           const page = pages.get(ev.pageId)
           if (!page || page.status !== 'connected') continue
           const outcome = await processMessengerEvent(db, page, ev)
+          if (outcome.inbound) await dispatchMessengerInbound(db, page, outcome.inbound)
           if (outcome.result === 'skipped') {
             await db
               .from('messenger_pages')
