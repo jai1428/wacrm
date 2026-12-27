@@ -512,5 +512,25 @@
       "REELS": "ریل",
       "POST": "پوسٹ"
     }
+  },
+  "ChannelsCard": {
+    "title": "چینل کے لحاظ سے چیٹس",
+    "description": "پچھلے {days, plural, =1 {دن} other {# دنوں}} میں WhatsApp، Instagram اور Messenger۔",
+    "inbox": "ان باکس",
+    "colChannel": "چینل",
+    "colChats": "چیٹس",
+    "colNew": "نئی",
+    "colMessages": "پیغامات آئے / بھیجے",
+    "colReplied": "جواب دیا",
+    "colReplyTime": "عام جواب کا وقت",
+    "repliedHelp": "گاہک کے کتنے پیغامات کو ٹیم، AI یا بوٹ سے جواب ملا۔",
+    "replyTimeHelp": "گاہک کے پیغام سے پہلے جواب تک کے وقت کی درمیانی قدر۔",
+    "none": "—",
+    "footnote": "چیٹس وہ گفتگو ہیں جن میں اس مدت میں کوئی پیغام تھا؛ نئی وہ ہیں جو اسی مدت میں شروع ہوئیں۔ عام جواب کا وقت درمیانی قدر ہے، اس لیے ایک سست جواب اسے نہیں بگاڑتا۔",
+    "channel": {
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "messenger": "Messenger"
+    }
   }
 }

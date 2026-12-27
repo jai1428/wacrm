@@ -392,5 +392,12 @@
       "REELS": "रील",
       "POST": "पोस्ट"
     }
+  },
+  "ChannelsCard": {
+    "title": "चॅनलनुसार चॅट",
+    "description": "मागील {days, plural, =1 {दिवसात} other {# दिवसांत}} WhatsApp, Instagram आणि Messenger.",
+    "inbox": "इनबॉक्स",
+    "colChannel": "चॅनल",
+    "colChats": "चॅट"
   }
 }

@@ -356,5 +356,25 @@
       "REELS": "રીલ",
       "POST": "પોસ્ટ"
     }
+  },
+  "ChannelsCard": {
+    "title": "ચેનલ મુજબ ચેટ",
+    "description": "છેલ્લા {days, plural, =1 {દિવસમાં} other {# દિવસમાં}} WhatsApp, Instagram અને Messenger.",
+    "inbox": "ઇનબૉક્સ",
+    "colChannel": "ચેનલ",
+    "colChats": "ચેટ",
+    "colNew": "નવી",
+    "colMessages": "મેસેજ આવ્યા / મોકલ્યા",
+    "colReplied": "જવાબ આપ્યો",
+    "colReplyTime": "સામાન્ય જવાબ સમય",
+    "repliedHelp": "ગ્રાહકના કેટલા મેસેજને ટીમ, AI અથવા બૉટ તરફથી જવાબ મળ્યો.",
+    "replyTimeHelp": "ગ્રાહકના મેસેજથી પહેલા જવાબ સુધીના સમયનું વચ્ચેનું મૂલ્ય.",
+    "none": "—",
+    "footnote": "ચેટ એટલે આ સમયગાળામાં મેસેજ ધરાવતી વાતચીત; નવી એટલે આ સમયગાળામાં શરૂ થયેલી. સામાન્ય જવાબ સમય વચ્ચેનું મૂલ્ય છે, તેથી એક ધીમો જવાબ તેને બગાડતો નથી.",
+    "channel": {
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "messenger": "Messenger"
+    }
   }
 }

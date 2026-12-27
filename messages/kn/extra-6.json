@@ -171,5 +171,25 @@
       "REELS": "ರೀಲ್",
       "POST": "ಪೋಸ್ಟ್"
     }
+  },
+  "ChannelsCard": {
+    "title": "ಚಾನೆಲ್ ಪ್ರಕಾರ ಚಾಟ್‌ಗಳು",
+    "description": "ಕಳೆದ {days, plural, =1 {ದಿನದಲ್ಲಿ} other {# ದಿನಗಳಲ್ಲಿ}} WhatsApp, Instagram ಮತ್ತು Messenger.",
+    "inbox": "ಇನ್‌ಬಾಕ್ಸ್",
+    "colChannel": "ಚಾನೆಲ್",
+    "colChats": "ಚಾಟ್‌ಗಳು",
+    "colNew": "ಹೊಸವು",
+    "colMessages": "ಬಂದ / ಕಳುಹಿಸಿದ ಸಂದೇಶಗಳು",
+    "colReplied": "ಉತ್ತರಿಸಿದವು",
+    "colReplyTime": "ಸಾಮಾನ್ಯ ಉತ್ತರ ಸಮಯ",
+    "repliedHelp": "ಗ್ರಾಹಕರ ಸಂದೇಶಗಳಲ್ಲಿ ತಂಡ, AI ಅಥವಾ ಬಾಟ್‌ನಿಂದ ಉತ್ತರ ಪಡೆದವುಗಳ ಪಾಲು.",
+    "replyTimeHelp": "ಗ್ರಾಹಕರ ಸಂದೇಶದಿಂದ ಮೊದಲ ಉತ್ತರದವರೆಗಿನ ಸಮಯದ ಮಧ್ಯದ ಮೌಲ್ಯ.",
+    "none": "—",
+    "footnote": "ಚಾಟ್‌ಗಳು ಎಂದರೆ ಈ ಅವಧಿಯಲ್ಲಿ ಸಂದೇಶ ಇರುವ ಸಂಭಾಷಣೆಗಳು; ಹೊಸವು ಈ ಅವಧಿಯಲ್ಲಿ ಆರಂಭವಾದವು. ಸಾಮಾನ್ಯ ಉತ್ತರ ಸಮಯ ಮಧ್ಯದ ಮೌಲ್ಯ, ಆದ್ದರಿಂದ ಒಂದು ತಡವಾದ ಉತ್ತರ ಅದನ್ನು ಬದಲಿಸುವುದಿಲ್ಲ.",
+    "channel": {
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "messenger": "Messenger"
+    }
   }
 }

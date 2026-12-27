@@ -1,0 +1,21 @@
+{
+  "ChannelsCard": {
+    "description": "গত {days, plural, =1 {দিনে} other {# দিনে}} WhatsApp, Instagram এবং Messenger।",
+    "inbox": "ইনবক্স",
+    "colChannel": "চ্যানেল",
+    "colChats": "চ্যাট",
+    "colNew": "নতুন",
+    "colMessages": "মেসেজ এসেছে / গেছে",
+    "colReplied": "উত্তর দেওয়া",
+    "colReplyTime": "সাধারণ উত্তরের সময়",
+    "repliedHelp": "গ্রাহকের কত মেসেজ টিম, AI বা বট থেকে উত্তর পেয়েছে।",
+    "replyTimeHelp": "গ্রাহকের মেসেজ থেকে প্রথম উত্তর পর্যন্ত সময়ের মাঝের মান।",
+    "none": "—",
+    "footnote": "চ্যাট হল যেসব কথোপকথনে এই সময়ে কোনো মেসেজ ছিল; নতুন হল যেগুলো এই সময়ে শুরু হয়েছে। সাধারণ উত্তরের সময় মাঝের মান, তাই একটি ধীর উত্তর এটিকে বদলায় না।",
+    "channel": {
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "messenger": "Messenger"
+    }
+  }
+}
