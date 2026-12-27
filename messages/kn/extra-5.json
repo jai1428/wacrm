@@ -1,6 +1,7 @@
 {
   "Privacy": {
     "delete": {
+      "typeName": "ದೃಢೀಕರಿಸಲು ವರ್ಕ್‌ಸ್ಪೇಸ್ ಹೆಸರು ({name}) ಟೈಪ್ ಮಾಡಿ",
       "keep": "ವರ್ಕ್‌ಸ್ಪೇಸ್ ಉಳಿಸಿ",
       "confirm": "14 ದಿನಗಳಲ್ಲಿ ಅಳಿಸಿ",
       "scheduled": "ಈ ವರ್ಕ್‌ಸ್ಪೇಸ್ {date} ರಂದು ಅಳಿಸಲ್ಪಡುತ್ತದೆ.",
@@ -235,15 +236,19 @@
       "filterInstagram": "Instagram",
       "channelInstagram": "Instagram",
       "sourceLabel": "ಇಲ್ಲಿಂದ ಚಾಟ್‌ಗಳನ್ನು ತೋರಿಸಿ",
-      "sourceAll": "ಎಲ್ಲಾ ಚಾನೆಲ್‌ಗಳು"
+      "sourceAll": "ಎಲ್ಲಾ ಚಾನೆಲ್‌ಗಳು",
+      "filterMessenger": "Messenger",
+      "channelMessenger": "Messenger"
     },
     "messageThread": {
-      "channelInstagram": "Instagram"
+      "channelInstagram": "Instagram",
+      "channelMessenger": "Messenger"
     },
     "composer": {
       "instagramWindowHint": "Instagram ನಲ್ಲಿ ಗ್ರಾಹಕರ ಕೊನೆಯ ಮೆಸೇಜ್‌ನ 24 ಗಂಟೆಗಳ ಒಳಗೆ ಮಾತ್ರ ಉತ್ತರಿಸಬಹುದು. ಅವರು ಮತ್ತೆ ಮೆಸೇಜ್ ಮಾಡಿದಾಗ ನೀವು ಮತ್ತೆ ಉತ್ತರಿಸಬಹುದು.",
       "instagramLimit": "{used}/{max} ಬೈಟ್. Instagram ಮೆಸೇಜ್‌ಗಳಿಗೆ {max} ಬೈಟ್ ಮಿತಿ ಇದೆ.",
-      "instagramNoButtons": "ಬಟನ್‌ಗಳು WhatsApp ಗೆ ಮಾತ್ರ. Instagram ಗಾಗಿ ಒಂದು ಟೆಕ್ಸ್ಟ್ ಕ್ವಿಕ್ ರಿಪ್ಲೈ ಆಯ್ಕೆಮಾಡಿ."
+      "instagramNoButtons": "ಬಟನ್‌ಗಳು WhatsApp ಗೆ ಮಾತ್ರ. Instagram ಗಾಗಿ ಒಂದು ಟೆಕ್ಸ್ಟ್ ಕ್ವಿಕ್ ರಿಪ್ಲೈ ಆಯ್ಕೆಮಾಡಿ.",
+      "messengerWindowHint": "Messenger ನಲ್ಲಿ ಗ್ರಾಹಕರ ಕೊನೆಯ ಸಂದೇಶದ 24 ಗಂಟೆಗಳೊಳಗೆ ಮಾತ್ರ ಉತ್ತರಿಸಬಹುದು. ಅವರು Page ಗೆ ಮತ್ತೆ ಸಂದೇಶ ಕಳುಹಿಸಿದ ನಂತರ ನೀವು ಉತ್ತರಿಸಬಹುದು."
     }
   },
   "InstagramSettings": {
@@ -409,8 +414,6 @@
     "unmute": "ಅನ್‌ಮ್ಯೂಟ್ ಮಾಡಿ",
     "hangUp": "ಕರೆ ಕಡಿತಗೊಳಿಸಿ",
     "callName": "{name} ಅವರಿಗೆ ಕರೆ ಮಾಡಿ",
-    "checking": "ನೀವು ಕರೆ ಮಾಡಬಹುದೇ ಎಂದು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…",
-    "needPermission": "ಈ ಗ್ರಾಹಕರು ಇನ್ನೂ ನಿಮ್ಮ ವ್ಯವಹಾರಕ್ಕೆ ಕರೆ ಮಾಡಲು ಅನುಮತಿ ನೀಡಿಲ್ಲ. ಮೊದಲು ಅವರನ್ನು ಕೇಳಿ; ಅವರು Allow ಒತ್ತಿದ ನಂತರ ನೀವು ಕರೆ ಮಾಡಬಹುದು.",
-    "windowClosed": "ಈ ಗ್ರಾಹಕರು ಇನ್ನೂ ಕರೆಗಳಿಗೆ ಅನುಮತಿ ನೀಡಿಲ್ಲ, ಮತ್ತು ಅವರ ಕೊನೆಯ ಸಂದೇಶ 24 ಗಂಟೆಗಳಿಗಿಂತ ಹಳೆಯದು, ಆದ್ದರಿಂದ WhatsApp ಈಗ ಕೇಳಲು ಬಿಡುವುದಿಲ್ಲ. ನಿಮಗೆ ಸಂದೇಶ ಕಳುಹಿಸಲು ಅವರಿಗೆ ಹೇಳಿ, ಅಥವಾ ಕರೆ ಅನುಮತಿ ವಿನಂತಿ ಇರುವ ಟೆಂಪ್ಲೇಟ್‌ನಲ್ಲಿ ಕೇಳಿ."
+    "checking": "ನೀವು ಕರೆ ಮಾಡಬಹುದೇ ಎಂದು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…"
   }
 }
