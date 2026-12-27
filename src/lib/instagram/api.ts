@@ -1,13 +1,46 @@
-// Instagram channel (roadmap #35): calls to the Instagram API with
-// Instagram Login (graph.instagram.com). Server only; tokens are the
-// account's long-lived Instagram user access token.
+// Instagram channel (roadmap #35): calls to the Instagram API. Server only.
+//
+// Two kinds of token work:
+//  - Instagram Login: a long-lived Instagram user token ("IG…"), used on
+//    graph.instagram.com with /me, renewed every 60 days.
+//  - Unified Login (the only setup Meta offers new apps): a business
+//    system-user token ("EAA…") that never expires, used on
+//    graph.facebook.com with the Instagram account id instead of /me.
 
 import { metaApiVersion } from '@/lib/whatsapp/meta-version'
 
 export const IG_GRAPH_HOST = 'https://graph.instagram.com'
 
+export const FB_GRAPH_HOST = 'https://graph.facebook.com'
+
 export function igApiBase(version: string = metaApiVersion()): string {
   return `${IG_GRAPH_HOST}/${version}`
+}
+
+/** Instagram Login tokens start with "IG"; anything else is a Facebook-side (Unified Login) token. */
+export function isInstagramLoginToken(token: string): boolean {
+  return token.startsWith('IG')
+}
+
+/** API base for this token. */
+export function igBase(token: string, version: string = metaApiVersion()): string {
+  return isInstagramLoginToken(token) ? `${IG_GRAPH_HOST}/${version}` : `${FB_GRAPH_HOST}/${version}`
+}
+
+// Unified Login tokens can't use /me for the Instagram account, so the
+// account id is remembered whenever a token is loaded from the database.
+const accountByToken = new Map<string, string>()
+
+export function rememberIgAccount(token: string, igUserId: string): void {
+  if (!isInstagramLoginToken(token) && /^\d{5,30}$/.test(igUserId)) accountByToken.set(token, igUserId)
+}
+
+/** The path segment for the business account: "me", or its id for Unified Login tokens. */
+export function igMe(token: string): string {
+  if (isInstagramLoginToken(token)) return 'me'
+  const id = accountByToken.get(token)
+  if (!id) throw new InstagramApiError('Instagram account unknown for this token', 400)
+  return id
 }
 
 /** A failed Instagram call, with Meta's own message when there is one. */
@@ -61,6 +94,7 @@ export interface IgProfile {
 
 /** The professional account a token belongs to. Also checks the token works. */
 export async function fetchIgProfile(token: string, fetchImpl: FetchLike = fetch): Promise<IgProfile> {
+  if (!isInstagramLoginToken(token)) return fetchUnifiedProfile(token, fetchImpl)
   const url = `${igApiBase()}/me?fields=user_id,username,name,profile_picture_url`
   const body = await call<{ user_id?: string | number; id?: string; username?: string; name?: string; profile_picture_url?: string }>(
     url,
@@ -77,10 +111,49 @@ export async function fetchIgProfile(token: string, fetchImpl: FetchLike = fetch
   }
 }
 
+/** Instagram account ids a Unified Login token was granted, read from the token's own scopes. */
+export function instagramIdsFromScopes(scopes: { scope?: string; target_ids?: (string | number)[] }[] | undefined): string[] {
+  const ids = new Set<string>()
+  for (const s of scopes ?? []) {
+    if (!s.scope?.startsWith('instagram')) continue
+    for (const id of s.target_ids ?? []) ids.add(String(id))
+  }
+  return [...ids].filter((id) => /^\d{5,30}$/.test(id))
+}
+
+async function fetchUnifiedProfile(token: string, fetchImpl: FetchLike): Promise<IgProfile> {
+  const base = igBase(token)
+  const debug = await call<{ data?: { is_valid?: boolean; granular_scopes?: { scope?: string; target_ids?: (string | number)[] }[] } }>(
+    `${base}/debug_token?input_token=${encodeURIComponent(token)}`,
+    { headers: { Authorization: `Bearer ${token}` } },
+    fetchImpl
+  )
+  if (debug.data?.is_valid === false) throw new InstagramApiError('This access token is not valid', 400, 190)
+  const [id] = instagramIdsFromScopes(debug.data?.granular_scopes)
+  if (!id) {
+    throw new InstagramApiError(
+      'This token has no Instagram account. In your Meta app, generate it with an Instagram account selected.',
+      400
+    )
+  }
+  const body = await call<{ id?: string; username?: string; name?: string; profile_picture_url?: string }>(
+    `${base}/${id}?fields=id,username,name,profile_picture_url`,
+    { headers: { Authorization: `Bearer ${token}` } },
+    fetchImpl
+  )
+  rememberIgAccount(token, id)
+  return {
+    igUserId: id,
+    username: body.username ?? null,
+    name: body.name ?? null,
+    profilePictureUrl: body.profile_picture_url ?? null,
+  }
+}
+
 /** Ask Instagram to send this account's messages and comments to our webhook. */
 export async function subscribeToMessages(token: string, fetchImpl: FetchLike = fetch): Promise<void> {
   await call<{ success?: boolean }>(
-    `${igApiBase()}/me/subscribed_apps?subscribed_fields=messages,comments`,
+    `${igBase(token)}/${igMe(token)}/subscribed_apps?subscribed_fields=messages,comments`,
     { method: 'POST', headers: { Authorization: `Bearer ${token}` } },
     fetchImpl
   )
@@ -109,7 +182,7 @@ export async function fetchIgUser(token: string, igsid: string, fetchImpl: Fetch
   if (!/^\d{5,30}$/.test(igsid)) return null
   try {
     const body = await call<{ name?: string; username?: string; profile_pic?: string }>(
-      `${igApiBase()}/${igsid}?fields=name,username,profile_pic`,
+      `${igBase(token)}/${igsid}?fields=name,username,profile_pic`,
       { headers: { Authorization: `Bearer ${token}` } },
       fetchImpl
     )
@@ -147,7 +220,7 @@ export async function sendIgMessage(
         : { text: message.text }
       : { attachment: { type: message.kind, payload: { url: message.url } } }
   const body = await call<{ message_id?: string; recipient_id?: string }>(
-    `${igApiBase()}/me/messages`,
+    `${igBase(token)}/${igMe(token)}/messages`,
     {
       method: 'POST',
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
@@ -163,7 +236,7 @@ export async function sendIgMessage(
 export async function sendIgTyping(token: string, recipientIgsid: string, fetchImpl: FetchLike = fetch): Promise<void> {
   try {
     await call<{ recipient_id?: string }>(
-      `${igApiBase()}/me/messages`,
+      `${igBase(token)}/${igMe(token)}/messages`,
       {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
