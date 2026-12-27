@@ -6,6 +6,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { findExistingContact } from '@/lib/contacts/dedupe'
 import { normalizePhone } from '@/lib/whatsapp/phone-utils'
+import { endAiCall, maybeAnswerWithAi } from '@/lib/voice/agent'
 import { endedStatus, parseCallsChange, type CallEvent } from './webhook'
 
 interface WaAccount {
@@ -84,6 +85,8 @@ async function applyEvent(db: SupabaseClient, acct: WaAccount, ev: CallEvent): P
         created_at: ev.at,
       })
       if (error && error.code !== '23505') console.error('[calls] inbound insert failed:', error.message)
+      // Voice AI agent (roadmap #34A): answers now or after the wait.
+      if (!error) await maybeAnswerWithAi(db, acct.accountId, ev.callId)
       return
     }
     // Our outgoing call: Meta's answer lets the agent's browser connect.
@@ -97,7 +100,7 @@ async function applyEvent(db: SupabaseClient, acct: WaAccount, ev: CallEvent): P
 
   const { data: row } = await db
     .from('whatsapp_calls')
-    .select('id, status, direction')
+    .select('id, status, direction, ai_session_id')
     .eq('call_id', ev.callId)
     .eq('account_id', acct.accountId)
     .maybeSingle()
@@ -113,6 +116,7 @@ async function applyEvent(db: SupabaseClient, acct: WaAccount, ev: CallEvent): P
     return
   }
 
+  if (row.ai_session_id) await endAiCall(db, acct.accountId, row.ai_session_id as string)
   const status = endedStatus(row.status as string, ev, row.direction as 'inbound' | 'outbound')
   await db
     .from('whatsapp_calls')
