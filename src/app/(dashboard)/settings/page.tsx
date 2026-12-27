@@ -12,6 +12,7 @@ import { ProfileForm } from '@/components/settings/profile-form';
 import { SecurityPanel } from '@/components/settings/security-panel';
 import { AppearancePanel } from '@/components/settings/appearance-panel';
 import { WhatsAppConfig } from '@/components/settings/whatsapp-config';
+import { NumberToolsCard } from '@/components/settings/number-tools';
 import { InstagramSettings } from '@/components/settings/instagram-settings';
 import { MessengerSettings } from '@/components/settings/messenger-settings';
 import { CallingSettingsCard } from '@/components/settings/calling-settings-card';
@@ -91,6 +92,7 @@ function SettingsPageInner() {
       <>
         <WhatsAppConfig />
         <CallingSettingsCard />
+        <NumberToolsCard />
       </>
     ),
     instagram: <InstagramSettings />,

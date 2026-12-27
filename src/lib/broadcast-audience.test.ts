@@ -509,3 +509,11 @@ describe('instagramOnly', () => {
     expect(instagramOnly({ ...base, phone: '' })).toBe(false);
   });
 });
+
+describe('blocked contacts', () => {
+  it('leaves contacts blocked on WhatsApp out of broadcasts', async () => {
+    const { instagramOnly } = await import('./broadcast-audience');
+    expect(instagramOnly({ id: 'c1', phone: '919876543210', wa_blocked_at: '2026-12-27T10:00:00Z' } as never)).toBe(true);
+    expect(instagramOnly({ id: 'c2', phone: '919876543210', wa_blocked_at: null } as never)).toBe(false);
+  });
+});

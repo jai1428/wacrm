@@ -159,6 +159,11 @@ function describeInstagram(row: ActivityRow, who: string): string | null {
   if (row.entity_type === 'whatsapp' && row.action === 'calling_on') return `${who} turned on WhatsApp Calling`;
   if (row.entity_type === 'whatsapp' && row.action === 'calling_off') return `${who} turned off WhatsApp Calling`;
   if (row.entity_type === 'whatsapp' && row.action === 'calling_changed') return `${who} changed the WhatsApp Calling settings`;
+  // Number tools (roadmap #39).
+  if (row.entity_type === 'whatsapp' && row.action === 'contact_blocked') return `${who} blocked ${row.entity_label ?? 'a contact'} on WhatsApp`;
+  if (row.entity_type === 'whatsapp' && row.action === 'contact_unblocked') return `${who} unblocked ${row.entity_label ?? 'a contact'} on WhatsApp`;
+  if (row.entity_type === 'whatsapp' && row.action === 'username_set') return `${who} set the WhatsApp username to ${row.entity_label ?? 'a new name'}`;
+  if (row.entity_type === 'whatsapp' && row.action === 'username_removed') return `${who} removed the WhatsApp username`;
   // Messenger channel lines.
   if (row.entity_type === 'messenger') {
     const page = row.entity_label ? `the Facebook Page "${row.entity_label}"` : 'a Facebook Page'
