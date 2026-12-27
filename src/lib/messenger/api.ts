@@ -69,6 +69,20 @@ export async function subscribePage(token: string, pageId: string, fetchImpl: Fe
   )
 }
 
+/** Apps subscribed to the Page's webhooks, and their fields (for diagnostics). */
+export async function fetchPageSubscriptions(
+  token: string,
+  pageId: string,
+  fetchImpl: FetchLike = fetch
+): Promise<{ id: string; name: string | null; fields: string[] }[]> {
+  const body = await call<{ data?: { id?: string; name?: string; subscribed_fields?: string[] }[] }>(
+    `${fbApiBase()}/${pageId}/subscribed_apps`,
+    { headers: auth(token) },
+    fetchImpl
+  )
+  return (body.data ?? []).map((a) => ({ id: String(a.id ?? ''), name: a.name ?? null, fields: a.subscribed_fields ?? [] }))
+}
+
 export interface MessengerUser {
   name: string | null
   profilePic: string | null

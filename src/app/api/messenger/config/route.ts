@@ -12,7 +12,7 @@ import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { supabaseAdmin } from '@/lib/ai/admin-client'
 import { getBaseUrl } from '@/lib/http/base-url'
 import { decrypt, encrypt } from '@/lib/whatsapp/encryption'
-import { explainMessengerError, fetchPageProfile, subscribePage } from '@/lib/messenger/api'
+import { explainMessengerError, fetchPageProfile, fetchPageSubscriptions, subscribePage } from '@/lib/messenger/api'
 import { logMessengerActivity } from '@/lib/messenger/server'
 
 export const dynamic = 'force-dynamic'
@@ -48,9 +48,52 @@ async function status(accountId: string, request: Request) {
   }
 }
 
+/**
+ * ?check=1: subscribe the Page to Messenger webhooks again and report
+ * which apps Facebook has on the Page, plus when Facebook last reached
+ * Metawox. Never returns the token.
+ */
+async function check(accountId: string) {
+  const db = supabaseAdmin()
+  const { data } = await db
+    .from('messenger_pages')
+    .select('page_id, access_token, last_webhook_at, last_error')
+    .eq('account_id', accountId)
+    .maybeSingle()
+  if (!data) return { connected: false }
+  let token: string
+  try {
+    token = decrypt(String(data.access_token))
+  } catch {
+    return { connected: true, error: 'Stored token could not be read. Replace the token.' }
+  }
+  const pageId = String(data.page_id)
+  let resubscribe = 'ok'
+  try {
+    await subscribePage(token, pageId)
+  } catch (err) {
+    resubscribe = explainMessengerError(err)
+  }
+  let apps: { id: string; name: string | null; fields: string[] }[] | string
+  try {
+    apps = await fetchPageSubscriptions(token, pageId)
+  } catch (err) {
+    apps = explainMessengerError(err)
+  }
+  return {
+    connected: true,
+    pageId,
+    resubscribe,
+    apps,
+    lastWebhookAt: (data.last_webhook_at as string | null) ?? null,
+    lastError: (data.last_error as string | null) ?? null,
+  }
+}
+
 export async function GET(request: Request) {
   try {
     const ctx = await requireRole('admin')
+    if (new URL(request.url).searchParams.get('check') === '1') return NextResponse.json(await check(ctx.accountId))
     return NextResponse.json(await status(ctx.accountId, request))
   } catch (err) {
     return toErrorResponse(err)
