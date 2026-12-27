@@ -8,6 +8,7 @@
 //    graph.facebook.com with the Instagram account id instead of /me.
 
 import { metaApiVersion } from '@/lib/whatsapp/meta-version'
+import { parseAppSecrets } from '@/lib/whatsapp/webhook-signature'
 
 export const IG_GRAPH_HOST = 'https://graph.instagram.com'
 
@@ -121,13 +122,45 @@ export function instagramIdsFromScopes(scopes: { scope?: string; target_ids?: (s
   return [...ids].filter((id) => /^\d{5,30}$/.test(id))
 }
 
+type DebugInfo = { data?: { is_valid?: boolean; granular_scopes?: { scope?: string; target_ids?: (string | number)[] }[] } }
+
+/**
+ * Meta only inspects a system-user token for the app itself (an app
+ * access token: app id + app secret). The app id is the token's own app
+ * (or META_APP_ID); the secret from META_APP_SECRET or
+ * INSTAGRAM_APP_SECRET (each may hold several, comma-separated).
+ */
+async function debugUnifiedToken(token: string, fetchImpl: FetchLike): Promise<DebugInfo> {
+  const base = igBase(token)
+  let appId = ''
+  try {
+    const app = await call<{ id?: string }>(`${base}/app`, { headers: { Authorization: `Bearer ${token}` } }, fetchImpl)
+    appId = app.id ?? ''
+  } catch {
+    appId = process.env.META_APP_ID?.trim() ?? ''
+  }
+  const secrets = [...parseAppSecrets(process.env.META_APP_SECRET), ...parseAppSecrets(process.env.INSTAGRAM_APP_SECRET)]
+  if (!appId || secrets.length === 0) {
+    throw new InstagramApiError('Metawox is missing the Meta app secret (META_APP_SECRET) needed to check this token.', 500)
+  }
+  let lastError: unknown = null
+  for (const secret of secrets) {
+    try {
+      return await call<DebugInfo>(
+        `${base}/debug_token?input_token=${encodeURIComponent(token)}&access_token=${encodeURIComponent(`${appId}|${secret}`)}`,
+        {},
+        fetchImpl
+      )
+    } catch (err) {
+      lastError = err
+    }
+  }
+  throw lastError
+}
+
 async function fetchUnifiedProfile(token: string, fetchImpl: FetchLike): Promise<IgProfile> {
   const base = igBase(token)
-  const debug = await call<{ data?: { is_valid?: boolean; granular_scopes?: { scope?: string; target_ids?: (string | number)[] }[] } }>(
-    `${base}/debug_token?input_token=${encodeURIComponent(token)}`,
-    { headers: { Authorization: `Bearer ${token}` } },
-    fetchImpl
-  )
+  const debug = await debugUnifiedToken(token, fetchImpl)
   if (debug.data?.is_valid === false) throw new InstagramApiError('This access token is not valid', 400, 190)
   const [id] = instagramIdsFromScopes(debug.data?.granular_scopes)
   if (!id) {
