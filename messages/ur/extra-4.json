@@ -173,7 +173,9 @@
     "conversationList": {
       "filterWhatsApp": "WhatsApp",
       "filterInstagram": "Instagram",
-      "channelInstagram": "Instagram"
+      "channelInstagram": "Instagram",
+      "sourceLabel": "یہاں سے چیٹس دکھائیں",
+      "sourceAll": "تمام چینلز"
     },
     "messageThread": {
       "channelInstagram": "Instagram"

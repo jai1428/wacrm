@@ -52,7 +52,9 @@
     "conversationList": {
       "filterWhatsApp": "WhatsApp",
       "filterInstagram": "Instagram",
-      "channelInstagram": "Instagram"
+      "channelInstagram": "Instagram",
+      "sourceLabel": "येथील चॅट दाखवा",
+      "sourceAll": "सर्व चॅनेल"
     },
     "messageThread": {
       "channelInstagram": "Instagram"
