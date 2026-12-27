@@ -1068,7 +1068,10 @@ export function MessageThread({
           <div className="min-w-0">
             <h2 className="flex items-center gap-1.5 truncate text-sm font-semibold text-foreground">
               <span className="truncate">{displayName}</span>
-              <ChannelPill channel={conversation.channel} label={t.has("channelInstagram") ? t("channelInstagram") : "Instagram"} />
+              <ChannelPill
+                channel={conversation.channel}
+                label={conversation.channel === "messenger" ? t("channelMessenger") : t.has("channelInstagram") ? t("channelInstagram") : "Instagram"}
+              />
             </h2>
             <p className="truncate text-xs text-muted-foreground">
               {contactHandle(contact)}
@@ -1089,7 +1092,7 @@ export function MessageThread({
         </div>
 
         <div className="flex items-center gap-2">
-          {conversation.channel !== "instagram" && (
+          {(conversation.channel ?? "whatsapp") === "whatsapp" && (
             <CallButton conversationId={conversation.id} name={displayName} hasPhone={!!contact.phone?.trim()} />
           )}
           {/* Contact-panel toggle — desktop only. The contact sidebar
@@ -1349,7 +1352,7 @@ export function MessageThread({
         reopening={reopening}
         replyTo={replyTo}
         onClearReply={() => setReplyTo(null)}
-        channel={conversation.channel === "instagram" ? "instagram" : "whatsapp"}
+        channel={conversation.channel === "instagram" || conversation.channel === "messenger" ? conversation.channel : "whatsapp"}
       />
 
       <TemplatePicker

@@ -159,6 +159,13 @@ function describeInstagram(row: ActivityRow, who: string): string | null {
   if (row.entity_type === 'whatsapp' && row.action === 'calling_on') return `${who} turned on WhatsApp Calling`;
   if (row.entity_type === 'whatsapp' && row.action === 'calling_off') return `${who} turned off WhatsApp Calling`;
   if (row.entity_type === 'whatsapp' && row.action === 'calling_changed') return `${who} changed the WhatsApp Calling settings`;
+  // Messenger channel lines.
+  if (row.entity_type === 'messenger') {
+    const page = row.entity_label ? `the Facebook Page "${row.entity_label}"` : 'a Facebook Page'
+    if (row.action === 'messenger_connected') return `${who} connected ${page} to the inbox (Messenger)`
+    if (row.action === 'messenger_disconnected') return `${who} disconnected ${page} from Messenger`
+    return null
+  }
   if (row.entity_type !== 'instagram') return null;
   const rule = `"${row.entity_label ?? 'comment rule'}"`;
   if (row.action === 'instagram_rule_added') return `${who} added the comment auto-reply ${rule}`;
