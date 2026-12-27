@@ -62,3 +62,18 @@ describe('parseRuleInput for Facebook', () => {
     expect(ig).toMatchObject({ ok: true, value: { channel: 'instagram', media_id: null } })
   })
 })
+
+describe('replyParent', () => {
+  it('treats the post or a photo of the same owner as top level', async () => {
+    const { replyParent } = await import('./feed')
+    expect(replyParent(null, '111_222')).toBeNull()
+    expect(replyParent('111_222', '111_222')).toBeNull()
+    expect(replyParent('111_333', '111_222')).toBeNull()
+  })
+  it('keeps a comment parent as a reply', async () => {
+    const { replyParent } = await import('./feed')
+    expect(replyParent('222_999', '111_222')).toBe('222_999')
+    expect(replyParent('333_999', '111_222')).toBe('333_999')
+    expect(replyParent('999', null)).toBe('999')
+  })
+})

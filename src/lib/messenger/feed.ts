@@ -17,6 +17,20 @@ export interface FbCommentEvent {
 type Raw = Record<string, unknown>
 const str = (v: unknown): string | null => (typeof v === 'string' && v ? v : typeof v === 'number' ? String(v) : null)
 
+/**
+ * The parent comment of a reply, or null for a top-level comment. A
+ * top-level comment's parent is the post itself, or for photo posts the
+ * photo, whose id starts with the same owner id as the post id
+ * ("{owner}_{object}"). A reply's parent is a comment, whose id starts
+ * with the post's object id instead.
+ */
+export function replyParent(parent: string | null, postId: string | null): string | null {
+  if (!parent || parent === postId) return null
+  const owner = (id: string) => (id.includes('_') ? id.split('_')[0] : null)
+  if (postId && owner(parent) && owner(parent) === owner(postId)) return null
+  return parent
+}
+
 export function parseFbFeedComments(body: unknown): FbCommentEvent[] {
   if (!body || typeof body !== 'object') return []
   const b = body as Raw
@@ -39,7 +53,7 @@ export function parseFbFeedComments(body: unknown): FbCommentEvent[] {
       out.push({
         pageId,
         commentId,
-        parentId: parent && parent !== postId ? parent : null,
+        parentId: replyParent(parent, postId),
         postId,
         fromId,
         fromName: str(from.name),
