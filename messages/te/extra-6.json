@@ -1,5 +1,11 @@
 {
   "Calls": {
+    "openChat": "చాట్ తెరవండి",
+    "incomingTitle": "WhatsApp కాల్ వస్తోంది",
+    "answer": "సమాధానం ఇవ్వండి",
+    "decline": "తిరస్కరించండి",
+    "moreWaiting": "{count, plural, =1 {మరో 1 కాల్ వేచి ఉంది} other {మరో # కాల్స్ వేచి ఉన్నాయి}}",
+    "calling": "కాల్ చేస్తోంది…",
     "connecting": "కనెక్ట్ అవుతోంది…",
     "mute": "మ్యూట్ చేయండి",
     "unmute": "అన్‌మ్యూట్ చేయండి",
@@ -52,6 +58,50 @@
       "FRIDAY": "శుక్రవారం",
       "SATURDAY": "శనివారం",
       "SUNDAY": "ఆదివారం"
+    }
+  },
+  "MessengerSettings": {
+    "title": "Messenger",
+    "desc": "మీ Page Facebook Messenger చాట్‌లకు Metawox ఇన్‌బాక్స్ నుంచే సమాధానం ఇవ్వండి, WhatsApp మరియు Instagram పక్కనే.",
+    "notAdmin": "వర్క్‌స్పేస్ ఓనర్లు మరియు అడ్మిన్లు మాత్రమే Messenger కనెక్షన్‌ను నిర్వహించగలరు.",
+    "loading": "లోడ్ అవుతోంది…",
+    "accountTitle": "Facebook Page",
+    "notConnected": "ఇంకా ఏ Facebook Page కనెక్ట్ కాలేదు.",
+    "connectedAs": "{handle}కి కనెక్ట్ అయింది. కొత్త Messenger చాట్‌లు ఇన్‌బాక్స్‌లోకి వస్తాయి.",
+    "disconnectedAs": "{handle} డిస్‌కనెక్ట్ అయింది. మళ్లీ కనెక్ట్ చేయడానికి కొత్త Page యాక్సెస్ టోకెన్ జోడించండి.",
+    "statusConnected": "కనెక్ట్ అయింది",
+    "statusDisconnected": "డిస్‌కనెక్ట్ అయింది",
+    "lastError": "Facebook చెప్పిన చివరి సమస్య: {message}",
+    "openChats": "Messenger చాట్‌లు తెరవండి",
+    "replaceAccess": "టోకెన్ మార్చండి",
+    "disconnect": "డిస్‌కనెక్ట్ చేయండి",
+    "cancel": "రద్దు చేయండి",
+    "accessLabel": "Page యాక్సెస్ టోకెన్",
+    "accessPlaceholder": "Meta నుంచి Page యాక్సెస్ టోకెన్ పేస్ట్ చేయండి",
+    "accessHelp": "మీ Meta యాప్‌లో Messenger → API setup తెరిచి మీ Page కోసం దీన్ని రూపొందించండి. Metawox దీన్ని ఎన్‌క్రిప్ట్ చేసి ఉంచుతుంది, మళ్లీ ఎప్పుడూ చూపించదు.",
+    "connect": "Page కనెక్ట్ చేయండి",
+    "connecting": "కనెక్ట్ అవుతోంది…",
+    "connectedToast": "Facebook Page కనెక్ట్ అయింది",
+    "disconnectedToast": "Facebook Page డిస్‌కనెక్ట్ అయింది",
+    "setupTitle": "మీ Meta యాప్‌లో వెబ్‌హుక్ సెటప్",
+    "setupDesc": "Facebook కొత్త Messenger చాట్‌లను వెబ్‌హుక్ ద్వారా Metawoxకి పంపుతుంది. మీ Meta యాప్‌లో దీన్ని ఒకసారి సెట్ చేయండి.",
+    "step1": "Meta for Developersలో మీ యాప్ తెరిచి Messenger యూజ్ కేస్ జోడించండి.",
+    "step2": "మీ Facebook Page కోసం Page యాక్సెస్ టోకెన్ రూపొందించి పైన పేస్ట్ చేయండి.",
+    "step3": "వెబ్‌హుక్‌లో కింద చూపిన callback URL మరియు verify టోకెన్ పేస్ట్ చేసి, verify చేయండి.",
+    "step4": "messages, messaging_postbacks మరియు message_echoes ఫీల్డ్‌లకు సబ్‌స్క్రైబ్ చేయండి.",
+    "callbackUrl": "Callback URL",
+    "verifyCode": "Verify టోకెన్",
+    "verifyCodeLater": "Page కనెక్ట్ చేసిన తర్వాత మీ verify టోకెన్ ఇక్కడ కనిపిస్తుంది.",
+    "copy": "కాపీ చేయండి",
+    "copied": "కాపీ అయింది",
+    "reviewNote": "Meta మీ యాప్‌ను Messenger కోసం ఆమోదించే వరకు, యాప్‌లో రోల్ ఉన్నవారు మాత్రమే దీని ద్వారా మీ Pageకి మెసేజ్ చేయగలరు.",
+    "disconnectTitle": "Messenger డిస్‌కనెక్ట్ చేయాలా?",
+    "disconnectDesc": "కొత్త Messenger చాట్‌లు రావడం ఆగిపోతుంది. మీ ప్రస్తుత Messenger కాంటాక్ట్‌లు మరియు చాట్‌లు Metawoxలోనే ఉంటాయి.",
+    "errors": {
+      "bad_format": "ఇది Page యాక్సెస్ టోకెన్‌లా లేదు. పూర్తి టోకెన్ కాపీ చేసి మళ్లీ ప్రయత్నించండి.",
+      "in_use": "ఈ Facebook Page ఇప్పటికే మరో Metawox వర్క్‌స్పేస్‌కి కనెక్ట్ అయింది.",
+      "save_failed": "కనెక్షన్ సేవ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.",
+      "generic": "ఏదో తప్పు జరిగింది. దయచేసి మళ్లీ ప్రయత్నించండి."
     }
   }
 }
