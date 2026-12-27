@@ -23,6 +23,7 @@ import { derivePresence } from '@/lib/presence'
 import { ActivityFeed } from '@/components/dashboard/activity-feed'
 import { AttentionRow } from '@/components/dashboard/attention-row'
 import { CampaignsCard } from '@/components/dashboard/campaigns-card'
+import { ChannelsCard } from '@/components/dashboard/channels-card'
 import { KpiRow } from '@/components/dashboard/kpi-row'
 import { LeadSourcesCard } from '@/components/dashboard/lead-sources-card'
 import { MessageVolumeCard } from '@/components/dashboard/message-volume-card'
@@ -174,6 +175,7 @@ function DashboardPageInner() {
             <TeamCard data={data} now={now} />
             <CampaignsCard data={data} />
             <LeadSourcesCard days={range} />
+            <ChannelsCard days={range} />
             <div className="lg:col-span-2">
               <WalletSummary />
             </div>

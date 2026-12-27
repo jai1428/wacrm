@@ -358,5 +358,25 @@
       "REELS": "Reel",
       "POST": "Post"
     }
+  },
+  "ChannelsCard": {
+    "title": "Chats by channel",
+    "description": "WhatsApp, Instagram and Messenger in the last {days, plural, =1 {day} other {# days}}.",
+    "inbox": "Inbox",
+    "colChannel": "Channel",
+    "colChats": "Chats",
+    "colNew": "New",
+    "colMessages": "Messages in / out",
+    "colReplied": "Replied",
+    "colReplyTime": "Typical reply",
+    "repliedHelp": "Share of customer messages that got a reply from the team, AI or a bot.",
+    "replyTimeHelp": "Middle value of the time from a customer's message to the first reply.",
+    "none": "—",
+    "footnote": "Chats are conversations with a message in this period; New are conversations that started in it. Typical reply is the middle value, so one slow reply doesn't skew it.",
+    "channel": {
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "messenger": "Messenger"
+    }
   }
 }
