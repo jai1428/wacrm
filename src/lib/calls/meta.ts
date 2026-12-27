@@ -205,10 +205,22 @@ export async function getCallingSettings(conn: WaConnection, fetchImpl?: FetchLi
   return fromRawCalling(body.calling)
 }
 
+export function disabledHours(s: CallingSettings) {
+  const saved = s.hours.days.filter((d) => (WEEK as readonly string[]).includes(d.day) && /^\d{4}$/.test(d.open) && /^\d{4}$/.test(d.close) && d.open < d.close)
+  const days = saved.length ? saved : WEEK.map((day) => ({ day, open: '0000', close: '2359' }))
+  return {
+    status: 'DISABLED',
+    timezone_id: s.hours.timezone || 'Asia/Kolkata',
+    weekly_operating_hours: days.map((d) => ({ day_of_week: d.day, open_time: d.open, close_time: d.close })),
+  }
+}
+
 export async function saveCallingSettings(conn: WaConnection, s: CallingSettings, fetchImpl?: FetchLike): Promise<void> {
   const calling = toRawCalling(s)
   // Turning call hours off is done by sending them with status DISABLED.
-  const payload = s.hours.enabled ? calling : { ...calling, call_hours: { status: 'DISABLED', timezone_id: s.hours.timezone || 'Asia/Kolkata', weekly_operating_hours: [] } }
+  // Meta still wants a non-empty week, so send the saved days (or all day,
+  // every day) along with it.
+  const payload = s.hours.enabled ? calling : { ...calling, call_hours: disabledHours(s) }
   await graph<{ success?: boolean }>(conn, 'settings', { method: 'POST', body: JSON.stringify({ calling: payload }) }, fetchImpl)
 }
 

@@ -67,3 +67,14 @@ describe('endedStatus', () => {
     expect(formatCallDuration(null)).toBe('0:00')
   })
 })
+
+describe('disabledHours', () => {
+  it('never sends an empty week to Meta', async () => {
+    const { disabledHours } = await import('./meta')
+    const off = disabledHours({ enabled: true, showCallButton: true, askAfterCalls: false, hours: { enabled: false, timezone: 'Asia/Kolkata', days: [] } })
+    expect(off.status).toBe('DISABLED')
+    expect(off.weekly_operating_hours).toHaveLength(7)
+    const kept = disabledHours({ enabled: true, showCallButton: true, askAfterCalls: false, hours: { enabled: false, timezone: 'Asia/Kolkata', days: [{ day: 'MONDAY', open: '0900', close: '1800' }] } })
+    expect(kept.weekly_operating_hours).toEqual([{ day_of_week: 'MONDAY', open_time: '0900', close_time: '1800' }])
+  })
+})
