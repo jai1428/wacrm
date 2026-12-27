@@ -383,7 +383,8 @@
   "Settings": {
     "sections": {
       "privacy": "ప్రైవసీ మరియు భద్రత",
-      "instagram": "Instagram"
+      "instagram": "Instagram",
+      "messenger": "Messenger"
     }
   },
   "TwoStep": {

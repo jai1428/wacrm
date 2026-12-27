@@ -5,20 +5,25 @@
       "filterInstagram": "Instagram",
       "channelInstagram": "Instagram",
       "sourceLabel": "Show chats from",
-      "sourceAll": "All channels"
+      "sourceAll": "All channels",
+      "filterMessenger": "Messenger",
+      "channelMessenger": "Messenger"
     },
     "messageThread": {
-      "channelInstagram": "Instagram"
+      "channelInstagram": "Instagram",
+      "channelMessenger": "Messenger"
     },
     "composer": {
       "instagramWindowHint": "Instagram only allows replies within 24 hours of the customer's last message. You can reply again when they message you.",
       "instagramLimit": "{used}/{max} bytes. Instagram messages are limited to {max} bytes.",
-      "instagramNoButtons": "Buttons are for WhatsApp only. Pick a text quick reply for Instagram."
+      "instagramNoButtons": "Buttons are for WhatsApp only. Pick a text quick reply for Instagram.",
+      "messengerWindowHint": "Messenger only allows replies within 24 hours of the customer's last message. You can reply once they message the Page again."
     }
   },
   "Settings": {
     "sections": {
-      "instagram": "Instagram"
+      "instagram": "Instagram",
+      "messenger": "Messenger"
     }
   },
   "InstagramSettings": {
@@ -236,6 +241,50 @@
       "FRIDAY": "Friday",
       "SATURDAY": "Saturday",
       "SUNDAY": "Sunday"
+    }
+  },
+  "MessengerSettings": {
+    "title": "Messenger",
+    "desc": "Answer Facebook Messenger chats with your Page from the Metawox inbox, next to WhatsApp and Instagram.",
+    "notAdmin": "Only workspace owners and admins can manage the Messenger connection.",
+    "loading": "Loading…",
+    "accountTitle": "Facebook Page",
+    "notConnected": "No Facebook Page is connected yet.",
+    "connectedAs": "Connected to {handle}. New Messenger chats arrive in the inbox.",
+    "disconnectedAs": "{handle} is disconnected. Add a new Page access token to reconnect it.",
+    "statusConnected": "Connected",
+    "statusDisconnected": "Disconnected",
+    "lastError": "Last problem reported by Facebook: {message}",
+    "openChats": "Open Messenger chats",
+    "replaceAccess": "Replace token",
+    "disconnect": "Disconnect",
+    "cancel": "Cancel",
+    "accessLabel": "Page access token",
+    "accessPlaceholder": "Paste the Page access token from Meta",
+    "accessHelp": "In your Meta app, open Messenger → API setup and generate it for your Page. Metawox stores it encrypted and never shows it again.",
+    "connect": "Connect Page",
+    "connecting": "Connecting…",
+    "connectedToast": "Facebook Page connected",
+    "disconnectedToast": "Facebook Page disconnected",
+    "setupTitle": "Webhook setup in your Meta app",
+    "setupDesc": "Facebook sends new Messenger chats to Metawox through a webhook. Set it up once in your Meta app.",
+    "step1": "Open your app in Meta for Developers and add the Messenger use case.",
+    "step2": "Generate a Page access token for your Facebook Page and paste it above.",
+    "step3": "Under webhooks, paste the callback URL and verify token shown below, then verify.",
+    "step4": "Subscribe to the messages, messaging_postbacks and message_echoes fields.",
+    "callbackUrl": "Callback URL",
+    "verifyCode": "Verify token",
+    "verifyCodeLater": "Your verify token appears here after you connect a Page.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "reviewNote": "Until Meta approves your app for Messenger, only people with a role on the app can message your Page through it.",
+    "disconnectTitle": "Disconnect Messenger?",
+    "disconnectDesc": "New Messenger chats will stop arriving. Your existing Messenger contacts and chats stay in Metawox.",
+    "errors": {
+      "bad_format": "That doesn't look like a Page access token. Copy the whole token and try again.",
+      "in_use": "This Facebook Page is already connected to another Metawox workspace.",
+      "save_failed": "Couldn't save the connection. Please try again.",
+      "generic": "Something went wrong. Please try again."
     }
   }
 }

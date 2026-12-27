@@ -17,15 +17,19 @@
       "filterInstagram": "Instagram",
       "channelInstagram": "Instagram",
       "sourceLabel": "અહીંથી ચેટ બતાવો",
-      "sourceAll": "બધી ચેનલો"
+      "sourceAll": "બધી ચેનલો",
+      "filterMessenger": "Messenger",
+      "channelMessenger": "Messenger"
     },
     "messageThread": {
-      "channelInstagram": "Instagram"
+      "channelInstagram": "Instagram",
+      "channelMessenger": "Messenger"
     },
     "composer": {
       "instagramWindowHint": "Instagram પર ગ્રાહકના છેલ્લા મેસેજના 24 કલાકની અંદર જ જવાબ આપી શકાય છે. ગ્રાહક ફરી મેસેજ કરે ત્યારે તમે ફરી જવાબ આપી શકો છો.",
       "instagramLimit": "{used}/{max} બાઇટ. Instagram મેસેજની મર્યાદા {max} બાઇટ છે.",
-      "instagramNoButtons": "બટન ફક્ત WhatsApp માટે છે. Instagram માટે કોઈ ટેક્સ્ટ ક્વિક રિપ્લાય પસંદ કરો."
+      "instagramNoButtons": "બટન ફક્ત WhatsApp માટે છે. Instagram માટે કોઈ ટેક્સ્ટ ક્વિક રિપ્લાય પસંદ કરો.",
+      "messengerWindowHint": "Messenger પર ગ્રાહકના છેલ્લા મેસેજના 24 કલાકની અંદર જ જવાબ આપી શકાય છે. તેઓ Page ને ફરી મેસેજ કરે પછી તમે જવાબ આપી શકશો."
     }
   },
   "InstagramSettings": {
@@ -238,6 +242,50 @@
       "FRIDAY": "શુક્રવાર",
       "SATURDAY": "શનિવાર",
       "SUNDAY": "રવિવાર"
+    }
+  },
+  "MessengerSettings": {
+    "title": "Messenger",
+    "desc": "તમારા Page ની Facebook Messenger ચેટનો જવાબ Metawox ઇનબૉક્સમાંથી આપો, WhatsApp અને Instagram સાથે.",
+    "notAdmin": "ફક્ત વર્કસ્પેસના ઓનર અને એડમિન જ Messenger કનેક્શન સંભાળી શકે છે.",
+    "loading": "લોડ થઈ રહ્યું છે…",
+    "accountTitle": "Facebook Page",
+    "notConnected": "હજી કોઈ Facebook Page કનેક્ટ નથી.",
+    "connectedAs": "{handle} સાથે કનેક્ટેડ. નવી Messenger ચેટ ઇનબૉક્સમાં આવે છે.",
+    "disconnectedAs": "{handle} ડિસ્કનેક્ટ છે. ફરી કનેક્ટ કરવા નવો Page ઍક્સેસ ટોકન ઉમેરો.",
+    "statusConnected": "કનેક્ટેડ",
+    "statusDisconnected": "ડિસ્કનેક્ટેડ",
+    "lastError": "Facebook એ જણાવેલી છેલ્લી સમસ્યા: {message}",
+    "openChats": "Messenger ચેટ ખોલો",
+    "replaceAccess": "ટોકન બદલો",
+    "disconnect": "ડિસ્કનેક્ટ કરો",
+    "cancel": "રદ કરો",
+    "accessLabel": "Page ઍક્સેસ ટોકન",
+    "accessPlaceholder": "Meta માંથી Page ઍક્સેસ ટોકન પેસ્ટ કરો",
+    "accessHelp": "તમારી Meta ઍપમાં Messenger → API setup ખોલો અને તમારા Page માટે તે બનાવો. Metawox તેને એન્ક્રિપ્ટ કરીને રાખે છે અને ફરી ક્યારેય બતાવતું નથી.",
+    "connect": "Page કનેક્ટ કરો",
+    "connecting": "કનેક્ટ થઈ રહ્યું છે…",
+    "connectedToast": "Facebook Page કનેક્ટ થયું",
+    "disconnectedToast": "Facebook Page ડિસ્કનેક્ટ થયું",
+    "setupTitle": "તમારી Meta ઍપમાં વેબહૂક સેટઅપ",
+    "setupDesc": "Facebook નવી Messenger ચેટ વેબહૂક દ્વારા Metawox ને મોકલે છે. તમારી Meta ઍપમાં તેને એક વાર સેટ કરો.",
+    "step1": "Meta for Developers માં તમારી ઍપ ખોલો અને Messenger યુઝ કેસ ઉમેરો.",
+    "step2": "તમારા Facebook Page માટે Page ઍક્સેસ ટોકન બનાવો અને ઉપર પેસ્ટ કરો.",
+    "step3": "વેબહૂકમાં નીચે બતાવેલ callback URL અને verify ટોકન પેસ્ટ કરો, પછી verify કરો.",
+    "step4": "messages, messaging_postbacks અને message_echoes ફીલ્ડ સબ્સ્ક્રાઇબ કરો.",
+    "callbackUrl": "Callback URL",
+    "verifyCode": "Verify ટોકન",
+    "verifyCodeLater": "Page કનેક્ટ કર્યા પછી તમારો verify ટોકન અહીં દેખાશે.",
+    "copy": "કૉપિ કરો",
+    "copied": "કૉપિ થયું",
+    "reviewNote": "Meta તમારી ઍપને Messenger માટે મંજૂરી ન આપે ત્યાં સુધી, ફક્ત ઍપ પર રોલ ધરાવતા લોકો જ તેના દ્વારા તમારા Page ને મેસેજ કરી શકે છે.",
+    "disconnectTitle": "Messenger ડિસ્કનેક્ટ કરવું છે?",
+    "disconnectDesc": "નવી Messenger ચેટ આવતી બંધ થઈ જશે. તમારા હાલના Messenger કૉન્ટેક્ટ અને ચેટ Metawox માં રહેશે.",
+    "errors": {
+      "bad_format": "આ Page ઍક્સેસ ટોકન જેવું લાગતું નથી. આખો ટોકન કૉપિ કરીને ફરી પ્રયાસ કરો.",
+      "in_use": "આ Facebook Page પહેલેથી બીજા Metawox વર્કસ્પેસ સાથે કનેક્ટ છે.",
+      "save_failed": "કનેક્શન સેવ થઈ શક્યું નહીં. કૃપા કરીને ફરી પ્રયાસ કરો.",
+      "generic": "કંઈક ખોટું થયું. કૃપા કરીને ફરી પ્રયાસ કરો."
     }
   }
 }

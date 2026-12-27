@@ -1,5 +1,7 @@
 {
   "Calls": {
+    "needPermission": "ಈ ಗ್ರಾಹಕರು ಇನ್ನೂ ನಿಮ್ಮ ವ್ಯವಹಾರಕ್ಕೆ ಕರೆ ಮಾಡಲು ಅನುಮತಿ ನೀಡಿಲ್ಲ. ಮೊದಲು ಅವರನ್ನು ಕೇಳಿ; ಅವರು Allow ಒತ್ತಿದ ನಂತರ ನೀವು ಕರೆ ಮಾಡಬಹುದು.",
+    "windowClosed": "ಈ ಗ್ರಾಹಕರು ಇನ್ನೂ ಕರೆಗಳಿಗೆ ಅನುಮತಿ ನೀಡಿಲ್ಲ, ಮತ್ತು ಅವರ ಕೊನೆಯ ಸಂದೇಶ 24 ಗಂಟೆಗಳಿಗಿಂತ ಹಳೆಯದು, ಆದ್ದರಿಂದ WhatsApp ಈಗ ಕೇಳಲು ಬಿಡುವುದಿಲ್ಲ. ನಿಮಗೆ ಸಂದೇಶ ಕಳುಹಿಸಲು ಅವರಿಗೆ ಹೇಳಿ, ಅಥವಾ ಕರೆ ಅನುಮತಿ ವಿನಂತಿ ಇರುವ ಟೆಂಪ್ಲೇಟ್‌ನಲ್ಲಿ ಕೇಳಿ.",
     "notAllowed": "WhatsApp ಈಗ ಈ ಗ್ರಾಹಕರಿಗೆ ಕರೆ ಮಾಡಲು ಅಥವಾ ಕೇಳಲು ಬಿಡುತ್ತಿಲ್ಲ (ವಿನಂತಿಗಳು ಅಥವಾ ಕರೆಗಳ ದೈನಂದಿನ ಮಿತಿ ತಲುಪಿರಬಹುದು). ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "asking": "ವಿನಂತಿ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ…",
     "asked": "ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ. WhatsApp‌ನಲ್ಲಿ ಅವರು Allow ಒತ್ತಿದ ನಂತರ ನೀವು ಕರೆ ಮಾಡಬಹುದು.",
@@ -44,6 +46,50 @@
       "FRIDAY": "ಶುಕ್ರವಾರ",
       "SATURDAY": "ಶನಿವಾರ",
       "SUNDAY": "ಭಾನುವಾರ"
+    }
+  },
+  "MessengerSettings": {
+    "title": "Messenger",
+    "desc": "ನಿಮ್ಮ Page ನ Facebook Messenger ಚಾಟ್‌ಗಳಿಗೆ Metawox ಇನ್‌ಬಾಕ್ಸ್‌ನಿಂದಲೇ ಉತ್ತರಿಸಿ, WhatsApp ಮತ್ತು Instagram ಜೊತೆಗೆ.",
+    "notAdmin": "ವರ್ಕ್‌ಸ್ಪೇಸ್ ಮಾಲೀಕರು ಮತ್ತು ಅಡ್ಮಿನ್‌ಗಳು ಮಾತ್ರ Messenger ಸಂಪರ್ಕವನ್ನು ನಿರ್ವಹಿಸಬಹುದು.",
+    "loading": "ಲೋಡ್ ಆಗುತ್ತಿದೆ…",
+    "accountTitle": "Facebook Page",
+    "notConnected": "ಇನ್ನೂ ಯಾವುದೇ Facebook Page ಸಂಪರ್ಕಗೊಂಡಿಲ್ಲ.",
+    "connectedAs": "{handle} ಗೆ ಸಂಪರ್ಕಗೊಂಡಿದೆ. ಹೊಸ Messenger ಚಾಟ್‌ಗಳು ಇನ್‌ಬಾಕ್ಸ್‌ಗೆ ಬರುತ್ತವೆ.",
+    "disconnectedAs": "{handle} ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡಿದೆ. ಮತ್ತೆ ಸಂಪರ್ಕಿಸಲು ಹೊಸ Page ಆ್ಯಕ್ಸೆಸ್ ಟೋಕನ್ ಸೇರಿಸಿ.",
+    "statusConnected": "ಸಂಪರ್ಕಗೊಂಡಿದೆ",
+    "statusDisconnected": "ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡಿದೆ",
+    "lastError": "Facebook ತಿಳಿಸಿದ ಕೊನೆಯ ಸಮಸ್ಯೆ: {message}",
+    "openChats": "Messenger ಚಾಟ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ",
+    "replaceAccess": "ಟೋಕನ್ ಬದಲಿಸಿ",
+    "disconnect": "ಸಂಪರ್ಕ ಕಡಿತಗೊಳಿಸಿ",
+    "cancel": "ರದ್ದುಮಾಡಿ",
+    "accessLabel": "Page ಆ್ಯಕ್ಸೆಸ್ ಟೋಕನ್",
+    "accessPlaceholder": "Meta ದಿಂದ Page ಆ್ಯಕ್ಸೆಸ್ ಟೋಕನ್ ಅಂಟಿಸಿ",
+    "accessHelp": "ನಿಮ್ಮ Meta ಆ್ಯಪ್‌ನಲ್ಲಿ Messenger → API setup ತೆರೆದು ನಿಮ್ಮ Page ಗಾಗಿ ಇದನ್ನು ರಚಿಸಿ. Metawox ಇದನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿ ಇಡುತ್ತದೆ ಮತ್ತು ಮತ್ತೆ ಎಂದಿಗೂ ತೋರಿಸುವುದಿಲ್ಲ.",
+    "connect": "Page ಸಂಪರ್ಕಿಸಿ",
+    "connecting": "ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ…",
+    "connectedToast": "Facebook Page ಸಂಪರ್ಕಗೊಂಡಿದೆ",
+    "disconnectedToast": "Facebook Page ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡಿದೆ",
+    "setupTitle": "ನಿಮ್ಮ Meta ಆ್ಯಪ್‌ನಲ್ಲಿ ವೆಬ್‌ಹುಕ್ ಸೆಟಪ್",
+    "setupDesc": "Facebook ಹೊಸ Messenger ಚಾಟ್‌ಗಳನ್ನು ವೆಬ್‌ಹುಕ್ ಮೂಲಕ Metawox ಗೆ ಕಳುಹಿಸುತ್ತದೆ. ನಿಮ್ಮ Meta ಆ್ಯಪ್‌ನಲ್ಲಿ ಇದನ್ನು ಒಮ್ಮೆ ಹೊಂದಿಸಿ.",
+    "step1": "Meta for Developers ನಲ್ಲಿ ನಿಮ್ಮ ಆ್ಯಪ್ ತೆರೆದು Messenger ಯೂಸ್ ಕೇಸ್ ಸೇರಿಸಿ.",
+    "step2": "ನಿಮ್ಮ Facebook Page ಗಾಗಿ Page ಆ್ಯಕ್ಸೆಸ್ ಟೋಕನ್ ರಚಿಸಿ ಮೇಲೆ ಅಂಟಿಸಿ.",
+    "step3": "ವೆಬ್‌ಹುಕ್‌ನಲ್ಲಿ ಕೆಳಗೆ ತೋರಿಸಿರುವ callback URL ಮತ್ತು verify ಟೋಕನ್ ಅಂಟಿಸಿ, ನಂತರ verify ಮಾಡಿ.",
+    "step4": "messages, messaging_postbacks ಮತ್ತು message_echoes ಫೀಲ್ಡ್‌ಗಳಿಗೆ ಚಂದಾದಾರರಾಗಿ.",
+    "callbackUrl": "Callback URL",
+    "verifyCode": "Verify ಟೋಕನ್",
+    "verifyCodeLater": "Page ಸಂಪರ್ಕಿಸಿದ ನಂತರ ನಿಮ್ಮ verify ಟೋಕನ್ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.",
+    "copy": "ನಕಲಿಸಿ",
+    "copied": "ನಕಲಿಸಲಾಗಿದೆ",
+    "reviewNote": "Meta ನಿಮ್ಮ ಆ್ಯಪ್ ಅನ್ನು Messenger ಗಾಗಿ ಅನುಮೋದಿಸುವವರೆಗೆ, ಆ್ಯಪ್‌ನಲ್ಲಿ ರೋಲ್ ಇರುವವರು ಮಾತ್ರ ಇದರ ಮೂಲಕ ನಿಮ್ಮ Page ಗೆ ಸಂದೇಶ ಕಳುಹಿಸಬಹುದು.",
+    "disconnectTitle": "Messenger ಸಂಪರ್ಕ ಕಡಿತಗೊಳಿಸುವುದೇ?",
+    "disconnectDesc": "ಹೊಸ Messenger ಚಾಟ್‌ಗಳು ಬರುವುದು ನಿಲ್ಲುತ್ತದೆ. ನಿಮ್ಮ ಈಗಿನ Messenger ಸಂಪರ್ಕಗಳು ಮತ್ತು ಚಾಟ್‌ಗಳು Metawox ನಲ್ಲಿ ಉಳಿಯುತ್ತವೆ.",
+    "errors": {
+      "bad_format": "ಇದು Page ಆ್ಯಕ್ಸೆಸ್ ಟೋಕನ್‌ನಂತೆ ಕಾಣುತ್ತಿಲ್ಲ. ಪೂರ್ತಿ ಟೋಕನ್ ನಕಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "in_use": "ಈ Facebook Page ಈಗಾಗಲೇ ಬೇರೊಂದು Metawox ವರ್ಕ್‌ಸ್ಪೇಸ್‌ಗೆ ಸಂಪರ್ಕಗೊಂಡಿದೆ.",
+      "save_failed": "ಸಂಪರ್ಕವನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "generic": "ಏನೋ ತಪ್ಪಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
     }
   }
 }

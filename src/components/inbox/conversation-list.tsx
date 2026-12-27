@@ -25,7 +25,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { ChannelAvatarBadge, InstagramGlyph } from "@/components/inbox/channel-badge";
+import { ChannelAvatarBadge, InstagramGlyph, MessengerGlyph } from "@/components/inbox/channel-badge";
 import { GatedButton } from "@/components/ui/gated-button";
 import { useCan } from "@/hooks/use-can";
 
@@ -70,9 +70,10 @@ export function ConversationList({
     (key: string, fallback: string) => (t.has(key) ? t(key) : fallback),
     [t],
   );
-  // Source chips (WhatsApp / Instagram) appear once the workspace has a
-  // thread from more than one channel (#35).
+  // Source chips appear once the workspace has a thread from a channel
+  // other than WhatsApp (Instagram #35, Messenger).
   const hasInstagram = conversations.some((c) => c.channel === "instagram");
+  const hasMessenger = conversations.some((c) => c.channel === "messenger");
   const FILTER_OPTIONS: { label: string; value: InboxFilter }[] = useMemo(() => [
     { label: t("filterAll"), value: "all" },
     { label: label("filterMine", "Assigned to me"), value: "mine" },
@@ -88,11 +89,19 @@ export function ConversationList({
   ], [t, label]);
 
   const [search, setSearch] = useState("");
-  const channelFromUrl = initialFilter === "whatsapp" || initialFilter === "instagram" ? initialFilter : null;
+  const channelFromUrl =
+    initialFilter === "whatsapp" || initialFilter === "instagram" || initialFilter === "messenger" ? initialFilter : null;
   const [filter, setFilter] = useState<InboxFilter>(channelFromUrl ? "all" : initialFilter);
   // Which channel's chats to show; combines with the status filter above.
-  const [source, setSource] = useState<"all" | "whatsapp" | "instagram">(channelFromUrl ?? "all");
+  const [source, setSource] = useState<"all" | "whatsapp" | "instagram" | "messenger">(channelFromUrl ?? "all");
   const [now, setNow] = useState(() => Date.now());
+  type SourceValue = "all" | "whatsapp" | "instagram" | "messenger";
+  const sourceOptions: { value: SourceValue; label: string }[] = [
+    { value: "all", label: t("sourceAll") },
+    { value: "whatsapp", label: t("filterWhatsApp") },
+  ];
+  if (hasInstagram || source === "instagram") sourceOptions.push({ value: "instagram", label: t("filterInstagram") });
+  if (hasMessenger || source === "messenger") sourceOptions.push({ value: "messenger", label: t("filterMessenger") });
 
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 60_000);
@@ -387,15 +396,9 @@ export function ConversationList({
           )}
         </div>
 
-        {(hasInstagram || source !== "all") && (
+        {(hasInstagram || hasMessenger || source !== "all") && (
           <div role="group" aria-label={t("sourceLabel")} className="flex items-center gap-1">
-            {(
-              [
-                { value: "all", label: t("sourceAll") },
-                { value: "whatsapp", label: t("filterWhatsApp") },
-                { value: "instagram", label: t("filterInstagram") },
-              ] as const
-            ).map((opt) => {
+            {sourceOptions.map((opt) => {
               const unread = conversations.filter(
                 (c) => c.unread_count > 0 && (opt.value === "all" || (c.channel ?? "whatsapp") === opt.value)
               ).length;
@@ -413,6 +416,7 @@ export function ConversationList({
                   )}
                 >
                   {opt.value === "instagram" && <InstagramGlyph className="h-3 w-3" />}
+                  {opt.value === "messenger" && <MessengerGlyph className="h-3 w-3" />}
                   {opt.value === "whatsapp" && <MessageCircle className="h-3 w-3" />}
                   {opt.label}
                   {unread > 0 && (
@@ -741,7 +745,10 @@ function ConversationItem({
         ) : (
           initials
         )}
-        <ChannelAvatarBadge channel={conversation.channel} label={t.has("channelInstagram") ? t("channelInstagram") : "Instagram"} />
+        <ChannelAvatarBadge
+          channel={conversation.channel}
+          label={conversation.channel === "messenger" ? t("channelMessenger") : t.has("channelInstagram") ? t("channelInstagram") : "Instagram"}
+        />
       </div>
 
       {/* Content */}

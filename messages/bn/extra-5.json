@@ -60,15 +60,19 @@
       "filterInstagram": "Instagram",
       "channelInstagram": "Instagram",
       "sourceLabel": "যেখান থেকে চ্যাট দেখাবেন",
-      "sourceAll": "সব চ্যানেল"
+      "sourceAll": "সব চ্যানেল",
+      "filterMessenger": "Messenger",
+      "channelMessenger": "Messenger"
     },
     "messageThread": {
-      "channelInstagram": "Instagram"
+      "channelInstagram": "Instagram",
+      "channelMessenger": "Messenger"
     },
     "composer": {
       "instagramWindowHint": "Instagram-এ গ্রাহকের শেষ মেসেজের ২৪ ঘণ্টার মধ্যেই উত্তর দেওয়া যায়। গ্রাহক আবার মেসেজ করলে আপনি আবার উত্তর দিতে পারবেন।",
       "instagramLimit": "{used}/{max} বাইট। Instagram মেসেজের সীমা {max} বাইট।",
-      "instagramNoButtons": "বাটন শুধু WhatsApp-এর জন্য। Instagram-এর জন্য একটি টেক্সট কুইক রিপ্লাই বেছে নিন।"
+      "instagramNoButtons": "বাটন শুধু WhatsApp-এর জন্য। Instagram-এর জন্য একটি টেক্সট কুইক রিপ্লাই বেছে নিন।",
+      "messengerWindowHint": "Messenger-এ গ্রাহকের শেষ মেসেজের ২৪ ঘণ্টার মধ্যেই শুধু উত্তর দেওয়া যায়। তাঁরা আবার Page-এ মেসেজ করলে আপনি উত্তর দিতে পারবেন।"
     }
   },
   "InstagramSettings": {
@@ -281,6 +285,50 @@
       "FRIDAY": "শুক্রবার",
       "SATURDAY": "শনিবার",
       "SUNDAY": "রবিবার"
+    }
+  },
+  "MessengerSettings": {
+    "title": "Messenger",
+    "desc": "আপনার Page-এর Facebook Messenger চ্যাটের উত্তর Metawox ইনবক্স থেকে দিন, WhatsApp ও Instagram-এর পাশেই।",
+    "notAdmin": "শুধু ওয়ার্কস্পেসের ওনার ও অ্যাডমিনরা Messenger কানেকশন পরিচালনা করতে পারেন।",
+    "loading": "লোড হচ্ছে…",
+    "accountTitle": "Facebook Page",
+    "notConnected": "এখনও কোনো Facebook Page কানেক্ট করা নেই।",
+    "connectedAs": "{handle}-এর সঙ্গে কানেক্টেড। নতুন Messenger চ্যাট ইনবক্সে আসে।",
+    "disconnectedAs": "{handle} ডিসকানেক্টেড। আবার কানেক্ট করতে নতুন Page অ্যাক্সেস টোকেন দিন।",
+    "statusConnected": "কানেক্টেড",
+    "statusDisconnected": "ডিসকানেক্টেড",
+    "lastError": "Facebook-এর জানানো শেষ সমস্যা: {message}",
+    "openChats": "Messenger চ্যাট খুলুন",
+    "replaceAccess": "টোকেন বদলান",
+    "disconnect": "ডিসকানেক্ট করুন",
+    "cancel": "বাতিল",
+    "accessLabel": "Page অ্যাক্সেস টোকেন",
+    "accessPlaceholder": "Meta থেকে Page অ্যাক্সেস টোকেন পেস্ট করুন",
+    "accessHelp": "আপনার Meta অ্যাপে Messenger → API setup খুলুন এবং আপনার Page-এর জন্য এটি তৈরি করুন। Metawox এটি এনক্রিপ্ট করে রাখে এবং আর কখনও দেখায় না।",
+    "connect": "Page কানেক্ট করুন",
+    "connecting": "কানেক্ট হচ্ছে…",
+    "connectedToast": "Facebook Page কানেক্ট হয়েছে",
+    "disconnectedToast": "Facebook Page ডিসকানেক্ট হয়েছে",
+    "setupTitle": "আপনার Meta অ্যাপে ওয়েবহুক সেটআপ",
+    "setupDesc": "Facebook নতুন Messenger চ্যাট ওয়েবহুকের মাধ্যমে Metawox-এ পাঠায়। আপনার Meta অ্যাপে একবার এটি সেট করুন।",
+    "step1": "Meta for Developers-এ আপনার অ্যাপ খুলুন এবং Messenger ইউজ কেস যোগ করুন।",
+    "step2": "আপনার Facebook Page-এর জন্য Page অ্যাক্সেস টোকেন তৈরি করে ওপরে পেস্ট করুন।",
+    "step3": "ওয়েবহুকে নিচে দেখানো callback URL ও verify টোকেন পেস্ট করুন, তারপর verify করুন।",
+    "step4": "messages, messaging_postbacks ও message_echoes ফিল্ড সাবস্ক্রাইব করুন।",
+    "callbackUrl": "Callback URL",
+    "verifyCode": "Verify টোকেন",
+    "verifyCodeLater": "Page কানেক্ট করার পরে আপনার verify টোকেন এখানে দেখা যাবে।",
+    "copy": "কপি করুন",
+    "copied": "কপি হয়েছে",
+    "reviewNote": "Meta আপনার অ্যাপকে Messenger-এর জন্য অনুমোদন না দেওয়া পর্যন্ত, শুধু অ্যাপে রোল থাকা ব্যক্তিরাই এর মাধ্যমে আপনার Page-এ মেসেজ করতে পারবেন।",
+    "disconnectTitle": "Messenger ডিসকানেক্ট করবেন?",
+    "disconnectDesc": "নতুন Messenger চ্যাট আসা বন্ধ হবে। আপনার বর্তমান Messenger কন্টাক্ট ও চ্যাট Metawox-এ থেকে যাবে।",
+    "errors": {
+      "bad_format": "এটি Page অ্যাক্সেস টোকেনের মতো দেখাচ্ছে না। পুরো টোকেন কপি করে আবার চেষ্টা করুন।",
+      "in_use": "এই Facebook Page ইতিমধ্যে অন্য একটি Metawox ওয়ার্কস্পেসে কানেক্টেড।",
+      "save_failed": "কানেকশন সেভ করা যায়নি। আবার চেষ্টা করুন।",
+      "generic": "কিছু একটা ভুল হয়েছে। আবার চেষ্টা করুন।"
     }
   }
 }

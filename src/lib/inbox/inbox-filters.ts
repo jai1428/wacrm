@@ -4,6 +4,7 @@ export const INBOX_FILTERS = [
   "all",
   "whatsapp",
   "instagram",
+  "messenger",
   "mine",
   "pinned",
   "mentions",
@@ -63,6 +64,8 @@ export function applyInboxFilter(
       return conversations.filter((c) => (c.channel ?? "whatsapp") === "whatsapp");
     case "instagram":
       return conversations.filter((c) => c.channel === "instagram");
+    case "messenger":
+      return conversations.filter((c) => c.channel === "messenger");
     case "mine":
       return viewer.userId
         ? conversations.filter((c) => c.assigned_agent_id === viewer.userId && c.status !== "closed")

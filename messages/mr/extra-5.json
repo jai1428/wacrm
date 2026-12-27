@@ -1,6 +1,7 @@
 {
   "Partner": {
     "errors": {
+      "owner_name": "मालकाचे नाव टाका.",
       "owner_email": "योग्य ईमेल पत्ता टाका.",
       "industry": "यादीतून उद्योग निवडा.",
       "plan": "यादीतून प्लॅन निवडा.",
@@ -54,15 +55,19 @@
       "filterInstagram": "Instagram",
       "channelInstagram": "Instagram",
       "sourceLabel": "येथील चॅट दाखवा",
-      "sourceAll": "सर्व चॅनेल"
+      "sourceAll": "सर्व चॅनेल",
+      "filterMessenger": "Messenger",
+      "channelMessenger": "Messenger"
     },
     "messageThread": {
-      "channelInstagram": "Instagram"
+      "channelInstagram": "Instagram",
+      "channelMessenger": "Messenger"
     },
     "composer": {
       "instagramWindowHint": "Instagram वर ग्राहकाच्या शेवटच्या मेसेजनंतर 24 तासांच्या आतच उत्तर देता येते. ग्राहकाने पुन्हा मेसेज केल्यावर तुम्ही पुन्हा उत्तर देऊ शकता.",
       "instagramLimit": "{used}/{max} बाइट. Instagram मेसेजची मर्यादा {max} बाइट आहे.",
-      "instagramNoButtons": "बटणे फक्त WhatsApp साठी आहेत. Instagram साठी एखादा टेक्स्ट क्विक रिप्लाय निवडा."
+      "instagramNoButtons": "बटणे फक्त WhatsApp साठी आहेत. Instagram साठी एखादा टेक्स्ट क्विक रिप्लाय निवडा.",
+      "messengerWindowHint": "Messenger वर ग्राहकाच्या शेवटच्या मेसेजनंतर 24 तासांच्या आतच उत्तर देता येते. त्यांनी Page ला पुन्हा मेसेज केल्यावर तुम्ही उत्तर देऊ शकाल."
     }
   },
   "InstagramSettings": {
@@ -275,6 +280,50 @@
       "FRIDAY": "शुक्रवार",
       "SATURDAY": "शनिवार",
       "SUNDAY": "रविवार"
+    }
+  },
+  "MessengerSettings": {
+    "title": "Messenger",
+    "desc": "तुमच्या Page च्या Facebook Messenger चॅटना Metawox इनबॉक्समधून उत्तर द्या, WhatsApp आणि Instagram सोबत.",
+    "notAdmin": "फक्त वर्कस्पेसचे ओनर आणि अ‍ॅडमिन Messenger कनेक्शन सांभाळू शकतात.",
+    "loading": "लोड होत आहे…",
+    "accountTitle": "Facebook Page",
+    "notConnected": "अजून कोणताही Facebook Page कनेक्ट केलेला नाही.",
+    "connectedAs": "{handle} शी कनेक्टेड. नवीन Messenger चॅट इनबॉक्समध्ये येतात.",
+    "disconnectedAs": "{handle} डिस्कनेक्ट आहे. पुन्हा कनेक्ट करण्यासाठी नवीन Page अ‍ॅक्सेस टोकन द्या.",
+    "statusConnected": "कनेक्टेड",
+    "statusDisconnected": "डिस्कनेक्टेड",
+    "lastError": "Facebook ने कळवलेली शेवटची समस्या: {message}",
+    "openChats": "Messenger चॅट उघडा",
+    "replaceAccess": "टोकन बदला",
+    "disconnect": "डिस्कनेक्ट करा",
+    "cancel": "रद्द करा",
+    "accessLabel": "Page अ‍ॅक्सेस टोकन",
+    "accessPlaceholder": "Meta मधील Page अ‍ॅक्सेस टोकन पेस्ट करा",
+    "accessHelp": "तुमच्या Meta अ‍ॅपमध्ये Messenger → API setup उघडा आणि तुमच्या Page साठी तो तयार करा. Metawox तो एन्क्रिप्ट करून ठेवते आणि पुन्हा कधीही दाखवत नाही.",
+    "connect": "Page कनेक्ट करा",
+    "connecting": "कनेक्ट होत आहे…",
+    "connectedToast": "Facebook Page कनेक्ट झाला",
+    "disconnectedToast": "Facebook Page डिस्कनेक्ट झाला",
+    "setupTitle": "तुमच्या Meta अ‍ॅपमधील वेबहुक सेटअप",
+    "setupDesc": "Facebook नवीन Messenger चॅट वेबहुकद्वारे Metawox ला पाठवते. तुमच्या Meta अ‍ॅपमध्ये हे एकदा सेट करा.",
+    "step1": "Meta for Developers मध्ये तुमचे अ‍ॅप उघडा आणि Messenger यूज केस जोडा.",
+    "step2": "तुमच्या Facebook Page साठी Page अ‍ॅक्सेस टोकन तयार करा आणि वर पेस्ट करा.",
+    "step3": "वेबहुकमध्ये खाली दाखवलेले callback URL आणि verify टोकन पेस्ट करा, मग verify करा.",
+    "step4": "messages, messaging_postbacks आणि message_echoes फील्ड सबस्क्राइब करा.",
+    "callbackUrl": "Callback URL",
+    "verifyCode": "Verify टोकन",
+    "verifyCodeLater": "Page कनेक्ट केल्यानंतर तुमचा verify टोकन इथे दिसेल.",
+    "copy": "कॉपी करा",
+    "copied": "कॉपी झाले",
+    "reviewNote": "Meta तुमच्या अ‍ॅपला Messenger साठी मंजुरी देईपर्यंत, फक्त अ‍ॅपवर रोल असलेले लोकच याद्वारे तुमच्या Page ला मेसेज करू शकतात.",
+    "disconnectTitle": "Messenger डिस्कनेक्ट करायचे?",
+    "disconnectDesc": "नवीन Messenger चॅट येणे बंद होईल. तुमचे सध्याचे Messenger कॉन्टॅक्ट आणि चॅट Metawox मध्ये राहतील.",
+    "errors": {
+      "bad_format": "हा Page अ‍ॅक्सेस टोकनसारखा दिसत नाही. संपूर्ण टोकन कॉपी करून पुन्हा प्रयत्न करा.",
+      "in_use": "हा Facebook Page आधीच दुसऱ्या Metawox वर्कस्पेसशी कनेक्ट आहे.",
+      "save_failed": "कनेक्शन सेव्ह झाले नाही. कृपया पुन्हा प्रयत्न करा.",
+      "generic": "काहीतरी चुकले. कृपया पुन्हा प्रयत्न करा."
     }
   }
 }

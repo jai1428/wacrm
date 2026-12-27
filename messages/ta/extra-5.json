@@ -70,7 +70,8 @@
   "Settings": {
     "sections": {
       "privacy": "தனியுரிமை மற்றும் பாதுகாப்பு",
-      "instagram": "Instagram"
+      "instagram": "Instagram",
+      "messenger": "Messenger"
     }
   },
   "TwoStep": {
@@ -376,7 +377,6 @@
     }
   },
   "PartnerAccess": {
-    "title": "பார்ட்னர் அணுகல்",
-    "requestTitle": "{name} இந்தப் பணியிடத்தை நிர்வகிக்க விரும்புகிறது"
+    "title": "பார்ட்னர் அணுகல்"
   }
 }

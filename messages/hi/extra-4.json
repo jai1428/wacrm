@@ -230,7 +230,8 @@
   "Settings": {
     "sections": {
       "privacy": "प्राइवेसी और सुरक्षा",
-      "instagram": "Instagram"
+      "instagram": "Instagram",
+      "messenger": "Messenger"
     }
   },
   "TwoStep": {

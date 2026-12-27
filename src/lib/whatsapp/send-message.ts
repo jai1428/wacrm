@@ -244,6 +244,11 @@ export async function sendMessageToConversation(
     const { sendInstagramInConversation } = await import('@/lib/instagram/send');
     return sendInstagramInConversation(db, accountId, conversation, params);
   }
+  // Messenger conversations are answered through the connected Facebook Page.
+  if (conversation.channel === 'messenger') {
+    const { sendMessengerInConversation } = await import('@/lib/messenger/send');
+    return sendMessengerInConversation(db, accountId, conversation, params);
+  }
 
   // A contact is addressable by phone number OR by business-scoped user
   // ID. Meta withholds the phone number for a customer who has adopted

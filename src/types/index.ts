@@ -121,6 +121,9 @@ export interface Contact {
   instagram_id?: string | null;
   /** Instagram handle without the @. Display only. */
   instagram_username?: string | null;
+  /** Page-scoped id of someone who messaged the workspace's Facebook
+   *  Page on Messenger (migration 104). */
+  messenger_id?: string | null;
   name?: string;
   email?: string;
   company?: string;
@@ -247,7 +250,7 @@ export interface Conversation {
   last_message_at?: string;
   unread_count: number;
   /** Which channel the thread is on (migration 100). */
-  channel?: 'whatsapp' | 'instagram';
+  channel?: 'whatsapp' | 'instagram' | 'messenger';
   last_inbound_at?: string | null;
   last_reply_at?: string | null;
   closed_at?: string | null;

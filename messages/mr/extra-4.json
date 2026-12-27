@@ -225,7 +225,8 @@
   "Settings": {
     "sections": {
       "privacy": "प्रायव्हसी आणि सुरक्षा",
-      "instagram": "Instagram"
+      "instagram": "Instagram",
+      "messenger": "Messenger"
     }
   },
   "TwoStep": {
@@ -506,8 +507,7 @@
       "load_failed": "तुमचे क्लायंट लोड करता आले नाहीत. कृपया पुन्हा प्रयत्न करा.",
       "not_partner": "हे पेज Metawox पार्टनरसाठी आहे.",
       "partner_paused": "तुमचे पार्टनर खाते थांबवले आहे.",
-      "business_name": "व्यवसायाचे नाव टाका (80 अक्षरांपर्यंत).",
-      "owner_name": "मालकाचे नाव टाका."
+      "business_name": "व्यवसायाचे नाव टाका (80 अक्षरांपर्यंत)."
     }
   }
 }

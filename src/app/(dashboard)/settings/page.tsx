@@ -13,6 +13,7 @@ import { SecurityPanel } from '@/components/settings/security-panel';
 import { AppearancePanel } from '@/components/settings/appearance-panel';
 import { WhatsAppConfig } from '@/components/settings/whatsapp-config';
 import { InstagramSettings } from '@/components/settings/instagram-settings';
+import { MessengerSettings } from '@/components/settings/messenger-settings';
 import { CallingSettingsCard } from '@/components/settings/calling-settings-card';
 import { FieldsAndTagsPanel } from '@/components/settings/fields-and-tags-panel';
 import { DealsSettings } from '@/components/settings/deals-settings';
@@ -93,6 +94,7 @@ function SettingsPageInner() {
       </>
     ),
     instagram: <InstagramSettings />,
+    messenger: <MessengerSettings />,
     fields: <FieldsAndTagsPanel />,
     inbox: <InboxSettings />,
     deals: <DealsSettings />,

@@ -48,7 +48,8 @@
   "Settings": {
     "sections": {
       "privacy": "സ്വകാര്യതയും സുരക്ഷയും",
-      "instagram": "Instagram"
+      "instagram": "Instagram",
+      "messenger": "Messenger"
     }
   },
   "TwoStep": {
@@ -384,10 +385,9 @@
       "filterInstagram": "Instagram",
       "channelInstagram": "Instagram",
       "sourceLabel": "ഇവിടെനിന്നുള്ള ചാറ്റുകൾ കാണിക്കുക",
-      "sourceAll": "എല്ലാ ചാനലുകളും"
-    },
-    "messageThread": {
-      "channelInstagram": "Instagram"
+      "sourceAll": "എല്ലാ ചാനലുകളും",
+      "filterMessenger": "Messenger",
+      "channelMessenger": "Messenger"
     }
   }
 }

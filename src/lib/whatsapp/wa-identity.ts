@@ -157,11 +157,14 @@ export function contactHandle(contact: {
   wa_username?: string | null
   wa_user_id?: string | null
   instagram_username?: string | null
+  messenger_id?: string | null
 }): string {
   if (contact.phone?.trim()) return contact.phone
   if (contact.wa_username?.trim()) return `@${contact.wa_username.trim()}`
   // Instagram contacts (roadmap #35) have no phone; show their handle.
   if (contact.instagram_username?.trim()) return `@${contact.instagram_username.trim()}`
+  // Messenger contacts have only a Page-scoped id; show that it's Messenger.
+  if (contact.messenger_id?.trim()) return 'Messenger'
   return contact.wa_user_id?.trim() ?? ''
 }
 

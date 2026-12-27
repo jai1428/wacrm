@@ -1,5 +1,6 @@
 {
   "PartnerAccess": {
+    "requestTitle": "{name} இந்தப் பணியிடத்தை நிர்வகிக்க விரும்புகிறது",
     "requestBody": "{name} ஒரு Metawox பார்ட்னர். நீங்கள் ஏற்றால், அவர்கள் தங்கள் பார்ட்னர் கணக்கில் இருந்து இந்தப் பணியிடத்தை இயக்க உதவலாம்.",
     "managedCreated": "{name} இந்தப் பணியிடத்தை அமைத்து உங்கள் Metawox பார்ட்னராக நிர்வகிக்கிறது.",
     "managedLinked": "{name} {date} முதல் உங்கள் Metawox பார்ட்னராக இந்தப் பணியிடத்தை நிர்வகிக்கிறது.",
@@ -28,15 +29,19 @@
       "filterInstagram": "Instagram",
       "channelInstagram": "Instagram",
       "sourceLabel": "இவற்றிலிருந்து உரையாடல்களைக் காட்டு",
-      "sourceAll": "அனைத்து சேனல்கள்"
+      "sourceAll": "அனைத்து சேனல்கள்",
+      "filterMessenger": "Messenger",
+      "channelMessenger": "Messenger"
     },
     "messageThread": {
-      "channelInstagram": "Instagram"
+      "channelInstagram": "Instagram",
+      "channelMessenger": "Messenger"
     },
     "composer": {
       "instagramWindowHint": "Instagram-இல் வாடிக்கையாளரின் கடைசி மெசேஜுக்குப் பிறகு 24 மணி நேரத்துக்குள் மட்டுமே பதில் அனுப்ப முடியும். அவர்கள் மீண்டும் மெசேஜ் செய்தால் நீங்கள் மீண்டும் பதில் அனுப்பலாம்.",
       "instagramLimit": "{used}/{max} பைட். Instagram மெசேஜ்களுக்கு {max} பைட் வரம்பு உள்ளது.",
-      "instagramNoButtons": "பட்டன்கள் WhatsApp-க்கு மட்டுமே. Instagram-க்கு ஒரு டெக்ஸ்ட் விரைவு பதிலைத் தேர்ந்தெடுக்கவும்."
+      "instagramNoButtons": "பட்டன்கள் WhatsApp-க்கு மட்டுமே. Instagram-க்கு ஒரு டெக்ஸ்ட் விரைவு பதிலைத் தேர்ந்தெடுக்கவும்.",
+      "messengerWindowHint": "Messenger இல் வாடிக்கையாளரின் கடைசி செய்தியிலிருந்து 24 மணி நேரத்திற்குள் மட்டுமே பதிலளிக்க முடியும். அவர்கள் மீண்டும் Page க்கு செய்தி அனுப்பியதும் நீங்கள் பதிலளிக்கலாம்."
     }
   },
   "InstagramSettings": {
@@ -249,6 +254,50 @@
       "FRIDAY": "வெள்ளி",
       "SATURDAY": "சனி",
       "SUNDAY": "ஞாயிறு"
+    }
+  },
+  "MessengerSettings": {
+    "title": "Messenger",
+    "desc": "உங்கள் Page இன் Facebook Messenger உரையாடல்களுக்கு Metawox இன்பாக்ஸிலிருந்தே பதிலளிக்கவும், WhatsApp மற்றும் Instagram உடன்.",
+    "notAdmin": "பணியிட உரிமையாளர்களும் நிர்வாகிகளும் மட்டுமே Messenger இணைப்பை நிர்வகிக்க முடியும்.",
+    "loading": "ஏற்றுகிறது…",
+    "accountTitle": "Facebook Page",
+    "notConnected": "இன்னும் எந்த Facebook Page உம் இணைக்கப்படவில்லை.",
+    "connectedAs": "{handle} உடன் இணைக்கப்பட்டுள்ளது. புதிய Messenger உரையாடல்கள் இன்பாக்ஸில் வரும்.",
+    "disconnectedAs": "{handle} துண்டிக்கப்பட்டுள்ளது. மீண்டும் இணைக்க புதிய Page அணுகல் டோக்கனைச் சேர்க்கவும்.",
+    "statusConnected": "இணைக்கப்பட்டது",
+    "statusDisconnected": "துண்டிக்கப்பட்டது",
+    "lastError": "Facebook தெரிவித்த கடைசி சிக்கல்: {message}",
+    "openChats": "Messenger உரையாடல்களைத் திற",
+    "replaceAccess": "டோக்கனை மாற்று",
+    "disconnect": "துண்டி",
+    "cancel": "ரத்துசெய்",
+    "accessLabel": "Page அணுகல் டோக்கன்",
+    "accessPlaceholder": "Meta இலிருந்து Page அணுகல் டோக்கனை ஒட்டவும்",
+    "accessHelp": "உங்கள் Meta ஆப்பில் Messenger → API setup ஐத் திறந்து உங்கள் Page க்கு இதை உருவாக்கவும். Metawox இதை மறையாக்கம் செய்து சேமிக்கும், மீண்டும் ஒருபோதும் காட்டாது.",
+    "connect": "Page ஐ இணை",
+    "connecting": "இணைக்கிறது…",
+    "connectedToast": "Facebook Page இணைக்கப்பட்டது",
+    "disconnectedToast": "Facebook Page துண்டிக்கப்பட்டது",
+    "setupTitle": "உங்கள் Meta ஆப்பில் வெப்ஹூக் அமைப்பு",
+    "setupDesc": "Facebook புதிய Messenger உரையாடல்களை வெப்ஹூக் மூலம் Metawox க்கு அனுப்பும். உங்கள் Meta ஆப்பில் இதை ஒருமுறை அமைக்கவும்.",
+    "step1": "Meta for Developers இல் உங்கள் ஆப்பைத் திறந்து Messenger யூஸ் கேஸைச் சேர்க்கவும்.",
+    "step2": "உங்கள் Facebook Page க்கு Page அணுகல் டோக்கனை உருவாக்கி மேலே ஒட்டவும்.",
+    "step3": "வெப்ஹூக்கில் கீழே காட்டப்பட்டுள்ள callback URL மற்றும் verify டோக்கன் ஐ ஒட்டி, verify செய்யவும்.",
+    "step4": "messages, messaging_postbacks மற்றும் message_echoes புலங்களுக்குச் சந்தா செய்யவும்.",
+    "callbackUrl": "Callback URL",
+    "verifyCode": "Verify டோக்கன்",
+    "verifyCodeLater": "Page ஐ இணைத்த பிறகு உங்கள் verify டோக்கன் இங்கே தோன்றும்.",
+    "copy": "நகலெடு",
+    "copied": "நகலெடுக்கப்பட்டது",
+    "reviewNote": "Meta உங்கள் ஆப்பை Messenger க்கு அங்கீகரிக்கும் வரை, ஆப்பில் பங்கு உள்ளவர்கள் மட்டுமே இதன் மூலம் உங்கள் Page க்கு செய்தி அனுப்ப முடியும்.",
+    "disconnectTitle": "Messenger ஐத் துண்டிக்கவா?",
+    "disconnectDesc": "புதிய Messenger உரையாடல்கள் வருவது நின்றுவிடும். உங்கள் தற்போதைய Messenger தொடர்புகளும் உரையாடல்களும் Metawox இல் இருக்கும்.",
+    "errors": {
+      "bad_format": "இது Page அணுகல் டோக்கன் போலத் தெரியவில்லை. முழு டோக்கனையும் நகலெடுத்து மீண்டும் முயலவும்.",
+      "in_use": "இந்த Facebook Page ஏற்கனவே வேறொரு Metawox பணியிடத்துடன் இணைக்கப்பட்டுள்ளது.",
+      "save_failed": "இணைப்பைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
+      "generic": "ஏதோ தவறு நடந்தது. மீண்டும் முயலவும்."
     }
   }
 }

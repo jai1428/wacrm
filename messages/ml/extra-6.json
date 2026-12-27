@@ -1,9 +1,14 @@
 {
   "Inbox": {
+    "messageThread": {
+      "channelInstagram": "Instagram",
+      "channelMessenger": "Messenger"
+    },
     "composer": {
       "instagramWindowHint": "Instagram-ൽ ഉപഭോക്താവിന്റെ അവസാന മെസേജിന് 24 മണിക്കൂറിനുള്ളിൽ മാത്രമേ മറുപടി അയയ്ക്കാനാകൂ. അവർ വീണ്ടും മെസേജ് ചെയ്യുമ്പോൾ നിങ്ങൾക്ക് വീണ്ടും മറുപടി അയയ്ക്കാം.",
       "instagramLimit": "{used}/{max} ബൈറ്റ്. Instagram മെസേജുകൾക്ക് {max} ബൈറ്റ് പരിധിയുണ്ട്.",
-      "instagramNoButtons": "ബട്ടണുകൾ WhatsApp-ന് മാത്രമാണ്. Instagram-നായി ഒരു ടെക്സ്റ്റ് ക്വിക്ക് റിപ്ലൈ തിരഞ്ഞെടുക്കുക."
+      "instagramNoButtons": "ബട്ടണുകൾ WhatsApp-ന് മാത്രമാണ്. Instagram-നായി ഒരു ടെക്സ്റ്റ് ക്വിക്ക് റിപ്ലൈ തിരഞ്ഞെടുക്കുക.",
+      "messengerWindowHint": "Messenger-ൽ ഉപഭോക്താവിന്റെ അവസാന സന്ദേശത്തിന് 24 മണിക്കൂറിനുള്ളിൽ മാത്രമേ മറുപടി നൽകാനാകൂ. അവർ Page-ലേക്ക് വീണ്ടും സന്ദേശം അയച്ചാൽ നിങ്ങൾക്ക് മറുപടി നൽകാം."
     }
   },
   "InstagramSettings": {
@@ -216,6 +221,50 @@
       "FRIDAY": "വെള്ളി",
       "SATURDAY": "ശനി",
       "SUNDAY": "ഞായർ"
+    }
+  },
+  "MessengerSettings": {
+    "title": "Messenger",
+    "desc": "നിങ്ങളുടെ Page-ന്റെ Facebook Messenger ചാറ്റുകൾക്ക് Metawox ഇൻബോക്സിൽനിന്നുതന്നെ മറുപടി നൽകൂ, WhatsApp, Instagram എന്നിവയ്ക്കൊപ്പം.",
+    "notAdmin": "വർക്ക്‌സ്‌പേസ് ഉടമകൾക്കും അഡ്മിൻമാർക്കും മാത്രമേ Messenger കണക്ഷൻ കൈകാര്യം ചെയ്യാനാകൂ.",
+    "loading": "ലോഡ് ചെയ്യുന്നു…",
+    "accountTitle": "Facebook Page",
+    "notConnected": "ഇതുവരെ ഒരു Facebook Page-ഉം കണക്റ്റ് ചെയ്തിട്ടില്ല.",
+    "connectedAs": "{handle}-ലേക്ക് കണക്റ്റ് ചെയ്തു. പുതിയ Messenger ചാറ്റുകൾ ഇൻബോക്സിൽ എത്തും.",
+    "disconnectedAs": "{handle} ഡിസ്കണക്റ്റ് ആണ്. വീണ്ടും കണക്റ്റ് ചെയ്യാൻ പുതിയ Page ആക്സസ് ടോക്കൺ ചേർക്കൂ.",
+    "statusConnected": "കണക്റ്റ് ചെയ്തു",
+    "statusDisconnected": "ഡിസ്കണക്റ്റ് ചെയ്തു",
+    "lastError": "Facebook റിപ്പോർട്ട് ചെയ്ത അവസാന പ്രശ്നം: {message}",
+    "openChats": "Messenger ചാറ്റുകൾ തുറക്കുക",
+    "replaceAccess": "ടോക്കൺ മാറ്റുക",
+    "disconnect": "ഡിസ്കണക്റ്റ് ചെയ്യുക",
+    "cancel": "റദ്ദാക്കുക",
+    "accessLabel": "Page ആക്സസ് ടോക്കൺ",
+    "accessPlaceholder": "Meta-യിൽനിന്നുള്ള Page ആക്സസ് ടോക്കൺ പേസ്റ്റ് ചെയ്യുക",
+    "accessHelp": "നിങ്ങളുടെ Meta ആപ്പിൽ Messenger → API setup തുറന്ന് നിങ്ങളുടെ Page-നായി ഇത് സൃഷ്ടിക്കൂ. Metawox ഇത് എൻക്രിപ്റ്റ് ചെയ്ത് സൂക്ഷിക്കുന്നു, ഇനി ഒരിക്കലും കാണിക്കില്ല.",
+    "connect": "Page കണക്റ്റ് ചെയ്യുക",
+    "connecting": "കണക്റ്റ് ചെയ്യുന്നു…",
+    "connectedToast": "Facebook Page കണക്റ്റ് ചെയ്തു",
+    "disconnectedToast": "Facebook Page ഡിസ്കണക്റ്റ് ചെയ്തു",
+    "setupTitle": "നിങ്ങളുടെ Meta ആപ്പിലെ വെബ്‌ഹുക്ക് സജ്ജീകരണം",
+    "setupDesc": "Facebook പുതിയ Messenger ചാറ്റുകൾ വെബ്‌ഹുക്ക് വഴി Metawox-ലേക്ക് അയയ്ക്കുന്നു. നിങ്ങളുടെ Meta ആപ്പിൽ ഇത് ഒരിക്കൽ സജ്ജമാക്കൂ.",
+    "step1": "Meta for Developers-ൽ നിങ്ങളുടെ ആപ്പ് തുറന്ന് Messenger യൂസ് കേസ് ചേർക്കൂ.",
+    "step2": "നിങ്ങളുടെ Facebook Page-നായി Page ആക്സസ് ടോക്കൺ സൃഷ്ടിച്ച് മുകളിൽ പേസ്റ്റ് ചെയ്യൂ.",
+    "step3": "വെബ്‌ഹുക്കിൽ താഴെ കാണിച്ച callback URL-ഉം verify ടോക്കൺ-ഉം പേസ്റ്റ് ചെയ്ത് verify ചെയ്യൂ.",
+    "step4": "messages, messaging_postbacks, message_echoes ഫീൽഡുകൾ സബ്‌സ്‌ക്രൈബ് ചെയ്യൂ.",
+    "callbackUrl": "Callback URL",
+    "verifyCode": "Verify ടോക്കൺ",
+    "verifyCodeLater": "Page കണക്റ്റ് ചെയ്ത ശേഷം നിങ്ങളുടെ verify ടോക്കൺ ഇവിടെ കാണാം.",
+    "copy": "പകർത്തുക",
+    "copied": "പകർത്തി",
+    "reviewNote": "Meta നിങ്ങളുടെ ആപ്പിന് Messenger-നുള്ള അംഗീകാരം നൽകുന്നതുവരെ, ആപ്പിൽ റോൾ ഉള്ളവർക്ക് മാത്രമേ ഇതുവഴി നിങ്ങളുടെ Page-ലേക്ക് സന്ദേശം അയയ്ക്കാനാകൂ.",
+    "disconnectTitle": "Messenger ഡിസ്കണക്റ്റ് ചെയ്യണോ?",
+    "disconnectDesc": "പുതിയ Messenger ചാറ്റുകൾ വരുന്നത് നിൽക്കും. നിങ്ങളുടെ നിലവിലുള്ള Messenger കോൺടാക്റ്റുകളും ചാറ്റുകളും Metawox-ൽ തുടരും.",
+    "errors": {
+      "bad_format": "ഇത് ഒരു Page ആക്സസ് ടോക്കൺ പോലെ തോന്നുന്നില്ല. മുഴുവൻ ടോക്കണും പകർത്തി വീണ്ടും ശ്രമിക്കൂ.",
+      "in_use": "ഈ Facebook Page ഇതിനകം മറ്റൊരു Metawox വർക്ക്‌സ്‌പേസിലേക്ക് കണക്റ്റ് ചെയ്തിട്ടുണ്ട്.",
+      "save_failed": "കണക്ഷൻ സേവ് ചെയ്യാനായില്ല. ദയവായി വീണ്ടും ശ്രമിക്കൂ.",
+      "generic": "എന്തോ പിശക് സംഭവിച്ചു. ദയവായി വീണ്ടും ശ്രമിക്കൂ."
     }
   }
 }

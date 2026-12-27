@@ -20,7 +20,7 @@ async function target(accountId: string, conversationId: string) {
     .eq('account_id', accountId)
     .maybeSingle()
   const contact = (Array.isArray(conv?.contact) ? conv?.contact[0] : conv?.contact) as { id: string; phone: string | null } | null
-  if (!conv || !contact || conv.channel === 'instagram') return null
+  if (!conv || !contact || conv.channel === 'instagram' || conv.channel === 'messenger') return null
   const phone = normalizePhone(contact.phone ?? '')
   if (!phone) return null
   return { conversationId: conv.id as string, phone, windowOpen: windowOpen(conv.last_inbound_at as string | null) }

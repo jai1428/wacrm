@@ -245,15 +245,19 @@
       "filterInstagram": "Instagram",
       "channelInstagram": "Instagram",
       "sourceLabel": "వీటి నుంచి చాట్‌లు చూపించు",
-      "sourceAll": "అన్ని ఛానెల్‌లు"
+      "sourceAll": "అన్ని ఛానెల్‌లు",
+      "filterMessenger": "Messenger",
+      "channelMessenger": "Messenger"
     },
     "messageThread": {
-      "channelInstagram": "Instagram"
+      "channelInstagram": "Instagram",
+      "channelMessenger": "Messenger"
     },
     "composer": {
       "instagramWindowHint": "Instagramలో కస్టమర్ చివరి మెసేజ్ తర్వాత 24 గంటల్లోపు మాత్రమే జవాబు ఇవ్వగలరు. వారు మళ్లీ మెసేజ్ చేస్తే మీరు మళ్లీ జవాబు ఇవ్వవచ్చు.",
       "instagramLimit": "{used}/{max} బైట్‌లు. Instagram మెసేజ్‌లకు {max} బైట్‌ల పరిమితి ఉంది.",
-      "instagramNoButtons": "బటన్‌లు WhatsAppకు మాత్రమే. Instagram కోసం ఒక టెక్స్ట్ క్విక్ రిప్లై ఎంచుకోండి."
+      "instagramNoButtons": "బటన్‌లు WhatsAppకు మాత్రమే. Instagram కోసం ఒక టెక్స్ట్ క్విక్ రిప్లై ఎంచుకోండి.",
+      "messengerWindowHint": "Messengerలో కస్టమర్ చివరి మెసేజ్ నుంచి 24 గంటల్లోపే సమాధానం ఇవ్వగలరు. వారు Pageకి మళ్లీ మెసేజ్ చేసిన తర్వాత మీరు సమాధానం ఇవ్వవచ్చు."
     }
   },
   "InstagramSettings": {
@@ -407,12 +411,6 @@
     "statusDeclined": "తిరస్కరించారు",
     "statusFailed": "విఫలమైంది",
     "statusLive": "కొనసాగుతోంది",
-    "callBack": "తిరిగి కాల్ చేయండి",
-    "openChat": "చాట్ తెరవండి",
-    "incomingTitle": "WhatsApp కాల్ వస్తోంది",
-    "answer": "సమాధానం ఇవ్వండి",
-    "decline": "తిరస్కరించండి",
-    "moreWaiting": "{count, plural, =1 {మరో 1 కాల్ వేచి ఉంది} other {మరో # కాల్స్ వేచి ఉన్నాయి}}",
-    "calling": "కాల్ చేస్తోంది…"
+    "callBack": "తిరిగి కాల్ చేయండి"
   }
 }

@@ -175,15 +175,19 @@
       "filterInstagram": "Instagram",
       "channelInstagram": "Instagram",
       "sourceLabel": "یہاں سے چیٹس دکھائیں",
-      "sourceAll": "تمام چینلز"
+      "sourceAll": "تمام چینلز",
+      "filterMessenger": "Messenger",
+      "channelMessenger": "Messenger"
     },
     "messageThread": {
-      "channelInstagram": "Instagram"
+      "channelInstagram": "Instagram",
+      "channelMessenger": "Messenger"
     },
     "composer": {
       "instagramWindowHint": "Instagram پر گاہک کے آخری میسج کے 24 گھنٹوں کے اندر ہی جواب دیا جا سکتا ہے۔ گاہک دوبارہ میسج کرے تو آپ پھر جواب دے سکتے ہیں۔",
       "instagramLimit": "{used}/{max} بائٹ۔ Instagram میسج کی حد {max} بائٹ ہے۔",
-      "instagramNoButtons": "بٹن صرف WhatsApp کے لیے ہیں۔ Instagram کے لیے کوئی ٹیکسٹ کوئک ریپلائی چنیں۔"
+      "instagramNoButtons": "بٹن صرف WhatsApp کے لیے ہیں۔ Instagram کے لیے کوئی ٹیکسٹ کوئک ریپلائی چنیں۔",
+      "messengerWindowHint": "Messenger پر گاہک کے آخری میسج کے 24 گھنٹے کے اندر ہی جواب دیا جا سکتا ہے۔ جب وہ Page کو دوبارہ میسج کریں گے تو آپ جواب دے سکیں گے۔"
     }
   },
   "InstagramSettings": {
@@ -396,6 +400,50 @@
       "FRIDAY": "جمعہ",
       "SATURDAY": "ہفتہ",
       "SUNDAY": "اتوار"
+    }
+  },
+  "MessengerSettings": {
+    "title": "Messenger",
+    "desc": "اپنے Page کی Facebook Messenger چیٹس کا جواب Metawox ان باکس سے دیں، WhatsApp اور Instagram کے ساتھ۔",
+    "notAdmin": "صرف ورک اسپیس کے مالکان اور ایڈمن ہی Messenger کنکشن سنبھال سکتے ہیں۔",
+    "loading": "لوڈ ہو رہا ہے…",
+    "accountTitle": "Facebook Page",
+    "notConnected": "ابھی کوئی Facebook Page کنیکٹ نہیں ہے۔",
+    "connectedAs": "{handle} سے کنیکٹ ہے۔ نئی Messenger چیٹس ان باکس میں آتی ہیں۔",
+    "disconnectedAs": "{handle} ڈسکنیکٹ ہے۔ دوبارہ کنیکٹ کرنے کے لیے نیا Page ایکسیس ٹوکن ڈالیں۔",
+    "statusConnected": "کنیکٹڈ",
+    "statusDisconnected": "ڈسکنیکٹڈ",
+    "lastError": "Facebook کی بتائی گئی آخری مشکل: {message}",
+    "openChats": "Messenger چیٹس کھولیں",
+    "replaceAccess": "ٹوکن بدلیں",
+    "disconnect": "ڈسکنیکٹ کریں",
+    "cancel": "منسوخ کریں",
+    "accessLabel": "Page ایکسیس ٹوکن",
+    "accessPlaceholder": "Meta سے Page ایکسیس ٹوکن پیسٹ کریں",
+    "accessHelp": "اپنی Meta ایپ میں Messenger → API setup کھولیں اور اپنے Page کے لیے اسے بنائیں۔ Metawox اسے انکرپٹ کر کے رکھتا ہے اور دوبارہ کبھی نہیں دکھاتا۔",
+    "connect": "Page کنیکٹ کریں",
+    "connecting": "کنیکٹ ہو رہا ہے…",
+    "connectedToast": "Facebook Page کنیکٹ ہو گیا",
+    "disconnectedToast": "Facebook Page ڈسکنیکٹ ہو گیا",
+    "setupTitle": "اپنی Meta ایپ میں ویب ہک سیٹ اپ",
+    "setupDesc": "Facebook نئی Messenger چیٹس ویب ہک کے ذریعے Metawox کو بھیجتا ہے۔ اسے اپنی Meta ایپ میں ایک بار سیٹ کریں۔",
+    "step1": "Meta for Developers میں اپنی ایپ کھولیں اور Messenger یوز کیس شامل کریں۔",
+    "step2": "اپنے Facebook Page کے لیے Page ایکسیس ٹوکن بنائیں اور اوپر پیسٹ کریں۔",
+    "step3": "ویب ہک میں نیچے دکھایا گیا callback URL اور verify ٹوکن پیسٹ کریں، پھر verify کریں۔",
+    "step4": "messages، messaging_postbacks اور message_echoes فیلڈز کو سبسکرائب کریں۔",
+    "callbackUrl": "Callback URL",
+    "verifyCode": "Verify ٹوکن",
+    "verifyCodeLater": "Page کنیکٹ کرنے کے بعد آپ کا verify ٹوکن یہاں نظر آئے گا۔",
+    "copy": "کاپی کریں",
+    "copied": "کاپی ہو گیا",
+    "reviewNote": "جب تک Meta آپ کی ایپ کو Messenger کے لیے منظوری نہیں دیتا، صرف ایپ پر رول رکھنے والے لوگ ہی اس کے ذریعے آپ کے Page کو میسج کر سکتے ہیں۔",
+    "disconnectTitle": "Messenger ڈسکنیکٹ کریں؟",
+    "disconnectDesc": "نئی Messenger چیٹس آنا بند ہو جائیں گی۔ آپ کے موجودہ Messenger رابطے اور چیٹس Metawox میں رہیں گے۔",
+    "errors": {
+      "bad_format": "یہ Page ایکسیس ٹوکن جیسا نہیں لگتا۔ پورا ٹوکن کاپی کر کے دوبارہ کوشش کریں۔",
+      "in_use": "یہ Facebook Page پہلے سے کسی دوسرے Metawox ورک اسپیس سے کنیکٹ ہے۔",
+      "save_failed": "کنکشن محفوظ نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں۔",
+      "generic": "کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔"
     }
   }
 }

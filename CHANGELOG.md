@@ -9,6 +9,40 @@ Versions follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Pre-1.0, `MINOR` bumps cover new modules; `PATCH` bumps cover bug fixes
 and polish.
 
+## [Unreleased] — Facebook Messenger
+
+> **Migration required:** apply `supabase/migrations/104_messenger.sql`
+> (adds `messenger_pages`, `contacts.messenger_id`, and allows the
+> `messenger` conversation channel).
+>
+> In your Meta app, add the **Messenger** use case, generate a Page access
+> token, and point the Page webhook at `/api/messenger/webhook` (fields:
+> messages, messaging_postbacks, message_echoes). Webhooks are signed
+> with `META_APP_SECRET`.
+
+### Added
+
+- **Settings → Messenger** (owners and admins): connect a Facebook Page
+  with its Page access token. Metawox checks it, subscribes the Page to
+  Messenger events, stores it encrypted and shows the webhook URL and
+  verify token.
+- **Messenger chats in the inbox** with a blue Messenger badge, a
+  Messenger chip in the channel filter, and replies with text, photos,
+  videos, voice notes and files (2,000 characters; within 24 hours of
+  the customer's last message). Senders become contacts (name, photo,
+  lead source Messenger) and are left out of WhatsApp broadcasts.
+  Tapped Messenger buttons arrive as messages.
+
+### Changed
+
+- **Inbox channel chips** (All channels · WhatsApp · Instagram ·
+  Messenger) with unread counts, instead of options hidden in the filter
+  menu.
+- **Instagram comments** show the total count, and Open / All show
+  their own counts.
+- **Instagram** now also accepts Unified Login (business system-user)
+  tokens, the only setup Meta offers new apps.
+
 ## [Unreleased] — WhatsApp calling
 
 > **Migration required:** apply `supabase/migrations/103_whatsapp_calls.sql`
