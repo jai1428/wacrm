@@ -1,0 +1,155 @@
+// /api/messenger/config — the workspace's Facebook Page for Messenger.
+//   GET    status, webhook URL and verify token (admins and owners)
+//   POST   { token } connect or replace: checks the Page access token,
+//          subscribes the Page to Messenger webhooks, stores it encrypted
+//   PATCH  { aiReplies?, automations? } what answers Messenger chats
+//   DELETE disconnect (keeps contacts and conversations)
+
+import crypto from 'node:crypto'
+import { NextResponse } from 'next/server'
+
+import { requireRole, toErrorResponse } from '@/lib/auth/account'
+import { supabaseAdmin } from '@/lib/ai/admin-client'
+import { getBaseUrl } from '@/lib/http/base-url'
+import { decrypt, encrypt } from '@/lib/whatsapp/encryption'
+import { explainMessengerError, fetchPageProfile, subscribePage } from '@/lib/messenger/api'
+import { logMessengerActivity } from '@/lib/messenger/server'
+
+export const dynamic = 'force-dynamic'
+
+const STATUS_COLUMNS = 'page_id, name, picture_url, status, last_error, connected_at, verify_token, ai_replies, automations'
+
+async function status(accountId: string, request: Request) {
+  const db = supabaseAdmin()
+  const { data } = await db.from('messenger_pages').select(STATUS_COLUMNS).eq('account_id', accountId).maybeSingle()
+  let verifyToken: string | null = null
+  if (data?.verify_token) {
+    try {
+      verifyToken = decrypt(data.verify_token as string)
+    } catch {
+      verifyToken = null
+    }
+  }
+  return {
+    webhookUrl: `${getBaseUrl(request)}/api/messenger/webhook`,
+    page: data
+      ? {
+          pageId: data.page_id as string,
+          name: (data.name as string | null) ?? null,
+          pictureUrl: (data.picture_url as string | null) ?? null,
+          status: data.status as 'connected' | 'disconnected',
+          lastError: (data.last_error as string | null) ?? null,
+          connectedAt: (data.connected_at as string | null) ?? null,
+          aiReplies: data.ai_replies !== false,
+          automations: data.automations !== false,
+          verifyToken,
+        }
+      : null,
+  }
+}
+
+export async function GET(request: Request) {
+  try {
+    const ctx = await requireRole('admin')
+    return NextResponse.json(await status(ctx.accountId, request))
+  } catch (err) {
+    return toErrorResponse(err)
+  }
+}
+
+export async function POST(request: Request) {
+  try {
+    const ctx = await requireRole('admin')
+    const body = (await request.json().catch(() => ({}))) as { token?: unknown }
+    const token = typeof body.token === 'string' ? body.token.trim() : ''
+    if (token.length < 20 || token.length > 1000 || /\s/.test(token)) {
+      return NextResponse.json({ error: 'bad_format' }, { status: 400 })
+    }
+
+    let profile
+    try {
+      profile = await fetchPageProfile(token)
+      await subscribePage(token, profile.pageId)
+    } catch (err) {
+      return NextResponse.json({ error: 'facebook_rejected', message: explainMessengerError(err) }, { status: 400 })
+    }
+
+    const db = supabaseAdmin()
+    const { data: taken } = await db.from('messenger_pages').select('account_id').eq('page_id', profile.pageId).maybeSingle()
+    if (taken && taken.account_id !== ctx.accountId) {
+      return NextResponse.json({ error: 'in_use' }, { status: 409 })
+    }
+    const { data: existing } = await db
+      .from('messenger_pages')
+      .select('verify_token')
+      .eq('account_id', ctx.accountId)
+      .maybeSingle()
+    const row = {
+      account_id: ctx.accountId,
+      page_id: profile.pageId,
+      name: profile.name,
+      picture_url: profile.pictureUrl,
+      access_token: encrypt(token),
+      verify_token: (existing?.verify_token as string | undefined) ?? encrypt(crypto.randomBytes(18).toString('base64url')),
+      status: 'connected',
+      last_error: null,
+      connected_by: ctx.userId,
+      connected_at: new Date().toISOString(),
+    }
+    const { error } = await db.from('messenger_pages').upsert(row, { onConflict: 'account_id' })
+    if (error) {
+      console.error('[messenger] save failed:', error.message)
+      return NextResponse.json({ error: 'save_failed' }, { status: 500 })
+    }
+    await logMessengerActivity(db, {
+      accountId: ctx.accountId,
+      actorUserId: ctx.userId,
+      action: 'messenger_connected',
+      pageName: profile.name,
+    })
+    return NextResponse.json(await status(ctx.accountId, request))
+  } catch (err) {
+    return toErrorResponse(err)
+  }
+}
+
+export async function PATCH(request: Request) {
+  try {
+    const ctx = await requireRole('admin')
+    const body = (await request.json().catch(() => ({}))) as { aiReplies?: unknown; automations?: unknown }
+    const patch: Record<string, boolean> = {}
+    if (typeof body.aiReplies === 'boolean') patch.ai_replies = body.aiReplies
+    if (typeof body.automations === 'boolean') patch.automations = body.automations
+    if (Object.keys(patch).length === 0) return NextResponse.json({ error: 'bad_request' }, { status: 400 })
+    const { error } = await supabaseAdmin().from('messenger_pages').update(patch).eq('account_id', ctx.accountId)
+    if (error) return NextResponse.json({ error: 'save_failed' }, { status: 500 })
+    return NextResponse.json(await status(ctx.accountId, request))
+  } catch (err) {
+    return toErrorResponse(err)
+  }
+}
+
+export async function DELETE(request: Request) {
+  try {
+    const ctx = await requireRole('admin')
+    const db = supabaseAdmin()
+    const { data } = await db.from('messenger_pages').select('name').eq('account_id', ctx.accountId).maybeSingle()
+    if (!data) return NextResponse.json(await status(ctx.accountId, request))
+    // Keep the row (and verify token) so reconnecting needs no Meta changes,
+    // but drop the token so nothing can be sent with it.
+    const { error } = await db
+      .from('messenger_pages')
+      .update({ status: 'disconnected', access_token: encrypt('-'), last_error: null })
+      .eq('account_id', ctx.accountId)
+    if (error) return NextResponse.json({ error: 'save_failed' }, { status: 500 })
+    await logMessengerActivity(db, {
+      accountId: ctx.accountId,
+      actorUserId: ctx.userId,
+      action: 'messenger_disconnected',
+      pageName: (data.name as string | null) ?? null,
+    })
+    return NextResponse.json(await status(ctx.accountId, request))
+  } catch (err) {
+    return toErrorResponse(err)
+  }
+}
