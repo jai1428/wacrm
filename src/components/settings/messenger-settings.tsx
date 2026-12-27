@@ -126,7 +126,7 @@ export function MessengerSettings() {
 
   const account = data?.page ?? null;
   const connected = account?.status === 'connected';
-  const handle = account?.name ?? '';
+  const handle = account?.name || (account?.pageId ? `Page ${account.pageId}` : '');
 
   const tokenForm = (
     <div className="space-y-2">

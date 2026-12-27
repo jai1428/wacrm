@@ -1,0 +1,41 @@
+import { describe, expect, it } from 'vitest'
+import { fetchPageProfile, pageIdFromDebug } from './api'
+
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
+
+describe('pageIdFromDebug', () => {
+  it('reads profile_id, then pages_* target ids', () => {
+    expect(pageIdFromDebug({ data: { profile_id: '769526139583285' } })).toBe('769526139583285')
+    expect(
+      pageIdFromDebug({ data: { granular_scopes: [{ scope: 'pages_messaging', target_ids: ['769526139583285'] }] } })
+    ).toBe('769526139583285')
+    expect(pageIdFromDebug({ data: {} })).toBeNull()
+  })
+})
+
+describe('fetchPageProfile', () => {
+  it('falls back to the token when the Page profile needs pages_read_engagement', async () => {
+    process.env.META_APP_SECRET = 'secret'
+    const calls: string[] = []
+    const fetchImpl = (async (url: string) => {
+      calls.push(String(url))
+      if (String(url).includes('/me?fields=id,name,picture')) {
+        return json({ error: { message: 'requires pages_read_engagement', code: 100 } }, 400)
+      }
+      if (String(url).endsWith('/app')) return json({ id: '1938952150596538' })
+      if (String(url).includes('/debug_token')) return json({ data: { is_valid: true, profile_id: '769526139583285' } })
+      return json({}, 404)
+    }) as typeof fetch
+    await expect(fetchPageProfile('EAAtoken', fetchImpl)).resolves.toEqual({
+      pageId: '769526139583285',
+      name: null,
+      pictureUrl: null,
+    })
+  })
+
+  it('keeps expired-token errors', async () => {
+    const fetchImpl = (async () => json({ error: { message: 'expired', code: 190 } }, 400)) as typeof fetch
+    await expect(fetchPageProfile('EAAtoken', fetchImpl)).rejects.toThrow('expired')
+  })
+})

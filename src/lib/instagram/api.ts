@@ -122,7 +122,9 @@ export function instagramIdsFromScopes(scopes: { scope?: string; target_ids?: (s
   return [...ids].filter((id) => /^\d{5,30}$/.test(id))
 }
 
-type DebugInfo = { data?: { is_valid?: boolean; granular_scopes?: { scope?: string; target_ids?: (string | number)[] }[] } }
+export type DebugInfo = {
+  data?: { is_valid?: boolean; profile_id?: string | number; granular_scopes?: { scope?: string; target_ids?: (string | number)[] }[] }
+}
 
 /**
  * Meta only inspects a system-user token for the app itself (an app
@@ -130,7 +132,7 @@ type DebugInfo = { data?: { is_valid?: boolean; granular_scopes?: { scope?: stri
  * (or META_APP_ID); the secret from META_APP_SECRET or
  * INSTAGRAM_APP_SECRET (each may hold several, comma-separated).
  */
-async function debugUnifiedToken(token: string, fetchImpl: FetchLike): Promise<DebugInfo> {
+export async function debugUnifiedToken(token: string, fetchImpl: FetchLike = fetch): Promise<DebugInfo> {
   const base = igBase(token)
   let appId = ''
   try {

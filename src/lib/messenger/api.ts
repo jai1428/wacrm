@@ -2,7 +2,7 @@
 // with the connected Page's access token. Server only.
 
 import { metaApiVersion } from '@/lib/whatsapp/meta-version'
-import { call, InstagramApiError as MetaApiError, type FetchLike } from '@/lib/instagram/api'
+import { call, debugUnifiedToken, InstagramApiError as MetaApiError, type FetchLike } from '@/lib/instagram/api'
 
 export { MetaApiError }
 
@@ -18,15 +18,46 @@ export interface PageProfile {
   pictureUrl: string | null
 }
 
-/** The Page a Page access token belongs to. Also checks the token works. */
+/** The Page id a Page token was granted for, read from the token itself. */
+export function pageIdFromDebug(info: Awaited<ReturnType<typeof debugUnifiedToken>>): string | null {
+  const d = info.data
+  if (d?.profile_id != null && /^\d{5,30}$/.test(String(d.profile_id))) return String(d.profile_id)
+  for (const s of d?.granular_scopes ?? []) {
+    if (!s.scope?.startsWith('pages_')) continue
+    const id = (s.target_ids ?? []).map(String).find((x) => /^\d{5,30}$/.test(x))
+    if (id) return id
+  }
+  return null
+}
+
+/**
+ * The Page a Page access token belongs to. Also checks the token works.
+ * Reading the Page's name and picture needs pages_read_engagement; when
+ * the app doesn't have it, the Page id comes from the token itself and
+ * the name and picture are left empty.
+ */
 export async function fetchPageProfile(token: string, fetchImpl: FetchLike = fetch): Promise<PageProfile> {
-  const body = await call<{ id?: string; name?: string; picture?: { data?: { url?: string } } }>(
-    `${fbApiBase()}/me?fields=id,name,picture`,
-    { headers: auth(token) },
-    fetchImpl
-  )
-  if (!body.id) throw new MetaApiError('Facebook did not return a Page', 502)
-  return { pageId: body.id, name: body.name ?? null, pictureUrl: body.picture?.data?.url ?? null }
+  try {
+    const body = await call<{ id?: string; name?: string; picture?: { data?: { url?: string } } }>(
+      `${fbApiBase()}/me?fields=id,name,picture`,
+      { headers: auth(token) },
+      fetchImpl
+    )
+    if (!body.id) throw new MetaApiError('Facebook did not return a Page', 502)
+    return { pageId: body.id, name: body.name ?? null, pictureUrl: body.picture?.data?.url ?? null }
+  } catch (err) {
+    if (!(err instanceof MetaApiError) || err.code === 190) throw err
+    let info
+    try {
+      info = await debugUnifiedToken(token, fetchImpl)
+    } catch {
+      throw err
+    }
+    if (info.data?.is_valid === false) throw new MetaApiError('This access token is not valid', 400, 190)
+    const pageId = pageIdFromDebug(info)
+    if (!pageId) throw err
+    return { pageId, name: null, pictureUrl: null }
+  }
 }
 
 /** Ask Facebook to send this Page's Messenger events to our webhook. */
