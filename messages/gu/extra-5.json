@@ -376,5 +376,58 @@
       "instagram": "Instagram",
       "messenger": "Messenger"
     }
+  },
+  "NumberTools": {
+    "title": "નંબર ટૂલ્સ",
+    "description": "તમારા WhatsApp નંબરનું નામ અને બ્લૂ ટિક, તેનું યુઝરનેમ, તમે બ્લૉક કરેલા લોકો, અને કોઈ નંબર Metawox પર કેવી રીતે લાવવો.",
+    "loading": "તમારો નંબર લોડ થઈ રહ્યો છે…",
+    "notConnected": "આ ટૂલ્સ વાપરવા માટે ઉપર તમારો WhatsApp નંબર કનેક્ટ કરો.",
+    "error": "કંઈક ખોટું થયું. ફરી પ્રયાસ કરો.",
+    "displayName": "ડિસ્પ્લે નામ",
+    "quality": "નંબર અને ક્વૉલિટી",
+    "blueTick": "બ્લૂ ટિક",
+    "nameStatus": {
+      "APPROVED": "મંજૂર",
+      "AVAILABLE_WITHOUT_REVIEW": "મંજૂર",
+      "PENDING_REVIEW": "Meta ની સમીક્ષાની રાહ",
+      "DECLINED": "Meta એ નકાર્યું",
+      "EXPIRED": "મુદત પૂરી",
+      "OTHER": "હજી સમીક્ષા થઈ નથી"
+    },
+    "qualityStatus": {
+      "GREEN": "ઊંચી ક્વૉલિટી",
+      "YELLOW": "મધ્યમ ક્વૉલિટી",
+      "RED": "ઓછી ક્વૉલિટી",
+      "UNKNOWN": "ક્વૉલિટી હજી ખબર નથી"
+    },
+    "obaStatus": {
+      "APPROVED": "તમારી પાસે બ્લૂ ટિક છે",
+      "PENDING": "વિનંતીની સમીક્ષા ચાલુ છે",
+      "REJECTED": "વિનંતી નકારાઈ",
+      "NOT_STARTED": "બ્લૂ ટિક નથી"
+    },
+    "obaHowTitle": "બ્લૂ ટિક કેવી રીતે મેળવવી",
+    "obaReq1": "તમારો બિઝનેસ Meta Business Suite માં વેરિફાઇડ છે, અને નંબર ઓછામાં ઓછા 30 દિવસથી WhatsApp Business પર છે.",
+    "obaReq2": "તમારું ડિસ્પ્લે નામ મંજૂર છે અને તમારી બ્રાન્ડ સાથે મેળ ખાય છે.",
+    "obaReq3": "નંબર પર બે-પગલાંનું વેરિફિકેશન (6 અંકનો કોડ) ચાલુ છે.",
+    "obaReq4": "તમારી બ્રાન્ડ જાણીતી છે: તેના વિશેના સમાચાર (પેઇડ કે પ્રેસ રિલીઝ નહીં) સૌથી વધુ મદદ કરે છે.",
+    "obaNote": "નિર્ણય Meta લે છે અને તેના પૈસા લેતું નથી. વિનંતી નકારાય તો 30 દિવસ પછી ફરી અરજી કરી શકો.",
+    "obaApply": "WhatsApp Manager માં અરજી કરો",
+    "usernameTitle": "WhatsApp યુઝરનેમ",
+    "usernameDesc": "ગ્રાહકો તમારા નંબરને બદલે @યુઝરનેમથી તમને શોધી અને મેસેજ કરી શકે છે. તમારો નંબર બિઝનેસ પ્રોફાઇલ પર રહે છે.",
+    "usernameLive": "ચાલુ",
+    "usernameReserved": "રિઝર્વ, Meta યુઝરનેમ શરૂ કરે ત્યારે ચાલુ થશે",
+    "usernameRemove": "દૂર કરો",
+    "usernameSuggested": "તમારા માટે રિઝર્વ:",
+    "usernameOwn": "યુઝરનેમ પસંદ કરો",
+    "usernameChange": "યુઝરનેમ બદલો",
+    "usernameSave": "યુઝરનેમ સેવ કરો",
+    "usernameRules": "3–35 અક્ષરો, આંકડા, \".\" અથવા \"_\", ઓછામાં ઓછા એક અક્ષર સાથે. યુઝરનેમ મફત છે અને આખા WhatsApp પર અનોખા હોય છે.",
+    "usernameInvalid": "3–35 અક્ષરો, આંકડા, \".\" અથવા \"_\" વાપરો, ઓછામાં ઓછા એક અક્ષર સાથે, અને શરૂઆતમાં કે અંતમાં \".\" નહીં.",
+    "usernameSavedToast": "@{username} હવે તમારું WhatsApp યુઝરનેમ છે",
+    "usernameReservedToast": "@{username} તમારા માટે રિઝર્વ છે",
+    "usernameRemovedToast": "યુઝરનેમ દૂર કર્યું",
+    "usernameRemoveConfirm": "તમારું WhatsApp યુઝરનેમ દૂર કરવું છે? બીજું કોઈ તે લઈ શકે છે.",
+    "blockedTitle": "બ્લૉક કરેલા નંબર"
   }
 }
