@@ -1,0 +1,133 @@
+// Facebook Messenger channel: calls to the Messenger Platform (Graph API)
+// with the connected Page's access token. Server only.
+
+import { metaApiVersion } from '@/lib/whatsapp/meta-version'
+import { call, InstagramApiError as MetaApiError, type FetchLike } from '@/lib/instagram/api'
+
+export { MetaApiError }
+
+export function fbApiBase(version: string = metaApiVersion()): string {
+  return `https://graph.facebook.com/${version}`
+}
+
+const auth = (token: string) => ({ Authorization: `Bearer ${token}` })
+
+export interface PageProfile {
+  pageId: string
+  name: string | null
+  pictureUrl: string | null
+}
+
+/** The Page a Page access token belongs to. Also checks the token works. */
+export async function fetchPageProfile(token: string, fetchImpl: FetchLike = fetch): Promise<PageProfile> {
+  const body = await call<{ id?: string; name?: string; picture?: { data?: { url?: string } } }>(
+    `${fbApiBase()}/me?fields=id,name,picture`,
+    { headers: auth(token) },
+    fetchImpl
+  )
+  if (!body.id) throw new MetaApiError('Facebook did not return a Page', 502)
+  return { pageId: body.id, name: body.name ?? null, pictureUrl: body.picture?.data?.url ?? null }
+}
+
+/** Ask Facebook to send this Page's Messenger events to our webhook. */
+export async function subscribePage(token: string, pageId: string, fetchImpl: FetchLike = fetch): Promise<void> {
+  await call<{ success?: boolean }>(
+    `${fbApiBase()}/${pageId}/subscribed_apps?subscribed_fields=messages,messaging_postbacks,message_echoes`,
+    { method: 'POST', headers: auth(token) },
+    fetchImpl
+  )
+}
+
+export interface MessengerUser {
+  name: string | null
+  profilePic: string | null
+}
+
+/** Name and photo of someone who messaged the Page. Best effort. */
+export async function fetchMessengerUser(token: string, psid: string, fetchImpl: FetchLike = fetch): Promise<MessengerUser | null> {
+  if (!/^\d{5,30}$/.test(psid)) return null
+  try {
+    const body = await call<{ name?: string; first_name?: string; last_name?: string; profile_pic?: string }>(
+      `${fbApiBase()}/${psid}?fields=first_name,last_name,profile_pic`,
+      { headers: auth(token) },
+      fetchImpl
+    )
+    const name = body.name ?? ([body.first_name, body.last_name].filter(Boolean).join(' ') || null)
+    return { name, profilePic: body.profile_pic ?? null }
+  } catch {
+    return null
+  }
+}
+
+export interface MessengerQuickReply {
+  title: string
+  payload: string
+}
+
+export type MessengerOutgoing =
+  | { kind: 'text'; text: string; quickReplies?: MessengerQuickReply[] }
+  | { kind: 'image' | 'video' | 'audio' | 'file'; url: string }
+
+/** Messenger texts are limited to 2,000 characters. */
+export const MESSENGER_TEXT_MAX = 2000
+
+/** Send a message from the Page. Returns Messenger's message id. */
+export async function sendMessengerMessage(
+  token: string,
+  psid: string,
+  message: MessengerOutgoing,
+  fetchImpl: FetchLike = fetch
+): Promise<string> {
+  const payload =
+    message.kind === 'text'
+      ? message.quickReplies?.length
+        ? {
+            text: message.text,
+            quick_replies: message.quickReplies.map((q) => ({ content_type: 'text', title: q.title, payload: q.payload })),
+          }
+        : { text: message.text }
+      : { attachment: { type: message.kind, payload: { url: message.url, is_reusable: false } } }
+  const body = await call<{ message_id?: string }>(
+    `${fbApiBase()}/me/messages`,
+    {
+      method: 'POST',
+      headers: { ...auth(token), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ recipient: { id: psid }, messaging_type: 'RESPONSE', message: payload }),
+    },
+    fetchImpl
+  )
+  if (!body.message_id) throw new MetaApiError('Messenger did not return a message id', 502)
+  return body.message_id
+}
+
+/** Show "typing…" in the customer's Messenger chat. Best effort. */
+export async function sendMessengerTyping(token: string, psid: string, fetchImpl: FetchLike = fetch): Promise<void> {
+  try {
+    await call<{ recipient_id?: string }>(
+      `${fbApiBase()}/me/messages`,
+      {
+        method: 'POST',
+        headers: { ...auth(token), 'Content-Type': 'application/json' },
+        body: JSON.stringify({ recipient: { id: psid }, sender_action: 'typing_on' }),
+      },
+      fetchImpl
+    )
+  } catch {
+    // Typing is cosmetic.
+  }
+}
+
+/** Plain-words explanation for the common Messenger errors. */
+export function explainMessengerError(err: unknown): string {
+  if (!(err instanceof MetaApiError)) return 'Facebook could not be reached. Please try again.'
+  const m = err.message.toLowerCase()
+  if (err.code === 190) return `The Facebook Page connection has expired or was refused (${err.message}). Reconnect it in Settings → Messenger.`
+  if (err.code === 10 || m.includes('outside of allowed window') || m.includes('24 hour')) {
+    return 'Messenger only allows replies within 24 hours of the customer\u2019s last message.'
+  }
+  if (err.code === 551 || m.includes('isn\u2019t available') || m.includes("isn't available")) {
+    return 'This person isn\u2019t available on Messenger right now.'
+  }
+  if (err.code === 200 || err.code === 3) return `Your Meta app isn\u2019t allowed to do this yet (${err.message}).`
+  return err.message
+}
