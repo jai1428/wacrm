@@ -1,14 +1,14 @@
 // Instagram channel (roadmap #35, phase 3): comment calls to the
 // Instagram API with Instagram Login.
 
-import { call, igApiBase, type FetchLike } from './api'
+import { call, igBase, igMe, type FetchLike } from './api'
 
 const auth = (token: string) => ({ Authorization: `Bearer ${token}` })
 
 /** Reply publicly under a comment. Returns the reply's comment id. */
 export async function replyToComment(token: string, commentId: string, message: string, fetchImpl: FetchLike = fetch): Promise<string> {
   const body = await call<{ id?: string }>(
-    `${igApiBase()}/${encodeURIComponent(commentId)}/replies?message=${encodeURIComponent(message)}`,
+    `${igBase(token)}/${encodeURIComponent(commentId)}/replies?message=${encodeURIComponent(message)}`,
     { method: 'POST', headers: auth(token) },
     fetchImpl
   )
@@ -27,7 +27,7 @@ export async function sendPrivateReply(
   fetchImpl: FetchLike = fetch
 ): Promise<{ recipientId: string | null; messageId: string }> {
   const body = await call<{ recipient_id?: string; message_id?: string }>(
-    `${igApiBase()}/me/messages`,
+    `${igBase(token)}/${igMe(token)}/messages`,
     {
       method: 'POST',
       headers: { ...auth(token), 'Content-Type': 'application/json' },
@@ -41,7 +41,7 @@ export async function sendPrivateReply(
 /** Hide or show a comment on the post. */
 export async function setCommentHidden(token: string, commentId: string, hide: boolean, fetchImpl: FetchLike = fetch): Promise<void> {
   await call<{ success?: boolean }>(
-    `${igApiBase()}/${encodeURIComponent(commentId)}?hide=${hide ? 'true' : 'false'}`,
+    `${igBase(token)}/${encodeURIComponent(commentId)}?hide=${hide ? 'true' : 'false'}`,
     { method: 'POST', headers: auth(token) },
     fetchImpl
   )
@@ -85,7 +85,7 @@ function toMedia(m: RawMedia): IgMedia | null {
 export async function fetchMedia(token: string, mediaId: string, fetchImpl: FetchLike = fetch): Promise<IgMedia | null> {
   if (!/^\d{5,30}$/.test(mediaId)) return null
   try {
-    return toMedia(await call<RawMedia>(`${igApiBase()}/${mediaId}?fields=${MEDIA_FIELDS}`, { headers: auth(token) }, fetchImpl))
+    return toMedia(await call<RawMedia>(`${igBase(token)}/${mediaId}?fields=${MEDIA_FIELDS}`, { headers: auth(token) }, fetchImpl))
   } catch {
     return null
   }
@@ -94,7 +94,7 @@ export async function fetchMedia(token: string, mediaId: string, fetchImpl: Fetc
 /** The account's latest posts and reels, for choosing a post in a rule. */
 export async function listRecentMedia(token: string, limit = 24, fetchImpl: FetchLike = fetch): Promise<IgMedia[]> {
   const body = await call<{ data?: RawMedia[] }>(
-    `${igApiBase()}/me/media?fields=${MEDIA_FIELDS}&limit=${Math.min(Math.max(limit, 1), 50)}`,
+    `${igBase(token)}/${igMe(token)}/media?fields=${MEDIA_FIELDS}&limit=${Math.min(Math.max(limit, 1), 50)}`,
     { headers: auth(token) },
     fetchImpl
   )

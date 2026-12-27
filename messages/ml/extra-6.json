@@ -25,7 +25,7 @@
     "cancel": "റദ്ദാക്കുക",
     "accessLabel": "Instagram ആക്‌സസ് ടോക്കൺ",
     "accessPlaceholder": "ദീർഘകാല ടോക്കൺ ഒട്ടിക്കുക",
-    "accessHelp": "നിങ്ങളുടെ Meta ആപ്പിൽ Instagram → API setup with Instagram login എന്നതിൽ ഇത് സൃഷ്ടിക്കുക. Metawox ഇത് എൻക്രിപ്റ്റ് ചെയ്ത് സൂക്ഷിക്കും, പിന്നീട് ഒരിക്കലും കാണിക്കില്ല.",
+    "accessHelp": "നിങ്ങളുടെ Meta ആപ്പിൽ Instagram → API setup with Unified login (പഴയ ആപ്പുകളിൽ Instagram login) എന്നതിൽ ഇത് സൃഷ്ടിക്കൂ. Metawox ഇത് എൻക്രിപ്റ്റ് ചെയ്ത് സൂക്ഷിക്കുന്നു, ഇനി ഒരിക്കലും കാണിക്കില്ല.",
     "connect": "Instagram കണക്റ്റ് ചെയ്യുക",
     "connecting": "കണക്റ്റ് ചെയ്യുന്നു…",
     "connectedToast": "Instagram കണക്റ്റ് ചെയ്തു",
