@@ -219,7 +219,9 @@ export async function resolveAudienceContacts(
  * broadcast can't reach them. Leave them out of every audience.
  */
 export function instagramOnly(contact: Contact): boolean {
-  return Boolean(contact.instagram_id) && !(contact.phone ?? '').trim();
+  // Instagram and Messenger contacts have no phone number, so WhatsApp
+  // broadcasts can't reach them.
+  return Boolean(contact.instagram_id || contact.messenger_id) && !(contact.phone ?? '').trim();
 }
 
 export async function countAudience(
