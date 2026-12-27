@@ -25,11 +25,13 @@ export function contactSearchPattern(rawSearch: string): string | null {
 
 export interface ContactSearchOptions {
   includeEmail?: boolean;
+  /** Also match Instagram handles (contacts table queries only). */
+  includeHandles?: boolean;
 }
 
 export function contactSearchFilter(
   rawSearch: string,
-  { includeEmail = false }: ContactSearchOptions = {}
+  { includeEmail = false, includeHandles = false }: ContactSearchOptions = {}
 ): string | null {
   const search = sanitizeContactSearch(rawSearch);
   if (!search) return null;
@@ -39,5 +41,6 @@ export function contactSearchFilter(
   if (digits) conditions.push(`phone.ilike.*${digits}*`);
   else if (/\d/.test(search)) conditions.push(`phone.ilike.*${textPattern}*`);
   if (includeEmail) conditions.push(`email.ilike.*${textPattern}*`);
+  if (includeHandles) conditions.push(`instagram_username.ilike.*${textPattern.replace(/^@/, '')}*`);
   return conditions.join(',');
 }

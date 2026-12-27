@@ -41,6 +41,9 @@ export function opsForType(type: string): { op: FieldOp; label: string }[] {
   }
 }
 export type FollowUpFilter = '' | 'overdue' | 'today' | 'upcoming' | 'none';
+/** Where a contact can be reached: a WhatsApp number, Instagram or Messenger. */
+export type ChannelFilter = '' | 'whatsapp' | 'instagram' | 'messenger';
+const CHANNELS: ChannelFilter[] = ['whatsapp', 'instagram', 'messenger'];
 
 /**
  * The filters on the Contacts page. A saved segment stores exactly
@@ -57,6 +60,7 @@ export interface ContactFilters {
   companyId?: string;
   /** Conditions on custom lead fields; all must match. */
   fields?: FieldFilter[];
+  channel?: ChannelFilter;
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -85,6 +89,7 @@ export function normalizeFilters(raw: unknown): ContactFilters {
   if (source && /^[a-z_]+$/.test(source)) out.leadSource = source;
   const company = id(r.companyId);
   if (company) out.companyId = company;
+  if (CHANNELS.includes(r.channel as ChannelFilter)) out.channel = r.channel as ChannelFilter;
   if (Array.isArray(r.fields)) {
     const fields: FieldFilter[] = [];
     for (const raw of r.fields.slice(0, 10)) {
@@ -127,7 +132,7 @@ interface FilterQuery<Q> {
  */
 export function applyContactFilters<Q extends FilterQuery<Q>>(query: Q, f: ContactFilters, now = new Date()): Q {
   let q = query;
-  const search = contactSearchFilter((f.search ?? '').trim(), { includeEmail: true });
+  const search = contactSearchFilter((f.search ?? '').trim(), { includeEmail: true, includeHandles: true });
   if (search) q = q.or(search);
   const phone = phoneCountryLikePattern(f.countryCode ?? null);
   if (phone) q = q.like('phone_normalized', phone);
@@ -144,6 +149,9 @@ export function applyContactFilters<Q extends FilterQuery<Q>>(query: Q, f: Conta
   }
   if (f.leadSource) q = q.eq('lead_source', f.leadSource);
   if (f.companyId) q = q.eq('company_id', f.companyId);
+  if (f.channel === 'whatsapp') q = q.not('phone', 'is', null).not('phone', 'eq', '');
+  if (f.channel === 'instagram') q = q.not('instagram_id', 'is', null);
+  if (f.channel === 'messenger') q = q.not('messenger_id', 'is', null);
   return q;
 }
 
@@ -162,8 +170,15 @@ export function filterRpcParams(f: ContactFilters, now = new Date()) {
     p_lead_source: f.leadSource || null,
     p_company_id: f.companyId || null,
     p_field_filters: f.fields?.length ? f.fields : null,
+    p_channel: f.channel || null,
   };
 }
+
+const CHANNEL_LABELS: Record<Exclude<ChannelFilter, ''>, string> = {
+  whatsapp: 'WhatsApp',
+  instagram: 'Instagram',
+  messenger: 'Messenger',
+};
 
 const FOLLOW_UP_LABELS: Record<Exclude<FollowUpFilter, ''>, string> = {
   overdue: 'Follow-up overdue',
@@ -211,6 +226,7 @@ export function describeFilters(
   if (f.followUp) parts.push(FOLLOW_UP_LABELS[f.followUp]);
   if (f.leadSource) parts.push(`Source: ${leadSourceLabel(f.leadSource)}`);
   if (f.companyId) parts.push(`Company: ${names.companies?.get(f.companyId) ?? 'a company'}`);
+  if (f.channel) parts.push(`Channel: ${CHANNEL_LABELS[f.channel]}`);
   for (const ff of f.fields ?? []) parts.push(describeFieldFilter(ff, names.fields?.get(ff.field)));
   return parts;
 }

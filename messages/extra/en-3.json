@@ -285,6 +285,20 @@
       "in_use": "This Facebook Page is already connected to another Metawox workspace.",
       "save_failed": "Couldn't save the connection. Please try again.",
       "generic": "Something went wrong. Please try again."
+    },
+    "optionsTitle": "What answers Messenger chats",
+    "optionsDesc": "Choose what replies to Messenger chats before a teammate does. WhatsApp templates can't be sent on Messenger, so a template step fails for Messenger contacts and shows in the automation's log.",
+    "optionsSaved": "Saved",
+    "aiTitle": "AI agent",
+    "aiHelp": "Answers Messenger chats when AI auto-reply is on for your workspace, using the same instructions and knowledge.",
+    "aiLink": "AI agent settings",
+    "autoTitle": "Flows and automations",
+    "autoHelp": "Flows, keyword replies, welcome messages and sequences also run on Messenger chats. Buttons and lists are shown as quick-reply chips."
+  },
+  "More": {
+    "contacts": {
+      "byChannel": "Filter by channel",
+      "allChannels": "All channels"
     }
   }
 }
