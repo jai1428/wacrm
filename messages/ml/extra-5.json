@@ -382,7 +382,9 @@
     "conversationList": {
       "filterWhatsApp": "WhatsApp",
       "filterInstagram": "Instagram",
-      "channelInstagram": "Instagram"
+      "channelInstagram": "Instagram",
+      "sourceLabel": "ഇവിടെനിന്നുള്ള ചാറ്റുകൾ കാണിക്കുക",
+      "sourceAll": "എല്ലാ ചാനലുകളും"
     },
     "messageThread": {
       "channelInstagram": "Instagram"
