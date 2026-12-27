@@ -56,8 +56,13 @@ export function parseMessengerWebhook(body: unknown): MessengerEvent[] {
   for (const entry of body.entry) {
     if (!isObj(entry)) continue
     const pageId = str(entry.id)
-    if (!pageId || !Array.isArray(entry.messaging)) continue
-    for (const ev of entry.messaging) {
+    // standby: deliveries while another app owns the thread (handover protocol).
+    const items = [
+      ...(Array.isArray(entry.messaging) ? entry.messaging : []),
+      ...(Array.isArray(entry.standby) ? entry.standby : []),
+    ]
+    if (!pageId || items.length === 0) continue
+    for (const ev of items) {
       if (!isObj(ev)) continue
       const senderId = isObj(ev.sender) ? str(ev.sender.id) : null
       const recipientId = isObj(ev.recipient) ? str(ev.recipient.id) : null

@@ -52,3 +52,20 @@ describe('parseMessengerWebhook', () => {
     expect(parseMessengerWebhook({ object: 'instagram', entry: [] })).toEqual([])
   })
 })
+
+describe('parseMessengerWebhook standby', () => {
+  it('reads standby deliveries like messaging', () => {
+    const events = parseMessengerWebhook({
+      object: 'page',
+      entry: [
+        {
+          id: '769526139583285',
+          time: 1,
+          standby: [{ sender: { id: '111111' }, recipient: { id: '769526139583285' }, timestamp: 1700000000000, message: { mid: 'm1', text: 'Hi' } }],
+        },
+      ],
+    })
+    expect(events).toHaveLength(1)
+    expect(events[0]).toMatchObject({ customerId: '111111', text: 'Hi', isEcho: false })
+  })
+})

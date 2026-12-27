@@ -43,6 +43,17 @@ export async function GET(request: Request) {
   return NextResponse.json({ error: 'Verification failed' }, { status: 403 })
 }
 
+/** Page ids a delivery is for, whatever events it holds. */
+function deliveredPageIds(body: unknown): string[] {
+  if (typeof body !== 'object' || body === null) return []
+  const entry = (body as { object?: unknown; entry?: unknown }).entry
+  if ((body as { object?: unknown }).object !== 'page' || !Array.isArray(entry)) return []
+  const ids = entry
+    .map((e) => (typeof e === 'object' && e !== null ? String((e as { id?: unknown }).id ?? '') : ''))
+    .filter((id) => /^\d{5,30}$/.test(id))
+  return [...new Set(ids)]
+}
+
 export async function POST(request: Request) {
   const rawBody = await readCappedBody(request)
   if (rawBody === null) return NextResponse.json({ error: 'Payload too large' }, { status: 413 })
@@ -61,18 +72,29 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 })
   }
   const events = parseMessengerWebhook(body)
-  if (events.length > 0) {
+  const pageIds = deliveredPageIds(body)
+  if (pageIds.length > 0) {
     after(async () => {
       const db = supabaseAdmin()
+      // Settings shows when Facebook last reached Metawox for the Page.
+      await db.from('messenger_pages').update({ last_webhook_at: new Date().toISOString() }).in('page_id', pageIds)
       const pages = new Map<string, MessengerPageRow | null>()
       for (const ev of events) {
         try {
           if (!pages.has(ev.pageId)) pages.set(ev.pageId, await loadPageByPageId(db, ev.pageId))
           const page = pages.get(ev.pageId)
           if (!page || page.status !== 'connected') continue
-          await processMessengerEvent(db, page, ev)
+          const outcome = await processMessengerEvent(db, page, ev)
+          if (outcome.result === 'skipped') {
+            await db
+              .from('messenger_pages')
+              .update({ last_error: 'A Messenger message could not be saved (contact or chat failed).' })
+              .eq('page_id', ev.pageId)
+          }
         } catch (err) {
-          console.error('[messenger] event failed:', err instanceof Error ? err.message : err)
+          const message = err instanceof Error ? err.message : String(err)
+          console.error('[messenger] event failed:', message)
+          await db.from('messenger_pages').update({ last_error: message.slice(0, 500) }).eq('page_id', ev.pageId)
         }
       }
     })
