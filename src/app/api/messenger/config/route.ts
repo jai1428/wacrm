@@ -14,6 +14,7 @@ import { getBaseUrl } from '@/lib/http/base-url'
 import { decrypt, encrypt } from '@/lib/whatsapp/encryption'
 import { explainMessengerError, fetchPageProfile, fetchPageSubscriptions, subscribePage } from '@/lib/messenger/api'
 import { logMessengerActivity } from '@/lib/messenger/server'
+import { debugUnifiedToken } from '@/lib/instagram/api'
 
 export const dynamic = 'force-dynamic'
 
@@ -80,11 +81,19 @@ async function check(accountId: string) {
   } catch (err) {
     apps = explainMessengerError(err)
   }
+  let scopes: string[] | string
+  try {
+    const info = await debugUnifiedToken(token)
+    scopes = (info.data?.granular_scopes ?? []).map((g) => `${g.scope}:${(g.target_ids ?? []).join('|') || 'all'}`)
+  } catch (err) {
+    scopes = explainMessengerError(err)
+  }
   return {
     connected: true,
     pageId,
     resubscribe,
     apps,
+    scopes,
     lastWebhookAt: (data.last_webhook_at as string | null) ?? null,
     lastError: (data.last_error as string | null) ?? null,
   }
