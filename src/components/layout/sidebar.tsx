@@ -39,6 +39,7 @@ import {
   Workflow,
   X,
   Zap,
+  BarChart3,
 } from "lucide-react";
 import type { AccountRole } from "@/lib/auth/roles";
 
@@ -101,7 +102,7 @@ interface NavItem {
    * Purely informational — doesn't affect routing or access.
    */
   beta?: boolean;
-  /** Only shown when the workspace has Instagram connected (roadmap #35). */
+  /** Only shown when the workspace has Instagram or a Facebook Page connected. */
   instagramOnly?: boolean;
 }
 
@@ -132,6 +133,7 @@ const navGroups: { labelKey: string | null; items: NavItem[] }[] = [
     labelKey: "groupGrow",
     items: [
       { href: "/broadcasts", labelKey: "broadcasts", icon: Radio },
+      { href: "/insights", labelKey: "insights", icon: BarChart3, instagramOnly: true },
       { href: "/ads", labelKey: "ads", icon: Megaphone },
       { href: "/forms", labelKey: "forms", icon: ClipboardList },
       { href: "/links", labelKey: "links", icon: QrCode },

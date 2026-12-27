@@ -79,6 +79,7 @@ describe('parseRuleInput', async () => {
     expect(r).toEqual({
       ok: true,
       value: {
+        channel: 'instagram',
         name: 'Price DM',
         keywords: ['price', 'कीमत'],
         media_id: '18000000000000001',
