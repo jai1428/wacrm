@@ -137,8 +137,14 @@ export function InstagramSettings() {
       <Label htmlFor="ig-token">{t('accessLabel')}</Label>
       <Input
         id="ig-token"
-        type="password"
+        // A text box shown as dots, so Chrome's password manager doesn't
+        // offer or auto-fill a saved password here.
+        type="text"
+        name="ig-access"
         autoComplete="off"
+        data-1p-ignore
+        data-lpignore="true"
+        style={{ WebkitTextSecurity: 'disc' } as React.CSSProperties}
         spellCheck={false}
         value={token}
         onChange={(e) => setToken(e.target.value)}

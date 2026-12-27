@@ -34,6 +34,7 @@ import { format } from "date-fns";
 import { useLocale, useTranslations } from "next-intl";
 import { getDateLocale } from "@/i18n/date-locale";
 import { contactHandle } from "@/lib/whatsapp/wa-identity";
+import { InstagramGlyph } from "@/components/inbox/channel-badge";
 import { addContactTag, deleteContactTag } from "@/lib/contacts/tag-api";
 import { fetchAccountMembers } from "@/lib/account/members";
 import { LeadPanel, type LeadFields } from "@/components/leads/lead-panel";
@@ -249,7 +250,11 @@ export function ContactSidebar({ contact, conversationId = null }: ContactSideba
               style={{ cursor: "pointer" }}
               className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted"
             >
-              <Phone className="h-4 w-4 text-muted-foreground" />
+              {!contact.phone?.trim() && contact.instagram_id ? (
+                <InstagramGlyph className="h-4 w-4 text-muted-foreground" />
+              ) : (
+                <Phone className="h-4 w-4 text-muted-foreground" />
+              )}
               <span className="flex-1 text-left">
                 {contactHandle(contact)}
               </span>

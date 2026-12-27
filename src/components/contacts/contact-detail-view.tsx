@@ -51,6 +51,7 @@ import { saveCustomValues } from '@/lib/custom-fields/values';
 import { CustomFieldsForm } from '@/components/custom-fields/custom-fields-form';
 import { canSeeField } from '@/components/custom-fields/use-field-defs';
 import { contactHandle } from '@/lib/whatsapp/wa-identity';
+import { InstagramGlyph } from '@/components/inbox/channel-badge';
 import { parseInternationalPhone } from '@/lib/whatsapp/phone-utils';
 import { ContactReferralSourceLine } from '@/components/contacts/contact-referral-source';
 import { EraseContact } from '@/components/contacts/erase-contact';
@@ -407,7 +408,7 @@ export function ContactDetailView({
                       onClick={copyPhone}
                       className="flex items-center gap-1 hover:text-primary transition-colors cursor-pointer"
                     >
-                      <Phone className="size-3" />
+                      {!contact.phone?.trim() && contact.instagram_id ? <InstagramGlyph className="size-3" /> : <Phone className="size-3" />}
                       {contactHandle(contact)}
                       {copiedPhone ? (
                         <Check className="size-3 text-primary" />
