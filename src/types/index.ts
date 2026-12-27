@@ -124,6 +124,9 @@ export interface Contact {
   /** Page-scoped id of someone who messaged the workspace's Facebook
    *  Page on Messenger (migration 104). */
   messenger_id?: string | null;
+  /** Blocked on the WhatsApp number (roadmap #39); left out of broadcasts. */
+  wa_blocked_at?: string | null;
+  wa_blocked_by?: string | null;
   name?: string;
   email?: string;
   company?: string;

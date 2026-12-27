@@ -220,7 +220,9 @@ export async function resolveAudienceContacts(
  */
 export function instagramOnly(contact: Contact): boolean {
   // Instagram and Messenger contacts have no phone number, so WhatsApp
-  // broadcasts can't reach them.
+  // broadcasts can't reach them. Contacts blocked on the WhatsApp number
+  // (roadmap #39) are left out too.
+  if (contact.wa_blocked_at) return true;
   return Boolean(contact.instagram_id || contact.messenger_id) && !(contact.phone ?? '').trim();
 }
 
