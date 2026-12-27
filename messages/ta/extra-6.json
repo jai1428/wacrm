@@ -56,7 +56,7 @@
     "cancel": "ரத்துசெய்",
     "accessLabel": "Instagram அணுகல் டோக்கன்",
     "accessPlaceholder": "நீண்ட காலச் டோக்கனை ஒட்டவும்",
-    "accessHelp": "உங்கள் Meta ஆப்பில் Instagram → API setup with Instagram login பகுதியில் இதை உருவாக்கவும். Metawox இதை மறைகுறியாக்கிச் சேமிக்கும், மீண்டும் காட்டாது.",
+    "accessHelp": "உங்கள் Meta ஆப்பில் Instagram → API setup with Unified login (பழைய ஆப்களில் Instagram login) இல் இதை உருவாக்கவும். Metawox இதை மறையாக்கம் செய்து சேமிக்கும், மீண்டும் ஒருபோதும் காட்டாது.",
     "connect": "Instagram-ஐ இணை",
     "connecting": "இணைக்கிறது…",
     "connectedToast": "Instagram இணைக்கப்பட்டது",

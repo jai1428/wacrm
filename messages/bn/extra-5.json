@@ -88,7 +88,7 @@
     "cancel": "বাতিল",
     "accessLabel": "Instagram অ্যাক্সেস টোকেন",
     "accessPlaceholder": "দীর্ঘমেয়াদি টোকেনটি পেস্ট করুন",
-    "accessHelp": "আপনার Meta অ্যাপে Instagram → API setup with Instagram login-এ এটি তৈরি করুন। Metawox এটি এনক্রিপ্ট করে রাখে এবং আর কখনও দেখায় না।",
+    "accessHelp": "আপনার Meta অ্যাপে Instagram → API setup with Unified login (পুরনো অ্যাপে Instagram login)-এ এটি তৈরি করুন। Metawox এটি এনক্রিপ্ট করে রাখে এবং আর কখনও দেখায় না।",
     "connect": "Instagram কানেক্ট করুন",
     "connecting": "কানেক্ট হচ্ছে…",
     "connectedToast": "Instagram কানেক্ট হয়েছে",
