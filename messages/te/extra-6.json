@@ -181,5 +181,25 @@
       "REELS": "రీల్",
       "POST": "పోస్ట్"
     }
+  },
+  "ChannelsCard": {
+    "title": "ఛానెల్ వారీగా చాట్‌లు",
+    "description": "గత {days, plural, =1 {రోజులో} other {# రోజుల్లో}} WhatsApp, Instagram మరియు Messenger.",
+    "inbox": "ఇన్‌బాక్స్",
+    "colChannel": "ఛానెల్",
+    "colChats": "చాట్‌లు",
+    "colNew": "కొత్తవి",
+    "colMessages": "వచ్చిన / పంపిన మెసేజ్‌లు",
+    "colReplied": "జవాబు ఇచ్చినవి",
+    "colReplyTime": "సాధారణ జవాబు సమయం",
+    "repliedHelp": "కస్టమర్ మెసేజ్‌లలో టీమ్, AI లేదా బాట్ నుండి జవాబు పొందిన వాటి వాటా.",
+    "replyTimeHelp": "కస్టమర్ మెసేజ్ నుండి మొదటి జవాబు వరకు పట్టిన సమయం యొక్క మధ్య విలువ.",
+    "none": "—",
+    "footnote": "చాట్‌లు అంటే ఈ కాలంలో మెసేజ్ ఉన్న సంభాషణలు; కొత్తవి అంటే ఈ కాలంలో మొదలైనవి. సాధారణ జవాబు సమయం మధ్య విలువ, కాబట్టి ఒక ఆలస్యమైన జవాబు దాన్ని మార్చదు.",
+    "channel": {
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "messenger": "Messenger"
+    }
   }
 }
