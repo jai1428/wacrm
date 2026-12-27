@@ -13,7 +13,7 @@ import { loadIgAccountForWorkspace } from '@/lib/instagram/server'
 import { loadPageForWorkspace } from '@/lib/messenger/server'
 import { setFbCommentHidden } from '@/lib/messenger/comments-api'
 import { fbPrivateReply, fbPublicReply } from '@/lib/messenger/comments'
-import { explainMessengerError } from '@/lib/messenger/api'
+import { explainFbPageError } from '@/lib/messenger/api'
 
 export const dynamic = 'force-dynamic'
 
@@ -42,7 +42,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
         try {
           await setFbCommentHidden(page.token, comment.comment_id, action === 'hide')
         } catch (err) {
-          return NextResponse.json({ error: 'facebook_rejected', message: explainMessengerError(err) }, { status: 400 })
+          return NextResponse.json({ error: 'facebook_rejected', message: explainFbPageError(err, 'manage') }, { status: 400 })
         }
         await db.from('instagram_comments').update({ hidden: action === 'hide' }).eq('id', comment.id)
         return NextResponse.json({ ok: true })

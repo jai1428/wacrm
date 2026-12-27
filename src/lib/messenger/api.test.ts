@@ -39,3 +39,21 @@ describe('fetchPageProfile', () => {
     await expect(fetchPageProfile('EAAtoken', fetchImpl)).rejects.toThrow('expired')
   })
 })
+
+describe('explainFbPageError', () => {
+  it('reads code 10 as a missing read permission, not the 24-hour window', async () => {
+    const { explainFbPageError, explainMessengerError } = await import('./api')
+    const { MetaApiError } = await import('./api')
+    const err = new MetaApiError('(#10) Permission denied', 400, 10)
+    expect(explainFbPageError(err, 'read')).toContain('pages_read_user_content')
+    expect(explainFbPageError(err, 'manage')).toContain('pages_manage_engagement')
+    expect(explainMessengerError(err)).toContain('24 hours')
+  })
+  it('keeps expired tokens and other errors readable', async () => {
+    const { explainFbPageError } = await import('./api')
+    const { MetaApiError } = await import('./api')
+    expect(explainFbPageError(new MetaApiError('expired', 400, 190), 'read')).toContain('Reconnect')
+    expect(explainFbPageError(new MetaApiError('Something odd', 500, 1), 'read')).toBe('Something odd')
+    expect(explainFbPageError(new Error('x'), 'read')).toContain('could not be reached')
+  })
+})

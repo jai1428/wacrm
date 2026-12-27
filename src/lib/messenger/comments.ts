@@ -7,7 +7,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import type { CommentRow } from '@/lib/instagram/comments'
 import { privateReplyOpen } from '@/lib/instagram/comments-api'
 import { matchCommentRule, type IgCommentRule } from '@/lib/instagram/webhook'
-import { explainMessengerError } from './api'
+import { explainFbPageError, explainMessengerError } from './api'
 import { fetchFbPost, replyToFbComment, sendFbPrivateReply } from './comments-api'
 import { fillFbReply, type FbCommentEvent } from './feed'
 import { findOrCreateContact, findOrCreateConversation, type MessengerPageRow } from './server'
@@ -125,7 +125,7 @@ export async function fbPublicReply(
       .eq('id', comment.id)
     return { ok: true }
   } catch (err) {
-    const message = explainMessengerError(err)
+    const message = explainFbPageError(err, 'manage')
     await db.from('instagram_comments').update({ last_error: message.slice(0, 300) }).eq('id', comment.id)
     return { ok: false, error: message }
   }

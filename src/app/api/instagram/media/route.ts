@@ -11,7 +11,7 @@ import { listRecentMedia } from '@/lib/instagram/comments-api'
 import { loadIgAccountForWorkspace } from '@/lib/instagram/server'
 import { loadPageForWorkspace } from '@/lib/messenger/server'
 import { listPagePosts } from '@/lib/messenger/comments-api'
-import { explainMessengerError } from '@/lib/messenger/api'
+import { explainFbPageError } from '@/lib/messenger/api'
 
 export const dynamic = 'force-dynamic'
 
@@ -25,7 +25,7 @@ export async function GET(request: Request) {
         const posts = await listPagePosts(page.token, page.page_id)
         return NextResponse.json({ media: posts.map((p) => ({ id: p.id, permalink: p.permalink, caption: p.message, thumbUrl: p.thumbUrl })) })
       } catch (err) {
-        return NextResponse.json({ error: 'facebook_rejected', message: explainMessengerError(err) }, { status: 400 })
+        return NextResponse.json({ error: 'facebook_rejected', message: explainFbPageError(err, 'read') }, { status: 400 })
       }
     }
     const ig = await loadIgAccountForWorkspace(supabaseAdmin(), ctx.accountId)

@@ -193,3 +193,24 @@ export function explainMessengerError(err: unknown): string {
   if (err.code === 200 || err.code === 3) return `Your Meta app isn\u2019t allowed to do this yet (${err.message}).`
   return err.message
 }
+
+const PAGE_PERMISSION_HINT: Record<'read' | 'manage', string> = {
+  read: 'pages_read_engagement and pages_read_user_content',
+  manage: 'pages_manage_engagement',
+}
+
+/**
+ * Plain words for errors when reading Page posts or acting on comments
+ * (not Messenger sends). Here Meta's code 10 / 200 means a missing
+ * permission, not the 24-hour window.
+ */
+export function explainFbPageError(err: unknown, kind: 'read' | 'manage'): string {
+  if (!(err instanceof MetaApiError)) return 'Facebook could not be reached. Please try again.'
+  if (err.code === 190) return `The Facebook Page connection has expired or was refused (${err.message}). Reconnect it in Settings → Messenger.`
+  const m = err.message.toLowerCase()
+  const code = err.code ?? 0
+  if (code === 10 || code === 3 || (code >= 200 && code < 300) || m.includes('permission')) {
+    return `Your Meta app needs the ${PAGE_PERMISSION_HINT[kind]} permission${kind === 'read' ? 's' : ''} for this. Add ${kind === 'read' ? 'them' : 'it'} to the app, generate a new Page token and paste it in Settings → Messenger.`
+  }
+  return err.message
+}

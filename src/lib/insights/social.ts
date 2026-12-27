@@ -9,7 +9,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { call, igBase, igMe, type FetchLike } from '@/lib/instagram/api'
 import { explainIgError } from '@/lib/instagram/api'
 import { loadIgAccountForWorkspace } from '@/lib/instagram/server'
-import { explainMessengerError, fbApiBase } from '@/lib/messenger/api'
+import { explainFbPageError, fbApiBase } from '@/lib/messenger/api'
 import { listPagePosts } from '@/lib/messenger/comments-api'
 import { loadPageForWorkspace } from '@/lib/messenger/server'
 
@@ -213,7 +213,7 @@ export async function loadSocialInsights(
         facebook.posts = await facebookPosts(page.token, page.page_id, fetchImpl)
         await addCommentStats(db, accountId, 'facebook', facebook.posts)
       } catch (err) {
-        facebook.error = explainMessengerError(err)
+        facebook.error = explainFbPageError(err, 'read')
       }
     })(),
   ])
