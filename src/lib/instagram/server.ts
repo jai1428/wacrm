@@ -102,7 +102,7 @@ export async function findOrCreateContact(
       instagram_id: igsid,
       instagram_username: profile?.username ?? null,
       avatar_url: profile?.profilePic ?? null,
-      lead_source: 'Instagram',
+      lead_source: 'instagram',
     })
     .select('id')
     .single()
