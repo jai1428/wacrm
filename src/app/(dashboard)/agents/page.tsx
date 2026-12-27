@@ -8,6 +8,7 @@ import { AiPlayground } from '@/components/agents/ai-playground';
 import { AiUsageCard } from '@/components/agents/ai-usage';
 import { AiConfig } from '@/components/settings/ai-config';
 import { AiFeaturesCard } from '@/components/agents/ai-features-card';
+import { VoiceAgentCard } from '@/components/agents/voice-agent-card';
 import { InsightsPanel } from '@/components/agents/insights-panel';
 import { useAuth } from '@/hooks/use-auth';
 import { canEditSettings } from '@/lib/auth/roles';
@@ -82,6 +83,7 @@ export default function AgentsPage() {
           <TabsContent value="setup" className="mt-4 space-y-6">
             <AiConfig />
             <AiFeaturesCard />
+            <VoiceAgentCard />
           </TabsContent>
 
           <TabsContent value="insights" className="mt-4">

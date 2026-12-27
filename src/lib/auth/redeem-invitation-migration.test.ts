@@ -75,6 +75,8 @@ const tablesWithoutDomainData = new Set([
   "instagram_comment_rules",
   // WhatsApp calls (103) only exist for a WhatsApp connection, which is checked.
   "whatsapp_calls",
+  // Voice AI agent settings (110): settings, no customer data.
+  "voice_agent_settings",
 ]);
 
 function accountScopedTables(): Set<string> {
