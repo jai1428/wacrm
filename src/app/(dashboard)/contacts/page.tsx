@@ -4,7 +4,8 @@ import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { DISPOSITION_DOT, useDispositions } from '@/components/leads/lead-panel';
 import { followUpBucket, LEAD_SOURCES } from '@/lib/leads/leads';
 import { useLeadSourceLabel } from '@/components/leads/lead-panel';
-import { applyContactFilters, filterRpcParams, needsFilterRpc, normalizeFilters, type ContactFilters, type FieldFilter } from '@/lib/contacts/contact-filters';
+import { applyContactFilters, filterRpcParams, needsFilterRpc, normalizeFilters, type ChannelFilter, type ContactFilters, type FieldFilter } from '@/lib/contacts/contact-filters';
+import { InstagramGlyph, MessengerGlyph } from '@/components/inbox/channel-badge';
 import { FieldFilterMenu } from '@/components/contacts/field-filter-menu';
 import { SegmentsMenu } from '@/components/contacts/segments-menu';
 import { useCompanies } from '@/components/companies/use-companies';
@@ -99,6 +100,7 @@ export default function ContactsPage() {
   const [followUpFilter, setFollowUpFilter] = useState<'' | 'overdue' | 'today' | 'upcoming' | 'none'>('');
   const [leadSourceFilter, setLeadSourceFilter] = useState<string>('');
   const [companyFilter, setCompanyFilter] = useState<string>('');
+  const [channelFilter, setChannelFilter] = useState<ChannelFilter>('');
   const [fieldFilters, setFieldFilters] = useState<FieldFilter[]>([]);
   const dispositions = useDispositions();
   const companies = useCompanies();
@@ -165,8 +167,9 @@ export default function ContactsPage() {
         leadSource: leadSourceFilter,
         companyId: companyFilter,
         fields: fieldFilters,
+        channel: channelFilter,
       }),
-    [search, selectedTagIds, countryCode, dispositionFilter, touchedFilter, followUpFilter, leadSourceFilter, companyFilter, fieldFilters],
+    [search, selectedTagIds, countryCode, dispositionFilter, touchedFilter, followUpFilter, leadSourceFilter, companyFilter, fieldFilters, channelFilter],
   );
 
   /** Replaces every filter at once (applying a saved segment). */
@@ -180,6 +183,7 @@ export default function ContactsPage() {
     setLeadSourceFilter(f.leadSource ?? '');
     setCompanyFilter(f.companyId ?? '');
     setFieldFilters(f.fields ?? []);
+    setChannelFilter(f.channel ?? '');
     setPage(0);
   }, []);
 
@@ -492,8 +496,8 @@ export default function ContactsPage() {
 
       {/* Search + tag filter */}
       <div className="space-y-2">
-        <div className="flex flex-col sm:flex-row gap-2">
-          <div className="relative w-full max-w-sm">
+        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="relative w-full sm:w-64 sm:shrink-0">
             <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
             <Input
               value={search}
@@ -578,6 +582,17 @@ export default function ContactsPage() {
             className="shrink-0 hover:bg-muted"
           />
 
+          <select
+            value={channelFilter}
+            onChange={(e) => { setChannelFilter(e.target.value as ChannelFilter); setPage(0); }}
+            aria-label={tm('byChannel')}
+            className="h-9 shrink-0 rounded-md border border-border bg-card px-2 text-sm text-muted-foreground"
+          >
+            <option value="">{tm('allChannels')}</option>
+            <option value="whatsapp">WhatsApp</option>
+            <option value="instagram">Instagram</option>
+            <option value="messenger">Messenger</option>
+          </select>
           <select
             value={dispositionFilter}
             onChange={(e) => { setDispositionFilter(e.target.value); setPage(0); }}
@@ -801,8 +816,22 @@ export default function ContactsPage() {
                   <TableCell className="text-foreground font-medium">
                     {contact.name || <span className="text-muted-foreground italic">{t('unnamed')}</span>}
                   </TableCell>
-                  <TableCell className="text-muted-foreground font-mono text-xs">
-                    {contact.phone}
+                  <TableCell className="text-muted-foreground text-xs">
+                    {contact.phone?.trim() ? (
+                      <span className="font-mono">{contact.phone}</span>
+                    ) : contact.instagram_id ? (
+                      <span className="inline-flex items-center gap-1.5">
+                        <InstagramGlyph className="h-3.5 w-3.5 text-pink-500" />
+                        {contact.instagram_username ? `@${contact.instagram_username}` : 'Instagram'}
+                      </span>
+                    ) : contact.messenger_id ? (
+                      <span className="inline-flex items-center gap-1.5">
+                        <MessengerGlyph className="h-3.5 w-3.5 text-[#0866ff]" />
+                        Messenger
+                      </span>
+                    ) : (
+                      '-'
+                    )}
                   </TableCell>
                   <TableCell className="text-muted-foreground hidden md:table-cell text-sm">
                     {contact.email || <span className="text-muted-foreground">-</span>}

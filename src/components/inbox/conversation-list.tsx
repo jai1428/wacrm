@@ -12,7 +12,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import type { Conversation, ConversationStatus, Tag } from "@/types";
-import { Search, ChevronDown, X, SquarePen, Pin, BookmarkPlus, MessageCircle } from "lucide-react";
+import { Search, ChevronDown, X, SquarePen, Pin, BookmarkPlus, MessageCircle, Layers } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { useLocale, useTranslations } from "next-intl";
 import { getDateLocale } from "@/i18n/date-locale";
@@ -96,12 +96,19 @@ export function ConversationList({
   const [source, setSource] = useState<"all" | "whatsapp" | "instagram" | "messenger">(channelFromUrl ?? "all");
   const [now, setNow] = useState(() => Date.now());
   type SourceValue = "all" | "whatsapp" | "instagram" | "messenger";
-  const sourceOptions: { value: SourceValue; label: string }[] = [
-    { value: "all", label: t("sourceAll") },
-    { value: "whatsapp", label: t("filterWhatsApp") },
+  const unreadIn = (value: SourceValue) =>
+    conversations.filter((c) => c.unread_count > 0 && (value === "all" || (c.channel ?? "whatsapp") === value)).length;
+  const sourceOptions: { value: SourceValue; label: string; unread: number }[] = [
+    { value: "all", label: t("sourceAll"), unread: unreadIn("all") },
+    { value: "whatsapp", label: t("filterWhatsApp"), unread: unreadIn("whatsapp") },
   ];
-  if (hasInstagram || source === "instagram") sourceOptions.push({ value: "instagram", label: t("filterInstagram") });
-  if (hasMessenger || source === "messenger") sourceOptions.push({ value: "messenger", label: t("filterMessenger") });
+  if (hasInstagram || source === "instagram") {
+    sourceOptions.push({ value: "instagram", label: t("filterInstagram"), unread: unreadIn("instagram") });
+  }
+  if (hasMessenger || source === "messenger") {
+    sourceOptions.push({ value: "messenger", label: t("filterMessenger"), unread: unreadIn("messenger") });
+  }
+  const activeSource = sourceOptions.find((o) => o.value === source) ?? sourceOptions[0];
 
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 60_000);
@@ -396,41 +403,44 @@ export function ConversationList({
           )}
         </div>
 
-        {(hasInstagram || hasMessenger || source !== "all") && (
-          <div role="group" aria-label={t("sourceLabel")} className="flex items-center gap-1">
-            {sourceOptions.map((opt) => {
-              const unread = conversations.filter(
-                (c) => c.unread_count > 0 && (opt.value === "all" || (c.channel ?? "whatsapp") === opt.value)
-              ).length;
-              return (
-                <button
-                  key={opt.value}
-                  type="button"
-                  onClick={() => setSource(opt.value)}
-                  aria-pressed={source === opt.value}
-                  className={cn(
-                    "inline-flex h-7 items-center gap-1.5 rounded-full border px-2.5 text-xs transition-colors",
-                    source === opt.value
-                      ? "border-primary bg-primary/10 font-medium text-primary"
-                      : "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
-                  )}
-                >
-                  {opt.value === "instagram" && <InstagramGlyph className="h-3 w-3" />}
-                  {opt.value === "messenger" && <MessengerGlyph className="h-3 w-3" />}
-                  {opt.value === "whatsapp" && <MessageCircle className="h-3 w-3" />}
-                  {opt.label}
-                  {unread > 0 && (
-                    <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
-                      {unread}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        )}
-
         <div className="flex flex-wrap items-center gap-1">
+          {(hasInstagram || hasMessenger || source !== "all") && (
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                aria-label={t("sourceLabel")}
+                className={cn(
+                  "inline-flex h-7 items-center justify-center gap-1.5 rounded-md border px-2 text-xs hover:bg-muted",
+                  source === "all" ? "border-border text-muted-foreground hover:text-foreground" : "border-primary/40 bg-primary/10 font-medium text-primary"
+                )}
+              >
+                <SourceIcon value={source} />
+                {activeSource.label}
+                {activeSource.unread > 0 && (
+                  <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
+                    {activeSource.unread}
+                  </span>
+                )}
+                <ChevronDown className="h-3 w-3" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="border-border bg-popover">
+                {sourceOptions.map((opt) => (
+                  <DropdownMenuItem
+                    key={opt.value}
+                    onClick={() => setSource(opt.value)}
+                    className={cn("gap-2 text-sm", source === opt.value ? "text-primary" : "text-popover-foreground")}
+                  >
+                    <SourceIcon value={opt.value} />
+                    <span className="flex-1">{opt.label}</span>
+                    {opt.unread > 0 && (
+                      <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
+                        {opt.unread}
+                      </span>
+                    )}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
           <DropdownMenu>
             <DropdownMenuTrigger className="inline-flex items-center justify-center h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground rounded-md hover:bg-muted">
                 {activeFilter?.label ?? t("filterAll")}
@@ -799,4 +809,11 @@ function ConversationItem({
     )}
     </div>
   );
+}
+
+function SourceIcon({ value }: { value: "all" | "whatsapp" | "instagram" | "messenger" }) {
+  if (value === "instagram") return <InstagramGlyph className="h-3 w-3" />;
+  if (value === "messenger") return <MessengerGlyph className="h-3 w-3" />;
+  if (value === "whatsapp") return <MessageCircle className="h-3 w-3" />;
+  return <Layers className="h-3 w-3" />;
 }

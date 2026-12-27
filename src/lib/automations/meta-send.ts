@@ -17,6 +17,7 @@ import {
 } from '@/lib/whatsapp/template-body'
 import { supabaseAdmin } from './admin-client'
 import { engineSendInstagram, instagramTargetFor, textToInstagram } from '@/lib/instagram/engine'
+import { engineSendMessenger, messengerTargetFor } from '@/lib/messenger/engine'
 import { getT } from '@/lib/i18n/translate'
 
 const t = getT('LibErrors')
@@ -124,6 +125,19 @@ async function sendViaMeta(input: SendInput): Promise<{ whatsapp_message_id: str
       throw new Error('WhatsApp templates can\u2019t be sent on Instagram. Use a Send message step for Instagram contacts.')
     }
     return engineSendInstagram(db, igTarget, {
+      accountId: input.accountId,
+      conversationId: input.conversationId,
+      outgoing: textToInstagram(input.text),
+      lastMessageText: input.text,
+    })
+  }
+
+  const fbTarget = await messengerTargetFor(db, input.accountId, input.conversationId)
+  if (fbTarget) {
+    if (input.kind === 'template') {
+      throw new Error('WhatsApp templates can\u2019t be sent on Messenger. Use a Send message step for Messenger contacts.')
+    }
+    return engineSendMessenger(db, fbTarget, {
       accountId: input.accountId,
       conversationId: input.conversationId,
       outgoing: textToInstagram(input.text),

@@ -16,6 +16,8 @@ import { sendTypingIndicator } from '@/lib/whatsapp/meta-api'
 import { checkRateLimit, RATE_LIMITS } from '@/lib/rate-limit'
 import { instagramTargetFor } from '@/lib/instagram/engine'
 import { sendIgTyping } from '@/lib/instagram/api'
+import { messengerTargetFor } from '@/lib/messenger/engine'
+import { sendMessengerTyping } from '@/lib/messenger/api'
 
 interface DispatchArgs {
   /** Tenancy key — drives config, contact, and whatsapp_config lookups. */
@@ -126,8 +128,10 @@ export async function dispatchInboundToAiReply(
     // best-effort: a failed indicator must never cost us the reply.
     // Instagram threads (roadmap #35) show typing through Instagram.
     const ig = await instagramTargetFor(db, accountId, conversationId).catch(() => null)
+    const fb = ig ? null : await messengerTargetFor(db, accountId, conversationId).catch(() => null)
     if (inboundMessageId) {
       if (ig) await sendIgTyping(ig.token, ig.igsid)
+      else if (fb) await sendMessengerTyping(fb.token, fb.psid)
       else await showTypingIndicator(db, accountId, inboundMessageId)
     }
 
@@ -143,7 +147,7 @@ export async function dispatchInboundToAiReply(
       userPrompt: config.systemPrompt,
       mode: 'auto_reply',
       knowledge,
-      channel: ig ? 'instagram' : 'whatsapp',
+      channel: ig ? 'instagram' : fb ? 'messenger' : 'whatsapp',
     })
 
     const { text, handoff, usage } = await generateReply({

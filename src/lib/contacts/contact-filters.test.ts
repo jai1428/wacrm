@@ -126,3 +126,14 @@ describe('field filters', () => {
     expect(opsForType('multiselect').map((o) => o.op)).toEqual(['has', 'not_empty', 'empty']);
   });
 });
+
+describe('channel filter', () => {
+  it('keeps known channels, drops others, and passes them to the RPC', async () => {
+    const { normalizeFilters, filterRpcParams, describeFilters } = await import('./contact-filters')
+    expect(normalizeFilters({ channel: 'messenger' })).toEqual({ channel: 'messenger' })
+    expect(normalizeFilters({ channel: 'sms' })).toEqual({})
+    expect(filterRpcParams({ channel: 'instagram' }).p_channel).toBe('instagram')
+    expect(filterRpcParams({}).p_channel).toBeNull()
+    expect(describeFilters({ channel: 'whatsapp' })).toEqual(['Channel: WhatsApp'])
+  })
+})
