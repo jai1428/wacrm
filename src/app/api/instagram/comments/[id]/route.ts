@@ -10,6 +10,10 @@ import { setCommentHidden } from '@/lib/instagram/comments-api'
 import { loadComment, privateReply, publicReply } from '@/lib/instagram/comments'
 import { explainIgError } from '@/lib/instagram/api'
 import { loadIgAccountForWorkspace } from '@/lib/instagram/server'
+import { loadPageForWorkspace } from '@/lib/messenger/server'
+import { setFbCommentHidden } from '@/lib/messenger/comments-api'
+import { fbPrivateReply, fbPublicReply } from '@/lib/messenger/comments'
+import { explainMessengerError } from '@/lib/messenger/api'
 
 export const dynamic = 'force-dynamic'
 
@@ -29,6 +33,28 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     if (action === 'done' || action === 'reopen') {
       await db.from('instagram_comments').update({ done: action === 'done' }).eq('id', comment.id)
       return NextResponse.json({ ok: true })
+    }
+
+    if (comment.channel === 'facebook') {
+      const page = await loadPageForWorkspace(db, ctx.accountId)
+      if (!page || page.status !== 'connected') return NextResponse.json({ error: 'not_connected' }, { status: 400 })
+      if (action === 'hide' || action === 'unhide') {
+        try {
+          await setFbCommentHidden(page.token, comment.comment_id, action === 'hide')
+        } catch (err) {
+          return NextResponse.json({ error: 'facebook_rejected', message: explainMessengerError(err) }, { status: 400 })
+        }
+        await db.from('instagram_comments').update({ hidden: action === 'hide' }).eq('id', comment.id)
+        return NextResponse.json({ ok: true })
+      }
+      const fbText = typeof body.text === 'string' ? body.text.slice(0, action === 'reply' ? 8000 : 2000) : ''
+      const fbResult =
+        action === 'reply'
+          ? await fbPublicReply(db, page, comment, fbText, ctx.userId)
+          : await fbPrivateReply(db, page, comment, fbText, { userId: ctx.userId, bot: false })
+      if (!fbResult.ok) return NextResponse.json({ error: 'facebook_rejected', message: fbResult.error }, { status: 400 })
+      await db.from('instagram_comments').update({ done: true }).eq('id', comment.id)
+      return NextResponse.json(fbResult)
     }
 
     const ig = await loadIgAccountForWorkspace(db, ctx.accountId)

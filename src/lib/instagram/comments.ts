@@ -20,6 +20,8 @@ export interface CommentRow {
   public_replied_at: string | null
   private_replied_at: string | null
   created_at: string
+  /** 'instagram' or 'facebook' (migration 107). */
+  channel?: string
 }
 
 interface RuleRow extends IgCommentRule {
@@ -36,6 +38,7 @@ async function mediaDetails(db: SupabaseClient, ig: IgAccountRow, mediaId: strin
     .from('instagram_comments')
     .select('media_permalink, media_caption, media_thumb_url')
     .eq('account_id', ig.account_id)
+    .eq('channel', 'instagram')
     .eq('media_id', mediaId)
     .not('media_permalink', 'is', null)
     .limit(1)
@@ -195,6 +198,7 @@ export async function processIgComment(db: SupabaseClient, ig: IgAccountRow, ev:
     .from('instagram_comment_rules')
     .select('id, name, keywords, media_id, is_active, public_reply, private_reply, times_used')
     .eq('account_id', ig.account_id)
+    .eq('channel', 'instagram')
     .eq('is_active', true)
     .order('created_at', { ascending: true })
   const rule = matchCommentRule((rules ?? []) as RuleRow[], { text: ev.text, mediaId: ev.mediaId })
@@ -217,6 +221,11 @@ export async function processIgComment(db: SupabaseClient, ig: IgAccountRow, ev:
 }
 
 export async function loadComment(db: SupabaseClient, accountId: string, id: string): Promise<CommentRow | null> {
-  const { data } = await db.from('instagram_comments').select(COMMENT_COLUMNS).eq('id', id).eq('account_id', accountId).maybeSingle()
+  const { data } = await db
+    .from('instagram_comments')
+    .select(`${COMMENT_COLUMNS}, channel`)
+    .eq('id', id)
+    .eq('account_id', accountId)
+    .maybeSingle()
   return (data as CommentRow | null) ?? null
 }
