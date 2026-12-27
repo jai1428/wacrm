@@ -14,6 +14,7 @@ import { Button, buttonVariants } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -37,6 +38,8 @@ interface PageStatus {
     lastError: string | null;
     connectedAt: string | null;
     verifyToken: string | null;
+    aiReplies: boolean;
+    automations: boolean;
   } | null;
 }
 
@@ -75,6 +78,7 @@ export function MessengerSettings() {
   const [busy, setBusy] = useState<'connect' | 'disconnect' | null>(null);
   const [confirm, setConfirm] = useState(false);
   const [replacing, setReplacing] = useState(false);
+  const [optionSaving, setOptionSaving] = useState(false);
 
   const load = useCallback(async () => {
     const res = await fetch('/api/messenger/config').catch(() => null);
@@ -109,6 +113,26 @@ export function MessengerSettings() {
     setReplacing(false);
     setData(body);
     toast.success(t('connectedToast'));
+  }
+
+  async function changeOption(patch: { aiReplies?: boolean; automations?: boolean }) {
+    if (!data?.page) return;
+    const before = data;
+    setData({ ...data, page: { ...data.page, ...patch } });
+    setOptionSaving(true);
+    const res = await fetch('/api/messenger/config', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(patch),
+    }).catch(() => null);
+    setOptionSaving(false);
+    if (!res?.ok) {
+      setData(before);
+      toast.error(t('errors.generic'));
+      return;
+    }
+    setData((await res.json()) as PageStatus);
+    toast.success(t('optionsSaved'));
   }
 
   async function disconnect() {
@@ -230,6 +254,46 @@ export function MessengerSettings() {
               )}
             </CardContent>
           </Card>
+
+          {connected && account && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">{t('optionsTitle')}</CardTitle>
+                <CardDescription>{t('optionsDesc')}</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="min-w-0 text-sm">
+                    <p className="font-medium text-foreground">{t('aiTitle')}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {t('aiHelp')}{' '}
+                      <Link href="/agents" className="underline underline-offset-2">
+                        {t('aiLink')}
+                      </Link>
+                    </p>
+                  </div>
+                  <Switch
+                    checked={account.aiReplies}
+                    disabled={optionSaving}
+                    onCheckedChange={(v) => void changeOption({ aiReplies: v })}
+                    aria-label={t('aiTitle')}
+                  />
+                </div>
+                <div className="flex items-start justify-between gap-4">
+                  <div className="min-w-0 text-sm">
+                    <p className="font-medium text-foreground">{t('autoTitle')}</p>
+                    <p className="text-xs text-muted-foreground">{t('autoHelp')}</p>
+                  </div>
+                  <Switch
+                    checked={account.automations}
+                    disabled={optionSaving}
+                    onCheckedChange={(v) => void changeOption({ automations: v })}
+                    aria-label={t('autoTitle')}
+                  />
+                </div>
+              </CardContent>
+            </Card>
+          )}
 
           <Card>
             <CardHeader>
