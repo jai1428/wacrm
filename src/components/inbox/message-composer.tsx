@@ -127,8 +127,8 @@ interface MessageComposerProps {
   reopening?: boolean;
   replyTo?: ReplyDraft | null;
   onClearReply?: () => void;
-  /** Instagram threads (roadmap #35) take text and media only. */
-  channel?: "whatsapp" | "instagram";
+  /** Instagram (roadmap #35) and Messenger threads take text and media only. */
+  channel?: "whatsapp" | "instagram" | "messenger";
 }
 
 function formatDuration(seconds: number): string {
@@ -156,6 +156,8 @@ export function MessageComposer({
   channel = "whatsapp",
 }: MessageComposerProps) {
   const isInstagram = channel === "instagram";
+  // Instagram and Messenger: no templates, buttons or WhatsApp-only tools.
+  const isMetaDm = channel !== "whatsapp";
   const t = useTranslations("Inbox.composer");
   const tm = useTranslations("More.composer");
   const tGate = useTranslations("GatedButton");
@@ -395,7 +397,7 @@ export function MessageComposer({
     (qr: QuickReply) => {
       setQuickReplyOpen(false);
       if (qr.kind === "interactive" && qr.interactive_payload) {
-        if (isInstagram) {
+        if (isMetaDm) {
           toast.error(t.has("instagramNoButtons") ? t("instagramNoButtons") : "Buttons are for WhatsApp only.");
           return;
         }
@@ -417,7 +419,7 @@ export function MessageComposer({
         }
       });
     },
-    [openInteractiveBuilder, adjustHeight, isInstagram, t],
+    [openInteractiveBuilder, adjustHeight, isMetaDm, t],
   );
 
   // Upload a captured file to chat-media and stage it as a draft.
@@ -587,12 +589,12 @@ export function MessageComposer({
           />
         </div>
       )}
-      {sessionExpired && isInstagram && (
+      {sessionExpired && isMetaDm && (
         <div className="mb-2 rounded-lg bg-amber-500/10 px-3 py-2">
-          <p className="text-xs text-amber-400">{t("instagramWindowHint")}</p>
+          <p className="text-xs text-amber-400">{isInstagram ? t("instagramWindowHint") : t("messengerWindowHint")}</p>
         </div>
       )}
-      {sessionExpired && !isInstagram && (
+      {sessionExpired && !isMetaDm && (
         <div className="mb-2 flex items-center justify-between rounded-lg bg-amber-500/10 px-3 py-2">
           <p className="text-xs text-amber-400">
             {t("sessionExpiredHint")}
@@ -727,7 +729,7 @@ export function MessageComposer({
                 {t("document")}
               </DropdownMenuItem>
               {/* Instagram doesn't take our Ogg voice notes. */}
-              {!isInstagram && (
+              {!isMetaDm && (
                 <DropdownMenuItem onClick={() => void startRecording()}>
                   <Mic className="mr-2 h-4 w-4" />
                   {t("voiceNote")}
@@ -753,7 +755,7 @@ export function MessageComposer({
               <Plus className="h-4 w-4" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="border-border bg-popover">
-              {!isInstagram && (
+              {!isMetaDm && (
                 <DropdownMenuItem onClick={() => openInteractiveBuilder()}>
                   <MessageSquareDashed className="mr-2 h-4 w-4" />
                   {t("interactiveMessage")}
@@ -763,7 +765,7 @@ export function MessageComposer({
                 <Zap className="mr-2 h-4 w-4" />
                 {t("quickReplies")}
               </DropdownMenuItem>
-              {!isInstagram && (
+              {!isMetaDm && (
                 <DropdownMenuItem onClick={() => setFormPickerOpen(true)}>
                   <ClipboardList className="mr-2 h-4 w-4" />
                   {tm("form")}
@@ -772,7 +774,7 @@ export function MessageComposer({
             </DropdownMenuContent>
           </DropdownMenu>
 
-          {!isInstagram && (
+          {!isMetaDm && (
             <GatedButton
               variant="ghost"
               size="sm"
