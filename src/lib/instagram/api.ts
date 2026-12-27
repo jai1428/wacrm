@@ -158,11 +158,38 @@ async function debugUnifiedToken(token: string, fetchImpl: FetchLike): Promise<D
   throw lastError
 }
 
+/** Instagram accounts shared with a Unified Login (system-user) token. */
+export async function listAssignedInstagramAccounts(token: string, fetchImpl: FetchLike = fetch): Promise<string[]> {
+  const body = await call<{ data?: { id?: string | number }[] }>(
+    `${igBase(token)}/me/assigned_instagram_accounts?fields=id,username&limit=25`,
+    { headers: { Authorization: `Bearer ${token}` } },
+    fetchImpl
+  )
+  return (body.data ?? []).map((a) => String(a.id ?? '')).filter((id) => /^\d{5,30}$/.test(id))
+}
+
 async function fetchUnifiedProfile(token: string, fetchImpl: FetchLike): Promise<IgProfile> {
   const base = igBase(token)
-  const debug = await debugUnifiedToken(token, fetchImpl)
-  if (debug.data?.is_valid === false) throw new InstagramApiError('This access token is not valid', 400, 190)
-  const [id] = instagramIdsFromScopes(debug.data?.granular_scopes)
+  // The accounts the business shared with the app; if Meta won't list
+  // them, fall back to the token's own granted scopes.
+  let ids: string[] = []
+  let listError: unknown = null
+  try {
+    ids = await listAssignedInstagramAccounts(token, fetchImpl)
+  } catch (err) {
+    listError = err
+  }
+  if (ids.length === 0) {
+    try {
+      const debug = await debugUnifiedToken(token, fetchImpl)
+      if (debug.data?.is_valid === false) throw new InstagramApiError('This access token is not valid', 400, 190)
+      ids = instagramIdsFromScopes(debug.data?.granular_scopes)
+    } catch (err) {
+      throw listError ?? err
+    }
+  }
+  const [id] = ids
+  if (!id && listError) throw listError
   if (!id) {
     throw new InstagramApiError(
       'This token has no Instagram account. In your Meta app, generate it with an Instagram account selected.',
