@@ -8,7 +8,7 @@ import { NextResponse } from 'next/server'
 import { authorizeCron } from '@/lib/cron/auth'
 import { supabaseAdmin } from '@/lib/ai/admin-client'
 import { decrypt, encrypt } from '@/lib/whatsapp/encryption'
-import { InstagramApiError, refreshLongLivedToken } from '@/lib/instagram/api'
+import { InstagramApiError, isInstagramLoginToken, refreshLongLivedToken } from '@/lib/instagram/api'
 import { logInstagramActivity } from '@/lib/instagram/server'
 
 export const dynamic = 'force-dynamic'
@@ -40,6 +40,8 @@ export async function GET(request: Request) {
     } catch {
       continue
     }
+    // Unified Login tokens never expire and can't be refreshed.
+    if (!isInstagramLoginToken(token)) continue
     try {
       const next = await refreshLongLivedToken(token)
       await db

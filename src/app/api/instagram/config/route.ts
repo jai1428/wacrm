@@ -11,7 +11,7 @@ import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { supabaseAdmin } from '@/lib/ai/admin-client'
 import { getBaseUrl } from '@/lib/http/base-url'
 import { decrypt, encrypt } from '@/lib/whatsapp/encryption'
-import { explainIgError, fetchIgProfile, subscribeToMessages } from '@/lib/instagram/api'
+import { explainIgError, fetchIgProfile, isInstagramLoginToken, subscribeToMessages } from '@/lib/instagram/api'
 import { logInstagramActivity } from '@/lib/instagram/server'
 
 export const dynamic = 'force-dynamic'
@@ -97,8 +97,9 @@ export async function POST(request: Request) {
       name: profile.name,
       profile_picture_url: profile.profilePictureUrl,
       access_token: encrypt(token),
-      // Long-lived Instagram tokens last 60 days; the daily cron refreshes them.
-      token_expires_at: new Date(now.getTime() + 60 * 86_400_000).toISOString(),
+      // Long-lived Instagram Login tokens last 60 days and the daily cron
+      // refreshes them. Unified Login (system-user) tokens don't expire.
+      token_expires_at: isInstagramLoginToken(token) ? new Date(now.getTime() + 60 * 86_400_000).toISOString() : null,
       verify_token: (existing?.verify_token as string | undefined) ?? encrypt(crypto.randomBytes(18).toString('base64url')),
       status: 'connected',
       last_error: null,
