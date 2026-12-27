@@ -273,7 +273,7 @@
     "cancel": "రద్దు చేయండి",
     "accessLabel": "Instagram యాక్సెస్ టోకెన్",
     "accessPlaceholder": "దీర్ఘకాల టోకెన్‌ను పేస్ట్ చేయండి",
-    "accessHelp": "మీ Meta యాప్‌లో Instagram → API setup with Instagram login దగ్గర దీన్ని తయారు చేయండి. Metawox దీన్ని ఎన్‌క్రిప్ట్ చేసి ఉంచుతుంది, మళ్లీ ఎప్పుడూ చూపించదు.",
+    "accessHelp": "మీ Meta యాప్‌లో Instagram → API setup with Unified login (పాత యాప్‌లలో Instagram login)లో దీన్ని రూపొందించండి. Metawox దీన్ని ఎన్‌క్రిప్ట్ చేసి ఉంచుతుంది, మళ్లీ ఎప్పుడూ చూపించదు.",
     "connect": "Instagram కనెక్ట్ చేయండి",
     "connecting": "కనెక్ట్ అవుతోంది…",
     "connectedToast": "Instagram కనెక్ట్ అయింది",
@@ -414,7 +414,6 @@
     "calling": "కాల్ చేస్తోంది…",
     "connecting": "కనెక్ట్ అవుతోంది…",
     "mute": "మ్యూట్ చేయండి",
-    "unmute": "అన్‌మ్యూట్ చేయండి",
-    "hangUp": "కాల్ కట్ చేయండి"
+    "unmute": "అన్‌మ్యూట్ చేయండి"
   }
 }

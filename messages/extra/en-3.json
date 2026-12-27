@@ -38,7 +38,7 @@
     "cancel": "Cancel",
     "accessLabel": "Instagram access token",
     "accessPlaceholder": "Paste the long-lived token",
-    "accessHelp": "Generate it in your Meta app under Instagram → API setup with Instagram login. Metawox stores it encrypted and never shows it again.",
+    "accessHelp": "Generate it in your Meta app under Instagram → API setup with Unified login (or Instagram login for older apps). Metawox stores it encrypted and never shows it again.",
     "connect": "Connect Instagram",
     "connecting": "Connecting…",
     "connectedToast": "Instagram connected",

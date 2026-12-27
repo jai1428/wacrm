@@ -9,7 +9,7 @@ import { decrypt } from '@/lib/whatsapp/encryption'
 import { reopenClosedConversation } from '@/lib/conversations/reopen'
 import { claimFirstInboundMessage } from '@/lib/conversations/first-inbound'
 import { dispatchWebhookEvent } from '@/lib/webhooks/deliver'
-import { fetchIgUser } from './api'
+import { fetchIgUser, rememberIgAccount } from './api'
 import { previewText, type IgMessageEvent } from './webhook'
 
 export interface IgAccountRow {
@@ -45,6 +45,7 @@ async function hydrate(db: SupabaseClient, row: Record<string, unknown> | null):
     ownerUserId = (data?.owner_user_id as string | undefined) ?? null
   }
   if (!ownerUserId) return null
+  rememberIgAccount(token, String(row.ig_user_id))
   return {
     id: String(row.id),
     account_id: String(row.account_id),

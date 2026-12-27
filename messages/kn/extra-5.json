@@ -263,7 +263,7 @@
     "cancel": "ರದ್ದುಮಾಡಿ",
     "accessLabel": "Instagram ಪ್ರವೇಶ ಟೋಕನ್",
     "accessPlaceholder": "ದೀರ್ಘಾವಧಿಯ ಟೋಕನ್ ಅಂಟಿಸಿ",
-    "accessHelp": "ನಿಮ್ಮ Meta ಆ್ಯಪ್‌ನಲ್ಲಿ Instagram → API setup with Instagram login ನಲ್ಲಿ ಇದನ್ನು ರಚಿಸಿ. Metawox ಇದನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿ ಇಡುತ್ತದೆ ಮತ್ತು ಮತ್ತೆಂದೂ ತೋರಿಸುವುದಿಲ್ಲ.",
+    "accessHelp": "ನಿಮ್ಮ Meta ಆ್ಯಪ್‌ನಲ್ಲಿ Instagram → API setup with Unified login (ಹಳೆಯ ಆ್ಯಪ್‌ಗಳಲ್ಲಿ Instagram login) ನಲ್ಲಿ ಇದನ್ನು ರಚಿಸಿ. Metawox ಇದನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿ ಇಡುತ್ತದೆ ಮತ್ತು ಮತ್ತೆ ಎಂದಿಗೂ ತೋರಿಸುವುದಿಲ್ಲ.",
     "connect": "Instagram ಸಂಪರ್ಕಿಸಿ",
     "connecting": "ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ…",
     "connectedToast": "Instagram ಸಂಪರ್ಕಗೊಂಡಿದೆ",

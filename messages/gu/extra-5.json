@@ -45,7 +45,7 @@
     "cancel": "રદ કરો",
     "accessLabel": "Instagram ઍક્સેસ ટોકન",
     "accessPlaceholder": "લાંબા ગાળાનો ટોકન પેસ્ટ કરો",
-    "accessHelp": "તેને તમારી Meta ઍપમાં Instagram → API setup with Instagram login માં બનાવો. Metawox તેને એન્ક્રિપ્ટ કરીને રાખે છે અને ફરી ક્યારેય બતાવતું નથી.",
+    "accessHelp": "તમારી Meta ઍપમાં Instagram → API setup with Unified login (જૂની ઍપમાં Instagram login)માં તે બનાવો. Metawox તેને એન્ક્રિપ્ટ કરીને રાખે છે અને ફરી ક્યારેય બતાવતું નથી.",
     "connect": "Instagram કનેક્ટ કરો",
     "connecting": "કનેક્ટ થઈ રહ્યું છે…",
     "connectedToast": "Instagram કનેક્ટ થયું",
