@@ -3,6 +3,7 @@
 import { normalizeKeywords } from './webhook'
 
 export interface RuleInput {
+  channel: 'instagram' | 'facebook'
   name: string
   keywords: string[]
   media_id: string | null
@@ -29,7 +30,10 @@ export function parseRuleInput(body: unknown): RuleCheck {
     : typeof b.keywords === 'string'
       ? b.keywords.split(',')
       : []
-  const media_id = typeof b.media_id === 'string' && /^\d{5,30}$/.test(b.media_id) ? b.media_id : null
+  const channel = b.channel === 'facebook' ? 'facebook' : 'instagram'
+  // Facebook post ids are "<page id>_<post id>".
+  const idPattern = channel === 'facebook' ? /^\d{5,30}(_\d{5,30})?$/ : /^\d{5,30}$/
+  const media_id = typeof b.media_id === 'string' && idPattern.test(b.media_id) ? b.media_id : null
   const public_reply = clean(b.public_reply, 2200)
   const private_reply = clean(b.private_reply, 1000)
   if (!public_reply && !private_reply) return { ok: false, error: 'reply_required' }
@@ -37,6 +41,7 @@ export function parseRuleInput(body: unknown): RuleCheck {
   return {
     ok: true,
     value: {
+      channel,
       name,
       keywords: normalizeKeywords(rawKeywords),
       media_id,

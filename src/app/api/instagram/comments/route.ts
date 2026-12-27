@@ -1,6 +1,6 @@
 // /api/instagram/comments — comments on the workspace's Instagram posts
-// (roadmap #35, phase 3). Agents and up.
-//   GET ?status=open|all&before=<iso>   list, newest first (30 a page)
+// (roadmap #35, phase 3) and Facebook Page posts (#53, part 3). Agents and up.
+//   GET ?status=open|all&channel=instagram|facebook&before=<iso>   list, newest first (30 a page)
 //   GET ?summary=1                      { connected, open } for the sidebar
 
 import { NextResponse } from 'next/server'
@@ -24,7 +24,16 @@ export async function GET(request: Request) {
       .select('username, status')
       .eq('account_id', ctx.accountId)
       .maybeSingle()
-    const connected = ig?.status === 'connected'
+    const { data: fb } = await db
+      .from('messenger_pages')
+      .select('name, status')
+      .eq('account_id', ctx.accountId)
+      .maybeSingle()
+    const igConnected = ig?.status === 'connected'
+    const fbConnected = fb?.status === 'connected'
+    const connected = igConnected || fbConnected
+    const channelParam = url.searchParams.get('channel')
+    const channel = channelParam === 'instagram' || channelParam === 'facebook' ? channelParam : null
 
     const { count } = await db
       .from('instagram_comments')
@@ -33,24 +42,28 @@ export async function GET(request: Request) {
       .eq('done', false)
     const open = count ?? 0
     if (url.searchParams.get('summary') === '1') {
-      return NextResponse.json({ connected, hasAccount: !!ig, open })
+      return NextResponse.json({ connected, hasAccount: !!ig || !!fb, open })
     }
 
-    const { count: totalCount } = await db
-      .from('instagram_comments')
-      .select('id', { count: 'exact', head: true })
-      .eq('account_id', ctx.accountId)
+    let openQ = db.from('instagram_comments').select('id', { count: 'exact', head: true }).eq('account_id', ctx.accountId).eq('done', false)
+    let totalQ = db.from('instagram_comments').select('id', { count: 'exact', head: true }).eq('account_id', ctx.accountId)
+    if (channel) {
+      openQ = openQ.eq('channel', channel)
+      totalQ = totalQ.eq('channel', channel)
+    }
+    const [{ count: openInChannel }, { count: totalCount }] = await Promise.all([openQ, totalQ])
     const total = totalCount ?? 0
 
     let q = db
       .from('instagram_comments')
       .select(
-        'id, comment_id, parent_id, media_id, media_type, media_permalink, media_caption, media_thumb_url, from_username, text, conversation_id, public_reply_text, public_replied_at, private_reply_text, private_replied_at, hidden, done, last_error, rule_id, created_at'
+        'id, channel, comment_id, parent_id, media_id, media_type, media_permalink, media_caption, media_thumb_url, from_username, text, conversation_id, public_reply_text, public_replied_at, private_reply_text, private_replied_at, hidden, done, last_error, rule_id, created_at'
       )
       .eq('account_id', ctx.accountId)
       .order('created_at', { ascending: false })
       .limit(PAGE + 1)
     if (url.searchParams.get('status') !== 'all') q = q.eq('done', false)
+    if (channel) q = q.eq('channel', channel)
     const before = url.searchParams.get('before')
     if (before && !Number.isNaN(Date.parse(before))) q = q.lt('created_at', before)
     const { data, error } = await q
@@ -74,6 +87,7 @@ export async function GET(request: Request) {
     const rows = (data ?? []).slice(0, PAGE).map((r) => {
       return {
         id: r.id as string,
+        channel: (r.channel as string) === 'facebook' ? 'facebook' : 'instagram',
         isReply: !!r.parent_id,
         mediaPermalink: (r.media_permalink as string | null) ?? null,
         mediaCaption: (r.media_caption as string | null) ?? null,
@@ -96,8 +110,12 @@ export async function GET(request: Request) {
     })
     return NextResponse.json({
       connected,
+      instagram: igConnected,
+      facebook: fbConnected,
       username: (ig?.username as string | null) ?? null,
-      open,
+      pageName: (fb?.name as string | null) ?? null,
+      open: channel ? (openInChannel ?? 0) : open,
+      openAll: open,
       total,
       comments: rows,
       nextBefore: (data ?? []).length > PAGE ? rows[rows.length - 1]?.createdAt ?? null : null,

@@ -9,7 +9,7 @@ import { logInstagramActivity } from '@/lib/instagram/server'
 
 export const dynamic = 'force-dynamic'
 
-const RULE_COLUMNS = 'id, name, keywords, media_id, media_label, public_reply, private_reply, is_active, times_used, created_at'
+const RULE_COLUMNS = 'id, channel, name, keywords, media_id, media_label, public_reply, private_reply, is_active, times_used, created_at'
 
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {

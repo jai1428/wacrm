@@ -82,12 +82,13 @@
   "Sidebar": {
     "comments": "Comments",
     "openComments": "{count} open {count, plural, =1 {comment} other {comments}}",
-    "calls": "Calls"
+    "calls": "Calls",
+    "insights": "Social insights"
   },
   "IgComments": {
-    "title": "Instagram comments",
-    "description": "Answer comments on your posts and reels, publicly or by DM, and set up automatic replies.",
-    "notConnected": "Instagram isn't connected, so new comments won't arrive.",
+    "title": "Comments",
+    "description": "Answer comments on your Instagram posts and reels and your Facebook Page posts, publicly or in a private message, and set up automatic replies.",
+    "notConnected": "No Instagram account or Facebook Page is connected, so new comments won't arrive.",
     "connectLink": "Connect Instagram in Settings",
     "tabComments": "Comments ({count})",
     "tabRules": "Auto-replies",
@@ -125,12 +126,12 @@
     "repliedToast": "Reply posted",
     "dmToast": "DM sent",
     "error": "Something went wrong. Please try again.",
-    "rulesIntro": "Reply to comments automatically, like sending a price list by DM to everyone who comments \"price\". The first matching rule is used; replies to replies are left alone.",
+    "rulesIntro": "Reply to comments automatically, like sending a price list privately to everyone who comments \"price\". The first matching rule is used; replies to replies are left alone.",
     "newRule": "New auto-reply",
     "editRule": "Edit auto-reply",
     "deleteRule": "Delete auto-reply",
     "noRules": "No auto-replies yet.",
-    "ruleDialogDesc": "Choose which comments it answers and what it says. {username} becomes the commenter's @name.",
+    "ruleDialogDesc": "Choose which comments it answers and what it says. {username} becomes the commenter's @name on Instagram, or their first name on Facebook.",
     "ruleName": "Name",
     "ruleNamePlaceholder": "e.g. Price list by DM",
     "words": "When the comment contains",
@@ -160,7 +161,18 @@
       "reply_required": "Write a public reply, a DM, or both.",
       "private_too_long": "The DM is too long for Instagram (1,000 bytes).",
       "too_many": "You can have up to 50 auto-replies."
-    }
+    },
+    "yourMessengerReply": "Your Messenger reply:",
+    "fbDmPlaceholder": "Write a Messenger message to this person…",
+    "fbDmHint": "Facebook allows one private reply per comment, within 7 days. It arrives in their Messenger and the chat opens in your inbox.",
+    "sendMessenger": "Send in Messenger",
+    "replyInMessenger": "Reply in Messenger",
+    "messengerToast": "Messenger reply sent",
+    "connectFacebookLink": "Connect a Facebook Page",
+    "channelLabel": "Show comments from",
+    "channelAll": "All channels",
+    "ruleChannel": "Comments on",
+    "fbPrivateReplyHelp": "Sent once per comment as a Messenger message, within 7 days of the comment. Up to 1,000 characters. {username} becomes the person's first name."
   },
   "Calls": {
     "title": "WhatsApp calls",
@@ -293,12 +305,58 @@
     "aiHelp": "Answers Messenger chats when AI auto-reply is on for your workspace, using the same instructions and knowledge.",
     "aiLink": "AI agent settings",
     "autoTitle": "Flows and automations",
-    "autoHelp": "Flows, keyword replies, welcome messages and sequences also run on Messenger chats. Buttons and lists are shown as quick-reply chips."
+    "autoHelp": "Flows, keyword replies, welcome messages and sequences also run on Messenger chats. Buttons and lists are shown as quick-reply chips.",
+    "step5": "For comments on your Page's posts: add the pages_manage_engagement and pages_read_user_content permissions to the Messenger use case, subscribe the app's webhook to the feed field, then generate a new Page token and replace it here."
   },
   "More": {
     "contacts": {
       "byChannel": "Filter by channel",
       "allChannels": "All channels"
+    }
+  },
+  "SocialInsights": {
+    "title": "Social insights",
+    "description": "How your Instagram posts and reels and your Facebook Page posts are doing, and how many commenters became chats.",
+    "refresh": "Refresh",
+    "error": "Insights couldn't be loaded. Try again in a moment.",
+    "loading": "Loading insights…",
+    "notConnected": "Connect Instagram or a Facebook Page to see how your posts are doing.",
+    "connectInstagram": "Connect Instagram",
+    "connectFacebook": "Connect a Facebook Page",
+    "channelLabel": "Channel",
+    "sortLabel": "Sort by",
+    "sortNewest": "Newest",
+    "sortLikes": "Most likes",
+    "sortReactions": "Most reactions",
+    "sortComments": "Most comments",
+    "sortReach": "Most reach",
+    "sortChats": "Most chats",
+    "statPosts": "Posts",
+    "statLikes": "Likes",
+    "statReactions": "Reactions",
+    "statComments": "Comments",
+    "statReach": "Reach",
+    "statChats": "Chats from comments",
+    "noPosts": "No posts yet.",
+    "colPost": "Post",
+    "colLikes": "Likes",
+    "colReactions": "Reactions",
+    "colComments": "Comments",
+    "colShares": "Shares",
+    "colViews": "Views",
+    "colReach": "Reach",
+    "colChats": "Chats",
+    "colChatsHelp": "People who commented and now have a chat in Metawox, out of everyone who commented since the channel was connected.",
+    "chatsOf": "{chats} of {people} commenters have a chat",
+    "noCaption": "No caption",
+    "open": "Open",
+    "footnote": "Latest 24 posts, updated {time}. Reach and views show — when Meta doesn't share them for a post or your app lacks the insights permission.",
+    "type": {
+      "IMAGE": "Photo",
+      "VIDEO": "Video",
+      "CAROUSEL_ALBUM": "Carousel",
+      "REELS": "Reel",
+      "POST": "Post"
     }
   }
 }
