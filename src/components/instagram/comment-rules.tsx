@@ -1,7 +1,8 @@
 'use client';
 
-// Instagram comment auto-replies (roadmap #35, phase 3). A rule answers
-// matching comments publicly, by DM, or both.
+// Comment auto-replies for Instagram (roadmap #35, phase 3) and Facebook
+// Page posts (#53, part 3). A rule answers matching comments publicly,
+// privately (Instagram DM or Messenger message), or both.
 
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
@@ -16,9 +17,13 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
+import { InstagramGlyph, MessengerGlyph } from '@/components/inbox/channel-badge';
+
+type RuleChannel = 'instagram' | 'facebook';
 
 interface Rule {
   id: string;
+  channel?: RuleChannel;
   name: string;
   keywords: string[];
   media_id: string | null;
@@ -38,6 +43,7 @@ interface Media {
 
 interface Draft {
   id: string | null;
+  channel: RuleChannel;
   name: string;
   keywords: string;
   media_id: string | null;
@@ -47,10 +53,20 @@ interface Draft {
   is_active: boolean;
 }
 
-const EMPTY: Draft = { id: null, name: '', keywords: '', media_id: null, media_label: null, public_reply: '', private_reply: '', is_active: true };
+const EMPTY: Draft = { id: null, channel: 'instagram', name: '', keywords: '', media_id: null, media_label: null, public_reply: '', private_reply: '', is_active: true };
 const bytes = (s: string) => new TextEncoder().encode(s).length;
 
-function RuleDialog({ draft, onClose, onSaved }: { draft: Draft; onClose: () => void; onSaved: (r: Rule) => void }) {
+function RuleDialog({
+  draft,
+  channels,
+  onClose,
+  onSaved,
+}: {
+  draft: Draft;
+  channels: RuleChannel[];
+  onClose: () => void;
+  onSaved: (r: Rule) => void;
+}) {
   const t = useTranslations('IgComments');
   const [form, setForm] = useState<Draft>(draft);
   const [saving, setSaving] = useState(false);
@@ -61,7 +77,7 @@ function RuleDialog({ draft, onClose, onSaved }: { draft: Draft; onClose: () => 
   async function loadMedia() {
     setPicking(true);
     if (media) return;
-    const res = await fetch('/api/instagram/media').catch(() => null);
+    const res = await fetch(`/api/instagram/media${form.channel === 'facebook' ? '?channel=facebook' : ''}`).catch(() => null);
     const body = (await res?.json().catch(() => ({}))) as { media?: Media[]; message?: string };
     if (!res?.ok) {
       toast.error(body?.message ?? t('error'));
@@ -77,6 +93,7 @@ function RuleDialog({ draft, onClose, onSaved }: { draft: Draft; onClose: () => 
       method: form.id ? 'PATCH' : 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
+        channel: form.channel,
         name: form.name,
         keywords: form.keywords,
         media_id: form.media_id,
@@ -97,7 +114,8 @@ function RuleDialog({ draft, onClose, onSaved }: { draft: Draft; onClose: () => 
     toast.success(t('ruleSaved'));
   }
 
-  const dmTooLong = bytes(form.private_reply.trim()) > 1000;
+  const isFb = form.channel === 'facebook';
+  const dmTooLong = isFb ? form.private_reply.trim().length > 1000 : bytes(form.private_reply.trim()) > 1000;
 
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
@@ -107,6 +125,29 @@ function RuleDialog({ draft, onClose, onSaved }: { draft: Draft; onClose: () => 
           <DialogDescription>{t('ruleDialogDesc', { username: '{username}' })}</DialogDescription>
         </DialogHeader>
         <div className="space-y-4 py-1">
+          {channels.length > 1 && !form.id && (
+            <div className="space-y-1.5">
+              <Label>{t('ruleChannel')}</Label>
+              <div className="flex gap-2">
+                {channels.map((c) => (
+                  <Button
+                    key={c}
+                    size="sm"
+                    type="button"
+                    variant={form.channel === c ? 'default' : 'outline'}
+                    onClick={() => {
+                      set({ channel: c, media_id: null, media_label: null });
+                      setMedia(null);
+                      setPicking(false);
+                    }}
+                  >
+                    {c === 'facebook' ? <MessengerGlyph className="mr-1.5 h-3.5 w-3.5" /> : <InstagramGlyph className="mr-1.5 h-3.5 w-3.5" />}
+                    {c === 'facebook' ? 'Facebook' : 'Instagram'}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          )}
           <div className="space-y-1.5">
             <Label htmlFor="rule-name">{t('ruleName')}</Label>
             <Input id="rule-name" value={form.name} maxLength={80} onChange={(e) => set({ name: e.target.value })} placeholder={t('ruleNamePlaceholder')} />
@@ -163,7 +204,9 @@ function RuleDialog({ draft, onClose, onSaved }: { draft: Draft; onClose: () => 
           <div className="space-y-1.5">
             <Label htmlFor="rule-private">{t('privateReply')}</Label>
             <Textarea id="rule-private" rows={3} maxLength={1000} value={form.private_reply} onChange={(e) => set({ private_reply: e.target.value })} placeholder={t('privateReplyPlaceholder')} />
-            <p className={cn('text-xs text-muted-foreground', dmTooLong && 'text-destructive')}>{t('privateReplyHelp')}</p>
+            <p className={cn('text-xs text-muted-foreground', dmTooLong && 'text-destructive')}>
+              {isFb ? t('fbPrivateReplyHelp') : t('privateReplyHelp')}
+            </p>
           </div>
           <div className="flex items-center justify-between gap-3">
             <Label htmlFor="rule-active">{t('ruleOn')}</Label>
@@ -185,7 +228,16 @@ function RuleDialog({ draft, onClose, onSaved }: { draft: Draft; onClose: () => 
   );
 }
 
-export function CommentRules({ connected }: { connected: boolean }) {
+export function CommentRules({
+  connected,
+  instagram = true,
+  facebook = false,
+}: {
+  connected: boolean;
+  instagram?: boolean;
+  facebook?: boolean;
+}) {
+  const channels: RuleChannel[] = [...(instagram ? (['instagram'] as const) : []), ...(facebook ? (['facebook'] as const) : [])];
   const t = useTranslations('IgComments');
   const [rules, setRules] = useState<Rule[] | null>(null);
   const [canEdit, setCanEdit] = useState(false);
@@ -241,7 +293,7 @@ export function CommentRules({ connected }: { connected: boolean }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="max-w-[62ch] text-sm text-muted-foreground">{t('rulesIntro')}</p>
         {canEdit && (
-          <Button size="sm" disabled={!connected} onClick={() => setDraft(EMPTY)}>
+          <Button size="sm" disabled={!connected} onClick={() => setDraft({ ...EMPTY, channel: channels[0] ?? 'instagram' })}>
             <Plus className="mr-1.5 h-4 w-4" /> {t('newRule')}
           </Button>
         )}
@@ -254,7 +306,14 @@ export function CommentRules({ connected }: { connected: boolean }) {
             <CardContent className="space-y-2 py-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="font-medium text-foreground">{rule.name}</p>
+                  <p className="flex items-center gap-1.5 font-medium text-foreground">
+                    {rule.channel === 'facebook' ? (
+                      <MessengerGlyph className="h-3.5 w-3.5 text-[#0866ff]" />
+                    ) : (
+                      <InstagramGlyph className="h-3.5 w-3.5 text-pink-500" />
+                    )}
+                    {rule.name}
+                  </p>
                   <p className="text-xs text-muted-foreground">
                     {rule.keywords.length ? t('whenContains', { words: rule.keywords.join(', ') }) : t('whenAny')}
                     {' · '}
@@ -274,6 +333,7 @@ export function CommentRules({ connected }: { connected: boolean }) {
                         onClick={() =>
                           setDraft({
                             id: rule.id,
+                            channel: rule.channel ?? 'instagram',
                             name: rule.name,
                             keywords: rule.keywords.join(', '),
                             media_id: rule.media_id,
@@ -306,6 +366,7 @@ export function CommentRules({ connected }: { connected: boolean }) {
       {draft && (
         <RuleDialog
           draft={draft}
+          channels={channels}
           onClose={() => setDraft(null)}
           onSaved={(saved) => {
             setRules((rs) => {
