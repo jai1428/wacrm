@@ -12,7 +12,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import type { Conversation, ConversationStatus, Tag } from "@/types";
-import { Search, ChevronDown, X, SquarePen, Pin, BookmarkPlus } from "lucide-react";
+import { Search, ChevronDown, X, SquarePen, Pin, BookmarkPlus, MessageCircle } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { useLocale, useTranslations } from "next-intl";
 import { getDateLocale } from "@/i18n/date-locale";
@@ -25,7 +25,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { ChannelAvatarBadge } from "@/components/inbox/channel-badge";
+import { ChannelAvatarBadge, InstagramGlyph } from "@/components/inbox/channel-badge";
 import { GatedButton } from "@/components/ui/gated-button";
 import { useCan } from "@/hooks/use-can";
 
@@ -70,16 +70,11 @@ export function ConversationList({
     (key: string, fallback: string) => (t.has(key) ? t(key) : fallback),
     [t],
   );
-  // Channel filters appear once the workspace has an Instagram thread (#35).
+  // Source chips (WhatsApp / Instagram) appear once the workspace has a
+  // thread from more than one channel (#35).
   const hasInstagram = conversations.some((c) => c.channel === "instagram");
   const FILTER_OPTIONS: { label: string; value: InboxFilter }[] = useMemo(() => [
     { label: t("filterAll"), value: "all" },
-    ...(hasInstagram || initialFilter === "instagram" || initialFilter === "whatsapp"
-      ? ([
-          { label: label("filterWhatsApp", "WhatsApp"), value: "whatsapp" },
-          { label: label("filterInstagram", "Instagram"), value: "instagram" },
-        ] as { label: string; value: InboxFilter }[])
-      : []),
     { label: label("filterMine", "Assigned to me"), value: "mine" },
     { label: label("filterPinned", "Pinned"), value: "pinned" },
     { label: label("filterMentions", "Mentions"), value: "mentions" },
@@ -90,10 +85,13 @@ export function ConversationList({
     { label: t("filterOpen"), value: "open" },
     { label: t("filterPending"), value: "pending" },
     { label: t("filterClosed"), value: "closed" },
-  ], [t, label, hasInstagram, initialFilter]);
+  ], [t, label]);
 
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState<InboxFilter>(initialFilter);
+  const channelFromUrl = initialFilter === "whatsapp" || initialFilter === "instagram" ? initialFilter : null;
+  const [filter, setFilter] = useState<InboxFilter>(channelFromUrl ? "all" : initialFilter);
+  // Which channel's chats to show; combines with the status filter above.
+  const [source, setSource] = useState<"all" | "whatsapp" | "instagram">(channelFromUrl ?? "all");
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
@@ -300,6 +298,7 @@ export function ConversationList({
 
   const filtered = useMemo(() => {
     let result = applyInboxFilter(conversations, filter, now, { userId, pinnedIds, mentionedIds });
+    if (source !== "all") result = applyInboxFilter(result, source, now, { userId, pinnedIds, mentionedIds });
 
     // Contact-based filters (tags via OR logic, exact company match).
     if (selectedTagIds.length > 0 || selectedCompany !== null) {
@@ -316,13 +315,14 @@ export function ConversationList({
       result = result.filter((c) => {
         const name = c.contact?.name?.toLowerCase() ?? "";
         const phone = c.contact?.phone?.toLowerCase() ?? "";
+        const handle = c.contact?.instagram_username?.toLowerCase() ?? "";
         const lastMsg = c.last_message_text?.toLowerCase() ?? "";
-        return name.includes(q) || phone.includes(q) || lastMsg.includes(q);
+        return name.includes(q) || phone.includes(q) || handle.includes(q) || lastMsg.includes(q);
       });
     }
 
     return filter === "waiting" || filter === "expiring" ? result : pinnedFirst(result, pinnedIds);
-  }, [conversations, filter, now, search, selectedTagIds, selectedCompany, userId, pinnedIds, mentionedIds]);
+  }, [conversations, filter, source, now, search, selectedTagIds, selectedCompany, userId, pinnedIds, mentionedIds]);
 
   const toggleTag = useCallback((id: string) => {
     setSelectedTagIds((prev) =>
@@ -386,6 +386,45 @@ export function ConversationList({
             </GatedButton>
           )}
         </div>
+
+        {(hasInstagram || source !== "all") && (
+          <div role="group" aria-label={t("sourceLabel")} className="flex items-center gap-1">
+            {(
+              [
+                { value: "all", label: t("sourceAll") },
+                { value: "whatsapp", label: t("filterWhatsApp") },
+                { value: "instagram", label: t("filterInstagram") },
+              ] as const
+            ).map((opt) => {
+              const unread = conversations.filter(
+                (c) => c.unread_count > 0 && (opt.value === "all" || (c.channel ?? "whatsapp") === opt.value)
+              ).length;
+              return (
+                <button
+                  key={opt.value}
+                  type="button"
+                  onClick={() => setSource(opt.value)}
+                  aria-pressed={source === opt.value}
+                  className={cn(
+                    "inline-flex h-7 items-center gap-1.5 rounded-full border px-2.5 text-xs transition-colors",
+                    source === opt.value
+                      ? "border-primary bg-primary/10 font-medium text-primary"
+                      : "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
+                  )}
+                >
+                  {opt.value === "instagram" && <InstagramGlyph className="h-3 w-3" />}
+                  {opt.value === "whatsapp" && <MessageCircle className="h-3 w-3" />}
+                  {opt.label}
+                  {unread > 0 && (
+                    <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
+                      {unread}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         <div className="flex flex-wrap items-center gap-1">
           <DropdownMenu>

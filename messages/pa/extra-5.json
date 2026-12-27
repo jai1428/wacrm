@@ -45,7 +45,9 @@
     "conversationList": {
       "filterWhatsApp": "WhatsApp",
       "filterInstagram": "Instagram",
-      "channelInstagram": "Instagram"
+      "channelInstagram": "Instagram",
+      "sourceLabel": "ਇੱਥੋਂ ਚੈਟਾਂ ਦਿਖਾਓ",
+      "sourceAll": "ਸਾਰੇ ਚੈਨਲ"
     },
     "messageThread": {
       "channelInstagram": "Instagram"

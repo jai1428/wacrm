@@ -58,7 +58,9 @@
     "conversationList": {
       "filterWhatsApp": "WhatsApp",
       "filterInstagram": "Instagram",
-      "channelInstagram": "Instagram"
+      "channelInstagram": "Instagram",
+      "sourceLabel": "যেখান থেকে চ্যাট দেখাবেন",
+      "sourceAll": "সব চ্যানেল"
     },
     "messageThread": {
       "channelInstagram": "Instagram"

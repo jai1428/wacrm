@@ -243,7 +243,9 @@
     "conversationList": {
       "filterWhatsApp": "WhatsApp",
       "filterInstagram": "Instagram",
-      "channelInstagram": "Instagram"
+      "channelInstagram": "Instagram",
+      "sourceLabel": "వీటి నుంచి చాట్‌లు చూపించు",
+      "sourceAll": "అన్ని ఛానెల్‌లు"
     },
     "messageThread": {
       "channelInstagram": "Instagram"
@@ -411,9 +413,6 @@
     "answer": "సమాధానం ఇవ్వండి",
     "decline": "తిరస్కరించండి",
     "moreWaiting": "{count, plural, =1 {మరో 1 కాల్ వేచి ఉంది} other {మరో # కాల్స్ వేచి ఉన్నాయి}}",
-    "calling": "కాల్ చేస్తోంది…",
-    "connecting": "కనెక్ట్ అవుతోంది…",
-    "mute": "మ్యూట్ చేయండి",
-    "unmute": "అన్‌మ్యూట్ చేయండి"
+    "calling": "కాల్ చేస్తోంది…"
   }
 }
