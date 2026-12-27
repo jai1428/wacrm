@@ -45,6 +45,8 @@ interface ListResponse {
   connected: boolean;
   username: string | null;
   open: number;
+  /** Every comment, open or done. */
+  total?: number;
   comments: IgComment[];
   nextBefore: string | null;
 }
@@ -267,7 +269,7 @@ export function CommentsPage() {
       )}
       <Tabs defaultValue="comments" className="mt-6">
         <TabsList>
-          <TabsTrigger value="comments">{t('tabComments', { count: data?.open ?? 0 })}</TabsTrigger>
+          <TabsTrigger value="comments">{t('tabComments', { count: data?.total ?? data?.open ?? 0 })}</TabsTrigger>
           <TabsTrigger value="rules">{t('tabRules')}</TabsTrigger>
         </TabsList>
         <TabsContent value="comments" className="mt-4 space-y-3">
@@ -275,6 +277,7 @@ export function CommentsPage() {
             {(['open', 'all'] as const).map((s) => (
               <Button key={s} size="sm" variant={status === s ? 'default' : 'outline'} onClick={() => setStatus(s)}>
                 {s === 'open' ? t('filterOpen') : t('filterAll')}
+                {data && <span className="ml-1 tabular-nums opacity-80">{s === 'open' ? data.open : (data.total ?? data.open)}</span>}
               </Button>
             ))}
           </div>

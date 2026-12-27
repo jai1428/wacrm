@@ -36,6 +36,12 @@ export async function GET(request: Request) {
       return NextResponse.json({ connected, hasAccount: !!ig, open })
     }
 
+    const { count: totalCount } = await db
+      .from('instagram_comments')
+      .select('id', { count: 'exact', head: true })
+      .eq('account_id', ctx.accountId)
+    const total = totalCount ?? 0
+
     let q = db
       .from('instagram_comments')
       .select(
@@ -92,6 +98,7 @@ export async function GET(request: Request) {
       connected,
       username: (ig?.username as string | null) ?? null,
       open,
+      total,
       comments: rows,
       nextBefore: (data ?? []).length > PAGE ? rows[rows.length - 1]?.createdAt ?? null : null,
     })
