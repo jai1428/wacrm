@@ -203,7 +203,7 @@
     "cancel": "منسوخ کریں",
     "accessLabel": "Instagram رسائی ٹوکن",
     "accessPlaceholder": "طویل مدتی ٹوکن پیسٹ کریں",
-    "accessHelp": "اسے اپنی Meta ایپ میں Instagram → API setup with Instagram login میں بنائیں۔ Metawox اسے انکرپٹ کر کے رکھتا ہے اور دوبارہ کبھی نہیں دکھاتا۔",
+    "accessHelp": "اسے اپنی Meta ایپ میں Instagram → API setup with Unified login (پرانی ایپس میں Instagram login) میں بنائیں۔ Metawox اسے انکرپٹ کر کے رکھتا ہے اور دوبارہ کبھی نہیں دکھاتا۔",
     "connect": "Instagram کنیکٹ کریں",
     "connecting": "کنیکٹ ہو رہا ہے…",
     "connectedToast": "Instagram کنیکٹ ہو گیا",
