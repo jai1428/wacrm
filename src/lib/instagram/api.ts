@@ -257,10 +257,10 @@ export async function sendIgTyping(token: string, recipientIgsid: string, fetchI
 export function explainIgError(err: unknown): string {
   if (!(err instanceof InstagramApiError)) return 'Instagram could not be reached. Please try again.'
   const m = err.message.toLowerCase()
-  if (err.code === 190 || m.includes('access token')) return 'The Instagram connection has expired. Reconnect Instagram in Settings.'
+  if (err.code === 190) return `The Instagram connection has expired or was refused (${err.message}). Reconnect Instagram in Settings.`
   if (m.includes('outside of allowed window') || err.code === 10 || m.includes('24 hour')) {
     return 'Instagram only allows replies within 24 hours of the customer\u2019s last message.'
   }
-  if (m.includes('capability') || err.code === 3) return 'Your Meta app needs Instagram messaging approved before it can send to this person.'
+  if (m.includes('capability') || err.code === 3) return `Your Meta app isn\u2019t allowed to do this yet (${err.message}).`
   return err.message
 }
