@@ -36,3 +36,13 @@ describe('buildInstructions', () => {
     expect(text).toContain('OTPs')
   })
 })
+
+describe('summarizeSdp', () => {
+  it('summarises without IPs', async () => {
+    const { summarizeSdp } = await import('./sdp-summary')
+    const sdp = ['v=0', 'a=ice-lite', 'a=group:BUNDLE 0', 'm=audio 3478 UDP/TLS/RTP/SAVPF 111', 'a=rtpmap:111 opus/48000/2', 'a=setup:actpass', 'a=fingerprint:sha-256 AB', 'a=sendrecv', 'a=rtcp-mux', 'a=candidate:1 1 udp 2130706431 1.2.3.4 3478 typ host'].join('\r\n')
+    const s = summarizeSdp(sdp)!
+    expect(s).toMatchObject({ iceLite: true, candidates: ['udp/host'], setup: 'actpass', fingerprint: true, audioCodecs: ['opus'], direction: 'sendrecv', bundle: true, rtcpMux: true })
+    expect(JSON.stringify(s)).not.toContain('1.2.3.4')
+  })
+})

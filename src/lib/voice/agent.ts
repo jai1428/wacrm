@@ -11,6 +11,7 @@ import { loadAiConfig } from '@/lib/ai/config'
 import { callAction, loadWaConnection } from '@/lib/calls/meta'
 import { decrypt } from '@/lib/whatsapp/encryption'
 import { explainRealtimeError, hangupRealtimeCall, startRealtimeCall } from './openai-realtime'
+import { summarizeSdp } from './sdp-summary'
 
 export const VOICES = ['marin', 'cedar', 'alloy', 'ash', 'ballad', 'coral', 'echo', 'sage', 'shimmer', 'verse'] as const
 export const MODELS = ['gpt-realtime-2.1', 'gpt-realtime-2.1-mini'] as const
@@ -160,6 +161,7 @@ export async function maybeAnswerWithAi(db: SupabaseClient, accountId: string, c
       .update({
         status: 'in_progress',
         ai_session_id: answer.callId,
+        ai_debug: { offer: summarizeSdp(claimed.offer_sdp as string), answer: summarizeSdp(answer.answerSdp) },
         started_at: new Date().toISOString(),
         offer_sdp: null,
       })
