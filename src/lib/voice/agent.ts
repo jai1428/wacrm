@@ -10,7 +10,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { loadAiConfig } from '@/lib/ai/config'
 import { callAction, loadWaConnection } from '@/lib/calls/meta'
 import { decrypt } from '@/lib/whatsapp/encryption'
-import { explainRealtimeError, hangupRealtimeCall, startRealtimeCall } from './openai-realtime'
+import { explainRealtimeError, greetFirst, hangupRealtimeCall, startRealtimeCall } from './openai-realtime'
 import { summarizeSdp } from './sdp-summary'
 
 export const VOICES = ['marin', 'cedar', 'alloy', 'ash', 'ballad', 'coral', 'echo', 'sage', 'shimmer', 'verse'] as const
@@ -156,12 +156,15 @@ export async function maybeAnswerWithAi(db: SupabaseClient, accountId: string, c
       return fail(err instanceof Error ? `WhatsApp refused the AI answer: ${err.message}` : 'WhatsApp refused the AI answer.')
     }
 
+    // The AI speaks first, so WhatsApp gets audio straight away.
+    const greeting = answer.callId ? await greetFirst(settings.apiKey, answer.callId) : 'no_call_id'
+
     await db
       .from('whatsapp_calls')
       .update({
         status: 'in_progress',
         ai_session_id: answer.callId,
-        ai_debug: { offer: summarizeSdp(claimed.offer_sdp as string), answer: summarizeSdp(answer.answerSdp) },
+        ai_debug: { offer: summarizeSdp(claimed.offer_sdp as string), answer: summarizeSdp(answer.answerSdp), greet: greeting },
         started_at: new Date().toISOString(),
         offer_sdp: null,
       })

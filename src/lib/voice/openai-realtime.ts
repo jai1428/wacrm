@@ -92,3 +92,53 @@ export function explainRealtimeError(err: unknown): string {
   if (err.status === 404) return `OpenAI doesn\u2019t offer this voice model to your account (${err.message}).`
   return err.message
 }
+
+/**
+ * Make the AI speak first (the greeting) by sending response.create over a
+ * short-lived "sideband" WebSocket to the call. Without this the AI waits
+ * for the caller, and WhatsApp hangs up when no audio arrives. Resolves
+ * with what happened; never throws.
+ */
+export async function greetFirst(
+  apiKey: string,
+  callId: string,
+  timeoutMs = 6000,
+  WS: typeof WebSocket | undefined = globalThis.WebSocket
+): Promise<string> {
+  if (!WS) return 'no_websocket'
+  if (!/^[A-Za-z0-9_-]+$/.test(callId)) return 'bad_call_id'
+  return new Promise<string>((resolve) => {
+    let done = false
+    let ws: WebSocket
+    const finish = (result: string) => {
+      if (done) return
+      done = true
+      clearTimeout(timer)
+      try {
+        ws?.close()
+      } catch {
+        // ignore
+      }
+      resolve(result)
+    }
+    const timer = setTimeout(() => finish('timeout'), timeoutMs)
+    try {
+      ws = new WS(`wss://api.openai.com/v1/realtime?call_id=${callId}`, ['realtime', `openai-insecure-api-key.${apiKey}`])
+    } catch {
+      finish('connect_failed')
+      return
+    }
+    ws.onopen = () => ws.send(JSON.stringify({ type: 'response.create' }))
+    ws.onmessage = (ev) => {
+      try {
+        const msg = JSON.parse(String(ev.data)) as { type?: string; error?: { message?: string } }
+        if (msg.type === 'response.created') finish('greeting_started')
+        else if (msg.type === 'error') finish(`error: ${(msg.error?.message ?? 'unknown').slice(0, 160)}`)
+      } catch {
+        // ignore non-JSON
+      }
+    }
+    ws.onerror = () => finish('socket_error')
+    ws.onclose = () => finish('closed')
+  })
+}

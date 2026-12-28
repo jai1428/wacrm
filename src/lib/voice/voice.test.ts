@@ -46,3 +46,32 @@ describe('summarizeSdp', () => {
     expect(JSON.stringify(s)).not.toContain('1.2.3.4')
   })
 })
+
+describe('greetFirst', () => {
+  it('sends response.create and resolves when the response starts', async () => {
+    const { greetFirst } = await import('./openai-realtime')
+    const sent: string[] = []
+    class FakeWS {
+      onopen: (() => void) | null = null
+      onmessage: ((e: { data: string }) => void) | null = null
+      onerror: (() => void) | null = null
+      onclose: (() => void) | null = null
+      constructor(public url: string, public protocols: string[]) {
+        setTimeout(() => {
+          this.onopen?.()
+          setTimeout(() => this.onmessage?.({ data: JSON.stringify({ type: 'response.created' }) }), 5)
+        }, 5)
+      }
+      send(d: string) { sent.push(d) }
+      close() {}
+    }
+    const r = await greetFirst('sk-test', 'rtc_1', 1000, FakeWS as unknown as typeof WebSocket)
+    expect(r).toBe('greeting_started')
+    expect(JSON.parse(sent[0])).toEqual({ type: 'response.create' })
+  })
+  it('times out quietly', async () => {
+    const { greetFirst } = await import('./openai-realtime')
+    class SilentWS { onopen = null; onmessage = null; onerror = null; onclose = null; send() {} close() {} }
+    expect(await greetFirst('sk-test', 'rtc_1', 20, SilentWS as unknown as typeof WebSocket)).toBe('timeout')
+  })
+})
