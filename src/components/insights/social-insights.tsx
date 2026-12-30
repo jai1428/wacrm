@@ -28,6 +28,9 @@ interface Post {
   views: number | null;
   commenters: number;
   chats: number;
+  /** Buying-intent comments and WhatsApp leads (Intent Capture, #60); missing on old cached data. */
+  intentComments?: number;
+  whatsappLeads?: number;
 }
 
 interface Channel {
@@ -44,7 +47,7 @@ interface Insights {
 }
 
 type ChannelKey = 'instagram' | 'facebook';
-type SortKey = 'newest' | 'likes' | 'comments' | 'reach' | 'chats';
+type SortKey = 'newest' | 'likes' | 'comments' | 'reach' | 'chats' | 'whatsappLeads';
 
 const sum = (posts: Post[], key: 'likes' | 'comments' | 'reach' | 'views' | 'shares') =>
   posts.reduce((n, p) => n + (p[key] ?? 0), 0);
@@ -52,6 +55,7 @@ const hasAny = (posts: Post[], key: 'reach' | 'views' | 'shares') => posts.some(
 
 export function SocialInsights() {
   const t = useTranslations('SocialInsights');
+  const ti = useTranslations('Intent');
   const format = useFormatter();
   const [data, setData] = useState<Insights | null>(null);
   const [failed, setFailed] = useState(false);
@@ -89,11 +93,12 @@ export function SocialInsights() {
 
   const posts = useMemo(() => {
     const list = [...(current?.posts ?? [])];
-    const by = (k: 'likes' | 'comments' | 'reach' | 'chats') => (a: Post, b: Post) => (b[k] ?? -1) - (a[k] ?? -1);
+    const by = (k: 'likes' | 'comments' | 'reach' | 'chats' | 'whatsappLeads') => (a: Post, b: Post) => (b[k] ?? -1) - (a[k] ?? -1);
     if (sort === 'likes') list.sort(by('likes'));
     if (sort === 'comments') list.sort(by('comments'));
     if (sort === 'reach') list.sort(by('reach'));
     if (sort === 'chats') list.sort(by('chats'));
+    if (sort === 'whatsappLeads') list.sort(by('whatsappLeads'));
     return list;
   }, [current, sort]);
 
@@ -168,6 +173,7 @@ export function SocialInsights() {
                 <option value="comments">{t('sortComments')}</option>
                 <option value="reach">{t('sortReach')}</option>
                 <option value="chats">{t('sortChats')}</option>
+                <option value="whatsappLeads">{ti('sortLeads')}</option>
               </select>
             </label>
           </div>
@@ -177,13 +183,14 @@ export function SocialInsights() {
           )}
 
           {current && current.posts.length > 0 && (
-            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-5">
+            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-3 lg:grid-cols-6">
               {[
                 { label: t('statPosts'), value: current.posts.length },
                 { label: channel === 'facebook' ? t('statReactions') : t('statLikes'), value: sum(current.posts, 'likes') },
                 { label: t('statComments'), value: sum(current.posts, 'comments') },
                 { label: t('statReach'), value: hasAny(current.posts, 'reach') ? sum(current.posts, 'reach') : null },
                 { label: t('statChats'), value: current.posts.reduce((x, p) => x + p.chats, 0) },
+                { label: ti('statLeads'), value: current.posts.reduce((x, p) => x + (p.whatsappLeads ?? 0), 0) },
               ].map((s) => (
                 <div key={s.label} className="bg-card px-4 py-3">
                   <dt className="text-xs text-muted-foreground">{s.label}</dt>
@@ -197,7 +204,7 @@ export function SocialInsights() {
             <p className="py-8 text-center text-sm text-muted-foreground">{t('noPosts')}</p>
           ) : (
             <div className="overflow-x-auto rounded-lg border border-border">
-              <table className="w-full min-w-[720px] text-sm">
+              <table className="w-full min-w-[860px] text-sm">
                 <thead className="bg-muted/40 text-xs text-muted-foreground">
                   <tr>
                     <th className="px-3 py-2 text-left font-medium">{t('colPost')}</th>
@@ -211,6 +218,12 @@ export function SocialInsights() {
                     <th className="px-3 py-2 text-right font-medium">{t('colReach')}</th>
                     <th className="px-3 py-2 text-right font-medium" title={t('colChatsHelp')}>
                       {t('colChats')}
+                    </th>
+                    <th className="px-3 py-2 text-right font-medium" title={ti('colIntentHelp')}>
+                      {ti('colIntent')}
+                    </th>
+                    <th className="px-3 py-2 text-right font-medium" title={ti('colLeadsHelp')}>
+                      {ti('colLeads')}
                     </th>
                   </tr>
                 </thead>
@@ -258,6 +271,10 @@ export function SocialInsights() {
                         ) : (
                           <span className="text-muted-foreground">0</span>
                         )}
+                      </td>
+                      <td className={cn('px-3 py-2.5 text-right tabular-nums', !p.intentComments && 'text-muted-foreground')}>{p.intentComments ?? 0}</td>
+                      <td className={cn('px-3 py-2.5 text-right tabular-nums', p.whatsappLeads ? 'font-medium text-emerald-700 dark:text-emerald-400' : 'text-muted-foreground')}>
+                        {p.whatsappLeads ?? 0}
                       </td>
                     </tr>
                   ))}
