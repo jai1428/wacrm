@@ -6,6 +6,7 @@ import { loadBillingSettings, loadRates, type MetaRate } from '@/lib/billing/tem
 import { supabaseAdmin } from '@/lib/ai/admin-client'
 import { loadWalletSettings } from '@/lib/wallets/server'
 import { PageHeader, Panel, inputClass, primaryButtonClass } from '../ui'
+import { BRAND } from '@/lib/brand'
 
 export const metadata = { title: 'Plans and limits' }
 
@@ -40,7 +41,7 @@ export default async function PlansPage() {
           <div className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(220px,1fr))]">
             <label className="flex items-start justify-between gap-3">
               <span>
-                <span className="block text-sm font-semibold">Show prices on metawox.com</span>
+                <span className="block text-sm font-semibold">Show prices on {BRAND.domain}</span>
                 <span className="mt-0.5 block text-xs text-muted-foreground">Off: the website says &quot;Price at launch&quot;.</span>
               </span>
               <input type="checkbox" name="showPrices" defaultChecked={settings.showPrices} className="mt-1 h-5 w-5 accent-[var(--color-primary)]" />
@@ -184,12 +185,12 @@ export default async function PlansPage() {
             <span className="text-xs font-normal text-muted-foreground">Applies to both wallets.</span>
           </label>
           <label className="flex flex-col gap-1.5 text-sm font-semibold">
-            Metawox fee on template messages (%)
+            {BRAND.name} fee on template messages (%)
             <input name="messageFeePct" inputMode="decimal" defaultValue={wallet.messageFeePct} className={`${inputClass} w-32`} />
             <span className="text-xs font-normal text-muted-foreground">Of Meta&apos;s rate, taken from the message wallet.</span>
           </label>
           <label className="flex flex-col gap-1.5 text-sm font-semibold">
-            Metawox WhatsApp account IDs
+            {BRAND.name} WhatsApp account IDs
             <input name="platformWabaIds" defaultValue={billing.platformWabaIds.join(', ')} className={inputClass} />
             <span className="text-xs font-normal text-muted-foreground">Customers can&apos;t connect numbers on these accounts. Team workspaces can.</span>
           </label>
@@ -212,7 +213,7 @@ export default async function PlansPage() {
     </ActionForm>
 
     <ActionForm action={saveMetaRates} className="flex flex-col gap-4">
-      <Panel title="Meta rate card" aside="Rupees per delivered message, before GST. The Metawox fee is a share of these.">
+      <Panel title="Meta rate card" aside={`Rupees per delivered message, before GST. The ${BRAND.name} fee is a share of these.`}>
         <fieldset disabled={!editable} className="overflow-x-auto">
           <table className="w-full min-w-[560px] text-sm">
             <thead>

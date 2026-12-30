@@ -4,6 +4,7 @@ import { formatDateTime, loadSettings } from '@/lib/admin/data'
 import { ActionForm, SubmitButton } from '../action-form'
 import { addAdmin, removeAdmin, resetAdminTwoFactor, saveSettings, updateAdminRole } from '../actions'
 import { Empty, PageHeader, Panel, Pill, buttonClass, dangerButtonClass, inputClass, primaryButtonClass } from '../ui'
+import { BRAND } from '@/lib/brand'
 
 export const metadata = { title: 'Admin team and settings' }
 
@@ -106,7 +107,7 @@ export default async function TeamPage() {
                   <label htmlFor="new-admin-email" className="text-[13px] font-medium">
                     Add an admin by email
                   </label>
-                  <input id="new-admin-email" name="email" type="email" required placeholder="They need a Metawox account" className={inputClass} />
+                  <input id="new-admin-email" name="email" type="email" required placeholder={`They need a ${BRAND.name} account`} className={inputClass} />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="new-admin-role" className="text-[13px] font-medium">
