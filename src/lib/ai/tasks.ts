@@ -6,7 +6,7 @@ import { generateReply } from './generate'
 import { logAiUsage } from './usage'
 import type { AiConfig, ChatMessage } from './types'
 
-export type AiTaskMode = 'insight' | 'follow_up'
+export type AiTaskMode = 'insight' | 'follow_up' | 'intent'
 
 export type TaskAi = { ok: true; config: AiConfig } | { ok: false; reason: 'no_ai' | 'no_balance' }
 
