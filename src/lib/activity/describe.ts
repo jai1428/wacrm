@@ -41,6 +41,7 @@ export const ACTIVITY_AREAS: Record<string, { noun: string; area: string }> = {
   security: { noun: 'privacy & security settings', area: 'Privacy & security' },
   partner: { noun: 'partner access', area: 'Partner' },
   instagram: { noun: 'Instagram connection', area: 'Instagram' },
+  ad_account: { noun: 'ad account', area: 'Ads' },
 };
 
 /** Filter options: one per area, each covering one or more record kinds. */
@@ -160,6 +161,9 @@ function describeInstagram(row: ActivityRow, who: string): string | null {
   if (row.entity_type === 'whatsapp' && row.action === 'calling_on') return `${who} turned on WhatsApp Calling`;
   if (row.entity_type === 'whatsapp' && row.action === 'calling_off') return `${who} turned off WhatsApp Calling`;
   if (row.entity_type === 'whatsapp' && row.action === 'calling_changed') return `${who} changed the WhatsApp Calling settings`;
+  // Ad spend (roadmap #61).
+  if (row.entity_type === 'ad_account' && row.action === 'connected') return `${who} connected the ad account ${row.entity_label ?? ''}`.trimEnd();
+  if (row.entity_type === 'ad_account' && row.action === 'disconnected') return `${who} disconnected the ad account ${row.entity_label ?? ''}`.trimEnd();
   // Number tools (roadmap #39).
   if (row.entity_type === 'whatsapp' && row.action === 'voice_agent_on') return `${who} turned on the voice AI agent for WhatsApp calls`;
   if (row.entity_type === 'whatsapp' && row.action === 'voice_agent_off') return `${who} turned off the voice AI agent for WhatsApp calls`;
