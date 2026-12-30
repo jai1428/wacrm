@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand'
 /**
  * Browser side of the Metawox app (roadmap #40): service worker,
  * install prompt and push subscription. Safe to import anywhere; every
@@ -61,7 +62,7 @@ export async function enablePush(): Promise<string | null> {
   const reg = (await registerServiceWorker()) ?? (await navigator.serviceWorker.ready)
   const res = await fetch('/api/push/key')
   const json = (await res.json().catch(() => ({}))) as { publicKey?: string; error?: string }
-  if (!res.ok || !json.publicKey) return json.error ?? 'Could not reach Metawox. Try again.'
+  if (!res.ok || !json.publicKey) return json.error ?? `Could not reach ${BRAND.name}. Try again.`
   let sub = await reg.pushManager.getSubscription()
   if (sub) {
     // A subscription made with another key can't receive our pushes.

@@ -13,6 +13,7 @@ import {
   type Endpoint,
   type Field,
 } from './spec';
+import { BRAND } from '@/lib/brand'
 
 type Json = Record<string, unknown>;
 
@@ -86,15 +87,15 @@ export function buildOpenApi(baseUrl: string): Json {
   return {
     openapi: '3.1.0',
     info: {
-      title: 'Metawox API',
+      title: `${BRAND.name} API`,
       version: '1.0.0',
       description: [
-        'Send WhatsApp messages, manage contacts and conversations, run broadcasts and receive events from your Metawox workspace.',
+        `Send WhatsApp messages, manage contacts and conversations, run broadcasts and receive events from your ${BRAND.name} workspace.`,
         `Every request needs an API key from Settings → API keys, sent as \`Authorization: Bearer <key>\`. Keys are limited to ${RATE_LIMIT_PER_MINUTE} requests a minute.`,
         'Scopes: ' + SCOPES.map((s) => `\`${s.scope}\` (${s.description})`).join(', ') + '.',
         `Error codes: ${COMMON_ERRORS.map((e) => `\`${e.code}\``).join(', ')}.`,
       ].join('\n\n'),
-      contact: { name: 'Metawox', url: `${baseUrl}/contact` },
+      contact: { name: BRAND.name, url: `${baseUrl}/contact` },
     },
     externalDocs: { description: 'Developer portal', url: `${baseUrl}/developers` },
     servers: [{ url: `${baseUrl.replace(/\/+$/, '')}${API_BASE_PATH}` }],
@@ -115,7 +116,7 @@ export function buildOpenApi(baseUrl: string): Json {
       ])
     ),
     components: {
-      securitySchemes: { bearerAuth: { type: 'http', scheme: 'bearer', description: 'Your Metawox API key' } },
+      securitySchemes: { bearerAuth: { type: 'http', scheme: 'bearer', description: `Your ${BRAND.name} API key` } },
       schemas: {
         Error: {
           type: 'object',
@@ -140,7 +141,7 @@ export function buildPostmanCollection(baseUrl: string): Json {
   const toPostmanPath = (path: string) => `{{baseUrl}}${path.replace(/\{(\w+)\}/g, ':$1')}`;
   return {
     info: {
-      name: 'Metawox API',
+      name: `${BRAND.name} API`,
       description: `Set the apiKey variable to a key from Settings → API keys. Guide: ${baseUrl}/developers`,
       schema: 'https://schema.getpostman.com/json/collection/v2.1.0/collection.json',
     },
