@@ -79,6 +79,9 @@ const tablesWithoutDomainData = new Set([
   "voice_agent_settings",
   // Comment -> WhatsApp hand-offs (112): rows tied to comments in the same workspace.
   "social_handoffs",
+  // Ad spend (113): the ad account link and Meta spend figures, no customer data.
+  "ad_spend_settings",
+  "ad_spend_daily",
 ]);
 
 function accountScopedTables(): Set<string> {
