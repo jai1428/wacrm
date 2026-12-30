@@ -9,7 +9,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useFormatter, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import { Bot, Check, ExternalLink, EyeOff, Loader2, MessageCircle, MessageSquareReply, RotateCcw, Send } from 'lucide-react';
+import { Bot, Check, ExternalLink, EyeOff, Link2, Loader2, MessageCircle, MessageSquareReply, RotateCcw, Send, Sparkles } from 'lucide-react';
 
 import { PageHeader } from '@/components/layout/page-header';
 import { Button, buttonVariants } from '@/components/ui/button';
@@ -18,6 +18,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
 import { InstagramGlyph, MessengerGlyph } from '@/components/inbox/channel-badge';
 import { cn } from '@/lib/utils';
+import { COMMENT_INTENTS, WA_LINK_PLACEHOLDER, WA_LINK_ROOM, type CommentIntent } from '@/lib/intent/intent';
 import { CommentRules } from './comment-rules';
 
 export interface IgComment {
@@ -30,6 +31,10 @@ export interface IgComment {
   mediaType: string | null;
   username: string | null;
   text: string;
+  /** What the AI says the person wants (Intent Capture, #60). */
+  intent?: CommentIntent | null;
+  whatsappLinkSent?: boolean;
+  onWhatsApp?: boolean;
   conversationId: string | null;
   publicReply: string | null;
   publicRepliedAt: string | null;
@@ -52,8 +57,22 @@ interface ListResponse {
   /** Every comment, open or done. */
   total?: number;
   comments: IgComment[];
+  intentEnabled?: boolean;
   nextBefore: string | null;
 }
+
+type IntentFilter = 'all' | 'buying' | CommentIntent;
+
+const INTENT_STYLE: Record<CommentIntent, string> = {
+  buy: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
+  price: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
+  info: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
+  support: 'bg-amber-500/10 text-amber-700 dark:text-amber-400',
+  complaint: 'bg-red-500/10 text-red-700 dark:text-red-400',
+  praise: 'bg-pink-500/10 text-pink-700 dark:text-pink-400',
+  spam: 'bg-muted text-muted-foreground',
+  other: 'bg-muted text-muted-foreground',
+};
 
 const IG_DM_MAX_BYTES = 1000;
 const FB_DM_MAX_CHARS = 2000;
@@ -67,9 +86,15 @@ function ChannelMark({ channel, className }: { channel: 'instagram' | 'facebook'
   );
 }
 const bytes = (s: string) => new TextEncoder().encode(s).length;
+/** Size once {whatsapp_link} is filled in. */
+const withLink = (s: string, measure: (x: string) => number) => {
+  const links = s.split(WA_LINK_PLACEHOLDER).length - 1;
+  return measure(s.split(WA_LINK_PLACEHOLDER).join('')) + links * WA_LINK_ROOM;
+};
 
 function CommentCard({ comment, onChanged }: { comment: IgComment; onChanged: (c: IgComment) => void }) {
   const t = useTranslations('IgComments');
+  const ti = useTranslations('Intent');
   const format = useFormatter();
   const [mode, setMode] = useState<'reply' | 'private' | null>(null);
   const [text, setText] = useState('');
@@ -90,6 +115,8 @@ function CommentCard({ comment, onChanged }: { comment: IgComment; onChanged: (c
     }
     const now = new Date().toISOString();
     const next: IgComment = { ...comment, lastError: null };
+    const linked = !!body && body.includes(WA_LINK_PLACEHOLDER);
+    if (linked) next.whatsappLinkSent = true;
     if (action === 'reply') Object.assign(next, { publicReply: body ?? '', publicRepliedAt: now, done: true });
     if (action === 'private')
       Object.assign(next, {
@@ -109,7 +136,10 @@ function CommentCard({ comment, onChanged }: { comment: IgComment; onChanged: (c
   }
 
   const isFb = comment.channel === 'facebook';
-  const dmTooLong = mode === 'private' && (isFb ? text.trim().length > FB_DM_MAX_CHARS : bytes(text.trim()) > IG_DM_MAX_BYTES);
+  const dmTooLong =
+    mode === 'private' &&
+    (isFb ? withLink(text.trim(), (x) => x.length) > FB_DM_MAX_CHARS : withLink(text.trim(), bytes) > IG_DM_MAX_BYTES);
+  const addLink = () => setText((v) => (v.includes(WA_LINK_PLACEHOLDER) ? v : `${v.trimEnd()}${v.trim() ? ' ' : ''}${WA_LINK_PLACEHOLDER}`));
 
   return (
     <Card className={cn(comment.done && 'opacity-80')}>
@@ -150,6 +180,22 @@ function CommentCard({ comment, onChanged }: { comment: IgComment; onChanged: (c
         </div>
 
         <div className="flex flex-wrap gap-1.5 text-[11px]">
+          {comment.intent && (
+            <span className={cn('inline-flex items-center gap-1 rounded-full px-2 py-0.5', INTENT_STYLE[comment.intent])}>
+              <Sparkles className="h-3 w-3" aria-hidden /> {ti(`intents.${comment.intent}`)}
+            </span>
+          )}
+          {comment.onWhatsApp ? (
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#25D366]/15 px-2 py-0.5 text-emerald-800 dark:text-emerald-300">
+              <Check className="h-3 w-3" aria-hidden /> {ti('onWhatsApp')}
+            </span>
+          ) : (
+            comment.whatsappLinkSent && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-muted-foreground">
+                <Link2 className="h-3 w-3" aria-hidden /> {ti('linkSent')}
+              </span>
+            )
+          )}
           {comment.ruleName && (
             <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-primary">
               <Bot className="h-3 w-3" aria-hidden /> {t('autoReplied', { rule: comment.ruleName })}
@@ -186,10 +232,18 @@ function CommentCard({ comment, onChanged }: { comment: IgComment; onChanged: (c
             {mode === 'private' && (
               <p className={cn('text-xs text-muted-foreground', dmTooLong && 'text-destructive')}>{isFb ? t('fbDmHint') : t('dmHint')}</p>
             )}
-            <div className="flex gap-2">
+            {text.includes(WA_LINK_PLACEHOLDER) && (
+              <p className="text-xs text-muted-foreground">
+                {mode === 'reply' && !isFb ? ti('linkHintPublicIg', { tag: WA_LINK_PLACEHOLDER }) : ti('linkHint', { tag: WA_LINK_PLACEHOLDER })}
+              </p>
+            )}
+            <div className="flex flex-wrap gap-2">
               <Button size="sm" disabled={!text.trim() || busy !== null || dmTooLong} onClick={() => void act(mode, text.trim())}>
                 {busy === mode ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <Send className="mr-1.5 h-3.5 w-3.5" />}
                 {mode === 'reply' ? t('postReply') : isFb ? t('sendMessenger') : t('sendDm')}
+              </Button>
+              <Button size="sm" variant="outline" type="button" disabled={text.includes(WA_LINK_PLACEHOLDER)} onClick={addLink}>
+                <Link2 className="mr-1.5 h-3.5 w-3.5" /> {ti('addLink')}
               </Button>
               <Button size="sm" variant="ghost" onClick={() => setMode(null)}>
                 {t('cancel')}
@@ -233,33 +287,40 @@ function CommentCard({ comment, onChanged }: { comment: IgComment; onChanged: (c
 
 export function CommentsPage() {
   const t = useTranslations('IgComments');
+  const ti = useTranslations('Intent');
   const [status, setStatus] = useState<'open' | 'all'>('open');
   const [channel, setChannel] = useState<'all' | 'instagram' | 'facebook'>('all');
+  const [intent, setIntent] = useState<IntentFilter>('all');
   const [data, setData] = useState<ListResponse | null>(null);
   const [failed, setFailed] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
 
-  const load = useCallback(async (s: 'open' | 'all', ch: 'all' | 'instagram' | 'facebook') => {
-    const res = await fetch(`/api/instagram/comments?status=${s}${ch === 'all' ? '' : `&channel=${ch}`}`).catch(() => null);
+  const query = useCallback(
+    (s: 'open' | 'all', ch: 'all' | 'instagram' | 'facebook', it: IntentFilter) =>
+      `/api/instagram/comments?status=${s}${ch === 'all' ? '' : `&channel=${ch}`}${it === 'all' ? '' : `&intent=${it}`}`,
+    []
+  );
+
+  const load = useCallback(async (s: 'open' | 'all', ch: 'all' | 'instagram' | 'facebook', it: IntentFilter) => {
+    const res = await fetch(query(s, ch, it)).catch(() => null);
     if (res?.ok) {
       setData((await res.json()) as ListResponse);
       setFailed(false);
     } else {
       setFailed(true);
     }
-  }, []);
+  }, [query]);
 
   useEffect(() => {
     void (async () => {
-      await load(status, channel);
+      await load(status, channel, intent);
     })();
-  }, [load, status, channel]);
+  }, [load, status, channel, intent]);
 
   async function more() {
     if (!data?.nextBefore) return;
     setLoadingMore(true);
-    const ch = channel === 'all' ? '' : `&channel=${channel}`;
-    const res = await fetch(`/api/instagram/comments?status=${status}${ch}&before=${encodeURIComponent(data.nextBefore)}`).catch(() => null);
+    const res = await fetch(`${query(status, channel, intent)}&before=${encodeURIComponent(data.nextBefore)}`).catch(() => null);
     setLoadingMore(false);
     if (!res?.ok) return;
     const next = (await res.json()) as ListResponse;
@@ -310,6 +371,22 @@ export function CommentsPage() {
                 <option value="all">{t('channelAll')}</option>
                 <option value="instagram">Instagram</option>
                 <option value="facebook">Facebook</option>
+              </select>
+            )}
+            {(data?.intentEnabled || intent !== 'all' || data?.comments.some((c) => c.intent)) && (
+              <select
+                value={intent}
+                onChange={(e) => setIntent(e.target.value as IntentFilter)}
+                aria-label={ti('filterLabel')}
+                className="h-8 rounded-md border border-border bg-card px-2 text-sm text-foreground"
+              >
+                <option value="all">{ti('filterAll')}</option>
+                <option value="buying">{ti('filterBuying')}</option>
+                {COMMENT_INTENTS.map((i) => (
+                  <option key={i} value={i}>
+                    {ti(`intents.${i}`)}
+                  </option>
+                ))}
               </select>
             )}
             {(['open', 'all'] as const).map((s) => (
