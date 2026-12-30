@@ -17,7 +17,7 @@ export default function TermsPage() {
       <p className="text-sm text-muted-foreground">Effective date: 21 December 2026</p>
 
       <p>
-        These terms apply to your use of {BRAND.name}, a WhatsApp CRM service operated by {BRAND.company}
+        These terms apply to your use of {BRAND.name}, a WhatsApp CRM service operated by {BRAND.company}{' '}
         (&quot;we&quot;, &quot;us&quot;). By creating an account or using {BRAND.name}, you agree to them.
       </p>
 

@@ -143,7 +143,7 @@ export default function PricingPage() {
             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">How WhatsApp Business API charges work</h2>
             <p className="mt-3 leading-7 text-muted-foreground">
               Meta bills its message charges to your own WhatsApp Business account, at Meta&apos;s published rates.
-              On each template message, {BRAND.name} adds a platform fee of 10% of Meta&apos;s rate, paid from your
+              On each template message, {BRAND.name} adds a platform fee of 10% of Meta&apos;s rate, paid from your{' '}
               {BRAND.name} message wallet. Before a broadcast you see both: what Meta will charge and the {BRAND.name} fee.
             </p>
             <h3 className="mt-6 font-semibold">Two wallets, kept apart</h3>

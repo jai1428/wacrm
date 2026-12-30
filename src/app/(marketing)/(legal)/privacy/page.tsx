@@ -74,7 +74,7 @@ export default function PrivacyPolicyPage() {
 
       <h2>Data retention</h2>
       <p>
-        We keep account and workspace data for as long as the account is active. Businesses using
+        We keep account and workspace data for as long as the account is active. Businesses using{' '}
         {BRAND.name} can delete contacts and conversations at any time. When an account is deleted, we
         delete its data from our active systems within 30 days, except where we must keep it longer
         to meet legal obligations.
