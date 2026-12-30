@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand'
 /**
  * Single source of truth for the color-theme catalog.
  *
@@ -70,8 +71,8 @@ export interface ThemeMeta {
 export const THEMES: ReadonlyArray<ThemeMeta> = [
   {
     id: "metawox",
-    name: "Metawox",
-    tagline: "The Metawox brand blue — the default.",
+    name: BRAND.name,
+    tagline: `The ${BRAND.name} brand blue — the default.`,
     swatch: "oklch(0.516 0.197 259.4)",
   },
   {

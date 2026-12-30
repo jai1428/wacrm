@@ -1,3 +1,5 @@
+import { brandCatalogue } from '@/lib/brand'
+
 import type { AppLocale } from './locales'
 
 type Catalogue = Record<string, unknown>
@@ -57,10 +59,10 @@ const SPLIT: Partial<Record<AppLocale, () => Promise<Parts>>> = {
  */
 export async function loadMessages(locale: AppLocale): Promise<Catalogue> {
   const en = await englishParts()
-  if (locale === 'en') return mergeParts(en)
+  if (locale === 'en') return brandCatalogue(mergeParts(en))
   const split = SPLIT[locale]
   const own: Parts = split
     ? await split()
     : [(await import(`../../messages/${locale}.json`)).default as Catalogue]
-  return mergeParts([...en, ...own])
+  return brandCatalogue(mergeParts([...en, ...own]))
 }

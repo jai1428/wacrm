@@ -1,9 +1,9 @@
-/* Metawox app service worker: push notifications and an offline page.
+/* App service worker: push notifications and an offline page.
  * App pages and data are never cached, so nobody sees stale or
  * someone else's data; only the offline page and icons are. */
 'use strict';
 
-var CACHE = 'metawox-shell-v1';
+var CACHE = 'metawox-shell-v2';
 var SHELL = ['/offline.html', '/metawox-icon-192.png'];
 
 self.addEventListener('install', function (event) {
@@ -39,7 +39,7 @@ function safePath(url) {
 self.addEventListener('push', function (event) {
   var data = {};
   try { data = event.data ? event.data.json() : {}; } catch (e) { data = {}; }
-  var title = typeof data.title === 'string' && data.title ? data.title : 'Metawox';
+  var title = typeof data.title === 'string' && data.title ? data.title : 'New notification';
   event.waitUntil(
     self.registration.showNotification(title, {
       body: typeof data.body === 'string' ? data.body : '',

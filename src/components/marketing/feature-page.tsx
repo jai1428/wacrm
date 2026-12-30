@@ -14,6 +14,7 @@ import {
   faqSchema,
   type Crumb,
 } from "@/components/marketing/blocks";
+import { BRAND } from "@/lib/brand";
 
 export function pageMetadata({
   title,
@@ -37,7 +38,7 @@ export function pageMetadata({
       siteName: SITE_NAME,
       type: "website",
       locale: "en_IN",
-      images: [{ url: "/metawox-logo.png", width: 1200, height: 202, alt: SITE_NAME }],
+      images: [{ url: BRAND.logo.light, width: 1200, height: 202, alt: SITE_NAME }],
     },
     twitter: { card: "summary_large_image", title: fullTitle, description },
   };

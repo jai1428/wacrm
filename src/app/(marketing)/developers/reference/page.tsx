@@ -4,11 +4,12 @@ import { DocTable, FieldTable, InlineCode, MethodBadge, Rich } from "@/component
 import { SITE_URL } from "@/content/marketing";
 import { API_BASE_PATH, ENDPOINT_GROUPS, endpointsIn, type Endpoint } from "@/lib/developers/spec";
 import { SNIPPET_LANGUAGES, buildSnippet, type SnippetLanguage } from "@/lib/developers/snippets";
+import { BRAND } from "@/lib/brand";
 
 export const metadata: Metadata = {
-  title: "API reference: Metawox WhatsApp API",
+  title: `API reference: ${BRAND.name} WhatsApp API`,
   description:
-    "Every Metawox API call: send WhatsApp messages and templates, contacts, conversations, broadcasts and webhooks, with request fields, scopes and examples.",
+    `Every ${BRAND.name} API call: send WhatsApp messages and templates, contacts, conversations, broadcasts and webhooks, with request fields, scopes and examples.`,
   alternates: { canonical: `${SITE_URL}/developers/reference` },
 };
 

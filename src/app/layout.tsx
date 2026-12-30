@@ -14,6 +14,7 @@ import {
   STORAGE_KEY,
   THEME_IDS,
 } from "@/lib/themes";
+import { BRAND } from "@/lib/brand";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -29,10 +30,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const metadata: Metadata = {
-  metadataBase: new URL("https://metawox.com"),
+  metadataBase: new URL(BRAND.url),
   title: {
-    default: "Metawox",
-    template: "%s — Metawox",
+    default: BRAND.name,
+    template: `%s — ${BRAND.name}`,
   },
   robots: {
     index: false,
@@ -46,7 +47,7 @@ const metadata: Metadata = {
   // Installed on an iPhone's Home Screen, Metawox opens full screen.
   appleWebApp: {
     capable: true,
-    title: "Metawox",
+    title: BRAND.name,
     statusBarStyle: "default",
   },
 };
