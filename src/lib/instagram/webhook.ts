@@ -185,18 +185,34 @@ export interface IgCommentRule {
   keywords: string[]
   media_id: string | null
   is_active: boolean
+  /** 'intent': fires on the AI's intent (migration 112). Missing means keywords. */
+  match_type?: string | null
+  /** For intent rules; empty means any buying intent (buy, price, info). */
+  intents?: string[] | null
 }
+
+const BUYING = ['buy', 'price', 'info']
 
 /**
  * The first active rule that fits a comment: right post (or all posts)
- * and, when it has keywords, one of them appears in the comment.
+ * and, when it has keywords, one of them appears in the comment. Intent
+ * rules fit when the AI tagged the comment with one of their intents.
  * Keywords match whole words or phrases, ignoring case.
  */
-export function matchCommentRule<R extends IgCommentRule>(rules: readonly R[], comment: { text: string; mediaId: string | null }): R | null {
+export function matchCommentRule<R extends IgCommentRule>(
+  rules: readonly R[],
+  comment: { text: string; mediaId: string | null; intent?: string | null }
+): R | null {
   const text = ` ${comment.text.toLowerCase().replace(/[^\p{L}\p{N}#@]+/gu, ' ')} `
   for (const rule of rules) {
     if (!rule.is_active) continue
     if (rule.media_id && rule.media_id !== comment.mediaId) continue
+    if (rule.match_type === 'intent') {
+      // Intent rules wait for the AI's tag; untagged comments never match.
+      const wanted = rule.intents && rule.intents.length > 0 ? rule.intents : BUYING
+      if (comment.intent && wanted.includes(comment.intent)) return rule
+      continue
+    }
     if (rule.keywords.length === 0) return rule
     const hit = rule.keywords.some((k) => {
       const kw = k.toLowerCase().replace(/[^\p{L}\p{N}#@]+/gu, ' ').trim()

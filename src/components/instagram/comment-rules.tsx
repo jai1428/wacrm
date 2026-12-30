@@ -7,7 +7,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import { Loader2, Pencil, Plus, Trash2 } from 'lucide-react';
+import { Link2, Loader2, Pencil, Plus, Sparkles, Trash2 } from 'lucide-react';
+import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -18,6 +19,7 @@ import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { InstagramGlyph, MessengerGlyph } from '@/components/inbox/channel-badge';
+import { BUYING_INTENTS, COMMENT_INTENTS, WA_LINK_PLACEHOLDER, WA_LINK_ROOM, type CommentIntent } from '@/lib/intent/intent';
 
 type RuleChannel = 'instagram' | 'facebook';
 
@@ -26,6 +28,8 @@ interface Rule {
   channel?: RuleChannel;
   name: string;
   keywords: string[];
+  match_type?: 'keywords' | 'intent';
+  intents?: string[];
   media_id: string | null;
   media_label: string | null;
   public_reply: string | null;
@@ -46,6 +50,8 @@ interface Draft {
   channel: RuleChannel;
   name: string;
   keywords: string;
+  match_type: 'keywords' | 'intent';
+  intents: CommentIntent[];
   media_id: string | null;
   media_label: string | null;
   public_reply: string;
@@ -53,21 +59,30 @@ interface Draft {
   is_active: boolean;
 }
 
-const EMPTY: Draft = { id: null, channel: 'instagram', name: '', keywords: '', media_id: null, media_label: null, public_reply: '', private_reply: '', is_active: true };
+const EMPTY: Draft = { id: null, channel: 'instagram', name: '', keywords: '', match_type: 'keywords', intents: [...BUYING_INTENTS], media_id: null, media_label: null, public_reply: '', private_reply: '', is_active: true };
 const bytes = (s: string) => new TextEncoder().encode(s).length;
+/** Size once {whatsapp_link} is filled in. */
+const withLink = (s: string, measure: (x: string) => number) => {
+  const links = s.split(WA_LINK_PLACEHOLDER).length - 1;
+  return measure(s.split(WA_LINK_PLACEHOLDER).join('')) + links * WA_LINK_ROOM;
+};
+const appendLink = (v: string) => (v.includes(WA_LINK_PLACEHOLDER) ? v : `${v.trimEnd()}${v.trim() ? ' ' : ''}${WA_LINK_PLACEHOLDER}`);
 
 function RuleDialog({
   draft,
   channels,
+  intentEnabled,
   onClose,
   onSaved,
 }: {
   draft: Draft;
   channels: RuleChannel[];
+  intentEnabled: boolean;
   onClose: () => void;
   onSaved: (r: Rule) => void;
 }) {
   const t = useTranslations('IgComments');
+  const ti = useTranslations('Intent');
   const [form, setForm] = useState<Draft>(draft);
   const [saving, setSaving] = useState(false);
   const [media, setMedia] = useState<Media[] | null>(null);
@@ -96,6 +111,8 @@ function RuleDialog({
         channel: form.channel,
         name: form.name,
         keywords: form.keywords,
+        match_type: form.match_type,
+        intents: form.intents,
         media_id: form.media_id,
         media_label: form.media_label,
         public_reply: form.public_reply,
@@ -115,7 +132,10 @@ function RuleDialog({
   }
 
   const isFb = form.channel === 'facebook';
-  const dmTooLong = isFb ? form.private_reply.trim().length > 1000 : bytes(form.private_reply.trim()) > 1000;
+  const dmTooLong = isFb ? withLink(form.private_reply.trim(), (x) => x.length) > 1000 : withLink(form.private_reply.trim(), bytes) > 1000;
+  const usesLink = form.public_reply.includes(WA_LINK_PLACEHOLDER) || form.private_reply.includes(WA_LINK_PLACEHOLDER);
+  const toggleIntent = (i: CommentIntent) =>
+    set({ intents: form.intents.includes(i) ? form.intents.filter((x) => x !== i) : [...form.intents, i] });
 
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
@@ -153,10 +173,50 @@ function RuleDialog({
             <Input id="rule-name" value={form.name} maxLength={80} onChange={(e) => set({ name: e.target.value })} placeholder={t('ruleNamePlaceholder')} />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="rule-keywords">{t('words')}</Label>
-            <Input id="rule-keywords" value={form.keywords} onChange={(e) => set({ keywords: e.target.value })} placeholder={t('wordsPlaceholder')} />
-            <p className="text-xs text-muted-foreground">{t('wordsHelp')}</p>
+            <Label>{ti('ruleWhen')}</Label>
+            <div className="flex flex-wrap gap-2">
+              <Button size="sm" type="button" variant={form.match_type === 'keywords' ? 'default' : 'outline'} onClick={() => set({ match_type: 'keywords' })}>
+                {ti('ruleWhenWords')}
+              </Button>
+              <Button size="sm" type="button" variant={form.match_type === 'intent' ? 'default' : 'outline'} onClick={() => set({ match_type: 'intent' })}>
+                <Sparkles className="mr-1.5 h-3.5 w-3.5" /> {ti('ruleWhenIntent')}
+              </Button>
+            </div>
           </div>
+          {form.match_type === 'keywords' ? (
+            <div className="space-y-1.5">
+              <Label htmlFor="rule-keywords">{t('words')}</Label>
+              <Input id="rule-keywords" value={form.keywords} onChange={(e) => set({ keywords: e.target.value })} placeholder={t('wordsPlaceholder')} />
+              <p className="text-xs text-muted-foreground">{t('wordsHelp')}</p>
+            </div>
+          ) : (
+            <div className="space-y-1.5">
+              <Label>{ti('ruleIntents')}</Label>
+              <div className="flex flex-wrap gap-1.5">
+                {COMMENT_INTENTS.map((i) => (
+                  <Button
+                    key={i}
+                    size="sm"
+                    type="button"
+                    variant={form.intents.includes(i) ? 'default' : 'outline'}
+                    aria-pressed={form.intents.includes(i)}
+                    onClick={() => toggleIntent(i)}
+                  >
+                    {ti(`intents.${i}`)}
+                  </Button>
+                ))}
+              </div>
+              <p className="text-xs text-muted-foreground">{ti('ruleIntentsHelp')}</p>
+              {!intentEnabled && (
+                <p className="rounded-md bg-amber-500/10 px-3 py-2 text-xs text-amber-800 dark:text-amber-300">
+                  {ti('ruleIntentOff')}{' '}
+                  <Link href="/agents" className="underline underline-offset-2">
+                    {ti('ruleIntentOffLink')}
+                  </Link>
+                </p>
+              )}
+            </div>
+          )}
           <div className="space-y-1.5">
             <Label>{t('whichPosts')}</Label>
             <div className="flex flex-wrap items-center gap-2">
@@ -200,6 +260,11 @@ function RuleDialog({
           <div className="space-y-1.5">
             <Label htmlFor="rule-public">{t('publicReply')}</Label>
             <Textarea id="rule-public" rows={2} maxLength={2200} value={form.public_reply} onChange={(e) => set({ public_reply: e.target.value })} placeholder={t('publicReplyPlaceholder', { username: '{username}' })} />
+            {isFb && (
+              <Button size="sm" type="button" variant="ghost" className="h-7 px-2 text-xs" disabled={form.public_reply.includes(WA_LINK_PLACEHOLDER)} onClick={() => set({ public_reply: appendLink(form.public_reply) })}>
+                <Link2 className="mr-1 h-3.5 w-3.5" /> {ti('addLink')}
+              </Button>
+            )}
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="rule-private">{t('privateReply')}</Label>
@@ -207,7 +272,11 @@ function RuleDialog({
             <p className={cn('text-xs text-muted-foreground', dmTooLong && 'text-destructive')}>
               {isFb ? t('fbPrivateReplyHelp') : t('privateReplyHelp')}
             </p>
+            <Button size="sm" type="button" variant="ghost" className="h-7 px-2 text-xs" disabled={form.private_reply.includes(WA_LINK_PLACEHOLDER)} onClick={() => set({ private_reply: appendLink(form.private_reply) })}>
+              <Link2 className="mr-1 h-3.5 w-3.5" /> {ti('addLink')}
+            </Button>
           </div>
+          {usesLink && <p className="text-xs text-muted-foreground">{ti('linkHint', { tag: WA_LINK_PLACEHOLDER })}</p>}
           <div className="flex items-center justify-between gap-3">
             <Label htmlFor="rule-active">{t('ruleOn')}</Label>
             <Switch id="rule-active" checked={form.is_active} onCheckedChange={(v) => set({ is_active: v })} />
@@ -216,7 +285,13 @@ function RuleDialog({
         <DialogFooter>
           <Button variant="ghost" onClick={onClose}>{t('cancel')}</Button>
           <Button
-            disabled={saving || !form.name.trim() || (!form.public_reply.trim() && !form.private_reply.trim()) || dmTooLong}
+            disabled={
+              saving ||
+              !form.name.trim() ||
+              (!form.public_reply.trim() && !form.private_reply.trim()) ||
+              dmTooLong ||
+              (form.match_type === 'intent' && form.intents.length === 0)
+            }
             onClick={() => void save()}
           >
             {saving && <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />}
@@ -225,6 +300,86 @@ function RuleDialog({
         </DialogFooter>
       </DialogContent>
     </Dialog>
+  );
+}
+
+interface LinkSettings {
+  phone: string | null;
+  message: string | null;
+  defaultMessage: string;
+  enabled: boolean;
+  canEdit: boolean;
+}
+
+/** Where {whatsapp_link} goes: the number and the first message typed in for the person. */
+function WhatsAppLinkSettings({ settings, onSaved }: { settings: LinkSettings; onSaved: (s: LinkSettings) => void }) {
+  const ti = useTranslations('Intent');
+  const [open, setOpen] = useState(false);
+  const [phone, setPhone] = useState(settings.phone ?? '');
+  const [message, setMessage] = useState(settings.message ?? '');
+  const [saving, setSaving] = useState(false);
+
+  async function save() {
+    setSaving(true);
+    const res = await fetch('/api/intent/settings', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phone, message }),
+    }).catch(() => null);
+    setSaving(false);
+    const body = (await res?.json().catch(() => ({}))) as { phone?: string | null; message?: string | null; error?: string };
+    if (!res?.ok) {
+      toast.error(body?.error === 'bad_phone' ? ti('badPhone') : ti('saveFailed'));
+      return;
+    }
+    onSaved({ ...settings, phone: body.phone ?? null, message: body.message ?? null });
+    setOpen(false);
+    toast.success(ti('linkSaved'));
+  }
+
+  return (
+    <Card>
+      <CardContent className="space-y-3 py-4">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="flex items-center gap-1.5 text-sm font-medium text-foreground">
+              <Link2 className="h-4 w-4 text-primary" aria-hidden /> {ti('linkTitle')}
+            </p>
+            <p className="mt-0.5 max-w-[62ch] text-xs text-muted-foreground">
+              {settings.phone ? ti('linkSummary', { phone: `+${settings.phone}`, tag: WA_LINK_PLACEHOLDER }) : ti('linkNoNumber', { tag: WA_LINK_PLACEHOLDER })}
+            </p>
+          </div>
+          {settings.canEdit && !open && (
+            <Button size="sm" variant="outline" onClick={() => setOpen(true)}>
+              {ti('linkEdit')}
+            </Button>
+          )}
+        </div>
+        {open && (
+          <div className="space-y-3">
+            <div className="space-y-1.5">
+              <Label htmlFor="wa-link-phone">{ti('linkPhone')}</Label>
+              <Input id="wa-link-phone" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="919800000000" />
+              <p className="text-xs text-muted-foreground">{ti('linkPhoneHelp')}</p>
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="wa-link-message">{ti('linkMessage')}</Label>
+              <Input id="wa-link-message" maxLength={200} value={message} onChange={(e) => setMessage(e.target.value)} placeholder={settings.defaultMessage} />
+              <p className="text-xs text-muted-foreground">{ti('linkMessageHelp')}</p>
+            </div>
+            <div className="flex gap-2">
+              <Button size="sm" disabled={saving} onClick={() => void save()}>
+                {saving && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
+                {ti('linkSave')}
+              </Button>
+              <Button size="sm" variant="ghost" onClick={() => setOpen(false)}>
+                {ti('cancel')}
+              </Button>
+            </div>
+          </div>
+        )}
+      </CardContent>
+    </Card>
   );
 }
 
@@ -239,8 +394,23 @@ export function CommentRules({
 }) {
   const channels: RuleChannel[] = [...(instagram ? (['instagram'] as const) : []), ...(facebook ? (['facebook'] as const) : [])];
   const t = useTranslations('IgComments');
+  const ti = useTranslations('Intent');
   const [rules, setRules] = useState<Rule[] | null>(null);
   const [canEdit, setCanEdit] = useState(false);
+  const [link, setLink] = useState<LinkSettings | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/intent/settings')
+      .then((r) => (r.ok ? (r.json() as Promise<LinkSettings>) : null))
+      .then((d) => {
+        if (!cancelled && d) setLink(d);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const [draft, setDraft] = useState<Draft | null>(null);
 
   const load = useCallback(async () => {
@@ -298,6 +468,7 @@ export function CommentRules({
           </Button>
         )}
       </div>
+      {link && <WhatsAppLinkSettings settings={link} onSaved={setLink} />}
       {rules.length === 0 ? (
         <p className="py-8 text-center text-sm text-muted-foreground">{t('noRules')}</p>
       ) : (
@@ -315,7 +486,16 @@ export function CommentRules({
                     {rule.name}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    {rule.keywords.length ? t('whenContains', { words: rule.keywords.join(', ') }) : t('whenAny')}
+                    {rule.match_type === 'intent'
+                      ? ti('whenIntent', {
+                          intents: (rule.intents?.length ? rule.intents : BUYING_INTENTS)
+                            .filter((i) => (COMMENT_INTENTS as readonly string[]).includes(i))
+                            .map((i) => ti(`intents.${i}`))
+                            .join(', '),
+                        })
+                      : rule.keywords.length
+                        ? t('whenContains', { words: rule.keywords.join(', ') })
+                        : t('whenAny')}
                     {' · '}
                     {rule.media_id ? t('onThePost', { post: rule.media_label ?? t('onePost') }) : t('onAllPosts')}
                     {' · '}
@@ -336,6 +516,10 @@ export function CommentRules({
                             channel: rule.channel ?? 'instagram',
                             name: rule.name,
                             keywords: rule.keywords.join(', '),
+                            match_type: rule.match_type === 'intent' ? 'intent' : 'keywords',
+                            intents: (rule.intents?.length ? rule.intents : BUYING_INTENTS).filter((i): i is CommentIntent =>
+                              (COMMENT_INTENTS as readonly string[]).includes(i)
+                            ),
                             media_id: rule.media_id,
                             media_label: rule.media_label,
                             public_reply: rule.public_reply ?? '',
@@ -367,6 +551,7 @@ export function CommentRules({
         <RuleDialog
           draft={draft}
           channels={channels}
+          intentEnabled={link?.enabled ?? false}
           onClose={() => setDraft(null)}
           onSaved={(saved) => {
             setRules((rs) => {

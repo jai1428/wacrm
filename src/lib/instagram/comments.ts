@@ -3,6 +3,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 
+import { fillReplyLink, loadIntentSettings, tagCommentIntent } from '@/lib/intent/server'
 import { explainIgError } from './api'
 import { fetchMedia, privateReplyOpen, replyToComment, sendPrivateReply } from './comments-api'
 import { findOrCreateContact, findOrCreateConversation, type IgAccountRow } from './server'
@@ -191,26 +192,35 @@ export async function processIgComment(db: SupabaseClient, ig: IgAccountRow, ev:
   const comment = inserted?.[0] as CommentRow | undefined
   if (!comment) return 'duplicate'
 
+  // Intent Capture (#60): the AI tags what the person wants, when it's on.
+  const intent = await tagCommentIntent(
+    db,
+    ig.account_id,
+    { id: comment.id, text: ev.text, caption: media.media_caption },
+    await loadIntentSettings(db, ig.account_id)
+  )
+
   // Auto-replies answer top-level comments only, so a thread of replies
   // never turns into a loop.
   if (!ig.automations || ev.parentId) return 'stored'
   const { data: rules } = await db
     .from('instagram_comment_rules')
-    .select('id, name, keywords, media_id, is_active, public_reply, private_reply, times_used')
+    .select('id, name, keywords, media_id, is_active, match_type, intents, public_reply, private_reply, times_used')
     .eq('account_id', ig.account_id)
     .eq('channel', 'instagram')
     .eq('is_active', true)
     .order('created_at', { ascending: true })
-  const rule = matchCommentRule((rules ?? []) as RuleRow[], { text: ev.text, mediaId: ev.mediaId })
+  const rule = matchCommentRule((rules ?? []) as RuleRow[], { text: ev.text, mediaId: ev.mediaId, intent })
   if (!rule) return 'stored'
 
+  const fill = (template: string) => fillReplyLink(db, ig.account_id, comment.id, fillCommentReply(template, ev.fromUsername))
   let replied = false
   if (rule.public_reply) {
-    const r = await publicReply(db, ig, comment, fillCommentReply(rule.public_reply, ev.fromUsername), null)
+    const r = await publicReply(db, ig, comment, await fill(rule.public_reply), null)
     replied = replied || r.ok
   }
   if (rule.private_reply) {
-    const r = await privateReply(db, ig, comment, fillCommentReply(rule.private_reply, ev.fromUsername), { userId: null, bot: true })
+    const r = await privateReply(db, ig, comment, await fill(rule.private_reply), { userId: null, bot: true })
     replied = replied || r.ok
   }
   await db.from('instagram_comments').update({ rule_id: rule.id, done: replied }).eq('id', comment.id)

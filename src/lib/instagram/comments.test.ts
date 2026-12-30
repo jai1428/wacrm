@@ -82,6 +82,8 @@ describe('parseRuleInput', async () => {
         channel: 'instagram',
         name: 'Price DM',
         keywords: ['price', 'कीमत'],
+        match_type: 'keywords',
+        intents: [],
         media_id: '18000000000000001',
         media_label: 'Diwali reel',
         public_reply: null,
