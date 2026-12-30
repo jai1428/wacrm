@@ -6,6 +6,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 
+import { isBuyingIntent } from '@/lib/intent/intent'
 import { call, igBase, igMe, type FetchLike } from '@/lib/instagram/api'
 import { explainIgError } from '@/lib/instagram/api'
 import { loadIgAccountForWorkspace } from '@/lib/instagram/server'
@@ -30,6 +31,10 @@ export interface SocialPost {
   commenters: number
   /** Of them, how many have a chat in Metawox. */
   chats: number
+  /** Comments the AI tagged as buying intent (Intent Capture, #60). */
+  intentComments: number
+  /** People who came to WhatsApp from a {whatsapp_link} on this post. */
+  whatsappLeads: number
 }
 
 export interface SocialChannel {
@@ -120,6 +125,8 @@ async function instagramPosts(token: string, fetchImpl: FetchLike): Promise<Soci
       views,
       commenters: 0,
       chats: 0,
+      intentComments: 0,
+      whatsappLeads: 0,
     }
   })
 }
@@ -148,6 +155,8 @@ async function facebookPosts(token: string, pageId: string, fetchImpl: FetchLike
       views: null,
       commenters: 0,
       chats: 0,
+      intentComments: 0,
+      whatsappLeads: 0,
     }
   })
 }
@@ -157,7 +166,7 @@ async function addCommentStats(db: SupabaseClient, accountId: string, channel: '
   if (posts.length === 0) return
   const { data } = await db
     .from('instagram_comments')
-    .select('media_id, from_id, conversation_id')
+    .select('media_id, from_id, conversation_id, intent')
     .eq('account_id', accountId)
     .eq('channel', channel)
     .in('media_id', posts.map((p) => p.id))
@@ -173,9 +182,29 @@ async function addCommentStats(db: SupabaseClient, accountId: string, channel: '
       withChat.get(mediaId)!.add(r.from_id as string)
     }
   }
+  const intent = new Map<string, number>()
+  for (const r of data ?? []) {
+    if (isBuyingIntent(r.intent as string | null)) intent.set(r.media_id as string, (intent.get(r.media_id as string) ?? 0) + 1)
+  }
+  const { data: handoffs } = await db
+    .from('social_handoffs')
+    .select('media_id, whatsapp_contact_id')
+    .eq('account_id', accountId)
+    .eq('channel', channel)
+    .in('media_id', posts.map((p) => p.id))
+    .not('whatsapp_contact_id', 'is', null)
+    .limit(5000)
+  const leads = new Map<string, Set<string>>()
+  for (const h of handoffs ?? []) {
+    const mediaId = h.media_id as string
+    if (!leads.has(mediaId)) leads.set(mediaId, new Set())
+    leads.get(mediaId)!.add(h.whatsapp_contact_id as string)
+  }
   for (const p of posts) {
     p.commenters = people.get(p.id)?.size ?? 0
     p.chats = withChat.get(p.id)?.size ?? 0
+    p.intentComments = intent.get(p.id) ?? 0
+    p.whatsappLeads = leads.get(p.id)?.size ?? 0
   }
 }
 

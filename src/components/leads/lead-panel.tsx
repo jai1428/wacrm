@@ -69,11 +69,21 @@ const BUCKET_STYLE = {
 
 const PRESET_KEYS = ['inHours', 'tomorrow', 'inDays', 'nextMonday'] as const;
 const KNOWN_SOURCES = ['whatsapp', 'whatsapp_ad', 'link', 'manual', 'import', 'api', 'broadcast_csv', 'integration', 'website_chat'];
+/** Social sources, labelled in the Intent messages (roadmap #60). */
+const SOCIAL_SOURCES = ['instagram', 'messenger', 'instagram_comment', 'facebook_comment'];
 
 /** Lead source names in the person's language. */
 export function useLeadSourceLabel(): (source: string | null | undefined) => string {
   const t = useTranslations('Leads');
-  return (source) => (!source ? t('sources.unknown') : KNOWN_SOURCES.includes(source) ? t(`sources.${source}`) : leadSourceLabel(source));
+  const ti = useTranslations('Intent');
+  return (source) =>
+    !source
+      ? t('sources.unknown')
+      : KNOWN_SOURCES.includes(source)
+        ? t(`sources.${source}`)
+        : SOCIAL_SOURCES.includes(source)
+          ? ti(`sources.${source}`)
+          : leadSourceLabel(source);
 }
 
 /**
