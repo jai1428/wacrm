@@ -1,4 +1,5 @@
 import { supabaseAdmin } from '@/lib/ai/admin-client'
+import { BRAND } from '@/lib/brand'
 
 /** Data loaders for the admin panel. Call only after requireAdmin(). */
 
@@ -15,10 +16,10 @@ export const STATUS_LABELS: Record<SubscriptionStatus, string> = {
 export const LIMIT_KEYS = [
   { key: 'seats', label: 'Team members', help: 'Seats, including the owner' },
   { key: 'contacts', label: 'Contacts', help: 'Stored in the CRM' },
-  { key: 'broadcast_messages_per_month', label: 'Broadcast messages a month', help: 'Template messages sent from Metawox' },
+  { key: 'broadcast_messages_per_month', label: 'Broadcast messages a month', help: `Template messages sent from ${BRAND.name}` },
   { key: 'automations', label: 'Automations', help: 'Active at the same time' },
   { key: 'flows', label: 'Chat flows', help: 'Published flows' },
-  { key: 'ai_credits_per_month', label: 'AI credits a month', help: 'Included Metawox AI credits; reset monthly (1 credit = 1,000 tokens)' },
+  { key: 'ai_credits_per_month', label: 'AI credits a month', help: `Included ${BRAND.name} AI credits; reset monthly (1 credit = 1,000 tokens)` },
 ] as const
 
 export const FEATURE_KEYS = [

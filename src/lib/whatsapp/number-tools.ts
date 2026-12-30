@@ -8,6 +8,7 @@
 //   Blue tick (OBA)  https://developers.facebook.com/documentation/business-messaging/whatsapp/official-business-accounts/
 
 import { metaApiBase } from './meta-version'
+import { BRAND } from '@/lib/brand'
 
 export interface NumberConn {
   phoneNumberId: string
@@ -197,7 +198,7 @@ export function explainNumberError(err: unknown): string {
   const text = `${err.message} ${err.details ?? ''}`.toLowerCase()
   if (err.code === 190) return 'Your WhatsApp connection has expired. Reconnect it in Settings \u2192 WhatsApp.'
   if (text.includes('24 hours') || text.includes('24-hour') || err.code === 139101) {
-    return 'WhatsApp only lets you block someone who messaged you in the last 24 hours. They\u2019re marked as blocked in Metawox and left out of broadcasts; block them on WhatsApp after their next message.'
+    return `WhatsApp only lets you block someone who messaged you in the last 24 hours. They’re marked as blocked in ${BRAND.name} and left out of broadcasts; block them on WhatsApp after their next message.`
   }
   if (err.code === 147005) return 'This username belongs to another WhatsApp number. Pick a different one, or move it in WhatsApp Manager.'
   if (err.message === 'invalid_username') return 'Use 3\u201335 letters, numbers, "." or "_", with at least one letter and no "." at the start or end.'

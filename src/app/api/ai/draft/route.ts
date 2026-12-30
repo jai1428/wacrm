@@ -12,11 +12,12 @@ import { supabaseAdmin } from '@/lib/ai/admin-client'
 import { AiError } from '@/lib/ai/types'
 import { chargeAiTokens, hasAiBalance } from '@/lib/wallets/server'
 import { getT } from '@/lib/i18n/translate'
+import { BRAND } from '@/lib/brand'
 
 const t = getT('Api')
 
 const AI_WALLET_EMPTY =
-  'Your AI wallet is empty, so Metawox AI is paused. Recharge in Settings > Wallets to continue.'
+  `Your AI wallet is empty, so ${BRAND.name} AI is paused. Recharge in Settings > Wallets to continue.`
 
 /**
  * POST /api/ai/draft  (agent+)

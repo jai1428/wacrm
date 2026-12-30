@@ -10,6 +10,7 @@ import { asShipping } from './shipping'
 import { asStore, type StoreHeaders } from './store'
 import { processStore } from './store-process'
 import { asMapping, formatBookingTime, reminderTimes, resolveBooking, resolveParams, resolveRequest, type BookingContext } from './inbound'
+import { BRAND } from '@/lib/brand'
 
 export interface HookRow {
   id: string
@@ -49,7 +50,7 @@ export async function processHookRequest(
       .from('inbound_hooks')
       .update({ sample_payload: payload, sample_at: new Date().toISOString(), listening_until: null })
       .eq('id', hook.id)
-    return { status: 'sample', message: 'Sample received. Map its fields in Metawox.', contactId: null }
+    return { status: 'sample', message: `Sample received. Map its fields in ${BRAND.name}.`, contactId: null }
   }
 
   // Shopify / WooCommerce: orders and abandoned checkouts.
@@ -75,7 +76,7 @@ export async function processHookRequest(
       }
       return {
         status: 'ok',
-        message: ids.length ? 'Booking cancelled, reminders stopped' : 'Cancellation for a booking Metawox did not have',
+        message: ids.length ? 'Booking cancelled, reminders stopped' : `Cancellation for a booking ${BRAND.name} did not have`,
         contactId: (rows?.[0]?.contact_id as string | undefined) ?? null,
       }
     }
