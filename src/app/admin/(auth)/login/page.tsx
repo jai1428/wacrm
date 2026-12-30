@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation'
 import { getAdminGate } from '@/lib/admin/auth'
 import { SignOutButton } from '../sign-out-button'
 import { AdminLoginForm } from './login-form'
+import { BRAND } from '@/lib/brand'
 
 export const dynamic = 'force-dynamic'
 
@@ -27,8 +28,8 @@ export default async function AdminLoginPage() {
   return (
     <div className="space-y-6">
       <div className="space-y-1 text-center">
-        <h1 className="text-xl font-bold">Sign in to Metawox admin</h1>
-        <p className="text-sm text-muted-foreground">Use your Metawox account. You will confirm with your authenticator app next.</p>
+        <h1 className="text-xl font-bold">Sign in to {BRAND.name} admin</h1>
+        <p className="text-sm text-muted-foreground">Use your {BRAND.name} account. You will confirm with your authenticator app next.</p>
       </div>
       <AdminLoginForm />
     </div>
