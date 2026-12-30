@@ -12,6 +12,7 @@ import {
   requestTime,
 } from '@/lib/admin/data'
 import { Kpi, PageHeader, Panel, Pill, StatusPill, Th, Td, Empty, type Tone } from './ui'
+import { BRAND } from '@/lib/brand'
 
 export const metadata = { title: 'Overview' }
 
@@ -127,7 +128,7 @@ export default async function AdminOverviewPage({
       title: `${nameById.get(w.account_id) ?? 'A workspace'}: ${label.toLowerCase()} ${empty ? 'is empty' : 'is 90% used'}`,
       detail: empty
         ? w.kind === 'ai'
-          ? 'Metawox AI has stopped for this workspace.'
+          ? `${BRAND.name} AI has stopped for this workspace.`
           : 'Template messages have stopped for this workspace.'
         : 'The customer has been alerted. A reminder call could help.',
       href: `/admin/customers/${w.account_id}`,
@@ -147,7 +148,7 @@ export default async function AdminOverviewPage({
       )}
       <PageHeader
         title="Overview"
-        lead={`How Metawox is doing across every workspace. ${new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' })}.`}
+        lead={`How ${BRAND.name} is doing across every workspace. ${new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' })}.`}
       />
 
       <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(190px,1fr))]">

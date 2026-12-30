@@ -15,11 +15,12 @@ import {
 } from "@/lib/developers/spec";
 import { API_KEY_PREFIX } from "@/lib/api-keys/keys";
 import { SNIPPET_LANGUAGES, buildSnippet, type SnippetLanguage } from "@/lib/developers/snippets";
+import { BRAND } from "@/lib/brand";
 
 export const metadata: Metadata = {
-  title: "Developer portal: Metawox WhatsApp API",
+  title: `Developer portal: ${BRAND.name} WhatsApp API`,
   description:
-    "Send WhatsApp messages, manage contacts and receive events with the Metawox REST API. API keys, scopes, code examples in curl, Node.js, Python and PHP, OpenAPI and Postman files.",
+    `Send WhatsApp messages, manage contacts and receive events with the ${BRAND.name} REST API. API keys, scopes, code examples in curl, Node.js, Python and PHP, OpenAPI and Postman files.`,
   alternates: { canonical: `${SITE_URL}/developers` },
 };
 
@@ -32,7 +33,7 @@ export default function DevelopersPage() {
   return (
     <div className="space-y-12">
       <header className="max-w-2xl">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Build on Metawox</h1>
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Build on {BRAND.name}</h1>
         <p className="mt-3 text-lg leading-8 text-muted-foreground">
           Send WhatsApp messages from your own systems, keep contacts in step with your CRM or ERP, and
           get events the moment a customer writes. One REST API, scoped keys, signed webhooks.
@@ -54,9 +55,9 @@ export default function DevelopersPage() {
           <li className="space-y-3">
             <h3 className="font-semibold">1. Create an API key</h3>
             <p className="leading-7">
-              In Metawox, open <strong>Settings → API keys</strong> and choose <strong>New API key</strong>. Give
+              In {BRAND.name}, open <strong>Settings → API keys</strong> and choose <strong>New API key</strong>. Give
               it a name after what will use it, tick only the scopes it needs, and copy the key. It is shown once;
-              Metawox keeps only a fingerprint of it. Owners and admins can create keys.
+              {BRAND.name} keeps only a fingerprint of it. Owners and admins can create keys.
             </p>
           </li>
           <li className="space-y-3">
@@ -89,7 +90,7 @@ export default function DevelopersPage() {
           <li>Keep keys on your server. Never put them in a website, an app or a public code repository.</li>
           <li>Revoke a key in <strong>Settings → API keys</strong>; it stops working on its next request.</li>
           <li>
-            If your workspace owner limits Metawox to certain IP addresses and applies that to API keys, calls
+            If your workspace owner limits {BRAND.name} to certain IP addresses and applies that to API keys, calls
             from other addresses get <InlineCode>403 forbidden</InlineCode>.
           </li>
           <li>All keys start with <InlineCode>{API_KEY_PREFIX}</InlineCode>. That prefix lets secret scanners spot a leaked key.</li>
@@ -191,7 +192,7 @@ export default function DevelopersPage() {
       <DocSection id="mcp" title="AI assistants (MCP)">
         <p className="leading-7">
           AI assistants that support the Model Context Protocol, such as Claude Desktop, Claude Code and Cursor,
-          can work with your Metawox data through the open-source <InlineCode>wacrm-mcp</InlineCode> server, using
+          can work with your {BRAND.name} data through the open-source <InlineCode>wacrm-mcp</InlineCode> server, using
           one of your API keys. Add this to the assistant’s MCP settings:
         </p>
         <CodeBlock

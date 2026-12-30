@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand"
 /** One row of the workspace activity log (migration 086). */
 export interface ActivityRow {
   id: string;
@@ -124,7 +125,7 @@ export function describeChanges(details: ActivityRow['details']): string {
 
 /** One sentence for a log row, e.g. 'Jai added field "Budget"'. */
 export function describeActivity(row: ActivityRow, actorName: string | null): string {
-  const who = actorName ?? 'Metawox';
+  const who = actorName ?? BRAND.name;
   const noun = ACTIVITY_AREAS[row.entity_type]?.noun ?? row.entity_type.replace(/_/g, ' ');
   const label = row.entity_label ? ` "${row.entity_label}"` : '';
   switch (row.action) {
@@ -255,7 +256,7 @@ export function activityCsv(rows: ActivityRow[], nameOf: (userId: string | null)
   const lines = rows.map((r) =>
     [
       new Date(r.created_at).toISOString(),
-      nameOf(r.actor_user_id) ?? 'Metawox',
+      nameOf(r.actor_user_id) ?? BRAND.name,
       ACTIVITY_AREAS[r.entity_type]?.area ?? r.entity_type,
       r.entity_label ?? '',
       describeActivity(r, nameOf(r.actor_user_id)),

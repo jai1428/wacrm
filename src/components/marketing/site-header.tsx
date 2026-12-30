@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import { BrandLockup } from "@/components/layout/brand-logo";
 import { DEMO_URL, PRODUCT_PAGES, SOLUTION_PAGES } from "@/content/marketing";
+import { BRAND } from "@/lib/brand";
 
 const PRODUCT_ICONS: Record<string, LucideIcon> = {
   "shared-inbox": Inbox,
@@ -161,7 +162,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur">
       <div ref={navRef} className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
-        <Link href="/" aria-label="Metawox home" onClick={close} className={focusRing}>
+        <Link href="/" aria-label={`${BRAND.name} home`} onClick={close} className={focusRing}>
           <BrandLockup size={32} />
         </Link>
 
