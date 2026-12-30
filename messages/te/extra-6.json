@@ -365,5 +365,8 @@
       "instagram_comment": "Instagram కామెంట్",
       "facebook_comment": "Facebook కామెంట్"
     }
+  },
+  "AdSpend": {
+    "title": "ప్రకటనల ఖర్చు"
   }
 }
