@@ -1,5 +1,5 @@
 // /api/instagram/comments/[id] — act on one comment (roadmap #35).
-// PATCH { action: 'reply' | 'private', text }  reply publicly or by DM
+// PATCH { action: 'reply' | 'private', text }  reply publicly or by DM ({whatsapp_link} filled, #60)
 //       { action: 'hide' | 'unhide' | 'done' | 'reopen' }
 
 import { NextResponse } from 'next/server'
@@ -14,6 +14,7 @@ import { loadPageForWorkspace } from '@/lib/messenger/server'
 import { setFbCommentHidden } from '@/lib/messenger/comments-api'
 import { fbPrivateReply, fbPublicReply } from '@/lib/messenger/comments'
 import { explainFbPageError } from '@/lib/messenger/api'
+import { fillReplyLink } from '@/lib/intent/server'
 
 export const dynamic = 'force-dynamic'
 
@@ -47,7 +48,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
         await db.from('instagram_comments').update({ hidden: action === 'hide' }).eq('id', comment.id)
         return NextResponse.json({ ok: true })
       }
-      const fbText = typeof body.text === 'string' ? body.text.slice(0, action === 'reply' ? 8000 : 2000) : ''
+      const fbText = await fillReplyLink(db, ctx.accountId, comment.id, typeof body.text === 'string' ? body.text.slice(0, action === 'reply' ? 8000 : 2000) : '')
       const fbResult =
         action === 'reply'
           ? await fbPublicReply(db, page, comment, fbText, ctx.userId)
@@ -70,7 +71,8 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
       return NextResponse.json({ ok: true })
     }
 
-    const text = typeof body.text === 'string' ? body.text.slice(0, action === 'reply' ? 2200 : 1000) : ''
+    // {whatsapp_link} is filled after the length cut, so it isn't cut off.
+    const text = await fillReplyLink(db, ctx.accountId, comment.id, typeof body.text === 'string' ? body.text.slice(0, action === 'reply' ? 2200 : 1000) : '')
     const result =
       action === 'reply'
         ? await publicReply(db, ig, comment, text, ctx.userId)

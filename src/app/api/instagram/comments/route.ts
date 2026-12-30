@@ -1,6 +1,6 @@
 // /api/instagram/comments — comments on the workspace's Instagram posts
 // (roadmap #35, phase 3) and Facebook Page posts (#53, part 3). Agents and up.
-//   GET ?status=open|all&channel=instagram|facebook&before=<iso>   list, newest first (30 a page)
+//   GET ?status=open|all&channel=instagram|facebook&intent=buying|<intent>&before=<iso>   list, newest first (30 a page)
 //   GET ?summary=1                      { connected, open } for the sidebar
 
 import { NextResponse } from 'next/server'
@@ -8,6 +8,7 @@ import { NextResponse } from 'next/server'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { supabaseAdmin } from '@/lib/ai/admin-client'
 import { privateReplyOpen } from '@/lib/instagram/comments-api'
+import { BUYING_INTENTS, isCommentIntent } from '@/lib/intent/intent'
 
 export const dynamic = 'force-dynamic'
 
@@ -57,13 +58,16 @@ export async function GET(request: Request) {
     let q = db
       .from('instagram_comments')
       .select(
-        'id, channel, comment_id, parent_id, media_id, media_type, media_permalink, media_caption, media_thumb_url, from_username, text, conversation_id, public_reply_text, public_replied_at, private_reply_text, private_replied_at, hidden, done, last_error, rule_id, created_at'
+        'id, channel, comment_id, parent_id, media_id, media_type, media_permalink, media_caption, media_thumb_url, from_username, text, intent, conversation_id, public_reply_text, public_replied_at, private_reply_text, private_replied_at, hidden, done, last_error, rule_id, created_at'
       )
       .eq('account_id', ctx.accountId)
       .order('created_at', { ascending: false })
       .limit(PAGE + 1)
     if (url.searchParams.get('status') !== 'all') q = q.eq('done', false)
     if (channel) q = q.eq('channel', channel)
+    const intentParam = url.searchParams.get('intent')
+    if (intentParam === 'buying') q = q.in('intent', [...BUYING_INTENTS])
+    else if (isCommentIntent(intentParam)) q = q.eq('intent', intentParam)
     const before = url.searchParams.get('before')
     if (before && !Number.isNaN(Date.parse(before))) q = q.lt('created_at', before)
     const { data, error } = await q
@@ -84,6 +88,28 @@ export async function GET(request: Request) {
       for (const rule of rules ?? []) ruleNames.set(rule.id as string, rule.name as string)
     }
 
+    // Intent Capture (#60): which comments got a WhatsApp link, and which
+    // of those people went on to message on WhatsApp.
+    const pageIds = (data ?? []).slice(0, PAGE).map((r) => r.id as string)
+    const linkSent = new Set<string>()
+    const onWhatsApp = new Set<string>()
+    if (pageIds.length) {
+      const { data: handoffs } = await db
+        .from('social_handoffs')
+        .select('comment_id, whatsapp_contact_id')
+        .eq('account_id', ctx.accountId)
+        .in('comment_id', pageIds)
+      for (const h of handoffs ?? []) {
+        linkSent.add(h.comment_id as string)
+        if (h.whatsapp_contact_id) onWhatsApp.add(h.comment_id as string)
+      }
+    }
+    const { data: features } = await db
+      .from('ai_features')
+      .select('intent_capture_enabled')
+      .eq('account_id', ctx.accountId)
+      .maybeSingle()
+
     const rows = (data ?? []).slice(0, PAGE).map((r) => {
       return {
         id: r.id as string,
@@ -95,6 +121,9 @@ export async function GET(request: Request) {
         mediaType: (r.media_type as string | null) ?? null,
         username: (r.from_username as string | null) ?? null,
         text: r.text as string,
+        intent: isCommentIntent(r.intent) ? r.intent : null,
+        whatsappLinkSent: linkSent.has(r.id as string),
+        onWhatsApp: onWhatsApp.has(r.id as string),
         conversationId: (r.conversation_id as string | null) ?? null,
         publicReply: (r.public_reply_text as string | null) ?? null,
         publicRepliedAt: (r.public_replied_at as string | null) ?? null,
@@ -118,6 +147,7 @@ export async function GET(request: Request) {
       openAll: open,
       total,
       comments: rows,
+      intentEnabled: Boolean(features?.intent_capture_enabled),
       nextBefore: (data ?? []).length > PAGE ? rows[rows.length - 1]?.createdAt ?? null : null,
     })
   } catch (err) {

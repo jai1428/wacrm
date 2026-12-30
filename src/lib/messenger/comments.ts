@@ -7,6 +7,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import type { CommentRow } from '@/lib/instagram/comments'
 import { privateReplyOpen } from '@/lib/instagram/comments-api'
 import { matchCommentRule, type IgCommentRule } from '@/lib/instagram/webhook'
+import { fillReplyLink, loadIntentSettings, tagCommentIntent } from '@/lib/intent/server'
 import { explainFbPageError, explainMessengerError } from './api'
 import { fetchFbPost, replyToFbComment, sendFbPrivateReply } from './comments-api'
 import { fillFbReply, type FbCommentEvent } from './feed'
@@ -164,25 +165,34 @@ export async function processFbComment(
   const comment = inserted?.[0] as CommentRow | undefined
   if (!comment) return 'duplicate'
 
+  // Intent Capture (#60): the AI tags what the person wants, when it's on.
+  const intent = await tagCommentIntent(
+    db,
+    page.account_id,
+    { id: comment.id, text: ev.text, caption: post.media_caption },
+    await loadIntentSettings(db, page.account_id)
+  )
+
   // Auto-replies answer top-level comments only, so a thread never loops.
   if (!page.automations || ev.parentId) return 'stored'
   const { data: rules } = await db
     .from('instagram_comment_rules')
-    .select('id, name, keywords, media_id, is_active, public_reply, private_reply, times_used')
+    .select('id, name, keywords, media_id, is_active, match_type, intents, public_reply, private_reply, times_used')
     .eq('account_id', page.account_id)
     .eq('channel', 'facebook')
     .eq('is_active', true)
     .order('created_at', { ascending: true })
-  const rule = matchCommentRule((rules ?? []) as RuleRow[], { text: ev.text, mediaId: ev.postId })
+  const rule = matchCommentRule((rules ?? []) as RuleRow[], { text: ev.text, mediaId: ev.postId, intent })
   if (!rule) return 'stored'
 
+  const fill = (template: string) => fillReplyLink(db, page.account_id, comment.id, fillFbReply(template, ev.fromName))
   let replied = false
   if (rule.public_reply) {
-    const r = await fbPublicReply(db, page, comment, fillFbReply(rule.public_reply, ev.fromName), null)
+    const r = await fbPublicReply(db, page, comment, await fill(rule.public_reply), null)
     replied = replied || r.ok
   }
   if (rule.private_reply) {
-    const r = await fbPrivateReply(db, page, comment, fillFbReply(rule.private_reply, ev.fromName), { userId: null, bot: true })
+    const r = await fbPrivateReply(db, page, comment, await fill(rule.private_reply), { userId: null, bot: true })
     replied = replied || r.ok
   }
   await db.from('instagram_comments').update({ rule_id: rule.id, done: replied }).eq('id', comment.id)

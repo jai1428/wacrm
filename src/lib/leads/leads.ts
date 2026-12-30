@@ -65,10 +65,12 @@ const SOURCE_LABELS: Record<string, string> = {
   website_chat: 'Website chat',
   instagram: 'Instagram',
   messenger: 'Messenger',
+  instagram_comment: 'Instagram comment',
+  facebook_comment: 'Facebook comment',
 };
 
 /** Sources people can filter by, in the order they are listed. */
-export const LEAD_SOURCES = ['whatsapp', 'whatsapp_ad', 'instagram', 'messenger', 'link', 'manual', 'import', 'api', 'integration', 'website_chat'] as const;
+export const LEAD_SOURCES = ['whatsapp', 'whatsapp_ad', 'instagram', 'instagram_comment', 'messenger', 'facebook_comment', 'link', 'manual', 'import', 'api', 'integration', 'website_chat'] as const;
 
 export function leadSourceLabel(source: string | null | undefined): string {
   if (!source) return 'Unknown';
@@ -112,6 +114,8 @@ export function describeEvent(e: Pick<ContactEvent, 'kind' | 'detail'>, actor?: 
       return `Filled in the form ${str('form')}`;
     case 'ad_click':
       return `Came back from an ad${str('ad') ? `: ${str('ad')}` : ''}`;
+    case 'social_comment':
+      return `Came to WhatsApp from a ${str('channel') === 'facebook' ? 'Facebook' : 'Instagram'} comment${str('post') ? ` on "${str('post')}"` : ''}`;
     default:
       return e.kind.replace(/_/g, ' ');
   }
