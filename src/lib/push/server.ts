@@ -3,8 +3,9 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { decrypt, encrypt } from '@/lib/whatsapp/encryption'
 
 import { generateVapidKeys, sendPush, type VapidKeys } from './webpush'
+import { BRAND, brandText } from '@/lib/brand'
 
-export const PUSH_SUBJECT = 'mailto:support@metawox.com'
+export const PUSH_SUBJECT = `mailto:${BRAND.supportEmail}`
 
 let cached: VapidKeys | null = null
 
@@ -86,8 +87,8 @@ export async function deliverPush(db: SupabaseClient, kind: 'notification' | 'me
     // A late retry of an old notification is noise.
     if (Date.now() - Date.parse(n.created_at as string) > 30 * 60_000) return 0
     return pushToUser(db, n.user_id as string, {
-      title: String(n.title ?? 'Metawox').slice(0, 100),
-      body: String(n.body ?? '').slice(0, 200),
+      title: brandText(String(n.title ?? BRAND.name)).slice(0, 100),
+      body: brandText(String(n.body ?? '')).slice(0, 200),
       url: n.conversation_id ? `/inbox?c=${n.conversation_id}` : '/notifications',
       tag: `n-${id}`,
     })
