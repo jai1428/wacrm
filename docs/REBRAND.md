@@ -25,7 +25,21 @@ website chat credit and all 11 languages read them from there.
 3. **Colours**: the app's default theme is the `metawox` block in
    `src/app/globals.css` (light and dark). Change its colour values;
    keep the id `metawox`, because people's saved theme choice uses it.
-4. Run `vitest run src/lib/brand.test.ts`. It fails if any screen
+4. **Ten files still write the name or domain directly.** Search and
+   replace `Metawox` and `metawox.com` in them (user-facing text only,
+   not identifiers like `isMetawox` or `provider === 'metawox'`). They
+   are listed at the top of `src/lib/brand.test.ts`:
+   - `src/components/settings/ai-config.tsx`
+   - `src/components/settings/wallets-panel.tsx`
+   - `src/app/admin/(panel)/whatsapp/page.tsx`
+   - `src/app/admin/(auth)/setup-2fa/setup-two-factor.tsx`
+   - `src/app/api/ai/config/route.ts`
+   - `src/app/api/whatsapp/config/route.ts`
+   - `src/lib/ai/config.ts`
+   - `src/lib/instagram/api.ts`
+   - `src/lib/crm/providers.ts`
+   - `src/lib/developers/spec.ts`
+5. Run `vitest run src/lib/brand.test.ts`. It fails if any screen
    writes the name or domain directly instead of using `BRAND`.
 
 Translation files keep the original name (`Metawox`). It is replaced
