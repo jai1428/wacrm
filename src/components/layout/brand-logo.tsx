@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { BRAND } from "@/lib/brand";
 
 /**
  * Metawox brand marks. Rules live in the Metawox brand design system:
@@ -14,7 +15,7 @@ import { cn } from "@/lib/utils";
 export function BrandTile({ size = 32, className }: { size?: number; className?: string }) {
   return (
     <Image
-      src="/metawox-icon-192.png"
+      src={BRAND.logo.icon192}
       alt=""
       aria-hidden="true"
       width={size}
@@ -53,8 +54,8 @@ export function BrandHeroLogo({ className }: { className?: string }) {
   return (
     <div className={cn("flex justify-center", className)}>
       <Image
-        src="/metawox-logo.png"
-        alt="Metawox"
+        src={BRAND.logo.light}
+        alt={BRAND.name}
         width={1200}
         height={202}
         priority
@@ -63,7 +64,7 @@ export function BrandHeroLogo({ className }: { className?: string }) {
       <span className="hidden items-center gap-3 dark:flex">
         <BrandTile size={40} />
         <BrandWordmark className="text-2xl" />
-        <span className="sr-only">Metawox</span>
+        <span className="sr-only">{BRAND.name}</span>
       </span>
     </div>
   );
