@@ -2,9 +2,10 @@ import type { Metadata } from 'next'
 import { requireAdmin, ROLE_LABELS } from '@/lib/admin/auth'
 import { supabaseAdmin } from '@/lib/ai/admin-client'
 import { AdminNav } from './admin-nav'
+import { BRAND } from '@/lib/brand'
 
 export const metadata: Metadata = {
-  title: { default: 'Metawox admin', template: '%s · Metawox admin' },
+  title: { default: `${BRAND.name} admin`, template: `%s · ${BRAND.name} admin` },
   robots: { index: false, follow: false, nocache: true },
 }
 

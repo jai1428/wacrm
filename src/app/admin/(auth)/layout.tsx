@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import { BrandLockup } from '@/components/layout/brand-logo'
+import { BRAND } from '@/lib/brand'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Metawox admin' },
+  title: { absolute: `${BRAND.name} admin` },
   robots: { index: false, follow: false, nocache: true },
 }
 
@@ -16,7 +17,7 @@ export default function AdminAuthLayout({ children }: { children: React.ReactNod
       </div>
       <div className="w-full max-w-md rounded-2xl border border-border bg-card p-8 shadow-sm">{children}</div>
       <p className="mt-6 max-w-md text-center text-xs text-muted-foreground">
-        For the Metawox team only. Every change made here is recorded.
+        For the {BRAND.name} team only. Every change made here is recorded.
       </p>
     </div>
   )

@@ -2,11 +2,12 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { LandingPage } from '@/components/landing/landing-page'
 import { pageMetadata } from '@/components/marketing/feature-page'
+import { BRAND } from '@/lib/brand'
 
 export const metadata = pageMetadata({
   title: 'WhatsApp CRM and Shared Team Inbox for Business',
   description:
-    'Metawox is a WhatsApp CRM with a shared team inbox, bulk broadcasts, no-code automation, an AI chatbot and sales pipelines on the official WhatsApp Business API. Start a 14-day free trial.',
+    `${BRAND.name} is a WhatsApp CRM with a shared team inbox, bulk broadcasts, no-code automation, an AI chatbot and sales pipelines on the official WhatsApp Business API. Start a 14-day free trial.`,
   path: '/',
 })
 
