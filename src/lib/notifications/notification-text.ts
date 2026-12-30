@@ -1,3 +1,4 @@
+import { brandText } from '@/lib/brand';
 import type { Notification } from '@/types';
 import type { Translate } from '@/lib/i18n/translate';
 
@@ -8,7 +9,11 @@ export function notificationText(
   t: Translate
 ): { title: string; body: string | undefined } {
   if (notification.type !== 'conversation_assigned') {
-    return { title: notification.title, body: notification.body };
+    // Stored text can name the original brand (wallet notices from the database).
+    return {
+      title: brandText(notification.title),
+      body: notification.body == null ? notification.body : brandText(notification.body),
+    };
   }
   return {
     title: t('assignedTitle'),

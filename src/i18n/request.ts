@@ -2,6 +2,7 @@ import { cookies } from 'next/headers';
 import { getRequestConfig } from 'next-intl/server';
 
 import { loadMessages } from './load-messages';
+import { brandCatalogue } from '@/lib/brand';
 import { LOCALE_COOKIE, resolveLocale } from './locales';
 import { TIME_ZONE_COOKIE, resolveTimeZone } from '@/lib/time/zone';
 
@@ -25,7 +26,7 @@ export default getRequestConfig(async () => {
     messages = await loadMessages(locale);
   } catch {
     // Fallback to English if a dictionary is unavailable.
-    messages = (await import(`../../messages/en.json`)).default;
+    messages = brandCatalogue((await import(`../../messages/en.json`)).default);
   }
 
   return {

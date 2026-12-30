@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand'
 // Public base URL of this deployment, for links Metawox hands out
 // (team invites, partner client set-up links). Order: NEXT_PUBLIC_SITE_URL,
 // then the forwarded host, then the Host header, each checked against
@@ -62,5 +63,5 @@ export function getBaseUrl(request: Request, logTag = "base-url"): string {
       `[${logTag}] could not derive base URL from request; falling back to marketing domain`,
     );
   }
-  return "https://metawox.com";
+  return BRAND.url;
 }

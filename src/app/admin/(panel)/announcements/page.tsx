@@ -4,6 +4,7 @@ import { formatDateTime, requestTime} from '@/lib/admin/data'
 import { ActionForm, SubmitButton } from '../action-form'
 import { createAnnouncement, endAnnouncement } from '../actions'
 import { Empty, PageHeader, Panel, Pill, buttonClass, inputClass, primaryButtonClass, type Tone } from '../ui'
+import { BRAND } from '@/lib/brand'
 
 export const metadata = { title: 'Announcements' }
 
@@ -29,7 +30,7 @@ export default async function AnnouncementsPage() {
     <>
       <PageHeader
         title="Announcements"
-        lead="Messages shown at the top of every page inside customers' Metawox app. Each person can dismiss one once they have read it."
+        lead={`Messages shown at the top of every page inside customers' ${BRAND.name} app. Each person can dismiss one once they have read it.`}
       />
 
       <div className="grid items-start gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))]">

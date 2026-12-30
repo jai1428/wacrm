@@ -6,6 +6,7 @@ import { clearBillingCache } from '@/lib/billing/template-fee'
 import { audit, isAdminRole, requireAdmin } from '@/lib/admin/auth'
 import { supabaseAdmin } from '@/lib/ai/admin-client'
 import { FEATURE_KEYS, LIMIT_KEYS, type LimitKey, type SubscriptionStatus } from '@/lib/admin/data'
+import { BRAND } from '@/lib/brand'
 
 /**
  * Server actions for the admin panel. Every action re-runs
@@ -258,7 +259,7 @@ export async function saveSettings(_: ActionResult | null, fd: FormData): Promis
   const patch = {
     signups_open: fd.get('signupsOpen') === 'on',
     maintenance_mode: fd.get('maintenanceMode') === 'on',
-    invoice_legal_name: str(fd, 'invoiceLegalName').slice(0, 200) || 'Growwlisting',
+    invoice_legal_name: str(fd, 'invoiceLegalName').slice(0, 200) || BRAND.company,
     invoice_gstin: gstin || null,
     invoice_address: str(fd, 'invoiceAddress').slice(0, 500) || null,
     invoice_prefix: (str(fd, 'invoicePrefix').toUpperCase().replace(/[^A-Z0-9]/g, '') || 'MW').slice(0, 8),
@@ -357,7 +358,7 @@ export async function saveWalletSettings(_: ActionResult | null, fd: FormData): 
     .map((x) => x.trim())
     .filter(Boolean)
   if (wabaIds.some((x) => !/^\d{5,20}$/.test(x))) {
-    return { ok: false, message: 'Metawox WhatsApp account IDs must be numbers, separated by commas.' }
+    return { ok: false, message: `${BRAND.name} WhatsApp account IDs must be numbers, separated by commas.` }
   }
   const patch = {
     ai_tokens_per_credit: perCredit,
@@ -453,7 +454,7 @@ export async function setInternalWorkspace(_: ActionResult | null, fd: FormData)
   if (error) return { ok: false, message: error.message }
   await audit(session, internal ? 'marked workspace internal' : 'marked workspace as customer', accountId, {})
   refreshCustomer(accountId)
-  return { ok: true, message: internal ? 'Marked as a Metawox team workspace.' : 'Marked as a customer workspace.' }
+  return { ok: true, message: internal ? `Marked as a ${BRAND.name} team workspace.` : 'Marked as a customer workspace.' }
 }
 
 // ------------------------------------------------------------
@@ -543,14 +544,14 @@ export async function addAdmin(_: ActionResult | null, fd: FormData): Promise<Ac
     .select('user_id, full_name')
     .ilike('email', email)
     .maybeSingle()
-  if (!profile) return { ok: false, message: 'No Metawox account uses that email. Ask them to sign up at metawox.com first.' }
+  if (!profile) return { ok: false, message: `No ${BRAND.name} account uses that email. Ask them to sign up at ${BRAND.domain} first.` }
   const { error } = await supabaseAdmin()
     .from('platform_admins')
     .upsert({ user_id: profile.user_id, role, invited_by: session.user.id })
   if (error) return { ok: false, message: error.message }
   await audit(session, 'added admin', null, { email, role })
   revalidatePath('/admin/team')
-  return { ok: true, message: `${profile.full_name || email} can now sign in at metawox.com/admin.` }
+  return { ok: true, message: `${profile.full_name || email} can now sign in at ${BRAND.domain}/admin.` }
 }
 
 async function superAdminCount(): Promise<number> {

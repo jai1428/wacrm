@@ -3,11 +3,12 @@ import { MessageCircle, CalendarCheck, LifeBuoy } from "lucide-react";
 import { pageMetadata } from "@/components/marketing/feature-page";
 import { Breadcrumbs, JsonLd, breadcrumbSchema } from "@/components/marketing/blocks";
 import { DEMO_URL, DEMO_WHATSAPP, DEMO_WHATSAPP_DISPLAY, SITE_URL } from "@/content/marketing";
+import { BRAND } from "@/lib/brand";
 
 export const metadata = pageMetadata({
-  title: "Contact Metawox: Talk to Us on WhatsApp",
+  title: `Contact ${BRAND.name}: Talk to Us on WhatsApp`,
   description:
-    "Talk to the Metawox team on WhatsApp for a demo, help choosing a plan, or support connecting your WhatsApp Business number.",
+    `Talk to the ${BRAND.name} team on WhatsApp for a demo, help choosing a plan, or support connecting your WhatsApp Business number.`,
   path: "/contact",
 });
 
@@ -22,7 +23,7 @@ const OPTIONS = [
   {
     icon: CalendarCheck,
     title: "Book a demo",
-    body: "See Metawox with your own use case in a short call.",
+    body: `See ${BRAND.name} with your own use case in a short call.`,
     cta: "Book a demo on WhatsApp",
     href: DEMO_URL,
   },
@@ -31,14 +32,14 @@ const OPTIONS = [
     title: "Talk to sales",
     body: "Questions about plans, team size or larger setups.",
     cta: "Message sales on WhatsApp",
-    href: wa("Hi, I have a question about Metawox plans."),
+    href: wa(`Hi, I have a question about ${BRAND.name} plans.`),
   },
   {
     icon: LifeBuoy,
     title: "Get setup help",
     body: "Help connecting your WhatsApp Business number or templates.",
     cta: "Ask for setup help",
-    href: wa("Hi, I need help setting up Metawox."),
+    href: wa(`Hi, I need help setting up ${BRAND.name}.`),
   },
 ];
 
@@ -60,7 +61,7 @@ export default function ContactPage() {
         <div className="mx-auto max-w-6xl px-5 pb-14 pt-10 lg:pt-14">
           <Breadcrumbs items={CRUMBS} />
           <h1 className="mt-6 max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-5xl">
-            Contact Metawox
+            Contact {BRAND.name}
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
             The fastest way to reach us is WhatsApp, at {DEMO_WHATSAPP_DISPLAY}. Pick what you need below and a

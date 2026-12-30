@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
 import { CodeInput } from '../code-input'
 import { SignOutButton } from '../sign-out-button'
+import { BRAND } from '@/lib/brand'
 
 export function VerifyTwoFactor({ email }: { email: string }) {
   const [code, setCode] = useState('')
@@ -39,7 +40,7 @@ export function VerifyTwoFactor({ email }: { email: string }) {
       <div className="space-y-1 text-center">
         <h1 className="text-xl font-bold">Enter your 2-step code</h1>
         <p className="text-sm text-muted-foreground">
-          Open your authenticator app and enter the code for Metawox Admin ({email}).
+          Open your authenticator app and enter the code for {BRAND.name} Admin ({email}).
         </p>
       </div>
       <form onSubmit={onSubmit} className="space-y-4">

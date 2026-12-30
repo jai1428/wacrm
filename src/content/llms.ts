@@ -1,4 +1,10 @@
-# Metawox
+import { BRAND, brandText } from '@/lib/brand'
+
+/**
+ * /llms.txt: a plain-text summary of the product for AI search engines.
+ * Written with the original brand; brandText swaps in the current one.
+ */
+const TEXT = `# Metawox
 
 > Metawox is a WhatsApp CRM and shared team inbox for growing businesses, built on the official WhatsApp Business Platform (Cloud API). It combines a shared inbox, broadcasts with approved templates, no-code automations and chat flows, an AI agent that answers from your own knowledge base, sales pipelines, and a REST API, webhooks and MCP server. Metawox is a product of Growwlisting, based in India.
 
@@ -48,3 +54,8 @@ Key facts:
 ## Optional
 - [Privacy policy](https://metawox.com/privacy)
 - [Terms of service](https://metawox.com/terms)
+`
+
+export function llmsText(): string {
+  return brandText(TEXT).split('Growwlisting').join(BRAND.company)
+}

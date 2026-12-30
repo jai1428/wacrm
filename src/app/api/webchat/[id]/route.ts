@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 
 import { supabaseAdmin } from '@/lib/ai/admin-client'
+import { BRAND } from '@/lib/brand'
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit'
 import { corsHeaders, originAllowed, publicConfig } from '@/lib/webchat/core'
 import { findSession, loadWebChat } from '@/lib/webchat/server'
@@ -32,6 +33,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     {
       enabled: true,
       ...publicConfig(s),
+      brand: BRAND.name,
       session: session
         ? { id: session.id, status: session.status, messages: session.messages.filter((m) => m.role !== 'system').map((m) => ({ role: m.role, text: m.text })) }
         : null,

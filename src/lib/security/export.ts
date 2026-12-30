@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { buildZip, toCsv, type ZipEntry } from './zip'
+import { BRAND } from '@/lib/brand'
 
 /**
  * Workspace data export (roadmap #38): one ZIP of CSV files that opens
@@ -127,7 +128,7 @@ export async function buildWorkspaceExport(db: SupabaseClient, accountId: string
   }
 
   const readme = [
-    `Metawox data export — ${accountName}`,
+    `${BRAND.name} data export — ${accountName}`,
     `Made ${new Date().toISOString()}`,
     '',
     ...Object.entries(counts).map(([f, n]) => `${f}: ${n} rows${truncated.includes(f) ? ` (first ${EXPORT_MAX_ROWS} only)` : ''}`),

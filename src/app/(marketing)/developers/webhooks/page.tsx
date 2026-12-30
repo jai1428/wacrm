@@ -5,11 +5,12 @@ import { DocSection, DocTable, InlineCode } from "@/components/developers/parts"
 import { SITE_URL } from "@/content/marketing";
 import { ENDPOINTS, EVENTS, eventEnvelope } from "@/lib/developers/spec";
 import { SIGNATURE_SNIPPETS, SNIPPET_LANGUAGES, buildSnippet, type SnippetLanguage } from "@/lib/developers/snippets";
+import { BRAND } from "@/lib/brand";
 
 export const metadata: Metadata = {
-  title: "Webhooks: Metawox WhatsApp API",
+  title: `Webhooks: ${BRAND.name} WhatsApp API`,
   description:
-    "Get Metawox events as they happen: new WhatsApp messages, delivery status and new conversations, signed with HMAC-SHA256. Signature check code for Node.js, Python and PHP.",
+    `Get ${BRAND.name} events as they happen: new WhatsApp messages, delivery status and new conversations, signed with HMAC-SHA256. Signature check code for Node.js, Python and PHP.`,
   alternates: { canonical: `${SITE_URL}/developers/webhooks` },
 };
 
@@ -24,7 +25,7 @@ export default function WebhooksPage() {
       <header className="max-w-2xl">
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Webhooks</h1>
         <p className="mt-3 text-lg leading-8 text-muted-foreground">
-          Instead of asking Metawox for changes, give it an address and it will POST to you when a customer
+          Instead of asking {BRAND.name} for changes, give it an address and it will POST to you when a customer
           writes, when a message is delivered or read, and when a new conversation starts.
         </p>
       </header>

@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { createClient } from '@/lib/supabase/client';
 import { Button } from '@/components/ui/button';
 import { CodeField } from './code-field';
+import { BRAND } from '@/lib/brand';
 
 interface Enrollment {
   factorId: string;
@@ -40,8 +41,8 @@ export function TwoStepSetup({ onDone, submitLabel }: { onDone: () => void; subm
       }
       const { data, error: enrollError } = await supabase.auth.mfa.enroll({
         factorType: 'totp',
-        friendlyName: `Metawox ${new Date().toISOString().slice(0, 19)}`,
-        issuer: 'Metawox',
+        friendlyName: `${BRAND.name} ${new Date().toISOString().slice(0, 19)}`,
+        issuer: BRAND.name,
       });
       if (enrollError || !data) {
         setError(t('startFailed'));

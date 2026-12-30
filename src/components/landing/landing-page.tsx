@@ -37,6 +37,7 @@ import {
   faqSchema,
   focusRing,
 } from "@/components/marketing/blocks";
+import { BRAND } from "@/lib/brand";
 
 /* ------------------------------------------------------------------ */
 /* Hero product mock: a shared inbox, built in markup (no screenshot) */
@@ -200,10 +201,10 @@ const HOME_SCHEMA = [
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
-    name: "Metawox",
+    name: BRAND.name,
     url: SITE_URL,
-    logo: `${SITE_URL}/metawox-icon-512.png`,
-    parentOrganization: { "@type": "Organization", name: "Growwlisting" },
+    logo: `${SITE_URL}${BRAND.logo.icon512}`,
+    parentOrganization: { "@type": "Organization", name: BRAND.company },
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "sales",
@@ -215,7 +216,7 @@ const HOME_SCHEMA = [
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
-    name: "Metawox",
+    name: BRAND.name,
     url: SITE_URL,
     publisher: { "@id": `${SITE_URL}/#organization` },
     inLanguage: "en-IN",
@@ -223,13 +224,13 @@ const HOME_SCHEMA = [
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "Metawox",
+    name: BRAND.name,
     applicationCategory: "BusinessApplication",
     applicationSubCategory: "WhatsApp CRM",
     operatingSystem: "Web browser",
     url: SITE_URL,
     description:
-      "Metawox is a WhatsApp CRM and shared team inbox with broadcasts, automations, chat flows, an AI agent and sales pipelines, built on the official WhatsApp Business Platform.",
+      `${BRAND.name} is a WhatsApp CRM and shared team inbox with broadcasts, automations, chat flows, an AI agent and sales pipelines, built on the official WhatsApp Business Platform.`,
     featureList: FEATURES.map((f) => f.title),
     publisher: { "@id": `${SITE_URL}/#organization` },
   },
@@ -257,7 +258,7 @@ export function LandingPage() {
               WhatsApp CRM and shared team inbox for growing businesses
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-8 text-muted-foreground">
-              Metawox gives your whole team one WhatsApp Business number to work from, with broadcasts,
+              {BRAND.name} gives your whole team one WhatsApp Business number to work from, with broadcasts,
               automations, an AI agent and sales pipelines, built on the official WhatsApp Business Platform.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -273,7 +274,7 @@ export function LandingPage() {
       </section>
 
       {/* Proof strip */}
-      <section aria-label="Why businesses trust Metawox" className="border-y border-border">
+      <section aria-label={`Why businesses trust ${BRAND.name}`} className="border-y border-border">
         <ul className="mx-auto grid max-w-6xl grid-cols-1 gap-4 px-5 py-6 text-sm sm:grid-cols-2 lg:grid-cols-4">
           {PROOF.map((p) => (
             <li key={p.text} className="flex items-center gap-3">
@@ -289,7 +290,7 @@ export function LandingPage() {
         <div className="mx-auto max-w-6xl px-5">
           <SectionHeading
             title="Why move your business to the WhatsApp Business API?"
-            lead="Most businesses outgrow a single phone long before they notice. Here is what changes with Metawox."
+            lead={`Most businesses outgrow a single phone long before they notice. Here is what changes with ${BRAND.name}.`}
           />
           <div className="mt-10 divide-y divide-border rounded-2xl border border-border bg-background">
             {PROBLEMS.map((p) => (
@@ -359,7 +360,7 @@ export function LandingPage() {
         <div className="mx-auto max-w-6xl px-5">
           <SectionHeading
             title="WhatsApp CRM for every kind of business"
-            lead="Pick your kind of business to see how teams use Metawox day to day."
+            lead={`Pick your kind of business to see how teams use ${BRAND.name} day to day.`}
           />
           <UseCaseTabs />
         </div>
@@ -498,10 +499,10 @@ export function PlanCards() {
         ))}
       </div>
       <div className="mt-8 rounded-2xl border border-border bg-background px-6 py-5 text-sm leading-6">
-        <span className="font-semibold">Your cost = your Metawox plan + message charges + AI, if you use it.</span>{" "}
+        <span className="font-semibold">Your cost = your {BRAND.name} plan + message charges + AI, if you use it.</span>{" "}
         <span className="text-muted-foreground">
-          Meta bills template messages to your own WhatsApp Business account, and Metawox adds a platform fee of 10% of
-          Meta&apos;s rate from your message wallet. Metawox AI is paid by tokens from a separate AI wallet.
+          Meta bills template messages to your own WhatsApp Business account, and {BRAND.name} adds a platform fee of 10% of
+          Meta&apos;s rate from your message wallet. {BRAND.name} AI is paid by tokens from a separate AI wallet.
           Need more than Pro?{" "}
           <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline-offset-4 hover:underline">
             Talk to us on WhatsApp

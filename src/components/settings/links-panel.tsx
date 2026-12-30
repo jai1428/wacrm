@@ -22,6 +22,7 @@ import {
   widgetSnippet,
   type WidgetPosition,
 } from '@/lib/wa-links';
+import { BRAND } from '@/lib/brand';
 
 interface WaLink {
   id: string;
@@ -100,7 +101,7 @@ export function LinksPanel() {
   const { copied, copy } = useCopy();
   const t = useTranslations('LinksPanel');
   const format = useFormatter();
-  const [origin, setOrigin] = useState('https://metawox.com');
+  const [origin, setOrigin] = useState(BRAND.url);
 
   const [phone, setPhone] = useState('');
   const [message, setMessage] = useState(() => t('defaultMessage'));

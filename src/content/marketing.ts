@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand'
 /**
  * Marketing site content: product pages, solution pages and shared FAQs.
  *
@@ -7,13 +8,13 @@
  * search phrase, H2s for related phrases, H3s for questions people ask.
  */
 
-export const SITE_URL = "https://metawox.com";
-export const SITE_NAME = "Metawox";
-export const COMPANY_NAME = "Growwlisting";
+export const SITE_URL = BRAND.url;
+export const SITE_NAME = BRAND.name;
+export const COMPANY_NAME = BRAND.company;
 export const DEMO_WHATSAPP = "918368140344";
 export const DEMO_WHATSAPP_DISPLAY = "+91 83681 40344";
 export const DEMO_URL = `https://wa.me/${DEMO_WHATSAPP}?text=${encodeURIComponent(
-  "Hi, I'd like a demo of Metawox.",
+  `Hi, I'd like a demo of ${BRAND.name}.`,
 )}`;
 
 export type Faq = { q: string; a: string };
@@ -57,14 +58,14 @@ export const PRODUCT_PAGES: MarketingPage[] = [
     navBlurb: "One WhatsApp number, answered by your whole team",
     seoTitle: "WhatsApp Shared Team Inbox for Multiple Agents",
     seoDescription:
-      "Let your whole team reply from one WhatsApp Business number. Assign chats, add internal notes and track status in Metawox's shared WhatsApp inbox.",
+      `Let your whole team reply from one WhatsApp Business number. Assign chats, add internal notes and track status in ${BRAND.name}'s shared WhatsApp inbox.`,
     h1: "WhatsApp shared team inbox for multiple agents",
     intro:
-      "Metawox's shared inbox lets several team members answer customers from one WhatsApp Business number. Every chat is in one place, can be assigned to a person, and keeps its full history, notes and status.",
+      `${BRAND.name}'s shared inbox lets several team members answer customers from one WhatsApp Business number. Every chat is in one place, can be assigned to a person, and keeps its full history, notes and status.`,
     sections: [
       {
         heading: "Answer WhatsApp as a team, from one number",
-        body: "Stop passing one phone around or forwarding chats between staff. Everyone signs in to Metawox from their own laptop or phone and works from the same inbox.",
+        body: `Stop passing one phone around or forwarding chats between staff. Everyone signs in to ${BRAND.name} from their own laptop or phone and works from the same inbox.`,
         points: [
           { title: "Chat assignment", body: "Assign each conversation to the teammate who owns it, so customers never get two different answers." },
           { title: "Conversation status", body: "Mark chats as open or closed and filter the inbox to see what still needs a reply." },
@@ -93,15 +94,15 @@ export const PRODUCT_PAGES: MarketingPage[] = [
     faqs: [
       {
         q: "Can multiple people use one WhatsApp Business number?",
-        a: "Yes. With the WhatsApp Business Platform and Metawox, any number of team members can reply from one number. Each person signs in to Metawox with their own login.",
+        a: `Yes. With the WhatsApp Business Platform and ${BRAND.name}, any number of team members can reply from one number. Each person signs in to ${BRAND.name} with their own login.`,
       },
       {
         q: "Do customers see which agent replied?",
-        a: "No. Customers see your business name and number. Agent names, assignment and notes are only visible inside Metawox.",
+        a: `No. Customers see your business name and number. Agent names, assignment and notes are only visible inside ${BRAND.name}.`,
       },
       {
         q: "Can I use the shared inbox on my phone?",
-        a: "Yes. Metawox works in a mobile browser and can be added to your phone's home screen like an app.",
+        a: `Yes. ${BRAND.name} works in a mobile browser and can be added to your phone's home screen like an app.`,
       },
     ],
     related: ["broadcasts", "ai-agent", "sales-crm"],
@@ -115,11 +116,11 @@ export const PRODUCT_PAGES: MarketingPage[] = [
       "Send WhatsApp broadcasts to thousands of opted-in customers with Meta-approved templates, personal variables and per-person delivery and read tracking.",
     h1: "WhatsApp broadcasts and bulk messaging with approved templates",
     intro:
-      "Metawox sends WhatsApp broadcasts to your opted-in contacts using Meta-approved message templates. Each message can be personalised, and you see who received and read it.",
+      `${BRAND.name} sends WhatsApp broadcasts to your opted-in contacts using Meta-approved message templates. Each message can be personalised, and you see who received and read it.`,
     sections: [
       {
         heading: "Send WhatsApp broadcasts to the right customers",
-        body: "Pick an approved template, choose who should get it, and send. Metawox handles sending in the background and records the result for every person.",
+        body: `Pick an approved template, choose who should get it, and send. ${BRAND.name} handles sending in the background and records the result for every person.`,
         points: [
           { title: "Audience by tags", body: "Send to all contacts, to contacts with certain tags, or exclude tags you choose." },
           { title: "Personal variables", body: "Fill each customer's name or other details into the template automatically." },
@@ -128,7 +129,7 @@ export const PRODUCT_PAGES: MarketingPage[] = [
       },
       {
         heading: "Create and manage WhatsApp message templates",
-        body: "Templates are required by Meta for messages you start. Create them in Metawox, submit them for approval and sync their status.",
+        body: `Templates are required by Meta for messages you start. Create them in ${BRAND.name}, submit them for approval and sync their status.`,
         points: [
           { title: "Template builder", body: "Write the body, header, footer and buttons, with sample values for Meta's review." },
           { title: "Sync from Meta", body: "Pull in templates approved elsewhere and keep their status up to date." },
@@ -148,15 +149,15 @@ export const PRODUCT_PAGES: MarketingPage[] = [
     faqs: [
       {
         q: "Is bulk WhatsApp messaging allowed?",
-        a: "Yes, through the official WhatsApp Business Platform, to people who have agreed to hear from you, using Meta-approved templates. Metawox uses this official route.",
+        a: `Yes, through the official WhatsApp Business Platform, to people who have agreed to hear from you, using Meta-approved templates. ${BRAND.name} uses this official route.`,
       },
       {
         q: "How much does a WhatsApp broadcast cost?",
-        a: "Meta charges per delivered template message, based on its category and the recipient's country, and bills your own WhatsApp Business account. Metawox adds a platform fee of 10% of Meta's rate on each template message, paid from your Metawox message wallet. You see both before you send.",
+        a: `Meta charges per delivered template message, based on its category and the recipient's country, and bills your own WhatsApp Business account. ${BRAND.name} adds a platform fee of 10% of Meta's rate on each template message, paid from your ${BRAND.name} message wallet. You see both before you send.`,
       },
       {
         q: "Why was my template rejected?",
-        a: "Meta rejects templates that break its policies or use the wrong category. Metawox shows Meta's reason so you can edit and resubmit.",
+        a: `Meta rejects templates that break its policies or use the wrong category. ${BRAND.name} shows Meta's reason so you can edit and resubmit.`,
       },
     ],
     related: ["shared-inbox", "automations", "sales-crm"],
@@ -167,10 +168,10 @@ export const PRODUCT_PAGES: MarketingPage[] = [
     navBlurb: "No-code WhatsApp workflows and step-by-step flows",
     seoTitle: "WhatsApp Automation and No-Code Chat Flows",
     seoDescription:
-      "Automate WhatsApp follow-ups, greetings and lead capture with Metawox's no-code automations and chat flows. Trigger on messages, keywords, new contacts or a schedule.",
+      `Automate WhatsApp follow-ups, greetings and lead capture with ${BRAND.name}'s no-code automations and chat flows. Trigger on messages, keywords, new contacts or a schedule.`,
     h1: "WhatsApp automation and chat flows, without code",
     intro:
-      "Metawox automations run actions for you when something happens on WhatsApp, such as a new message, a keyword or a new contact. Chat flows guide customers through questions step by step and collect their details.",
+      `${BRAND.name} automations run actions for you when something happens on WhatsApp, such as a new message, a keyword or a new contact. Chat flows guide customers through questions step by step and collect their details.`,
     sections: [
       {
         heading: "Automate WhatsApp follow-ups and routine replies",
@@ -218,10 +219,10 @@ export const PRODUCT_PAGES: MarketingPage[] = [
     navBlurb: "AI replies from your own knowledge base",
     seoTitle: "AI Agent for WhatsApp Business: AI Replies and Chatbot",
     seoDescription:
-      "Metawox's AI agent drafts WhatsApp replies or answers customers from your own FAQs and policies, with a reply cap per chat and clean handoff to your team.",
+      `${BRAND.name}'s AI agent drafts WhatsApp replies or answers customers from your own FAQs and policies, with a reply cap per chat and clean handoff to your team.`,
     h1: "AI agent for WhatsApp that answers from your knowledge base",
     intro:
-      "The Metawox AI agent answers customer questions on WhatsApp using your own FAQs, policies and price lists, or drafts replies for your team to check. It hands the chat to a person when needed. Pay for it by the tokens it uses from your Metawox AI wallet, or run it on your own OpenAI or Anthropic key.",
+      `The ${BRAND.name} AI agent answers customer questions on WhatsApp using your own FAQs, policies and price lists, or drafts replies for your team to check. It hands the chat to a person when needed. Pay for it by the tokens it uses from your ${BRAND.name} AI wallet, or run it on your own OpenAI or Anthropic key.`,
     sections: [
       {
         heading: "Answer WhatsApp questions with AI, day and night",
@@ -255,15 +256,15 @@ export const PRODUCT_PAGES: MarketingPage[] = [
     faqs: [
       {
         q: "Can AI reply to WhatsApp messages automatically?",
-        a: "Yes. With auto-reply on, the Metawox AI agent answers from your knowledge base, up to the reply limit you set, and hands over to your team when needed.",
+        a: `Yes. With auto-reply on, the ${BRAND.name} AI agent answers from your knowledge base, up to the reply limit you set, and hands over to your team when needed.`,
       },
       {
         q: "Will the AI make things up?",
         a: "The AI is instructed to answer from your knowledge base. Keep it complete and up to date, use the reply cap, and review AI conversations regularly.",
       },
       {
-        q: "Which AI models does Metawox support?",
-        a: "Metawox AI, paid from your AI wallet, or OpenAI and Anthropic models through your own API key.",
+        q: `Which AI models does ${BRAND.name} support?`,
+        a: `${BRAND.name} AI, paid from your AI wallet, or OpenAI and Anthropic models through your own API key.`,
       },
       {
         q: "How are AI tokens counted?",
@@ -278,10 +279,10 @@ export const PRODUCT_PAGES: MarketingPage[] = [
     navBlurb: "Track WhatsApp leads from enquiry to paid",
     seoTitle: "WhatsApp CRM with Sales Pipelines and Deals",
     seoDescription:
-      "Turn WhatsApp chats into deals. Metawox's WhatsApp CRM gives you Kanban sales pipelines, contacts, tags, custom fields and a live dashboard.",
+      `Turn WhatsApp chats into deals. ${BRAND.name}'s WhatsApp CRM gives you Kanban sales pipelines, contacts, tags, custom fields and a live dashboard.`,
     h1: "WhatsApp CRM with sales pipelines and deals",
     intro:
-      "Metawox is a WhatsApp CRM: every chat is linked to a contact, and every enquiry can become a deal on a sales pipeline. Your team sees which leads are new, in progress or won, with the conversation attached.",
+      `${BRAND.name} is a WhatsApp CRM: every chat is linked to a contact, and every enquiry can become a deal on a sales pipeline. Your team sees which leads are new, in progress or won, with the conversation attached.`,
     sections: [
       {
         heading: "Manage WhatsApp leads in a sales pipeline",
@@ -318,7 +319,7 @@ export const PRODUCT_PAGES: MarketingPage[] = [
       },
       {
         q: "Can I import my existing contacts?",
-        a: "Yes. Import contacts from a CSV file. Metawox removes duplicates on import.",
+        a: `Yes. Import contacts from a CSV file. ${BRAND.name} removes duplicates on import.`,
       },
     ],
     related: ["shared-inbox", "broadcasts", "automations"],
@@ -329,14 +330,14 @@ export const PRODUCT_PAGES: MarketingPage[] = [
     navBlurb: "REST API, webhooks and an MCP server",
     seoTitle: "WhatsApp CRM API, Webhooks and MCP Server",
     seoDescription:
-      "Build on Metawox with a public REST API, scoped API keys, outgoing webhooks and an MCP server for AI assistants like Claude.",
+      `Build on ${BRAND.name} with a public REST API, scoped API keys, outgoing webhooks and an MCP server for AI assistants like Claude.`,
     h1: "WhatsApp CRM API, webhooks and MCP server for developers",
     intro:
-      "Metawox includes a public REST API with scoped, revocable API keys, outgoing webhooks for events, and an MCP server that lets AI assistants work with your CRM.",
+      `${BRAND.name} includes a public REST API with scoped, revocable API keys, outgoing webhooks for events, and an MCP server that lets AI assistants work with your CRM.`,
     sections: [
       {
         heading: "Public REST API",
-        body: "Read and update your CRM data from your own systems. The developer portal at metawox.com/developers has every call with examples.",
+        body: `Read and update your CRM data from your own systems. The developer portal at ${BRAND.domain}/developers has every call with examples.`,
         points: [
           { title: "Scoped API keys", body: "Create keys with only the permissions each integration needs, and revoke them any time." },
           { title: "Messages, contacts and broadcasts", body: "Send WhatsApp messages and templates, keep contacts in step and launch broadcasts from your own systems." },
@@ -348,8 +349,8 @@ export const PRODUCT_PAGES: MarketingPage[] = [
         body: "Send events to your own systems as they happen, and verify them with signatures.",
         points: [
           { title: "Event webhooks", body: "Get new messages, delivery updates and new conversations as they happen." },
-          { title: "Signed requests", body: "Check that each request really came from Metawox." },
-          { title: "Your stack", body: "Connect Metawox to your ERP, billing or internal tools." },
+          { title: "Signed requests", body: `Check that each request really came from ${BRAND.name}.` },
+          { title: "Your stack", body: `Connect ${BRAND.name} to your ERP, billing or internal tools.` },
         ],
       },
       {
@@ -364,12 +365,12 @@ export const PRODUCT_PAGES: MarketingPage[] = [
     ],
     faqs: [
       {
-        q: "Does Metawox have an API?",
-        a: "Yes. Metawox has a public REST API with scoped API keys, plus outgoing webhooks and an MCP server.",
+        q: `Does ${BRAND.name} have an API?`,
+        a: `Yes. ${BRAND.name} has a public REST API with scoped API keys, plus outgoing webhooks and an MCP server.`,
       },
       {
         q: "What is an MCP server?",
-        a: "The Model Context Protocol is an open standard that lets AI assistants use tools and data. Metawox's MCP server lets assistants like Claude work with your CRM.",
+        a: `The Model Context Protocol is an open standard that lets AI assistants use tools and data. ${BRAND.name}'s MCP server lets assistants like Claude work with your CRM.`,
       },
     ],
     related: ["automations", "ai-agent", "sales-crm"],
@@ -388,14 +389,14 @@ export const SOLUTION_PAGES: SolutionPage[] = [
     navBlurb: "Orders, offers and support on WhatsApp",
     seoTitle: "WhatsApp CRM for Retail, Ecommerce and D2C Brands",
     seoDescription:
-      "Handle order questions, send offers and answer delivery and return FAQs on WhatsApp with Metawox's shared inbox, broadcasts and AI agent.",
+      `Handle order questions, send offers and answer delivery and return FAQs on WhatsApp with ${BRAND.name}'s shared inbox, broadcasts and AI agent.`,
     h1: "WhatsApp CRM for retail, ecommerce and D2C brands",
     intro:
-      "Retail and D2C brands use Metawox to answer stock, delivery and return questions from one WhatsApp inbox, broadcast new arrivals and offers, and let an AI agent handle repeat questions.",
+      `Retail and D2C brands use ${BRAND.name} to answer stock, delivery and return questions from one WhatsApp inbox, broadcast new arrivals and offers, and let an AI agent handle repeat questions.`,
     sections: [
       {
         heading: "Sell and support on WhatsApp",
-        body: "Shoppers ask before they buy and after they order. Metawox keeps both in one place.",
+        body: `Shoppers ask before they buy and after they order. ${BRAND.name} keeps both in one place.`,
         points: [
           { title: "Pre-sale questions", body: "Answer size, stock and price questions quickly from a shared inbox." },
           { title: "Order support", body: "Handle delivery and return questions with quick replies and AI." },
@@ -406,7 +407,7 @@ export const SOLUTION_PAGES: SolutionPage[] = [
     faqs: [
       {
         q: "Can I send offers to my customers on WhatsApp?",
-        a: "Yes, to customers who opted in, using Meta-approved marketing templates sent as a Metawox broadcast.",
+        a: `Yes, to customers who opted in, using Meta-approved marketing templates sent as a ${BRAND.name} broadcast.`,
       },
     ],
     related: ["broadcasts", "ai-agent", "shared-inbox"],
@@ -418,14 +419,14 @@ export const SOLUTION_PAGES: SolutionPage[] = [
     navBlurb: "Enquiries, admissions and fee reminders",
     seoTitle: "WhatsApp CRM for Coaching Institutes and Education",
     seoDescription:
-      "Capture course enquiries with chat flows, track admissions in a pipeline and send fee reminders on WhatsApp with Metawox.",
+      `Capture course enquiries with chat flows, track admissions in a pipeline and send fee reminders on WhatsApp with ${BRAND.name}.`,
     h1: "WhatsApp CRM for coaching institutes and education",
     intro:
-      "Coaching institutes and schools use Metawox to capture course enquiries with chat flows, track each student from enquiry to enrolment in a pipeline, and send fee and class reminders on WhatsApp.",
+      `Coaching institutes and schools use ${BRAND.name} to capture course enquiries with chat flows, track each student from enquiry to enrolment in a pipeline, and send fee and class reminders on WhatsApp.`,
     sections: [
       {
         heading: "Turn course enquiries into admissions",
-        body: "Enquiries spike after every ad or result. Metawox makes sure each one gets a follow-up.",
+        body: `Enquiries spike after every ad or result. ${BRAND.name} makes sure each one gets a follow-up.`,
         points: [
           { title: "Enquiry flows", body: "Collect the student's name, class and course of interest." },
           { title: "Admissions pipeline", body: "Track every lead from new enquiry to enrolled." },
@@ -436,7 +437,7 @@ export const SOLUTION_PAGES: SolutionPage[] = [
     faqs: [
       {
         q: "Can counsellors share one WhatsApp number?",
-        a: "Yes. Every counsellor signs in to Metawox and replies from the institute's one WhatsApp Business number, with chats assigned to them.",
+        a: `Yes. Every counsellor signs in to ${BRAND.name} and replies from the institute's one WhatsApp Business number, with chats assigned to them.`,
       },
     ],
     related: ["automations", "sales-crm", "broadcasts"],
@@ -448,10 +449,10 @@ export const SOLUTION_PAGES: SolutionPage[] = [
     navBlurb: "Leads, site visits and agent assignment",
     seoTitle: "WhatsApp CRM for Real Estate Agents and Builders",
     seoDescription:
-      "Tag property leads by project and budget, assign them to agents and send site visit reminders on WhatsApp with Metawox.",
+      `Tag property leads by project and budget, assign them to agents and send site visit reminders on WhatsApp with ${BRAND.name}.`,
     h1: "WhatsApp CRM for real estate agents and builders",
     intro:
-      "Real estate teams use Metawox to tag WhatsApp leads by project and budget, assign them to the right agent, and send reminders before site visits, with every lead tracked in a pipeline.",
+      `Real estate teams use ${BRAND.name} to tag WhatsApp leads by project and budget, assign them to the right agent, and send reminders before site visits, with every lead tracked in a pipeline.`,
     sections: [
       {
         heading: "Respond to property leads before competitors do",
@@ -478,14 +479,14 @@ export const SOLUTION_PAGES: SolutionPage[] = [
     navBlurb: "Appointments, reminders and follow-ups",
     seoTitle: "WhatsApp for Clinics: Appointments and Reminders",
     seoDescription:
-      "Confirm appointments, send reminders and answer timing and fee questions on WhatsApp from one shared front-desk inbox with Metawox.",
+      `Confirm appointments, send reminders and answer timing and fee questions on WhatsApp from one shared front-desk inbox with ${BRAND.name}.`,
     h1: "WhatsApp for clinics: appointments, reminders and follow-ups",
     intro:
-      "Clinics and wellness centres use Metawox so front-desk staff share one WhatsApp number to confirm appointments, send reminders and answer questions about timings and fees.",
+      `Clinics and wellness centres use ${BRAND.name} so front-desk staff share one WhatsApp number to confirm appointments, send reminders and answer questions about timings and fees.`,
     sections: [
       {
         heading: "Run your front desk on WhatsApp",
-        body: "Patients book and reschedule on WhatsApp. Metawox keeps those chats off personal phones.",
+        body: `Patients book and reschedule on WhatsApp. ${BRAND.name} keeps those chats off personal phones.`,
         points: [
           { title: "Appointment confirmations", body: "Send a utility template to confirm each booking." },
           { title: "Reminders", body: "Automated reminders reduce missed appointments." },
@@ -508,14 +509,14 @@ export const SOLUTION_PAGES: SolutionPage[] = [
     navBlurb: "Packages, bookings and payment reminders",
     seoTitle: "WhatsApp CRM for Travel Agencies and Tour Operators",
     seoDescription:
-      "Share packages, track bookings as deals and send payment and document reminders on WhatsApp with Metawox.",
+      `Share packages, track bookings as deals and send payment and document reminders on WhatsApp with ${BRAND.name}.`,
     h1: "WhatsApp CRM for travel agencies and tour operators",
     intro:
-      "Travel agencies use Metawox to broadcast seasonal packages, keep long planning chats attached to each booking as a deal, and send payment and document reminders before departure.",
+      `Travel agencies use ${BRAND.name} to broadcast seasonal packages, keep long planning chats attached to each booking as a deal, and send payment and document reminders before departure.`,
     sections: [
       {
         heading: "From enquiry to departure on WhatsApp",
-        body: "Trips take many messages to plan. Metawox keeps them organised by booking.",
+        body: `Trips take many messages to plan. ${BRAND.name} keeps them organised by booking.`,
         points: [
           { title: "Package broadcasts", body: "Send seasonal offers to past travellers who opted in." },
           { title: "Bookings as deals", body: "Track each trip's value and stage in a pipeline." },
@@ -538,14 +539,14 @@ export const SOLUTION_PAGES: SolutionPage[] = [
     navBlurb: "Bookings, no-show reminders and reviews",
     seoTitle: "WhatsApp Booking and Reminders for Salons and Local Services",
     seoDescription:
-      "Share prices and slots with an AI agent, send booking reminders and ask for reviews on WhatsApp with Metawox.",
+      `Share prices and slots with an AI agent, send booking reminders and ask for reviews on WhatsApp with ${BRAND.name}.`,
     h1: "WhatsApp bookings and reminders for salons and local services",
     intro:
-      "Salons, studios and local service businesses use Metawox to answer price and slot questions with an AI agent, send booking reminders that cut no-shows, and ask happy customers for reviews.",
+      `Salons, studios and local service businesses use ${BRAND.name} to answer price and slot questions with an AI agent, send booking reminders that cut no-shows, and ask happy customers for reviews.`,
     sections: [
       {
         heading: "Never miss a booking message",
-        body: "Bookings arrive while you are with a customer. Metawox keeps them organised until you are free.",
+        body: `Bookings arrive while you are with a customer. ${BRAND.name} keeps them organised until you are free.`,
         points: [
           { title: "AI answers", body: "Share prices and services from your knowledge base." },
           { title: "Reminders", body: "Automated reminders before each appointment." },
@@ -555,7 +556,7 @@ export const SOLUTION_PAGES: SolutionPage[] = [
     ],
     faqs: [
       {
-        q: "Is Metawox too complex for a small business?",
+        q: `Is ${BRAND.name} too complex for a small business?`,
         a: "No. Starter is built for one or two people, and setup takes an afternoon.",
       },
     ],
@@ -571,11 +572,11 @@ export const SOLUTION_PAGES: SolutionPage[] = [
       "Give your sales team one WhatsApp inbox, a deal pipeline and automated follow-ups so no lead goes cold.",
     h1: "WhatsApp for sales teams: leads, follow-ups and pipelines",
     intro:
-      "Sales teams use Metawox to assign every WhatsApp lead to an owner, track it on a pipeline, and automate follow-ups so no enquiry goes cold.",
+      `Sales teams use ${BRAND.name} to assign every WhatsApp lead to an owner, track it on a pipeline, and automate follow-ups so no enquiry goes cold.`,
     sections: [
       {
         heading: "Close more deals on WhatsApp",
-        body: "Buyers prefer WhatsApp. Metawox gives sales teams the structure of a CRM inside it.",
+        body: `Buyers prefer WhatsApp. ${BRAND.name} gives sales teams the structure of a CRM inside it.`,
         points: [
           { title: "Lead ownership", body: "Assign leads and see who is working on what." },
           { title: "Pipelines", body: "Move deals through your stages with the chat attached." },
@@ -598,14 +599,14 @@ export const SOLUTION_PAGES: SolutionPage[] = [
     navBlurb: "Broadcasts, segments and templates",
     seoTitle: "WhatsApp Marketing for Teams: Broadcasts and Segments",
     seoDescription:
-      "Plan WhatsApp campaigns with segments, approved templates and delivery and read reports in Metawox.",
+      `Plan WhatsApp campaigns with segments, approved templates and delivery and read reports in ${BRAND.name}.`,
     h1: "WhatsApp marketing for teams: broadcasts and segments",
     intro:
-      "Marketing teams use Metawox to segment contacts with tags and fields, create and get templates approved, and send WhatsApp broadcasts with per-person delivery and read reports.",
+      `Marketing teams use ${BRAND.name} to segment contacts with tags and fields, create and get templates approved, and send WhatsApp broadcasts with per-person delivery and read reports.`,
     sections: [
       {
         heading: "Run WhatsApp campaigns that reach people",
-        body: "Your customers already read WhatsApp every day. Metawox helps you reach them responsibly, with their permission.",
+        body: `Your customers already read WhatsApp every day. ${BRAND.name} helps you reach them responsibly, with their permission.`,
         points: [
           { title: "Segments", body: "Target by tags and custom fields." },
           { title: "Templates", body: "Create, submit and track Meta approval." },
@@ -631,7 +632,7 @@ export const SOLUTION_PAGES: SolutionPage[] = [
       "Answer customer support on WhatsApp faster with a shared inbox, quick replies, AI answers from your knowledge base and live response-time tracking.",
     h1: "WhatsApp customer support software for teams",
     intro:
-      "Support teams use Metawox to answer WhatsApp tickets from a shared inbox, reply faster with quick replies and AI, and track response times on a live dashboard.",
+      `Support teams use ${BRAND.name} to answer WhatsApp tickets from a shared inbox, reply faster with quick replies and AI, and track response times on a live dashboard.`,
     sections: [
       {
         heading: "Faster WhatsApp support, without more staff",
@@ -659,16 +660,16 @@ export const SOLUTION_PAGES: SolutionPage[] = [
 
 export const GENERAL_FAQS: Faq[] = [
   {
-    q: "What is Metawox?",
-    a: "Metawox is a WhatsApp CRM and shared team inbox for growing businesses. It brings WhatsApp chats, broadcasts, automations, an AI agent and sales pipelines into one product, built on the official WhatsApp Business Platform.",
+    q: `What is ${BRAND.name}?`,
+    a: `${BRAND.name} is a WhatsApp CRM and shared team inbox for growing businesses. It brings WhatsApp chats, broadcasts, automations, an AI agent and sales pipelines into one product, built on the official WhatsApp Business Platform.`,
   },
   {
     q: "Do I need the WhatsApp Business API?",
-    a: "Yes. Metawox runs on Meta's official WhatsApp Business Platform, so your number is not at risk the way it is with unofficial tools. We guide you through connecting it.",
+    a: `Yes. ${BRAND.name} runs on Meta's official WhatsApp Business Platform, so your number is not at risk the way it is with unofficial tools. We guide you through connecting it.`,
   },
   {
     q: "Who pays for WhatsApp messages?",
-    a: "Meta charges per delivered template message and bills your own WhatsApp Business account. Metawox adds a platform fee of 10% of Meta's rate on each template message, paid from your Metawox message wallet. You see both before you send. Each number also gets 1,000 free replies a month inside the 24-hour window; Meta charges for replies after that.",
+    a: `Meta charges per delivered template message and bills your own WhatsApp Business account. ${BRAND.name} adds a platform fee of 10% of Meta's rate on each template message, paid from your ${BRAND.name} message wallet. You see both before you send. Each number also gets 1,000 free replies a month inside the 24-hour window; Meta charges for replies after that.`,
   },
   {
     q: "Can I keep my current WhatsApp number?",
@@ -680,7 +681,7 @@ export const GENERAL_FAQS: Faq[] = [
   },
   {
     q: "Which AI does the AI agent use?",
-    a: "Use Metawox AI and pay by tokens from your AI wallet (1 credit = 1,000 tokens), or connect your own OpenAI or Anthropic key, stored encrypted, and pay the provider directly.",
+    a: `Use ${BRAND.name} AI and pay by tokens from your AI wallet (1 credit = 1,000 tokens), or connect your own OpenAI or Anthropic key, stored encrypted, and pay the provider directly.`,
   },
   {
     q: "Is my customers' data safe?",
@@ -688,7 +689,7 @@ export const GENERAL_FAQS: Faq[] = [
   },
   {
     q: "Can I see a demo first?",
-    a: "Yes. Message us on WhatsApp and we will show you Metawox with your own use case.",
+    a: `Yes. Message us on WhatsApp and we will show you ${BRAND.name} with your own use case.`,
   },
   {
     q: "Can I cancel any time?",
@@ -698,15 +699,15 @@ export const GENERAL_FAQS: Faq[] = [
 
 export const PRICING_FAQS: Faq[] = [
   {
-    q: "How much does WhatsApp Business API cost with Metawox?",
-    a: "Three parts: your Metawox plan; Meta's per-message charges, which Meta bills to your own WhatsApp Business account; and Metawox's platform fee of 10% of Meta's rate per template message, paid from your message wallet. Metawox AI is paid by tokens from a separate AI wallet, or by your own AI key.",
+    q: `How much does WhatsApp Business API cost with ${BRAND.name}?`,
+    a: `Three parts: your ${BRAND.name} plan; Meta's per-message charges, which Meta bills to your own WhatsApp Business account; and ${BRAND.name}'s platform fee of 10% of Meta's rate per template message, paid from your message wallet. ${BRAND.name} AI is paid by tokens from a separate AI wallet, or by your own AI key.`,
   },
   {
     q: "What are the message wallet and the AI wallet?",
-    a: "Two separate prepaid balances in Metawox. The message wallet pays Metawox's platform fee on template messages; sending pauses when it is empty. The AI wallet pays for Metawox AI by tokens used; AI pauses when it is empty. Keeping them apart means each cost is clear and one never uses the other's balance. The minimum recharge is ₹500.",
+    a: `Two separate prepaid balances in ${BRAND.name}. The message wallet pays ${BRAND.name}'s platform fee on template messages; sending pauses when it is empty. The AI wallet pays for ${BRAND.name} AI by tokens used; AI pauses when it is empty. Keeping them apart means each cost is clear and one never uses the other's balance. The minimum recharge is ₹500.`,
   },
   {
-    q: "Why is Metawox AI charged by tokens and not per reply?",
+    q: `Why is ${BRAND.name} AI charged by tokens and not per reply?`,
     a: "So you only pay for what each reply uses. A quick answer costs less than a long one. 1 credit = 1,000 tokens, counting what the AI reads plus what it writes, the same way OpenAI, Anthropic and Google count usage. Every reply is listed in your AI wallet with its token count.",
   },
   {

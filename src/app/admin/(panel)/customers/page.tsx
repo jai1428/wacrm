@@ -12,6 +12,7 @@ import {
   requestTime,
 } from '@/lib/admin/data'
 import { Empty, PageHeader, StatusPill, Td, Th, inputClass, primaryButtonClass } from '../ui'
+import { BRAND } from '@/lib/brand'
 
 export const metadata = { title: 'Customers' }
 
@@ -54,7 +55,7 @@ export default async function CustomersPage({
 
   return (
     <>
-      <PageHeader title="Customers" lead="Every workspace on Metawox, with its plan, WhatsApp connection and usage." />
+      <PageHeader title="Customers" lead={`Every workspace on ${BRAND.name}, with its plan, WhatsApp connection and usage.`} />
 
       <div className="flex flex-wrap items-center gap-3">
         <form action="/admin/customers" method="get" className="flex min-w-[280px] flex-1 gap-2">

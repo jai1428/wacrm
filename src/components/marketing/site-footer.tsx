@@ -8,6 +8,7 @@ import {
   PRODUCT_PAGES,
   SOLUTION_PAGES,
 } from "@/content/marketing";
+import { BRAND } from "@/lib/brand";
 
 type FooterLink = { href: string; label: string; external?: boolean };
 
@@ -110,8 +111,8 @@ export function SiteFooter() {
 
         <div className="mt-12">
           <Image
-            src="/metawox-logo.png"
-            alt="Metawox"
+            src={BRAND.logo.light}
+            alt={BRAND.name}
             width={1200}
             height={202}
             className="h-auto w-full max-w-[560px] opacity-90"
@@ -120,7 +121,7 @@ export function SiteFooter() {
 
         <div className="mt-8 flex flex-col gap-3 border-t border-border py-6 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between">
           <p>
-            © {year} {COMPANY_NAME}. Metawox is a product of {COMPANY_NAME}. All rights reserved.
+            © {year} {COMPANY_NAME}. {BRAND.name} is a product of {COMPANY_NAME}. All rights reserved.
           </p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li>

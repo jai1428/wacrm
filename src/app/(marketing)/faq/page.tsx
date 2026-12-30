@@ -1,11 +1,12 @@
 import { pageMetadata } from "@/components/marketing/feature-page";
 import { Breadcrumbs, CtaBand, FaqList, JsonLd, breadcrumbSchema, faqSchema } from "@/components/marketing/blocks";
 import { GENERAL_FAQS, PRICING_FAQS, PRODUCT_PAGES, type Faq } from "@/content/marketing";
+import { BRAND } from "@/lib/brand";
 
 export const metadata = pageMetadata({
   title: "WhatsApp CRM and WhatsApp Business API FAQs",
   description:
-    "Answers to common questions about Metawox, the WhatsApp Business API, message charges, broadcasts, automation, the AI agent and pricing.",
+    `Answers to common questions about ${BRAND.name}, the WhatsApp Business API, message charges, broadcasts, automation, the AI agent and pricing.`,
   path: "/faq",
 });
 
@@ -15,7 +16,7 @@ const CRUMBS = [
 ];
 
 const SECTIONS: { id: string; heading: string; faqs: Faq[] }[] = [
-  { id: "general", heading: "About Metawox and the WhatsApp Business API", faqs: GENERAL_FAQS },
+  { id: "general", heading: `About ${BRAND.name} and the WhatsApp Business API`, faqs: GENERAL_FAQS },
   { id: "pricing", heading: "Pricing and billing", faqs: PRICING_FAQS },
   ...PRODUCT_PAGES.map((p) => ({ id: p.slug, heading: p.navLabel, faqs: p.faqs })),
 ];
@@ -33,7 +34,7 @@ export default function FaqPage() {
             WhatsApp CRM frequently asked questions
           </h1>
           <p className="mt-5 text-lg leading-8 text-muted-foreground">
-            Straight answers about Metawox, the official WhatsApp Business API, message charges and how each
+            Straight answers about {BRAND.name}, the official WhatsApp Business API, message charges and how each
             feature works. Can&apos;t find yours? Message us on WhatsApp and a person will reply.
           </p>
           <nav aria-label="FAQ sections" className="mt-8 flex flex-wrap gap-2 text-sm">

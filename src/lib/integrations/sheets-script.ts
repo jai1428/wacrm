@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand'
 /**
  * Google Sheets → Metawox without any Google app review (roadmap #28):
  * a small Apps Script the customer pastes into their sheet. Every minute
@@ -8,7 +9,7 @@
 export function sheetsScript(webhookUrl: string, sheetName = ''): string {
   const url = JSON.stringify(webhookUrl)
   const sheet = JSON.stringify(sheetName)
-  return `// Metawox: send new rows of this sheet to WhatsApp.
+  return `// ${BRAND.name}: send new rows of this sheet to WhatsApp.
 // 1. Extensions > Apps Script, paste this, click Save.
 // 2. Pick "setup" in the function list and click Run (allow access once).
 // New rows are sent every minute. Rows already in the sheet are skipped.

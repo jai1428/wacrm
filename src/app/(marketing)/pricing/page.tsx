@@ -12,11 +12,12 @@ import {
 } from "@/components/marketing/blocks";
 import { PRICING_FAQS } from "@/content/marketing";
 import { SHOW_PRICES } from "@/lib/plans";
+import { BRAND } from "@/lib/brand";
 
 export const metadata = pageMetadata({
   title: "WhatsApp CRM Pricing and WhatsApp Business API Charges",
   description:
-    "Compare Metawox plans for small teams to growing businesses. See what is included, how Meta's WhatsApp Business API message charges work, and start a 14-day free trial.",
+    `Compare ${BRAND.name} plans for small teams to growing businesses. See what is included, how Meta's WhatsApp Business API message charges work, and start a 14-day free trial.`,
   path: "/pricing",
 });
 
@@ -90,20 +91,20 @@ export default function PricingPage() {
           </h1>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">
             {SHOW_PRICES
-              ? "Pick a Metawox plan for your team size. Prices are per month, before 18% GST. Meta bills WhatsApp message charges to your own account, and Metawox's per-message fee comes from your message wallet."
-              : "Metawox has three plans, Starter, Growth and Pro, sized by team and features. Launch prices are coming soon: start a free trial today and we will share prices before your trial ends. Messages and AI are paid separately, from two prepaid wallets, so plan prices never hide usage costs."}
+              ? `Pick a ${BRAND.name} plan for your team size. Prices are per month, before 18% GST. Meta bills WhatsApp message charges to your own account, and ${BRAND.name}'s per-message fee comes from your message wallet.`
+              : `${BRAND.name} has three plans, Starter, Growth and Pro, sized by team and features. Launch prices are coming soon: start a free trial today and we will share prices before your trial ends. Messages and AI are paid separately, from two prepaid wallets, so plan prices never hide usage costs.`}
           </p>
-          <h2 className="sr-only">Metawox plans</h2>
+          <h2 className="sr-only">{BRAND.name} plans</h2>
           <PlanCards />
         </div>
       </section>
 
       <section className="py-16">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Compare Metawox plans</h2>
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Compare {BRAND.name} plans</h2>
           <div className="mt-8 overflow-x-auto rounded-2xl ring-1 ring-border">
             <table className="w-full min-w-[640px] text-sm">
-              <caption className="sr-only">Features included in each Metawox plan</caption>
+              <caption className="sr-only">Features included in each {BRAND.name} plan</caption>
               <thead className="bg-muted/60">
                 <tr>
                   <th scope="col" className="px-5 py-4 text-left font-semibold">Feature</th>
@@ -142,16 +143,16 @@ export default function PricingPage() {
             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">How WhatsApp Business API charges work</h2>
             <p className="mt-3 leading-7 text-muted-foreground">
               Meta bills its message charges to your own WhatsApp Business account, at Meta&apos;s published rates.
-              On each template message, Metawox adds a platform fee of 10% of Meta&apos;s rate, paid from your
-              Metawox message wallet. Before a broadcast you see both: what Meta will charge and the Metawox fee.
+              On each template message, {BRAND.name} adds a platform fee of 10% of Meta&apos;s rate, paid from your
+              {BRAND.name} message wallet. Before a broadcast you see both: what Meta will charge and the {BRAND.name} fee.
             </p>
             <h3 className="mt-6 font-semibold">Two wallets, kept apart</h3>
             <p className="mt-1 text-sm leading-6 text-muted-foreground">
-              The message wallet pays the Metawox fee on template messages. The AI wallet pays for Metawox AI.
+              The message wallet pays the {BRAND.name} fee on template messages. The AI wallet pays for {BRAND.name} AI.
               Each pauses its own sending when empty, and neither can use the other&apos;s balance. Using your own AI
               key? Then AI needs no wallet. The minimum recharge is ₹500.
             </p>
-            <h3 className="mt-6 font-semibold">Metawox AI is charged by tokens</h3>
+            <h3 className="mt-6 font-semibold">{BRAND.name} AI is charged by tokens</h3>
             <p className="mt-1 text-sm leading-6 text-muted-foreground">
               1 credit = 1,000 tokens. Each reply counts what the AI reads (your instructions, the matching parts of
               your knowledge base and the recent chat) plus what it writes, the way OpenAI, Anthropic and Google count

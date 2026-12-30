@@ -33,6 +33,7 @@ import { asShipping, GENERIC_SHIPPING, resolveShipment, SHIP_STAGES, SHIPROCKET_
 import { asStore, newStoreConfig, STORE_EVENTS } from '@/lib/integrations/store';
 import { createClient } from '@/lib/supabase/client';
 import { cn } from '@/lib/utils';
+import { BRAND } from '@/lib/brand';
 
 interface Hook {
   id: string;
@@ -243,7 +244,7 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
       ? { time: formatBookingTime(previewBooking.startAt, mapping.booking.time_zone), title: previewBooking.title, link: previewBooking.link }
       : undefined;
   const preview = mapping && hook?.sample_payload ? resolveRequest(hook.sample_payload, mapping, bookingCtx) : null;
-  const url = hook ? `${typeof window !== 'undefined' ? window.location.origin : 'https://metawox.com'}/api/hooks/${hook.path_id}` : '';
+  const url = hook ? `${typeof window !== 'undefined' ? window.location.origin : BRAND.url}/api/hooks/${hook.path_id}` : '';
 
   if (!isAdmin) {
     return <p className="py-8 text-center text-sm text-muted-foreground">{t('adminsOnly')}</p>;

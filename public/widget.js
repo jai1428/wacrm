@@ -1,7 +1,7 @@
 /*!
- * Metawox WhatsApp chat button - https://metawox.com
- * Paste the code from Metawox > Settings > Links, QR & widget into your site.
- * <script src="https://metawox.com/widget.js" data-phone="919800000000" async></script>
+ * WhatsApp chat button.
+ * Paste the code from Links & QR > Website chat button into your site.
+ * <script src="https://YOUR-APP-DOMAIN/widget.js" data-phone="919800000000" async></script>
  * Options: data-message, data-greeting, data-button, data-color (#rrggbb),
  * data-position (right|left), data-delay (seconds before the greeting shows).
  */
@@ -18,7 +18,7 @@
 
   var phone = String(opt('phone', '')).replace(/\D/g, '');
   if (!/^[0-9]{8,15}$/.test(phone)) {
-    if (window.console) console.warn('[Metawox] data-phone is missing or not a full number with country code.');
+    if (window.console) console.warn('[chat button] data-phone is missing or not a full number with country code.');
     return;
   }
   var message = opt('message', '');

@@ -4,6 +4,7 @@ import { supabaseAdmin } from '@/lib/ai/admin-client'
 import { getCurrentAccount, toErrorResponse } from '@/lib/auth/account'
 import { pushToUser } from '@/lib/push/server'
 import { checkRateLimit } from '@/lib/rate-limit'
+import { BRAND } from '@/lib/brand'
 
 /** POST /api/push/test: a test notification to all of the caller's devices. */
 export async function POST() {
@@ -13,7 +14,7 @@ export async function POST() {
       return NextResponse.json({ error: 'Wait a minute before sending another test.' }, { status: 429 })
     }
     const sent = await pushToUser(supabaseAdmin(), userId, {
-      title: 'Metawox',
+      title: BRAND.name,
       body: 'Notifications are working on this device.',
       url: '/notifications',
       tag: 'test',

@@ -10,6 +10,7 @@ import { AiError, type ChatMessage } from '@/lib/ai/types'
 import { getT } from '@/lib/i18n/translate'
 import { supabaseAdmin } from '@/lib/ai/admin-client'
 import { chargeAiTokens, hasAiBalance } from '@/lib/wallets/server'
+import { BRAND } from '@/lib/brand'
 
 const t = getT('Api')
 
@@ -81,7 +82,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error:
-            'Your AI wallet is empty, so Metawox AI is paused. Recharge in Settings > Wallets to continue.',
+            `Your AI wallet is empty, so ${BRAND.name} AI is paused. Recharge in Settings > Wallets to continue.`,
           code: 'ai_wallet_empty',
         },
         { status: 402 },
