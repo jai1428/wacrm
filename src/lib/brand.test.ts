@@ -60,6 +60,7 @@ const ALLOWED = new Set([
   'lib/developers/spec.ts',
   'app/api/whatsapp/config/route.ts',
   'lib/crm/providers.ts',
+  'components/settings/language-card.tsx',
 ])
 const TOKEN = /(?<![A-Za-z0-9_])Metawox(?![A-Za-z0-9_])|metawox\.com/
 

@@ -25,7 +25,7 @@ website chat credit and all 11 languages read them from there.
 3. **Colours**: the app's default theme is the `metawox` block in
    `src/app/globals.css` (light and dark). Change its colour values;
    keep the id `metawox`, because people's saved theme choice uses it.
-4. **Ten files still write the name or domain directly.** Search and
+4. **Twelve files still write the name or domain directly.** Search and
    replace `Metawox` and `metawox.com` in them (user-facing text only,
    not identifiers like `isMetawox` or `provider === 'metawox'`). They
    are listed at the top of `src/lib/brand.test.ts`:
@@ -39,6 +39,9 @@ website chat credit and all 11 languages read them from there.
    - `src/lib/instagram/api.ts`
    - `src/lib/crm/providers.ts`
    - `src/lib/developers/spec.ts`
+   - `src/components/settings/language-card.tsx` (14 languages)
+   - `public/chat.js`: the "Chat by Metawox" credit under the website
+     chat (it can use `cfg.brand`, which `/api/webchat/[id]` already sends)
 5. Run `vitest run src/lib/brand.test.ts`. It fails if any screen
    writes the name or domain directly instead of using `BRAND`.
 
