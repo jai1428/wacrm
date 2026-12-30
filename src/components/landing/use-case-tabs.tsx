@@ -3,6 +3,7 @@
 import { useId, useRef, useState } from "react";
 import Link from "next/link";
 import { Check } from "lucide-react";
+import { BRAND } from "@/lib/brand";
 
 type UseCase = {
   id: string;
@@ -85,7 +86,7 @@ const USE_CASES: UseCase[] = [
     href: "/solutions/local-services",
     label: "Salons and local services",
     scenario:
-      "Bookings, reschedules and price questions come in while you are with a customer. Metawox keeps them organised until you are free.",
+      `Bookings, reschedules and price questions come in while you are with a customer. ${BRAND.name} keeps them organised until you are free.`,
     steps: [
       "AI agent shares prices and open slots from your knowledge base",
       "Reminders reduce no-shows",
@@ -179,7 +180,7 @@ export function UseCaseTabs() {
             href={current.href}
             className="mt-6 inline-flex text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            See how {lowerFirst(current.label)} use Metawox
+            See how {lowerFirst(current.label)} use {BRAND.name}
           </Link>
         </div>
       ))}

@@ -13,6 +13,7 @@ import { setInternalWorkspace, walletTopup } from '../../actions'
 import { loadAiPlanCredits } from '@/lib/wallets/server'
 import { Panel, buttonClass, inputClass } from '../../ui'
 import { formatDateTime } from '@/lib/admin/data'
+import { BRAND } from '@/lib/brand'
 
 interface LedgerRow {
   id: string
@@ -44,7 +45,7 @@ export async function WalletPanel({ accountId, canRecharge }: { accountId: strin
   const internal = Boolean(sub.data?.is_internal)
   const per = settings.tokensPerCredit
   const rows = (ledger.data ?? []) as LedgerRow[]
-  const aiMode = aiCfg.data?.provider === 'metawox' ? 'Metawox AI' : aiCfg.data ? 'Own key' : 'Not set up'
+  const aiMode = aiCfg.data?.provider === 'metawox' ? `${BRAND.name} AI` : aiCfg.data ? 'Own key' : 'Not set up'
 
   const show = (kind: WalletKind) => {
     const w = wallets[kind]
@@ -82,10 +83,10 @@ export async function WalletPanel({ accountId, canRecharge }: { accountId: strin
           <input type="hidden" name="accountId" value={accountId} />
           <input type="hidden" name="internal" value={internal ? 'false' : 'true'} />
           <span>
-            <span className="font-medium">{internal ? 'Metawox team workspace' : 'Customer workspace'}</span>
+            <span className="font-medium">{internal ? `${BRAND.name} team workspace` : 'Customer workspace'}</span>
             <span className="block text-xs text-muted-foreground">
               {internal
-                ? 'No template fees; may use Metawox WhatsApp numbers.'
+                ? `No template fees; may use ${BRAND.name} WhatsApp numbers.`
                 : 'Pays template fees; must use its own WhatsApp Business account.'}
             </span>
           </span>
