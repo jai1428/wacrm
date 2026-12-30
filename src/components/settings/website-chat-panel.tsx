@@ -17,6 +17,7 @@ import { useCan } from '@/hooks/use-can';
 import { createClient } from '@/lib/supabase/client';
 import { cn } from '@/lib/utils';
 import { embedSnippet, normalizeDomain, type WebChatLine, type WebChatSettings } from '@/lib/webchat/core';
+import { BRAND } from '@/lib/brand';
 
 type Editable = Omit<WebChatSettings, 'account_id' | 'public_id'>;
 
@@ -144,7 +145,7 @@ export function WebsiteChatPanel() {
     }
   }
 
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://metawox.com';
+  const origin = typeof window !== 'undefined' ? window.location.origin : BRAND.url;
   const snippet = publicId ? embedSnippet(origin, publicId) : '';
 
   return (

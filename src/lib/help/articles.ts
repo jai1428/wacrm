@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand'
 /**
  * Help center articles (roadmap #19). Plain, short how-tos for the
  * features Metawox has today. Each section is a heading with steps or
@@ -47,7 +48,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
       {
         heading: 'Good to know',
         paragraphs: [
-          'Meta bills your WhatsApp Business account for template messages. Metawox adds a small fee per delivered template, paid from your message wallet.',
+          `Meta bills your WhatsApp Business account for template messages. ${BRAND.name} adds a small fee per delivered template, paid from your message wallet.`,
           'Your number\'s quality rating and daily sending limit are shown when you send a broadcast.',
         ],
       },
@@ -70,7 +71,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
           'Prepare a CSV with a "phone" column. Optional columns: name, email, company and tags (separate tags with commas).',
           'Go to Contacts → Import and choose the file. You see a preview first.',
           'Any other columns are listed under "Other columns in your file". Columns named like one of your fields (for example "budget") are matched for you; pick a field for the rest or leave them out.',
-          'Import. Numbers already in Metawox are skipped, and values that don\'t fit a field (like text in a date field) are left out and counted.',
+          `Import. Numbers already in ${BRAND.name} are skipped, and values that don't fit a field (like text in a date field) are left out and counted.`,
         ],
       },
     ],
@@ -122,7 +123,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
         steps: [
           'Open Links & QR in the menu.',
           'Write the message people will send, then copy the link or download the QR code.',
-          'Create short links (metawox.com/l/your-name) to count opens per poster, ad or campaign.',
+          `Create short links (${BRAND.domain}/l/your-name) to count opens per poster, ad or campaign.`,
           'Copy the website chat button snippet into your site.',
         ],
       },
@@ -147,7 +148,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
           'Open Templates in the menu.',
           'Start from the template library or write your own. The phone preview shows how it will look.',
           'Add variables like {{1}} for a name or amount, then submit it to Meta.',
-          'Approval usually takes minutes to a few hours. Its status updates in Metawox.',
+          `Approval usually takes minutes to a few hours. Its status updates in ${BRAND.name}.`,
         ],
       },
     ],
@@ -223,7 +224,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
     summary: 'Let AI sum up closed chats and nudge leads who go quiet.',
     sections: [
       {
-        paragraphs: ['Both use your AI setup in AI Agents → Setup. With Metawox AI, each use is paid from the AI wallet, and both stop when it runs out. An owner or admin turns them on under "More AI help".'],
+        paragraphs: [`Both use your AI setup in AI Agents → Setup. With ${BRAND.name} AI, each use is paid from the AI wallet, and both stop when it runs out. An owner or admin turns them on under "More AI help".`],
       },
       {
         heading: 'AI Insights',
@@ -250,7 +251,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
     sections: [
       {
         paragraphs: [
-          'When someone taps a "Send WhatsApp message" ad and messages your connected number, Metawox saves which ad it was. The contact shows the ad, and the Ads page adds up every ad.',
+          `When someone taps a "Send WhatsApp message" ad and messages your connected number, ${BRAND.name} saves which ad it was. The contact shows the ad, and the Ads page adds up every ad.`,
         ],
       },
       {
@@ -312,14 +313,14 @@ export const HELP_ARTICLES: HelpArticle[] = [
     slug: 'incoming-webhooks',
     title: 'Connect Pabbly, Zapier, Make, n8n or a website form',
     category: 'Automation',
-    summary: 'Send leads from any tool to Metawox and greet them on WhatsApp automatically.',
+    summary: `Send leads from any tool to ${BRAND.name} and greet them on WhatsApp automatically.`,
     sections: [
       {
         heading: 'Set it up once',
         steps: [
           'Open Integrations in the menu and click New webhook. Only owners and admins can do this.',
           'Copy the URL and paste it into your tool as a POST request with JSON (Pabbly: API by Pabbly; Zapier: Webhooks by Zapier; Make: HTTP; n8n: HTTP Request).',
-          'Send one test from your tool. Metawox shows every field it received.',
+          `Send one test from your tool. ${BRAND.name} shows every field it received.`,
           'Choose which field is the phone number (required), and optionally the name, email, your own fields and tags.',
           'To greet new leads, turn on Send a WhatsApp template, pick an approved template and fill its variables from the fields.',
           'Click Save. From now on every request creates or updates a contact.',
@@ -371,26 +372,26 @@ export const HELP_ARTICLES: HelpArticle[] = [
   },
   {
     slug: 'mobile-app',
-    title: 'Metawox on your phone, with notifications',
+    title: `${BRAND.name} on your phone, with notifications`,
     category: 'Getting started',
-    summary: 'Install Metawox like an app and get notified about chats, mentions and follow-ups.',
+    summary: `Install ${BRAND.name} like an app and get notified about chats, mentions and follow-ups.`,
     sections: [
       {
         heading: 'Android phones and computers',
         steps: [
-          'Open metawox.com in Chrome or Edge and sign in.',
-          'Tap Install on the banner, or open the browser menu and choose "Install Metawox" or "Add to Home screen".',
-          'Open Settings → Your profile → Metawox app and notifications, and tap Turn on. Allow notifications when asked.',
+          `Open ${BRAND.domain} in Chrome or Edge and sign in.`,
+          `Tap Install on the banner, or open the browser menu and choose "Install ${BRAND.name}" or "Add to Home screen".`,
+          `Open Settings → Your profile → ${BRAND.name} app and notifications, and tap Turn on. Allow notifications when asked.`,
           'Tap Send a test to check it works.',
         ],
       },
       {
         heading: 'iPhone and iPad',
         steps: [
-          'Open metawox.com in Safari and sign in.',
+          `Open ${BRAND.domain} in Safari and sign in.`,
           'Tap Share, then "Add to Home Screen".',
-          'Open Metawox from the new icon on your Home Screen (notifications only work from there).',
-          'Go to Settings → Your profile → Metawox app and notifications and tap Turn on.',
+          `Open ${BRAND.name} from the new icon on your Home Screen (notifications only work from there).`,
+          `Go to Settings → Your profile → ${BRAND.name} app and notifications and tap Turn on.`,
         ],
       },
       {
@@ -398,7 +399,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
         paragraphs: [
           'A chat assigned to you, someone mentioning you, a follow-up that is due, and low wallet alerts. Tapping a notification opens the chat.',
           'New customer messages in chats assigned to you, unless you switch "New messages in my chats" off for that device. Several messages in one chat update a single notification.',
-          'Each device is listed under Your devices, where you can remove it. Notifications also arrive when Metawox is closed.',
+          `Each device is listed under Your devices, where you can remove it. Notifications also arrive when ${BRAND.name} is closed.`,
         ],
       },
     ],
@@ -451,13 +452,13 @@ export const HELP_ARTICLES: HelpArticle[] = [
           'HubSpot: create a private app with the contacts read and write scopes, then paste its access key.',
           'Zoho CRM: add a Self Client in the Zoho API console, generate a code with the scope ZohoCRM.modules.ALL, then paste the client ID, client secret and code within 10 minutes. Choose whether contacts go in as Leads or Contacts.',
           'LeadSquared: paste the API host, access key and secret key from Settings → API and Webhooks.',
-          'Click Connect. Metawox checks the keys with your CRM before saving them.',
+          `Click Connect. ${BRAND.name} checks the keys with your CRM before saving them.`,
         ],
       },
       {
         heading: 'What gets synced',
         paragraphs: [
-          'Every 10 minutes, contacts added or changed in Metawox are sent to the CRM with their name, phone and email. They are matched by phone number, so an existing record is updated rather than duplicated.',
+          `Every 10 minutes, contacts added or changed in ${BRAND.name} are sent to the CRM with their name, phone and email. They are matched by phone number, so an existing record is updated rather than duplicated.`,
           'New WhatsApp messages are saved as one note per contact each run, with the time and who sent each message. Templates show their name.',
           'Only contacts changed after connecting are sent. Click "Send existing contacts too" to send everyone, 40 contacts every 10 minutes.',
         ],
@@ -465,7 +466,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
       {
         heading: 'Good to know',
         paragraphs: [
-          'Keys are stored encrypted and only the Metawox server uses them. Disconnecting deletes them; records already in your CRM stay.',
+          `Keys are stored encrypted and only the ${BRAND.name} server uses them. Disconnecting deletes them; records already in your CRM stay.`,
           'If the CRM stops accepting the keys, the error shows on the card. Connect again with new keys to resume.',
         ],
       },
@@ -499,7 +500,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
       {
         heading: 'Abandoned carts',
         paragraphs: [
-          'When a Shopify customer enters a phone number at checkout and doesn\'t order, Metawox waits the time you choose (30 minutes to a day) and sends your reminder once. If they order first, nothing is sent.',
+          `When a Shopify customer enters a phone number at checkout and doesn't order, ${BRAND.name} waits the time you choose (30 minutes to a day) and sends your reminder once. If they order first, nothing is sent.`,
           'The webhook page shows carts, reminders sent and how many ordered after the reminder. Use the "Checkout link" variable in your template, ideally as a button.',
         ],
       },
@@ -526,7 +527,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
           'Open Integrations and create a webhook, for example "Shiprocket updates".',
           'Under Connect a source, pick Shiprocket and click Use Shiprocket settings.',
           'In Shiprocket, open Settings → API → Webhooks, paste the URL, turn it on and save.',
-          'Create an API user in Shiprocket (Settings → API → Configure) and connect it here, so Metawox can find each customer\'s phone number.',
+          `Create an API user in Shiprocket (Settings → API → Configure) and connect it here, so ${BRAND.name} can find each customer's phone number.`,
           'In step 3, turn on the stages you want (Shipped, Out for delivery, Delivered, Delivery failed), pick an approved template for each and Save.',
         ],
       },
@@ -709,11 +710,11 @@ export const HELP_ARTICLES: HelpArticle[] = [
     sections: [
       {
         heading: 'Message wallet',
-        paragraphs: ['Meta charges your WhatsApp Business account for each template message. Metawox takes a small fee on top for each delivered template, from the message wallet.'],
+        paragraphs: [`Meta charges your WhatsApp Business account for each template message. ${BRAND.name} takes a small fee on top for each delivered template, from the message wallet.`],
       },
       {
         heading: 'AI wallet',
-        paragraphs: ['Pays for Metawox AI. 1 credit = 1,000 tokens. Your plan may include monthly credits, used before the wallet.'],
+        paragraphs: [`Pays for ${BRAND.name} AI. 1 credit = 1,000 tokens. Your plan may include monthly credits, used before the wallet.`],
       },
       {
         heading: 'Usage colours',
