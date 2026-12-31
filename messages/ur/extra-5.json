@@ -209,6 +209,22 @@
     "spendCol": "خرچ",
     "costPerLeadCol": "لاگت/لیڈ",
     "roasCol": "ROAS",
-    "untracked": "بغیر اشتہاری خرچ والی چیٹس"
+    "untracked": "بغیر اشتہاری خرچ والی چیٹس",
+    "periodAll": "اشتہارات سے آئی چیٹس، اب تک",
+    "allTime": "اب تک",
+    "metaLeads": "Meta کی گنی ہوئی لیڈز",
+    "metaLeadsHint": "ان اشتہارات کے لیے Meta نے جو لیڈز درج کیں، جیسے Lead Gen فارم",
+    "costPerMetaLead": "فی Meta لیڈ لاگت",
+    "costPerMetaLeadHint": "خرچ ÷ Meta کی گنی ہوئی لیڈز",
+    "metaConversations": "شروع ہونے والی گفتگو",
+    "metaConversationsHint": "Meta کے مطابق ان اشتہارات سے شروع ہونے والی پیغام چیٹس (WhatsApp، Messenger، Instagram)",
+    "costPerConversation": "فی گفتگو لاگت",
+    "costPerConversationHint": "خرچ ÷ شروع ہونے والی گفتگو",
+    "metaLeadsCol": "Meta لیڈز",
+    "historyLoad": "پوری تاریخ لوڈ کریں",
+    "historyLoading": "تاریخ لوڈ ہو رہی ہے…",
+    "historyLoaded": "پوری تاریخ لوڈ ہو گئی۔ دیکھنے کے لیے 'اب تک' منتخب کریں۔",
+    "historyFrom": "{date} سے تاریخ",
+    "historyRecent": "پچھلے 90 دن"
   }
 }

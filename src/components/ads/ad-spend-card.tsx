@@ -2,7 +2,7 @@
 
 import { useFormatter, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
-import { CheckCircle2, Loader2, RefreshCw, TriangleAlert, Wallet } from 'lucide-react';
+import { CheckCircle2, History, Loader2, RefreshCw, TriangleAlert, Wallet } from 'lucide-react';
 import { toast } from 'sonner';
 
 import { Button } from '@/components/ui/button';
@@ -17,6 +17,7 @@ interface SpendSettings {
   hasOwnAccess: boolean;
   lastSyncedAt: string | null;
   lastError: string | null;
+  historyFrom: string | null;
 }
 
 interface State {
@@ -34,7 +35,7 @@ export function AdSpendCard({ onChanged }: { onChanged: () => void }) {
   const [adAccountId, setAdAccountId] = useState('');
   const [access, setAccess] = useState('');
   const [showAccess, setShowAccess] = useState(false);
-  const [busy, setBusy] = useState<'connect' | 'sync' | 'disconnect' | null>(null);
+  const [busy, setBusy] = useState<'connect' | 'sync' | 'history' | 'disconnect' | null>(null);
   const [confirmOff, setConfirmOff] = useState(false);
 
   useEffect(() => {
@@ -99,6 +100,25 @@ export function AdSpendCard({ onChanged }: { onChanged: () => void }) {
       return;
     }
     toast.success(t('refreshed'));
+    onChanged();
+  }
+
+  async function loadHistory() {
+    setBusy('history');
+    // Each call reads what fits in under a minute; keep going until done (at most 8 calls).
+    for (let i = 0; i < 8; i++) {
+      const res = await fetch('/api/ads/spend/history', { method: 'POST' }).catch(() => null);
+      const body = (await res?.json().catch(() => ({}))) as { error?: string; done?: boolean; settings?: SpendSettings | null };
+      if (body.settings) setState((prev) => (prev ? { ...prev, settings: body.settings ?? prev.settings } : prev));
+      if (!res?.ok) {
+        setBusy(null);
+        toast.error(body.error || t('failed'));
+        return;
+      }
+      if (body.done) break;
+    }
+    setBusy(null);
+    toast.success(t('historyLoaded'));
     onChanged();
   }
 
@@ -193,10 +213,18 @@ export function AdSpendCard({ onChanged }: { onChanged: () => void }) {
                   {s.hasOwnAccess ? t('usingOwn') : t('usingWhatsApp')}
                   {' · '}
                   {s.lastSyncedAt ? t('lastSync', { when: format.relativeTime(new Date(s.lastSyncedAt)) }) : t('neverSynced')}
+                  {' · '}
+                  {s.historyFrom
+                    ? t('historyFrom', { date: format.dateTime(new Date(`${s.historyFrom}T00:00:00`), { day: 'numeric', month: 'short', year: 'numeric' }) })
+                    : t('historyRecent')}
                 </p>
               </div>
               {state.canEdit && (
                 <div className="flex flex-wrap gap-2">
+                  <Button size="sm" variant="outline" disabled={busy !== null} onClick={() => void loadHistory()}>
+                    {busy === 'history' ? <Loader2 className="mr-1.5 size-3.5 animate-spin" /> : <History className="mr-1.5 size-3.5" />}
+                    {busy === 'history' ? t('historyLoading') : t('historyLoad')}
+                  </Button>
                   <Button size="sm" variant="outline" disabled={busy !== null} onClick={() => void sync()}>
                     {busy === 'sync' ? <Loader2 className="mr-1.5 size-3.5 animate-spin" /> : <RefreshCw className="mr-1.5 size-3.5" />}
                     {t('refresh')}

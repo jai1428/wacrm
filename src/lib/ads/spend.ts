@@ -22,6 +22,27 @@ export interface SpendRow {
   spend: number
   impressions: number
   clicks: number
+  /** Leads Meta counted (Lead Gen forms and other lead results). */
+  meta_leads: number
+  /** Messaging conversations Meta says the ad started (WhatsApp, Messenger, Instagram). */
+  meta_conversations: number
+}
+
+/** Meta's action types, best first: the first one present is used, so a lead isn't counted twice. */
+const LEAD_ACTIONS = ['lead', 'onsite_conversion.lead_grouped', 'leadgen_grouped', 'offsite_conversion.fb_pixel_lead']
+const CONVERSATION_ACTIONS = ['onsite_conversion.messaging_conversation_started_7d']
+
+/** The count of the first of `types` found in an insights `actions` list. */
+export function actionCount(actions: unknown, types: readonly string[]): number {
+  if (!Array.isArray(actions)) return 0
+  for (const type of types) {
+    const hit = (actions as { action_type?: unknown; value?: unknown }[]).find((a) => a?.action_type === type)
+    if (hit) {
+      const n = Number(hit.value)
+      return Number.isFinite(n) && n > 0 ? Math.round(n) : 0
+    }
+  }
+  return 0
 }
 
 const cut = (v: unknown, n: number): string | null => (typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : null)
@@ -49,6 +70,8 @@ export function parseInsightRows(data: unknown): SpendRow[] {
       spend: Math.round(num(r.spend) * 100) / 100,
       impressions: Math.round(num(r.impressions)),
       clicks: Math.round(num(r.clicks)),
+      meta_leads: actionCount(r.actions, LEAD_ACTIONS),
+      meta_conversations: actionCount(r.actions, CONVERSATION_ACTIONS),
     })
   }
   return out
@@ -82,6 +105,8 @@ export interface RoiRow {
   spend: number
   impressions: number
   adClicks: number
+  metaLeads: number
+  metaConversations: number
   /** Taps that opened a WhatsApp chat (from #23). */
   chats: number
   leads: number
@@ -104,6 +129,8 @@ interface SpendTotal {
   spend: number
   impressions: number
   clicks: number
+  meta_leads: number
+  meta_conversations: number
 }
 
 function totalByAd(spend: readonly SpendRow[]): Map<string, SpendTotal> {
@@ -117,6 +144,8 @@ function totalByAd(spend: readonly SpendRow[]): Map<string, SpendTotal> {
     t.spend += s.spend
     t.impressions += s.impressions
     t.clicks += s.clicks
+    t.meta_leads += s.meta_leads
+    t.meta_conversations += s.meta_conversations
     // Names from the latest day win (ads get renamed).
     if (s.day >= t.lastDay) {
       t.lastDay = s.day
@@ -153,6 +182,8 @@ export function buildRoiRows(ads: readonly AdReportRow[], spend: readonly SpendR
       spend: t?.spend ?? 0,
       impressions: t?.impressions ?? 0,
       adClicks: t?.clicks ?? 0,
+      metaLeads: t?.meta_leads ?? 0,
+      metaConversations: t?.meta_conversations ?? 0,
       chats: Number(a.clicks),
       leads: Number(a.leads),
       newContacts: Number(a.new_contacts),
@@ -174,6 +205,8 @@ export function buildRoiRows(ads: readonly AdReportRow[], spend: readonly SpendR
       spend: t.spend,
       impressions: t.impressions,
       adClicks: t.clicks,
+      metaLeads: t.meta_leads,
+      metaConversations: t.meta_conversations,
       chats: 0,
       leads: 0,
       newContacts: 0,
@@ -209,6 +242,8 @@ export function groupRoi(rows: readonly RoiRow[], level: RoiLevel, untracked: st
     g.spend += r.spend
     g.impressions += r.impressions
     g.adClicks += r.adClicks
+    g.metaLeads += r.metaLeads
+    g.metaConversations += r.metaConversations
     g.chats += r.chats
     g.leads += r.leads
     g.newContacts += r.newContacts
@@ -225,12 +260,21 @@ export interface RoiTotals {
   leads: number
   converted: number
   wonValue: number
+  metaLeads: number
+  metaConversations: number
 }
 
 export function roiTotals(rows: readonly RoiRow[]): RoiTotals {
   return rows.reduce<RoiTotals>(
-    (t, r) => ({ spend: t.spend + r.spend, leads: t.leads + r.leads, converted: t.converted + r.converted, wonValue: t.wonValue + r.wonValue }),
-    { spend: 0, leads: 0, converted: 0, wonValue: 0 },
+    (t, r) => ({
+      spend: t.spend + r.spend,
+      leads: t.leads + r.leads,
+      converted: t.converted + r.converted,
+      wonValue: t.wonValue + r.wonValue,
+      metaLeads: t.metaLeads + r.metaLeads,
+      metaConversations: t.metaConversations + r.metaConversations,
+    }),
+    { spend: 0, leads: 0, converted: 0, wonValue: 0, metaLeads: 0, metaConversations: 0 },
   )
 }
 
@@ -248,4 +292,36 @@ export function formatMoney(n: number | null, currency: string | null | undefine
   } catch {
     return `${currency ?? ''} ${Math.round(n)}`.trim()
   }
+}
+
+/** Meta keeps ad results for 37 months. */
+export const HISTORY_MONTHS = 37
+
+/**
+ * Date ranges (oldest last) covering `fromDay`..`toDay` in pieces of about
+ * `months` months, newest first, so a long history is read in short calls.
+ */
+export function historyChunks(fromDay: string, toDay: string, months = 4): { since: string; until: string }[] {
+  const out: { since: string; until: string }[] = []
+  const from = new Date(`${fromDay}T00:00:00Z`)
+  let end = new Date(`${toDay}T00:00:00Z`)
+  while (end >= from) {
+    const start = new Date(end)
+    start.setUTCMonth(start.getUTCMonth() - months)
+    start.setUTCDate(start.getUTCDate() + 1)
+    const since = start < from ? from : start
+    out.push({ since: since.toISOString().slice(0, 10), until: end.toISOString().slice(0, 10) })
+    end = new Date(since)
+    end.setUTCDate(end.getUTCDate() - 1)
+  }
+  return out
+}
+
+/** The first day Meta still has results for, in the ad account's time zone. */
+export function historyStart(timeZone: string | null | undefined, now = new Date()): string {
+  const today = dayIn(timeZone, 0, now)
+  const d = new Date(`${today}T00:00:00Z`)
+  d.setUTCMonth(d.getUTCMonth() - HISTORY_MONTHS)
+  d.setUTCDate(d.getUTCDate() + 2) // a little inside Meta's limit
+  return d.toISOString().slice(0, 10)
 }

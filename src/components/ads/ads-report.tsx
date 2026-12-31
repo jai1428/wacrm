@@ -22,7 +22,8 @@ import {
 } from '@/lib/ads/spend';
 import { cn } from '@/lib/utils';
 
-const RANGES = [7, 30, 90] as const;
+/** Days back; 0 means all time (everything Meta and Metawox have). */
+const RANGES = [7, 30, 90, 365, 0] as const;
 const LEVELS: RoiLevel[] = ['ad', 'adset', 'campaign'];
 
 type SpendDbRow = SpendRow & { currency: string | null };
@@ -65,23 +66,31 @@ export function AdsReport({ refreshKey = 0 }: { refreshKey?: number }) {
     let cancelled = false;
     const since = new Date();
     since.setHours(0, 0, 0, 0);
-    since.setDate(since.getDate() - (days - 1));
+    if (days === 0) since.setFullYear(2020, 0, 1);
+    else since.setDate(since.getDate() - (days - 1));
     const sinceDay = `${since.getFullYear()}-${String(since.getMonth() + 1).padStart(2, '0')}-${String(since.getDate()).padStart(2, '0')}`;
     const db = createClient();
     Promise.all([
       db.rpc('ad_report', { p_since: since.toISOString() }),
       db
         .from('ad_spend_daily')
-        .select('day, ad_id, ad_name, adset_id, adset_name, campaign_id, campaign_name, spend, impressions, clicks, currency')
+        .select('day, ad_id, ad_name, adset_id, adset_name, campaign_id, campaign_name, spend, impressions, clicks, meta_leads, meta_conversations, currency')
         .gte('day', sinceDay)
-        .limit(10000),
+        .limit(50000),
     ]).then(([report, spend]) => {
       if (cancelled) return;
       if (report.error) console.error('[ads] report failed:', report.error);
       setState({
         key: stateKey,
         rows: (report.data ?? []) as AdReportRow[],
-        spend: ((spend.data ?? []) as SpendDbRow[]).map((r) => ({ ...r, spend: Number(r.spend), impressions: Number(r.impressions), clicks: Number(r.clicks) })),
+        spend: ((spend.data ?? []) as SpendDbRow[]).map((r) => ({
+          ...r,
+          spend: Number(r.spend),
+          impressions: Number(r.impressions),
+          clicks: Number(r.clicks),
+          meta_leads: Number(r.meta_leads ?? 0),
+          meta_conversations: Number(r.meta_conversations ?? 0),
+        })),
         error: Boolean(report.error),
       });
     });
@@ -97,11 +106,12 @@ export function AdsReport({ refreshKey = 0 }: { refreshKey?: number }) {
   const roiRows = rows ? groupRoi(buildRoiRows(rows, spendRows), hasSpend ? level : 'ad', ts('untracked')) : null;
   const totals = rows ? adTotals(rows) : null;
   const money = roiRows ? roiTotals(roiRows) : null;
+  const hasMetaResults = !!money && (money.metaLeads > 0 || money.metaConversations > 0);
 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm text-muted-foreground">{tr('period', { days })}</p>
+        <p className="text-sm text-muted-foreground">{days === 0 ? ts('periodAll') : tr('period', { days })}</p>
         <div className="flex gap-1" role="group" aria-label={tr('periodLabel')}>
           {RANGES.map((r) => (
             <button
@@ -114,7 +124,7 @@ export function AdsReport({ refreshKey = 0 }: { refreshKey?: number }) {
                 days === r ? 'border-primary bg-primary text-primary-foreground' : 'border-border text-muted-foreground hover:bg-muted',
               )}
             >
-              {tr('days', { days: r })}
+              {r === 0 ? ts('allTime') : tr('days', { days: r })}
             </button>
           ))}
         </div>
@@ -126,6 +136,14 @@ export function AdsReport({ refreshKey = 0 }: { refreshKey?: number }) {
           <Stat label={ts('costPerLead')} value={formatMoney(costPer(money.spend, money.leads), currency)} hint={ts('costPerLeadHint')} />
           <Stat label={ts('costPerSale')} value={formatMoney(costPer(money.spend, money.converted), currency)} hint={ts('costPerSaleHint')} />
           <Stat label={ts('roas')} value={formatRoas(roas(money.wonValue, money.spend))} hint={ts('roasHint')} />
+        </div>
+      )}
+      {hasSpend && hasMetaResults && money && (
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <Stat label={ts('metaLeads')} value={String(money.metaLeads)} hint={ts('metaLeadsHint')} />
+          <Stat label={ts('costPerMetaLead')} value={formatMoney(costPer(money.spend, money.metaLeads), currency)} hint={ts('costPerMetaLeadHint')} />
+          <Stat label={ts('metaConversations')} value={String(money.metaConversations)} hint={ts('metaConversationsHint')} />
+          <Stat label={ts('costPerConversation')} value={formatMoney(costPer(money.spend, money.metaConversations), currency)} hint={ts('costPerConversationHint')} />
         </div>
       )}
       {hasSpend && currency !== 'INR' && <p className="text-xs text-muted-foreground">{ts('currencyNote', { currency })}</p>}
@@ -180,6 +198,7 @@ export function AdsReport({ refreshKey = 0 }: { refreshKey?: number }) {
                   <TableRow>
                     <TableHead>{hasSpend ? ts(`level.${level}`) : tr('ad')}</TableHead>
                     {hasSpend && <TableHead className="text-right">{ts('spendCol')}</TableHead>}
+                    {hasMetaResults && <TableHead className="text-right" title={ts('metaLeadsHint')}>{ts('metaLeadsCol')}</TableHead>}
                     <TableHead className="text-right">{tr('clicksCol')}</TableHead>
                     <TableHead className="text-right">{tr('leads')}</TableHead>
                     <TableHead className="text-right">{tr('converted')}</TableHead>
@@ -219,6 +238,12 @@ export function AdsReport({ refreshKey = 0 }: { refreshKey?: number }) {
                           </div>
                         </TableCell>
                         {hasSpend && <TableCell className="text-right tabular-nums">{r.spend > 0 ? formatMoney(r.spend, currency) : '—'}</TableCell>}
+                        {hasMetaResults && (
+                          <TableCell className="text-right tabular-nums">
+                            {r.metaLeads}
+                            {r.metaLeads > 0 && <span className="block text-xs text-muted-foreground">{formatMoney(costPer(r.spend, r.metaLeads), currency)}</span>}
+                          </TableCell>
+                        )}
                         <TableCell className="text-right tabular-nums">{r.chats}</TableCell>
                         <TableCell className="text-right tabular-nums">
                           {r.leads}
