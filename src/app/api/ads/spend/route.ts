@@ -72,6 +72,7 @@ export async function PUT(request: Request) {
     if (error) return NextResponse.json({ error: 'save_failed' }, { status: 500 })
     if (existing && existing.ad_account_id !== adAccountId) {
       await db.from('ad_spend_daily').delete().eq('account_id', ctx.accountId)
+      await db.from('ad_spend_settings').update({ history_from: null }).eq('account_id', ctx.accountId)
     }
     await db.from('activity_log').insert({
       account_id: ctx.accountId,
