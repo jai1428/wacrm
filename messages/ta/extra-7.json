@@ -272,6 +272,22 @@
     "spendCol": "செலவு",
     "costPerLeadCol": "செலவு/லீட்",
     "roasCol": "ROAS",
-    "untracked": "விளம்பரச் செலவு கிடைக்காத அரட்டைகள்"
+    "untracked": "விளம்பரச் செலவு கிடைக்காத அரட்டைகள்",
+    "periodAll": "விளம்பரங்களிலிருந்து வந்த அரட்டைகள், இதுவரை",
+    "allTime": "இதுவரை",
+    "metaLeads": "Meta கணக்கிட்ட லீட்கள்",
+    "metaLeadsHint": "இந்த விளம்பரங்களுக்கு Meta பதிவுசெய்த லீட்கள், உதா. Lead Gen படிவங்கள்",
+    "costPerMetaLead": "ஒரு Meta லீடுக்கான செலவு",
+    "costPerMetaLeadHint": "செலவு ÷ Meta கணக்கிட்ட லீட்கள்",
+    "metaConversations": "தொடங்கிய உரையாடல்கள்",
+    "metaConversationsHint": "Meta கணக்கின்படி இந்த விளம்பரங்கள் தொடங்கிய செய்தி அரட்டைகள் (WhatsApp, Messenger, Instagram)",
+    "costPerConversation": "ஒரு உரையாடலுக்கான செலவு",
+    "costPerConversationHint": "செலவு ÷ தொடங்கிய உரையாடல்கள்",
+    "metaLeadsCol": "Meta லீட்கள்",
+    "historyLoad": "முழு வரலாற்றையும் ஏற்று",
+    "historyLoading": "வரலாறு ஏற்றப்படுகிறது…",
+    "historyLoaded": "முழு வரலாறு ஏற்றப்பட்டது. பார்க்க 'இதுவரை' என்பதைத் தேர்ந்தெடுக்கவும்.",
+    "historyFrom": "{date} முதல் வரலாறு",
+    "historyRecent": "கடந்த 90 நாட்கள்"
   }
 }
