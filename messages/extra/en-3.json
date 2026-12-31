@@ -590,6 +590,22 @@
     "spendCol": "Spend",
     "costPerLeadCol": "Cost/lead",
     "roasCol": "ROAS",
-    "untracked": "Chats with no ad spend found"
+    "untracked": "Chats with no ad spend found",
+    "periodAll": "Chats from ads, all time",
+    "allTime": "All time",
+    "metaLeads": "Leads counted by Meta",
+    "metaLeadsHint": "Leads Meta recorded for these ads, such as Lead Gen form fills",
+    "costPerMetaLead": "Cost per Meta lead",
+    "costPerMetaLeadHint": "Spend divided by the leads Meta counted",
+    "metaConversations": "Conversations started",
+    "metaConversationsHint": "Message chats Meta says these ads started (WhatsApp, Messenger, Instagram)",
+    "costPerConversation": "Cost per conversation",
+    "costPerConversationHint": "Spend divided by conversations started",
+    "metaLeadsCol": "Meta leads",
+    "historyLoad": "Load full history",
+    "historyLoading": "Loading history…",
+    "historyLoaded": "Full history loaded. Choose All time to see it.",
+    "historyFrom": "history from {date}",
+    "historyRecent": "last 90 days"
   }
 }
