@@ -43,6 +43,22 @@
     "spendCol": "ವೆಚ್ಚ",
     "costPerLeadCol": "ವೆಚ್ಚ/ಲೀಡ್",
     "roasCol": "ROAS",
-    "untracked": "ಜಾಹೀರಾತು ವೆಚ್ಚ ಸಿಗದ ಚಾಟ್‌ಗಳು"
+    "untracked": "ಜಾಹೀರಾತು ವೆಚ್ಚ ಸಿಗದ ಚಾಟ್‌ಗಳು",
+    "periodAll": "ಜಾಹೀರಾತುಗಳಿಂದ ಬಂದ ಚಾಟ್‌ಗಳು, ಇಲ್ಲಿಯವರೆಗೆ",
+    "allTime": "ಇಲ್ಲಿಯವರೆಗೆ",
+    "metaLeads": "Meta ಎಣಿಸಿದ ಲೀಡ್‌ಗಳು",
+    "metaLeadsHint": "ಈ ಜಾಹೀರಾತುಗಳಿಗೆ Meta ದಾಖಲಿಸಿದ ಲೀಡ್‌ಗಳು, ಉದಾ. Lead Gen ಫಾರ್ಮ್‌ಗಳು",
+    "costPerMetaLead": "ಪ್ರತಿ Meta ಲೀಡ್ ವೆಚ್ಚ",
+    "costPerMetaLeadHint": "ವೆಚ್ಚ ÷ Meta ಎಣಿಸಿದ ಲೀಡ್‌ಗಳು",
+    "metaConversations": "ಆರಂಭವಾದ ಸಂಭಾಷಣೆಗಳು",
+    "metaConversationsHint": "Meta ಪ್ರಕಾರ ಈ ಜಾಹೀರಾತುಗಳು ಆರಂಭಿಸಿದ ಮೆಸೇಜ್ ಚಾಟ್‌ಗಳು (WhatsApp, Messenger, Instagram)",
+    "costPerConversation": "ಪ್ರತಿ ಸಂಭಾಷಣೆ ವೆಚ್ಚ",
+    "costPerConversationHint": "ವೆಚ್ಚ ÷ ಆರಂಭವಾದ ಸಂಭಾಷಣೆಗಳು",
+    "metaLeadsCol": "Meta ಲೀಡ್‌ಗಳು",
+    "historyLoad": "ಪೂರ್ಣ ಇತಿಹಾಸ ಲೋಡ್ ಮಾಡಿ",
+    "historyLoading": "ಇತಿಹಾಸ ಲೋಡ್ ಆಗುತ್ತಿದೆ…",
+    "historyLoaded": "ಪೂರ್ಣ ಇತಿಹಾಸ ಲೋಡ್ ಆಯಿತು. ನೋಡಲು 'ಇಲ್ಲಿಯವರೆಗೆ' ಆಯ್ಕೆಮಾಡಿ.",
+    "historyFrom": "{date} ರಿಂದ ಇತಿಹಾಸ",
+    "historyRecent": "ಕಳೆದ 90 ದಿನಗಳು"
   }
 }

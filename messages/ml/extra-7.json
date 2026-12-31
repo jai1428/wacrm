@@ -218,6 +218,22 @@
     "spendCol": "ചെലവ്",
     "costPerLeadCol": "ചെലവ്/ലീഡ്",
     "roasCol": "ROAS",
-    "untracked": "പരസ്യച്ചെലവ് കണ്ടെത്താത്ത ചാറ്റുകൾ"
+    "untracked": "പരസ്യച്ചെലവ് കണ്ടെത്താത്ത ചാറ്റുകൾ",
+    "periodAll": "പരസ്യങ്ങളിൽ നിന്നുള്ള ചാറ്റുകൾ, ഇതുവരെ",
+    "allTime": "ഇതുവരെ",
+    "metaLeads": "Meta എണ്ണിയ ലീഡുകൾ",
+    "metaLeadsHint": "ഈ പരസ്യങ്ങൾക്കായി Meta രേഖപ്പെടുത്തിയ ലീഡുകൾ, ഉദാ. Lead Gen ഫോമുകൾ",
+    "costPerMetaLead": "ഒരു Meta ലീഡിനുള്ള ചെലവ്",
+    "costPerMetaLeadHint": "ചെലവ് ÷ Meta എണ്ണിയ ലീഡുകൾ",
+    "metaConversations": "തുടങ്ങിയ സംഭാഷണങ്ങൾ",
+    "metaConversationsHint": "Meta പ്രകാരം ഈ പരസ്യങ്ങൾ തുടങ്ങിയ മെസേജ് ചാറ്റുകൾ (WhatsApp, Messenger, Instagram)",
+    "costPerConversation": "ഒരു സംഭാഷണത്തിനുള്ള ചെലവ്",
+    "costPerConversationHint": "ചെലവ് ÷ തുടങ്ങിയ സംഭാഷണങ്ങൾ",
+    "metaLeadsCol": "Meta ലീഡുകൾ",
+    "historyLoad": "മുഴുവൻ ചരിത്രവും ലോഡ് ചെയ്യുക",
+    "historyLoading": "ചരിത്രം ലോഡ് ചെയ്യുന്നു…",
+    "historyLoaded": "മുഴുവൻ ചരിത്രവും ലോഡ് ചെയ്തു. കാണാൻ 'ഇതുവരെ' തിരഞ്ഞെടുക്കുക.",
+    "historyFrom": "{date} മുതലുള്ള ചരിത്രം",
+    "historyRecent": "കഴിഞ്ഞ 90 ദിവസം"
   }
 }

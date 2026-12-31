@@ -229,6 +229,22 @@
     "spendCol": "খরচ",
     "costPerLeadCol": "খরচ/লিড",
     "roasCol": "ROAS",
-    "untracked": "বিজ্ঞাপন খরচ না পাওয়া চ্যাট"
+    "untracked": "বিজ্ঞাপন খরচ না পাওয়া চ্যাট",
+    "periodAll": "বিজ্ঞাপন থেকে আসা চ্যাট, এখন পর্যন্ত",
+    "allTime": "এখন পর্যন্ত",
+    "metaLeads": "Meta-র গোনা লিড",
+    "metaLeadsHint": "এই বিজ্ঞাপনগুলোর জন্য Meta যে লিড রেকর্ড করেছে, যেমন Lead Gen ফর্ম পূরণ",
+    "costPerMetaLead": "প্রতি Meta লিড খরচ",
+    "costPerMetaLeadHint": "খরচ ÷ Meta-র গোনা লিড",
+    "metaConversations": "শুরু হওয়া কথোপকথন",
+    "metaConversationsHint": "Meta-র হিসাবে এই বিজ্ঞাপনগুলো থেকে শুরু হওয়া মেসেজ চ্যাট (WhatsApp, Messenger, Instagram)",
+    "costPerConversation": "প্রতি কথোপকথন খরচ",
+    "costPerConversationHint": "খরচ ÷ শুরু হওয়া কথোপকথন",
+    "metaLeadsCol": "Meta লিড",
+    "historyLoad": "পুরো ইতিহাস লোড করুন",
+    "historyLoading": "ইতিহাস লোড হচ্ছে…",
+    "historyLoaded": "পুরো ইতিহাস লোড হয়েছে। দেখতে 'এখন পর্যন্ত' বেছে নিন।",
+    "historyFrom": "{date} থেকে ইতিহাস",
+    "historyRecent": "গত 90 দিন"
   }
 }

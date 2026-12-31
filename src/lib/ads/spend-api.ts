@@ -50,7 +50,7 @@ export async function fetchAdAccount(
   }
 }
 
-const FIELDS = 'ad_id,ad_name,adset_id,adset_name,campaign_id,campaign_name,spend,impressions,clicks'
+const FIELDS = 'ad_id,ad_name,adset_id,adset_name,campaign_id,campaign_name,spend,impressions,clicks,actions'
 const MAX_PAGES = 20
 
 /** Spend per ad per day between two dates (inclusive), following Meta's pages. */

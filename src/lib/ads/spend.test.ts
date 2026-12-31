@@ -2,7 +2,10 @@ import { describe, expect, it, vi } from 'vitest'
 
 import type { AdReportRow } from './report'
 import {
+  actionCount,
   buildRoiRows,
+  historyChunks,
+  historyStart,
   costPer,
   dayIn,
   formatMoney,
@@ -45,6 +48,8 @@ const spend = (over: Partial<SpendRow>): SpendRow => ({
   spend: 0,
   impressions: 0,
   clicks: 0,
+  meta_leads: 0,
+  meta_conversations: 0,
   ...over,
 })
 
@@ -119,7 +124,7 @@ describe('return on ad spend', () => {
 
   it('works out cost per lead, cost per sale and ROAS', () => {
     const t = roiTotals(buildRoiRows(ads, rows))
-    expect(t).toEqual({ spend: 6500, leads: 34, converted: 5, wonValue: 30000 })
+    expect(t).toEqual({ spend: 6500, leads: 34, converted: 5, wonValue: 30000, metaLeads: 0, metaConversations: 0 })
     expect(costPer(6500, 34)).toBeCloseTo(191.18, 1)
     expect(costPer(6500, 0)).toBeNull()
     expect(costPer(0, 10)).toBeNull()
@@ -160,3 +165,45 @@ describe('Marketing API calls', () => {
     expect(decodeURIComponent(calls[0])).toContain('"since":"2026-12-01"')
   })
 })
+
+describe('Meta results and full history', () => {
+  it("counts Meta's leads once and conversations started", () => {
+    const actions = [
+      { action_type: 'leadgen_grouped', value: '7' },
+      { action_type: 'lead', value: '5' },
+      { action_type: 'onsite_conversion.messaging_conversation_started_7d', value: '3' },
+    ]
+    expect(actionCount(actions, ['lead', 'leadgen_grouped'])).toBe(5)
+    expect(actionCount([{ action_type: 'leadgen_grouped', value: '7' }], ['lead', 'leadgen_grouped'])).toBe(7)
+    expect(actionCount(null, ['lead'])).toBe(0)
+    const [row] = parseInsightRows([{ ad_id: '111', spend: '100', date_start: '2026-12-20', actions }])
+    expect(row).toMatchObject({ meta_leads: 5, meta_conversations: 3 })
+  })
+
+  it('adds Meta leads up per ad and per campaign', () => {
+    const roi = buildRoiRows([], [
+      spend({ day: '2026-12-19', spend: 100, meta_leads: 2 }),
+      spend({ day: '2026-12-20', spend: 50, meta_leads: 1, meta_conversations: 4 }),
+    ])
+    expect(roi[0]).toMatchObject({ metaLeads: 3, metaConversations: 4 })
+    expect(groupRoi(roi, 'campaign', 'x')[0].metaLeads).toBe(3)
+    expect(roiTotals(roi)).toMatchObject({ metaLeads: 3, metaConversations: 4, spend: 150 })
+  })
+
+  it('splits 37 months into short ranges, newest first, with no gaps or overlaps', () => {
+    const chunks = historyChunks('2024-01-01', '2026-12-31', 4)
+    expect(chunks[0].until).toBe('2026-12-31')
+    expect(chunks[chunks.length - 1].since).toBe('2024-01-01')
+    for (let i = 1; i < chunks.length; i++) {
+      const prevSince = new Date(`${chunks[i - 1].since}T00:00:00Z`)
+      const until = new Date(`${chunks[i].until}T00:00:00Z`)
+      expect(prevSince.getTime() - until.getTime()).toBe(86_400_000)
+    }
+    expect(historyChunks('2026-12-31', '2026-12-30')).toEqual([])
+  })
+
+  it('starts the history just inside Meta’s 37-month limit', () => {
+    expect(historyStart('Asia/Kolkata', new Date('2026-12-31T06:00:00Z'))).toBe('2023-12-03')
+  })
+})
+
