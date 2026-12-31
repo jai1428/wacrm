@@ -45,6 +45,22 @@
     "spendCol": "ఖర్చు",
     "costPerLeadCol": "ఖర్చు/లీడ్",
     "roasCol": "ROAS",
-    "untracked": "ప్రకటన ఖర్చు దొరకని చాట్‌లు"
+    "untracked": "ప్రకటన ఖర్చు దొరకని చాట్‌లు",
+    "periodAll": "ప్రకటనల నుంచి వచ్చిన చాట్‌లు, ఇప్పటివరకు",
+    "allTime": "ఇప్పటివరకు",
+    "metaLeads": "Meta లెక్కించిన లీడ్‌లు",
+    "metaLeadsHint": "ఈ ప్రకటనలకు Meta నమోదు చేసిన లీడ్‌లు, ఉదా. Lead Gen ఫారమ్‌లు",
+    "costPerMetaLead": "ఒక్కో Meta లీడ్ ఖర్చు",
+    "costPerMetaLeadHint": "ఖర్చు ÷ Meta లెక్కించిన లీడ్‌లు",
+    "metaConversations": "మొదలైన సంభాషణలు",
+    "metaConversationsHint": "Meta ప్రకారం ఈ ప్రకటనలు మొదలుపెట్టిన మెసేజ్ చాట్‌లు (WhatsApp, Messenger, Instagram)",
+    "costPerConversation": "ఒక్కో సంభాషణ ఖర్చు",
+    "costPerConversationHint": "ఖర్చు ÷ మొదలైన సంభాషణలు",
+    "metaLeadsCol": "Meta లీడ్‌లు",
+    "historyLoad": "పూర్తి చరిత్రను లోడ్ చేయండి",
+    "historyLoading": "చరిత్ర లోడ్ అవుతోంది…",
+    "historyLoaded": "పూర్తి చరిత్ర లోడ్ అయింది. చూడటానికి 'ఇప్పటివరకు' ఎంచుకోండి.",
+    "historyFrom": "{date} నుంచి చరిత్ర",
+    "historyRecent": "గత 90 రోజులు"
   }
 }

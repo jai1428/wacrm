@@ -159,6 +159,22 @@
     "spendCol": "ખર્ચ",
     "costPerLeadCol": "ખર્ચ/લીડ",
     "roasCol": "ROAS",
-    "untracked": "જાહેરાત ખર્ચ વિનાની ચેટ"
+    "untracked": "જાહેરાત ખર્ચ વિનાની ચેટ",
+    "periodAll": "જાહેરાતોમાંથી આવેલી ચેટ, અત્યાર સુધી",
+    "allTime": "અત્યાર સુધી",
+    "metaLeads": "Meta એ ગણેલા લીડ",
+    "metaLeadsHint": "આ જાહેરાતો માટે Meta એ નોંધેલા લીડ, જેમ કે Lead Gen ફોર્મ",
+    "costPerMetaLead": "પ્રતિ Meta લીડ ખર્ચ",
+    "costPerMetaLeadHint": "ખર્ચ ÷ Meta એ ગણેલા લીડ",
+    "metaConversations": "શરૂ થયેલી વાતચીત",
+    "metaConversationsHint": "Meta મુજબ આ જાહેરાતોથી શરૂ થયેલી મેસેજ ચેટ (WhatsApp, Messenger, Instagram)",
+    "costPerConversation": "પ્રતિ વાતચીત ખર્ચ",
+    "costPerConversationHint": "ખર્ચ ÷ શરૂ થયેલી વાતચીત",
+    "metaLeadsCol": "Meta લીડ",
+    "historyLoad": "પૂરો ઇતિહાસ લોડ કરો",
+    "historyLoading": "ઇતિહાસ લોડ થઈ રહ્યો છે…",
+    "historyLoaded": "પૂરો ઇતિહાસ લોડ થયો. જોવા માટે 'અત્યાર સુધી' પસંદ કરો.",
+    "historyFrom": "{date} થી ઇતિહાસ",
+    "historyRecent": "છેલ્લા 90 દિવસ"
   }
 }
