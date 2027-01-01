@@ -725,5 +725,35 @@
     "newSince": "{count, plural, one {# new message since} other {# new messages since}}",
     "autoTitle": "Catch-up briefs",
     "autoHint": "When a teammate opens a chat with 12 or more messages, the AI writes a short brief in the contact panel: what the customer wants, a lead score and the next step. Charged from the AI wallet; anyone can also press Brief me."
+  },
+  "BroadcastSafety": {
+    "badge": "paused",
+    "toastPaused": "Broadcast paused to protect your number. Open it to see why and resume.",
+    "title": {
+      "meta_limit": "Paused: Meta is limiting your number",
+      "quality": "Paused: your number's quality is low",
+      "template_quality": "Paused: this template's quality is low",
+      "opt_outs": "Paused: many people asked you to stop",
+      "failures": "Paused: many messages are failing"
+    },
+    "fact": {
+      "meta_limit": "{count, plural, one {Meta refused # message} other {Meta refused # messages}} because your number is sending too fast or getting spam reports.",
+      "quality": "Meta rates your number's quality as {quality}. Sending more now can lower your daily limit or restrict the number.",
+      "template_quality": "Meta rates this template's quality as {quality}, which usually means people are blocking or reporting it.",
+      "opt_outs": "{count} of {sent} people reached so far ({percent}%) replied asking you to stop or have turned off messages from businesses.",
+      "failures": "{count} of {attempts} messages ({percent}%) failed."
+    },
+    "whatToDo": "What to do",
+    "advice": {
+      "meta_limit": "Wait a few hours before resuming. Send only to people who know you and expect your messages, and keep broadcasts smaller.",
+      "quality": "Wait until the quality rating in WhatsApp Manager is back to medium or high, usually a few days. Send to people who recently chatted with you, and make the message useful rather than promotional.",
+      "template_quality": "Stop using this template for now. Create a clearer, more useful version, or send it only to people who asked for updates.",
+      "opt_outs": "Check who you are sending to. Remove people who never messaged you or asked you to stop, and make the offer more relevant before resuming.",
+      "failures": "Look at the failure reasons below. Fix the cause (for example the wallet, the template or invalid numbers) before resuming."
+    },
+    "pausedAt": "Paused {when}",
+    "waiting": "{count, plural, one {# person still waiting} other {# people still waiting}}",
+    "resume": "{count, plural, one {Resume (# left)} other {Resume (# left)}}",
+    "resumeNote": "Resuming sends to the people still waiting. If the problem is still there, the broadcast pauses again."
   }
 }

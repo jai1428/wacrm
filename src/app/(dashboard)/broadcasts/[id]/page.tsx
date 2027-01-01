@@ -44,6 +44,7 @@ import {
 import { isBroadcastDeliveryInFlight } from '@/lib/whatsapp/broadcast-delivery-lease';
 import { useTranslations } from 'next-intl';
 import { BroadcastResults } from '@/components/broadcasts/broadcast-results';
+import { PausedBanner } from '@/components/broadcasts/paused-banner';
 
 interface StatCardProps {
   label: string;
@@ -153,6 +154,7 @@ export default function BroadcastDetailPage() {
   const router = useRouter();
   const t = useTranslations('Broadcasts.detail');
   const tStatus = useTranslations('Broadcasts.status');
+  const tSafety = useTranslations('BroadcastSafety');
   const broadcastId = params.id as string;
 
   const [broadcast, setBroadcast] = useState<Broadcast | null>(null);
@@ -360,7 +362,7 @@ export default function BroadcastDetailPage() {
               <span
                 className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium ${status.classes}`}
               >
-                {tStatus(status.label)}
+                {broadcast.status === 'paused' ? tSafety('badge') : tStatus(status.label)}
               </span>
             </div>
             <div className="mt-1 flex items-center gap-3 text-sm text-muted-foreground">
@@ -417,9 +419,20 @@ export default function BroadcastDetailPage() {
         )}
       </div>
 
+      {/* Paused by broadcast safety (roadmap #63): why, what to change, Resume. */}
+      {broadcast.status === 'paused' && (
+        <PausedBanner
+          broadcast={broadcast}
+          pendingCount={pendingCount}
+          resuming={resumingScope === 'pending'}
+          canResume={!deliveryInFlight}
+          onResume={() => handleResume('pending')}
+        />
+      )}
+
       {/* Resume / retry (issue #472). Only rendered when there is
           actually something outstanding. */}
-      {!deliveryInFlight && (pendingCount > 0 || retryableCount > 0) && (
+      {!deliveryInFlight && broadcast.status !== 'paused' && (pendingCount > 0 || retryableCount > 0) && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-4">
           <div className="text-sm">
             <p className="font-medium text-foreground">
