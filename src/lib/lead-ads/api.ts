@@ -73,7 +73,7 @@ export function explainLeadAdsError(err: unknown): string {
   const msg = (e?.message ?? '').toLowerCase()
   if (e?.code === 190) return 'The Page access has expired or was removed. Replace it in Settings → Messenger.'
   if (msg.includes('leads_retrieval') || msg.includes('permission') || e?.code === 200 || e?.code === 10) {
-    return 'The Page access is missing a permission for lead forms (leads_retrieval, pages_manage_metadata). Generate a new Page access that includes them and replace it in Settings → Messenger.'
+    return 'The Page access is missing a permission for lead forms (leads_retrieval, pages_manage_ads, pages_manage_metadata). Generate a new Page access that includes them and replace it in Settings → Messenger.'
   }
   if (msg.includes('leads access') || msg.includes('crm')) {
     return `This Page limits which apps may read its leads. In Meta Business Suite → Settings → Leads access, allow the ${BRAND.name} app.`
