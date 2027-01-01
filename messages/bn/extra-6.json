@@ -394,5 +394,41 @@
     "waiting": "{count, plural, one {# জন এখনও বাকি} other {# জন এখনও বাকি}}",
     "resume": "{count, plural, one {আবার শুরু করুন (# বাকি)} other {আবার শুরু করুন (# বাকি)}}",
     "resumeNote": "আবার শুরু করলে বাকিদের পাঠানো হবে। সমস্যা থেকে গেলে ব্রডকাস্ট আবার থামবে।"
+  },
+  "AiControls": {
+    "tab": "ব্যবহার ও সীমা",
+    "feature": {
+      "auto_reply": "অটো-রিপ্লাই",
+      "suggest": "প্রস্তাবিত উত্তর",
+      "brief": "AI সারসংক্ষেপ",
+      "draft": "খসড়া উত্তর",
+      "translate": "অনুবাদ",
+      "playground": "প্লেগ্রাউন্ড",
+      "insight": "AI ইনসাইটস",
+      "follow_up": "AI ফলো-আপ",
+      "intent": "উদ্দেশ্য শনাক্ত",
+      "web_chat": "ওয়েবসাইট চ্যাট",
+      "knowledge": "নলেজ খোঁজ",
+      "voice": "ভয়েস এজেন্ট",
+      "help": "Ask Metawox"
+    },
+    "channel": {
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "messenger": "Messenger",
+      "facebook": "Facebook",
+      "web_chat": "ওয়েবসাইট চ্যাট",
+      "whatsapp_call": "WhatsApp কল",
+      "none": "কোনো চ্যানেল নেই"
+    },
+    "status": {
+      "ok": "সম্পন্ন",
+      "failed": "ব্যর্থ",
+      "blocked": "আটকানো"
+    },
+    "blocked": {
+      "platform_blocked": "প্ল্যাটফর্ম AI বন্ধ করেছে",
+      "platform_cap": "প্ল্যাটফর্মের মাসিক সীমা শেষ"
+    }
   }
 }
