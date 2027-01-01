@@ -1,5 +1,14 @@
 {
   "Reports": {
+    "business": {
+      "pipeline": {
+        "pipeline": "పైప్‌లైన్",
+        "stage": "దశ",
+        "deals": "డీల్‌లు",
+        "value": "విలువ",
+        "total": "మొత్తం"
+      }
+    },
     "team": {
       "attention": {
         "unassignedChats": "ఎవరికీ కేటాయించని ఓపెన్ చాట్‌లు",
