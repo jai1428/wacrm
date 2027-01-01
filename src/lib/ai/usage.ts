@@ -1,38 +1,44 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
+import type { AiFeature } from './controls'
 import type { AiProvider, AiUsage } from './types'
 
 export interface LogAiUsageArgs {
   accountId: string
-  /** Null for a draft not tied to one thread, or when the row was
-   *  deleted between generation and logging. */
+  /** Null for a use not tied to one chat, or when the chat was deleted. */
   conversationId: string | null
-  mode: 'auto_reply' | 'draft' | 'insight' | 'follow_up' | 'help' | 'web_chat' | 'translate' | 'intent'
-  provider: AiProvider
-  model: string
-  /** Provider usage; a no-op when null (nothing worth recording). */
+  /** Which kind of AI use this was (ai_usage_log.mode). */
+  mode: AiFeature
+  /** Null when the use was blocked before any AI was picked. */
+  provider: AiProvider | null
+  model: string | null
+  /** Provider usage. Null still writes a row (every use is logged). */
   usage: AiUsage | null
-  /** True when the tokens were charged to the Metawox AI wallet. */
+  /** True when the tokens were charged to the AI wallet. */
   billedToWallet?: boolean
+  /** The person who asked; omit for automatic uses. */
+  userId?: string | null
+  channel?: string | null
+  /** 'ok' (default), 'failed' (the AI call errored) or 'blocked' (a control stopped it). */
+  status?: 'ok' | 'failed' | 'blocked'
+  error?: string | null
+  /** Tokens taken from the AI wallet for this use. */
+  walletTokens?: number
+  /** Tokens to record when the provider reported none (an estimate). */
+  estimatedTokens?: number
+  details?: Record<string, unknown>
 }
 
 /**
- * Best-effort append to `ai_usage_log` — one row per LLM call, for cost
- * visibility on the account's BYO key. NEVER throws: usage accounting
- * must not fail a reply the customer is waiting on, so any DB error is
- * logged and swallowed. Skips entirely when the provider didn't report
- * usage (we'd only be writing zeros).
- *
- * Pass the service-role admin client from the webhook, or the RLS-scoped
- * SSR client from a route — writes land either way (there's no
- * `authenticated` INSERT policy, so an SSR write relies on the service
- * role; callers that must persist from a route should pass the admin
- * client).
+ * Append one row to `ai_usage_log` — every AI use is recorded, including
+ * failed and blocked ones, so a workspace and the platform can always look
+ * back at what was used. NEVER throws: logging must not fail a reply the
+ * customer is waiting on, so any DB error is logged and swallowed. Pass the
+ * service-role client (the log has no insert policy for signed-in users).
  */
-export async function logAiUsage(
-  db: SupabaseClient,
-  args: LogAiUsageArgs,
-): Promise<void> {
-  if (!args.usage) return
+export async function logAiUsage(db: SupabaseClient, args: LogAiUsageArgs): Promise<void> {
+  const estimated = !args.usage && (args.estimatedTokens ?? 0) > 0
+  const total = args.usage?.totalTokens ?? (estimated ? Math.round(args.estimatedTokens ?? 0) : 0)
+  const details = { ...(args.details ?? {}), ...(estimated ? { estimated: true } : {}) }
   try {
     const { error } = await db.from('ai_usage_log').insert({
       account_id: args.accountId,
@@ -40,10 +46,16 @@ export async function logAiUsage(
       mode: args.mode,
       provider: args.provider,
       model: args.model,
-      prompt_tokens: args.usage.promptTokens,
-      completion_tokens: args.usage.completionTokens,
-      total_tokens: args.usage.totalTokens,
+      prompt_tokens: args.usage?.promptTokens ?? 0,
+      completion_tokens: args.usage?.completionTokens ?? 0,
+      total_tokens: total,
       ...(args.billedToWallet ? { billed_to_wallet: true } : {}),
+      ...(args.userId ? { user_id: args.userId } : {}),
+      ...(args.channel ? { channel: args.channel } : {}),
+      ...(args.status && args.status !== 'ok' ? { status: args.status } : {}),
+      ...(args.error ? { error: args.error.slice(0, 500) } : {}),
+      ...(args.walletTokens ? { wallet_tokens: Math.round(args.walletTokens) } : {}),
+      ...(Object.keys(details).length ? { details } : {}),
     })
     if (error) {
       console.error('[ai usage] log insert failed:', error)
