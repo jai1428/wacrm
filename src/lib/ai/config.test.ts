@@ -8,12 +8,18 @@ vi.mock('@/lib/whatsapp/encryption', () => ({
 
 import { loadAiConfig } from './config'
 
-function dbReturning(row: Record<string, unknown> | null): SupabaseClient {
+// `ownKeys`: whether the platform allows this workspace its own AI keys (ai_controls).
+function dbReturning(row: Record<string, unknown> | null, ownKeys = true): SupabaseClient {
+  let table = ''
   const chain = {
-    from: () => chain,
+    from: (t: string) => {
+      table = t
+      return chain
+    },
     select: () => chain,
     eq: () => chain,
-    maybeSingle: () => Promise.resolve({ data: row, error: null }),
+    maybeSingle: () =>
+      Promise.resolve({ data: table === 'ai_controls' ? { own_keys_allowed: ownKeys } : row, error: null }),
   }
   return chain as unknown as SupabaseClient
 }
@@ -43,6 +49,11 @@ describe('loadAiConfig requireActive', () => {
     expect(config!.provider).toBe('openai')
     expect(config!.baseUrl).toBeNull()
     expect(config!.apiKey).toBe('plain:enc-key')
+  })
+
+  it('returns null for an own key the platform has not allowed', async () => {
+    expect(await loadAiConfig(dbReturning({ ...ROW, is_active: true }, false), 'acct')).toBeNull()
+    expect(await loadAiConfig(dbReturning({ ...ROW, is_active: true }, true), 'acct')).not.toBeNull()
   })
 
   it('returns null when there is no row', async () => {
