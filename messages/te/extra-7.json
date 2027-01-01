@@ -334,7 +334,9 @@
     "tabs": {
       "business": "వ్యాపారం",
       "team": "టీమ్",
-      "health": "హెల్త్"
+      "health": "హెల్త్",
+      "compare": "పోలిక",
+      "stages": "దశలు & కోహార్ట్‌లు"
     },
     "vsPrevious": "గత {days, plural, one {# రోజుతో} other {# రోజులతో}} పోలిస్తే",
     "csv": "CSV",
@@ -435,9 +437,6 @@
         "costPerSale": "ఒక్కో అమ్మకానికి",
         "revenue": "ఆదాయం",
         "return": "రాబడి"
-      },
-      "pipeline": {
-        "title": "దశల వారీగా ఓపెన్ పైప్‌లైన్"
       }
     }
   }
