@@ -39,7 +39,10 @@ export function periodDays(from: string, to: string): number {
 }
 
 export function isDateString(s: unknown): s is string {
-  return typeof s === 'string' && DATE.test(s) && fmt(toDate(s)) === s
+  if (typeof s !== 'string' || !DATE.test(s)) return false
+  const d = toDate(s)
+  // "2026-13-01" isn't a date; it must not throw either.
+  return !Number.isNaN(d.getTime()) && fmt(d) === s
 }
 
 /** Today's date in a time zone (the browser's when none is given). */

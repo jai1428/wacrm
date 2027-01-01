@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/dashboard/skeleton'
+import { useExportTable } from './report-export'
 import { downloadCsv } from './use-report'
 
 /** A report section with an optional CSV download. */
@@ -27,6 +28,7 @@ export function ReportCard({
   className?: string
 }) {
   const t = useTranslations('Reports')
+  useExportTable(csv ? { title, build: csv.build } : null)
   return (
     <Card className={className}>
       <CardHeader>
@@ -36,7 +38,7 @@ export function ReportCard({
           <CardAction className="flex items-center gap-1">
             {action}
             {csv ? (
-              <Button variant="ghost" size="sm" onClick={() => downloadCsv(csv.filename, csv.build())}>
+              <Button variant="ghost" size="sm" className="print:hidden" onClick={() => downloadCsv(csv.filename, csv.build())}>
                 <Download className="mr-1.5 size-4" aria-hidden />
                 {t('csv')}
               </Button>

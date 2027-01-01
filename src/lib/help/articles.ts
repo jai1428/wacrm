@@ -358,6 +358,21 @@ export const HELP_ARTICLES: HelpArticle[] = [
         ],
       },
       {
+        heading: 'Saved reports and downloads',
+        paragraphs: [
+          'Saved keeps a tab with its period, comparison and cohort choice under a name, so you can open it again in one click. Owners and admins can share a saved report with the whole workspace; what each person sees inside still follows their role.',
+          'Download → Excel saves every table on the open tab in one workbook, one sheet each, with the period on the first sheet. Download → PDF opens your browser’s print window without the menus; choose Save as PDF.',
+        ],
+      },
+      {
+        heading: 'Digests (owners and admins)',
+        paragraphs: [
+          'Digests send the numbers to your team every day, week or month at the time you choose: yesterday, the 7 days up to yesterday, or last month, each compared with the period before. Owners and admins get the business numbers, the team and anything that needs attention (an empty wallet, undelivered messages, failing automations); agents get only their own numbers.',
+          'A digest can go out as a notification (also on phones where notifications are on), by email, and on WhatsApp. WhatsApp digests are sent from your own WhatsApp number to the numbers you list, with an approved template that has 1 or 2 variables, and use your message wallet like any template. Send now sends the last finished period straight away, and History shows every send and any problem.',
+          'Reports for long periods read from a daily summary that is updated every hour, so they stay quick in busy workspaces.',
+        ],
+      },
+      {
         heading: 'Health (owners and admins)',
         paragraphs: [
           'What is left in the message wallet and the AI wallet (top-up credits plus this month\'s plan credits), what was used in the period, the average per day over the last 30 days and about how many days the balance lasts. It turns orange when a wallet lasts less than a week.',
