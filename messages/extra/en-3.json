@@ -771,7 +771,8 @@
       "web_chat": "Website chat",
       "knowledge": "Knowledge search",
       "voice": "Voice agent",
-      "help": "Ask Metawox"
+      "help": "Ask Metawox",
+      "setup_check": "Connection test"
     },
     "channel": {
       "whatsapp": "WhatsApp",
@@ -866,6 +867,9 @@
       "platformBlocked": "AI is turned off for this workspace by the platform.",
       "platformCap": "Platform limit: {cap} credits a month.",
       "platformNote": "Note from the platform: {note}"
+    },
+    "ownAccount": {
+      "off": "Using your own AI account is not enabled for this workspace, so AI is paused. Choose Metawox AI and save, or contact support to turn it on."
     }
   }
 }

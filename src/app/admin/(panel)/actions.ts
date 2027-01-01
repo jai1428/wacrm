@@ -660,6 +660,7 @@ export async function saveAiPlatformControls(_: ActionResult | null, fd: FormDat
   const session = await requireAdmin('manage_customers')
   const accountId = accountIdFrom(fd)
   const blocked = str(fd, 'blocked') === 'on'
+  const ownKeys = str(fd, 'ownKeys') === 'on'
   const cap = intOrNull(str(fd, 'cap'))
   if (cap === 'invalid' || (cap !== null && cap < 1)) return { ok: false, message: 'The monthly limit must be a whole number of credits, or empty.' }
   const note = str(fd, 'note').slice(0, 300) || null
@@ -668,7 +669,7 @@ export async function saveAiPlatformControls(_: ActionResult | null, fd: FormDat
   const db = supabaseAdmin()
   const { data: before } = await db
     .from('ai_controls')
-    .select('platform_blocked, platform_cap_credits, platform_note')
+    .select('platform_blocked, platform_cap_credits, platform_note, own_keys_allowed')
     .eq('account_id', accountId)
     .maybeSingle()
   const capChanged = (before?.platform_cap_credits ?? null) !== cap
@@ -678,6 +679,7 @@ export async function saveAiPlatformControls(_: ActionResult | null, fd: FormDat
       platform_blocked: blocked,
       platform_cap_credits: cap,
       platform_note: note,
+      own_keys_allowed: ownKeys,
       platform_updated_at: new Date().toISOString(),
       ...(capChanged ? { alert_period: null, alert_level: 0 } : {}),
     },
@@ -686,8 +688,10 @@ export async function saveAiPlatformControls(_: ActionResult | null, fd: FormDat
   if (error) return { ok: false, message: error.message }
   await audit(session, 'changed AI limits', accountId, {
     before: before ?? null,
-    after: { platform_blocked: blocked, platform_cap_credits: cap, platform_note: note },
+    after: { platform_blocked: blocked, platform_cap_credits: cap, platform_note: note, own_keys_allowed: ownKeys },
   })
   refreshCustomer(accountId)
-  return { ok: true, message: blocked ? 'AI turned off for this workspace.' : 'AI limits saved.' }
+  const ownKeysNote =
+    (before?.own_keys_allowed ?? false) === ownKeys ? '' : ownKeys ? ' Own AI keys allowed.' : ' Own AI keys turned off.'
+  return { ok: true, message: `${blocked ? 'AI turned off for this workspace.' : 'AI limits saved.'}${ownKeysNote}` }
 }

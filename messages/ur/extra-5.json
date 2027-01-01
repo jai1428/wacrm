@@ -390,7 +390,8 @@
       "web_chat": "ویب سائٹ چیٹ",
       "knowledge": "نالج تلاش",
       "voice": "وائس ایجنٹ",
-      "help": "Ask Metawox"
+      "help": "Ask Metawox",
+      "setup_check": "کنکشن ٹیسٹ"
     },
     "channel": {
       "whatsapp": "WhatsApp",
@@ -485,6 +486,9 @@
       "platformBlocked": "پلیٹ فارم نے اس ورک اسپیس کے لیے AI بند کیا ہے۔",
       "platformCap": "پلیٹ فارم کی حد: ہر مہینے {cap} کریڈٹ۔",
       "platformNote": "پلیٹ فارم کا نوٹ: {note}"
+    },
+    "ownAccount": {
+      "off": "اس ورک اسپیس کے لیے اپنا AI اکاؤنٹ استعمال کرنا فعال نہیں ہے، اس لیے AI رکا ہوا ہے۔ Metawox AI منتخب کر کے محفوظ کریں، یا اسے فعال کرانے کے لیے سپورٹ سے رابطہ کریں۔"
     }
   }
 }

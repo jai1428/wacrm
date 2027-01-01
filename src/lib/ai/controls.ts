@@ -4,6 +4,7 @@
 // in controls-server.ts.
 
 import { hasMinRole, type AccountRole } from '@/lib/auth/roles'
+import { BRAND } from '@/lib/brand'
 
 /** Every kind of AI use that is logged (ai_usage_log.mode). */
 export const AI_FEATURES = [
@@ -20,6 +21,7 @@ export const AI_FEATURES = [
   'knowledge',
   'voice',
   'help',
+  'setup_check',
 ] as const
 export type AiFeature = (typeof AI_FEATURES)[number]
 
@@ -27,8 +29,12 @@ export type AiFeature = (typeof AI_FEATURES)[number]
 export const PERSON_FEATURES = ['suggest', 'brief', 'draft', 'translate', 'playground', 'help'] as const
 export type PersonFeature = (typeof PERSON_FEATURES)[number]
 
-/** Features that can have their own monthly limit (help and voice cost the workspace nothing here). */
-export const CAPPABLE_FEATURES = AI_FEATURES.filter((f) => f !== 'help' && f !== 'voice')
+// Never limited: Ask (free), voice (own key, no tokens here) and the
+// connection test an admin needs to set AI up.
+const UNLIMITED: readonly AiFeature[] = ['help', 'voice', 'setup_check']
+
+/** Features that can have their own monthly limit. */
+export const CAPPABLE_FEATURES = AI_FEATURES.filter((f) => !UNLIMITED.includes(f))
 
 export type FeatureAccess = 'everyone' | 'admins' | 'off'
 export type AtCap = 'stop' | 'alert'
@@ -43,6 +49,8 @@ export interface AiControls {
   platformBlocked: boolean
   platformCapCredits: number | null
   platformNote: string | null
+  /** Platform admin allows this workspace to use its own AI keys (off by default). */
+  ownKeysAllowed: boolean
 }
 
 export const DEFAULT_CONTROLS: AiControls = {
@@ -55,6 +63,7 @@ export const DEFAULT_CONTROLS: AiControls = {
   platformBlocked: false,
   platformCapCredits: null,
   platformNote: null,
+  ownKeysAllowed: false,
 }
 
 export function isAiFeature(v: unknown): v is AiFeature {
@@ -96,6 +105,7 @@ export function parseControls(row: Record<string, unknown> | null | undefined): 
     platformBlocked: row.platform_blocked === true,
     platformCapCredits: positiveInt(row.platform_cap_credits),
     platformNote: typeof row.platform_note === 'string' && row.platform_note.trim() ? row.platform_note.trim() : null,
+    ownKeysAllowed: row.own_keys_allowed === true,
   }
 }
 
@@ -124,7 +134,7 @@ export function roleMayUse(c: AiControls, feature: PersonFeature, role: AccountR
 
 /** Whether any limit needs usage totals to be read. */
 export function needsTotals(c: AiControls, feature: AiFeature): boolean {
-  if (feature === 'help' || feature === 'voice') return false
+  if (UNLIMITED.includes(feature)) return false
   if (c.platformCapCredits) return true
   if (c.atCap !== 'stop') return false
   return Boolean(c.monthlyCapCredits || c.featureCaps[feature] || (c.personDailyCapCredits && isPersonFeature(feature)))
@@ -166,7 +176,7 @@ export function decide(args: {
     if (accessFor(c, feature) === 'off') return { ok: false, code: 'feature_off' }
     if (!roleMayUse(c, feature, role)) return { ok: false, code: 'role' }
   }
-  if (!totals || feature === 'help' || feature === 'voice') return { ok: true }
+  if (!totals || UNLIMITED.includes(feature)) return { ok: true }
   if (c.platformCapCredits && totals.monthTokens >= c.platformCapCredits * tpc) return { ok: false, code: 'platform_cap' }
   if (c.atCap !== 'stop') return { ok: true }
   if (c.monthlyCapCredits && totals.monthTokens >= c.monthlyCapCredits * tpc) return { ok: false, code: 'workspace_cap' }
@@ -216,3 +226,7 @@ export function periodKey(date: Date, timeZone: string): string {
   }
   return date.toISOString().slice(0, 7)
 }
+
+/** Shown when a workspace tries to use its own AI key without the platform's permission. */
+export const OWN_KEYS_OFF_MESSAGE =
+  `Using your own AI account is not enabled for this workspace. Use ${BRAND.name} AI, or contact support to turn it on.`

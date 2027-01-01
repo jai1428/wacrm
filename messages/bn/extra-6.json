@@ -410,7 +410,8 @@
       "web_chat": "ওয়েবসাইট চ্যাট",
       "knowledge": "নলেজ খোঁজ",
       "voice": "ভয়েস এজেন্ট",
-      "help": "Ask Metawox"
+      "help": "Ask Metawox",
+      "setup_check": "সংযোগ পরীক্ষা"
     },
     "channel": {
       "whatsapp": "WhatsApp",
@@ -427,8 +428,7 @@
       "blocked": "আটকানো"
     },
     "blocked": {
-      "platform_blocked": "প্ল্যাটফর্ম AI বন্ধ করেছে",
-      "platform_cap": "প্ল্যাটফর্মের মাসিক সীমা শেষ"
+      "platform_blocked": "প্ল্যাটফর্ম AI বন্ধ করেছে"
     }
   }
 }

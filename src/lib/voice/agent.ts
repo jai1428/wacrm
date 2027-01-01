@@ -9,7 +9,7 @@ import { checkAiUse } from '@/lib/ai/controls-server'
 import { logAiUsage } from '@/lib/ai/usage'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-import { loadAiConfig } from '@/lib/ai/config'
+import { loadAiConfig, ownKeysAllowed } from '@/lib/ai/config'
 import { callAction, loadWaConnection } from '@/lib/calls/meta'
 import { decrypt } from '@/lib/whatsapp/encryption'
 import { explainRealtimeError, greetFirst, hangupRealtimeCall, startRealtimeCall } from './openai-realtime'
@@ -103,6 +103,8 @@ export async function maybeAnswerWithAi(db: SupabaseClient, accountId: string, c
   try {
     const settings = await loadVoiceSettings(db, accountId)
     if (!settings?.enabled || !settings.apiKey) return
+    // Runs on the workspace's own OpenAI key: needs the platform's permission (#80).
+    if (!(await ownKeysAllowed(db, accountId))) return
     if (!(await checkAiUse(db, { accountId, feature: 'voice', channel: 'whatsapp_call' })).ok) return
     if (settings.answerMode === 'unanswered') await sleep(settings.ringSeconds * 1000)
 

@@ -111,7 +111,7 @@ export async function AiPanel({ accountId, canManage }: { accountId: string; can
           </div>
         </dl>
         <p className="text-xs text-muted-foreground">
-          Failed: {report.totals.failed} · Blocked by limits: {report.totals.blocked}. Own-key use is counted in credits but costs {BRAND.name} nothing.
+          Own AI keys: {controls.ownKeysAllowed ? 'allowed' : 'not allowed'}. Failed: {report.totals.failed} · Blocked by limits: {report.totals.blocked}. Own-key use is counted in credits but costs {BRAND.name} nothing.
         </p>
 
         {report.byFeature.length > 0 && (
@@ -171,6 +171,16 @@ export async function AiPanel({ accountId, canManage }: { accountId: string; can
             <label className="flex items-center gap-2 text-[13px]">
               <input type="checkbox" name="blocked" defaultChecked={controls.platformBlocked} />
               Turn off all AI for this workspace
+            </label>
+            <label className="flex items-start gap-2 text-[13px]">
+              <input type="checkbox" name="ownKeys" defaultChecked={controls.ownKeysAllowed} className="mt-0.5" />
+              <span>
+                Allow own AI keys
+                <span className="block text-xs text-muted-foreground">
+                  Off by default, so AI runs on {BRAND.name} AI and is paid from the AI wallet. Turn on only when the customer asks to use their
+                  own OpenAI or Anthropic key (also needed for knowledge-base semantic search and the voice agent). Own-key use earns no AI margin.
+                </span>
+              </span>
             </label>
             <div className="flex flex-wrap items-end gap-2">
               <label className="flex flex-col gap-1 text-[13px] font-medium">

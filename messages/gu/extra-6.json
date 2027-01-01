@@ -340,7 +340,8 @@
       "web_chat": "વેબસાઇટ ચેટ",
       "knowledge": "નોલેજ શોધ",
       "voice": "વોઇસ એજન્ટ",
-      "help": "Ask Metawox"
+      "help": "Ask Metawox",
+      "setup_check": "કનેક્શન ટેસ્ટ"
     },
     "channel": {
       "whatsapp": "WhatsApp",
@@ -435,6 +436,9 @@
       "platformBlocked": "પ્લેટફોર્મે આ વર્કસ્પેસ માટે AI બંધ કર્યું છે.",
       "platformCap": "પ્લેટફોર્મ મર્યાદા: દર મહિને {cap} ક્રેડિટ.",
       "platformNote": "પ્લેટફોર્મની નોંધ: {note}"
+    },
+    "ownAccount": {
+      "off": "આ વર્કસ્પેસ માટે પોતાનું AI ખાતું વાપરવાનું ચાલુ નથી, તેથી AI અટકેલું છે. Metawox AI પસંદ કરીને સેવ કરો, અથવા ચાલુ કરાવવા સપોર્ટનો સંપર્ક કરો."
     }
   }
 }

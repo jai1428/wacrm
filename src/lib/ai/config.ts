@@ -88,6 +88,10 @@ export async function loadAiConfig(
       embeddingsApiKey: null,
     }
   }
+  // Own keys need the platform admin's permission (roadmap #80). Without
+  // it the AI is off until the workspace switches to Metawox AI.
+  if (!(await ownKeysAllowed(db, accountId))) return null
+
   // Defensive: the column is NOT NULL, but a partial write / manual DB
   // edit could leave it empty. Treat a missing key as "not configured"
   // rather than letting decrypt() throw on null.
@@ -146,6 +150,8 @@ export async function loadEmbeddingsKey(
     .eq('account_id', accountId)
     .maybeSingle()
   if (error || !data?.embeddings_api_key) return { key: null, corrupt: false }
+  // An embeddings key is an own key: it needs the platform's permission too.
+  if (!(await ownKeysAllowed(db, accountId))) return { key: null, corrupt: false }
   try {
     return { key: decrypt(data.embeddings_api_key), corrupt: false }
   } catch {
@@ -154,4 +160,14 @@ export async function loadEmbeddingsKey(
     )
     return { key: null, corrupt: true }
   }
+}
+
+/** Whether the platform admin lets this workspace use its own AI keys. A failed read counts as no. */
+export async function ownKeysAllowed(db: SupabaseClient, accountId: string): Promise<boolean> {
+  const { data, error } = await db.from('ai_controls').select('own_keys_allowed').eq('account_id', accountId).maybeSingle()
+  if (error) {
+    console.error('[ai config] could not read own-key permission:', error.message)
+    return false
+  }
+  return data?.own_keys_allowed === true
 }

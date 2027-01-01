@@ -108,6 +108,9 @@ describe('decide', () => {
     expect(decide({ ...base, controls: x, feature: 'help', role: 'viewer', userId: 'u', totals: totals(9e9) })).toEqual({ ok: true })
     expect(needsTotals(x, 'help')).toBe(false)
     expect(needsTotals(x, 'voice')).toBe(false)
+    // An admin can always test the AI connection, even at a limit.
+    expect(needsTotals(x, 'setup_check')).toBe(false)
+    expect(decide({ ...base, controls: x, feature: 'setup_check', totals: totals(9e9) })).toEqual({ ok: true })
   })
 })
 

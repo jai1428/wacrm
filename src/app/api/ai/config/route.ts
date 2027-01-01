@@ -6,16 +6,28 @@ import {
 } from '@/lib/auth/account'
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit'
 import { encrypt, decrypt } from '@/lib/whatsapp/encryption'
-import { validateAiCredentials } from '@/lib/ai/validate'
-import { embedTexts } from '@/lib/ai/embeddings'
+import { testLog, validateAiCredentials } from '@/lib/ai/validate'
+import { EMBEDDING_MODEL, embedTexts } from '@/lib/ai/embeddings'
+import { supabaseAdmin } from '@/lib/ai/admin-client'
+import { logAiUsage } from '@/lib/ai/usage'
 import { AiError, type AiProvider, type StoredAiProvider } from '@/lib/ai/types'
-import { metawoxAiPlatform } from '@/lib/ai/config'
+import { metawoxAiPlatform, ownKeysAllowed } from '@/lib/ai/config'
+import { OWN_KEYS_OFF_MESSAGE } from '@/lib/ai/controls'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { normalizeOpenAiCompatibleBaseUrl } from '@/lib/ai/providers/openai-compatible'
 import { canReuseStoredAiKey } from '@/lib/ai/stored-key'
 import { getT } from '@/lib/i18n/translate'
 
 const t = getT('Api')
+
+/** The embeddings key check on save, logged like every AI use (#80). Never throws. */
+function logEmbeddingTest(args: Omit<Parameters<typeof logAiUsage>[1], never>) {
+  try {
+    void logAiUsage(supabaseAdmin(), args)
+  } catch {
+    // No service role (tests): nothing to log to.
+  }
+}
 
 function bad(message: string) {
   return NextResponse.json({ error: message }, { status: 400 })
@@ -50,7 +62,8 @@ export async function GET() {
       )
     }
 
-    if (!data) return NextResponse.json({ configured: false })
+    const allowed = await ownKeysAllowed(supabase, accountId)
+    if (!data) return NextResponse.json({ configured: false, own_keys_allowed: allowed })
     // The keys are selected only to derive the has_* flags; neither is
     // returned to the client.
     const { api_key, embeddings_api_key, ...safe } = data
@@ -58,6 +71,8 @@ export async function GET() {
       configured: true,
       has_key: !!api_key,
       has_embeddings_key: !!embeddings_api_key,
+      // Own keys need the platform admin's permission (#80).
+      own_keys_allowed: allowed,
       ...safe,
     })
   } catch (err) {
@@ -102,6 +117,9 @@ export async function POST(request: Request) {
       return saveMetawoxAi(body, { supabase, accountId, userId })
     }
     const provider: AiProvider = storedProvider
+    if (!(await ownKeysAllowed(supabase, accountId))) {
+      return NextResponse.json({ error: OWN_KEYS_OFF_MESSAGE, code: 'own_keys_off' }, { status: 403 })
+    }
     const model = typeof body.model === 'string' ? body.model.trim() : ''
     if (!model) return bad(t('ai.modelRequired'))
 
@@ -209,7 +227,7 @@ export async function POST(request: Request) {
           autoReplyMaxPerConversation: maxPer,
           handoffAgentId: null,
           embeddingsApiKey: null,
-        })
+        }, testLog(accountId, userId, 'save'))
       } catch (err) {
         if (err instanceof AiError) {
           return NextResponse.json(
@@ -226,8 +244,31 @@ export async function POST(request: Request) {
     // embed), same "verify before save" discipline as the chat key.
     if (rawEmbeddingsKey) {
       try {
-        await embedTexts(rawEmbeddingsKey, ['ping'])
+        await embedTexts(rawEmbeddingsKey, ['ping'], (tokens) => {
+          void logEmbeddingTest({
+            accountId,
+            conversationId: null,
+            mode: 'setup_check',
+            provider: 'openai',
+            model: EMBEDDING_MODEL,
+            usage: { promptTokens: tokens, completionTokens: 0, totalTokens: tokens },
+            userId,
+            details: { action: 'save', embeddings: true },
+          })
+        })
       } catch (err) {
+        void logEmbeddingTest({
+          accountId,
+          conversationId: null,
+          mode: 'setup_check',
+          provider: 'openai',
+          model: EMBEDDING_MODEL,
+          usage: null,
+          userId,
+          status: 'failed',
+          error: err instanceof Error ? err.message : String(err),
+          details: { action: 'save', embeddings: true },
+        })
         if (err instanceof AiError) {
           return NextResponse.json(
             { error: t('ai.embeddingsKeyError', { message: err.message }), code: err.code },

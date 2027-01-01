@@ -9,6 +9,8 @@
 import { NextResponse } from 'next/server'
 
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
+import { ownKeysAllowed } from '@/lib/ai/config'
+import { OWN_KEYS_OFF_MESSAGE } from '@/lib/ai/controls'
 import { supabaseAdmin } from '@/lib/ai/admin-client'
 import { encrypt } from '@/lib/whatsapp/encryption'
 import { MODELS, SETTINGS_COLUMNS, VOICES, toSettings } from '@/lib/voice/agent'
@@ -34,7 +36,7 @@ export async function GET() {
   try {
     const ctx = await requireRole('admin')
     const db = supabaseAdmin()
-    const [{ data }, { data: calls }] = await Promise.all([
+    const [{ data }, { data: calls }, allowed] = await Promise.all([
       db.from('voice_agent_settings').select(SETTINGS_COLUMNS).eq('account_id', ctx.accountId).maybeSingle(),
       db
         .from('whatsapp_calls')
@@ -43,6 +45,7 @@ export async function GET() {
         .or('ai_handled.eq.true,ai_error.not.is.null')
         .order('created_at', { ascending: false })
         .limit(5),
+      ownKeysAllowed(db, ctx.accountId),
     ])
     const s = toSettings(data as never)
     return NextResponse.json({
@@ -50,6 +53,8 @@ export async function GET() {
         ? { enabled: s.enabled, model: s.model, voice: s.voice, answerMode: s.answerMode, ringSeconds: s.ringSeconds, greeting: s.greeting ?? '', instructions: s.instructions ?? '' }
         : null,
       hasKey: Boolean(s?.apiKey),
+      // The voice agent runs on the workspace's own OpenAI key, which needs the platform's permission (#80).
+      ownKeysAllowed: allowed,
       lastCalls: calls ?? [],
     })
   } catch (err) {
@@ -71,6 +76,9 @@ export async function PUT(request: Request) {
     if (apiKey && !/^sk-[A-Za-z0-9_-]{20,}$/.test(apiKey)) return NextResponse.json({ error: 'bad_key_format' }, { status: 400 })
 
     const db = supabaseAdmin()
+    if ((apiKey || b.enabled === true) && !(await ownKeysAllowed(db, ctx.accountId))) {
+      return NextResponse.json({ error: 'own_keys_off', message: OWN_KEYS_OFF_MESSAGE }, { status: 403 })
+    }
     const { data: existing } = await db.from('voice_agent_settings').select(SETTINGS_COLUMNS).eq('account_id', ctx.accountId).maybeSingle()
     const current = toSettings(existing as never)
     const keyToUse = apiKey === undefined ? current?.apiKey ?? null : apiKey || null
