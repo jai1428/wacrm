@@ -40,6 +40,7 @@ vi.mock('@/lib/whatsapp/encryption', () => ({
 }))
 
 vi.mock('@/lib/ai/validate', () => ({
+  testLog: () => undefined,
   validateAiCredentials: async (cfg: { provider: string; apiKey: string; baseUrl: string | null }) => {
     h.validateCalls.push({ provider: cfg.provider, apiKey: cfg.apiKey, baseUrl: cfg.baseUrl })
   },
