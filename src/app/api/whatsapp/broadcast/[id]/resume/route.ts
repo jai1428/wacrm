@@ -38,6 +38,7 @@ import {
   RATE_LIMITS,
 } from '@/lib/rate-limit';
 import { getT } from '@/lib/i18n/translate';
+import { resumePausedBroadcast } from '@/lib/broadcasts/safety-server';
 
 const t = getT('Api');
 
@@ -73,6 +74,11 @@ export async function POST(
     // from the same 'pending' rows and message everyone twice — and a
     // WhatsApp message cannot be recalled. The claim is one conditional
     // UPDATE, so exactly one caller wins.
+    // A broadcast paused by broadcast safety (roadmap #63) goes back to
+    // sending first; only what happens from now on counts towards the next
+    // pause. If the problem is still there it pauses again at once.
+    await resumePausedBroadcast(supabaseAdmin(), accountId, id, userId);
+
     const claimed = await claimBroadcastDelivery(supabase, accountId, id);
     if (!claimed) {
       return NextResponse.json(
