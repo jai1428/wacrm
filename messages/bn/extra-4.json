@@ -399,7 +399,8 @@
     "comments": "কমেন্ট",
     "openComments": "{count}টি খোলা {count, plural, =1 {কমেন্ট} other {কমেন্ট}}",
     "calls": "কল",
-    "insights": "সোশ্যাল ইনসাইটস"
+    "insights": "সোশ্যাল ইনসাইটস",
+    "reports": "রিপোর্ট"
   },
   "Partner": {
     "title": "ক্লায়েন্ট",

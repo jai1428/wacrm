@@ -313,6 +313,39 @@ export const HELP_ARTICLES: HelpArticle[] = [
     links: [{ label: 'Open AI Agents', href: '/agents' }, { label: 'Open the wallet', href: '/wallet' }],
   },
   {
+    slug: 'reports',
+    title: 'Reports for owners, managers and agents',
+    category: 'Sales',
+    summary: 'See leads, sales, spend and each teammate\'s work for any period, and download every table as CSV.',
+    sections: [
+      {
+        paragraphs: [
+          'Open Reports in the menu and pick a period: today, the last 7, 30 or 90 days, this month, last month, or your own dates up to a year long. Every number compares with the same number of days just before. Days follow your own time zone.',
+        ],
+      },
+      {
+        heading: 'Business (owners and admins)',
+        paragraphs: [
+          'The lead funnel shows what the period\'s new leads turned into: replied to, in the pipeline (a deal was created) and won. Lead sources show where leads came from and the deals won from each. Ad campaigns put your Meta ad spend next to the leads and sales each campaign brought in, with the cost per lead and per sale. A lead counts for the first ad that brought it.',
+          'Spend and return adds up Meta ads, WhatsApp message fees and AI for the period against the revenue won. Revenue counts deals in your workspace currency (Settings → Deals & currency); deals in other currencies are listed separately.',
+        ],
+      },
+      {
+        heading: 'Team (owners and admins)',
+        paragraphs: [
+          'Each teammate\'s new chats, replies, reply time against your reply target, untouched leads, overdue follow-ups, outcomes set, deals won and their value, conversion and WhatsApp calls. Click a column to sort. If you group teammates into teams in Settings → Teams & routing, each team\'s totals appear too.',
+        ],
+      },
+      {
+        heading: 'My numbers (agents)',
+        paragraphs: [
+          'Agents see only their own numbers: overdue follow-ups, leads with no reply yet, open chats, reply time, and the outcomes and deals they closed. Tap a number to open the list behind it.',
+        ],
+      },
+    ],
+    links: [{ label: 'Open Reports', href: '/reports' }],
+  },
+  {
     slug: 'click-to-whatsapp-ads',
     title: 'Track click-to-WhatsApp ads',
     category: 'Leads and contacts',

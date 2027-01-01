@@ -108,11 +108,22 @@ export default function ContactsPage() {
   const leadFields = useFieldDefs('contact');
   const listFields = useMemo(() => (leadFields ?? []).filter((f) => f.show_in_list).slice(0, 4), [leadFields]);
   const [listValues, setListValues] = useState<Record<string, Record<string, string>>>({});
-  // Seeded by /contacts?company=<id> (the Companies page links here).
+  // Seeded by /contacts?company=<id> (the Companies page links here) and
+  // by ?touched=, ?followUp= and ?source= (the Reports page links here).
   useEffect(() => {
-    const company = new URLSearchParams(window.location.search).get('company');
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- reads the URL once on load
-    if (company) setCompanyFilter(company);
+    const params = new URLSearchParams(window.location.search);
+    const seeded = normalizeFilters({
+      companyId: params.get('company') ?? undefined,
+      touched: params.get('touched') ?? undefined,
+      followUp: params.get('followUp') ?? undefined,
+      leadSource: params.get('source') ?? undefined,
+    });
+    /* eslint-disable react-hooks/set-state-in-effect -- reads the URL once on load */
+    if (seeded.companyId) setCompanyFilter(seeded.companyId);
+    if (seeded.touched) setTouchedFilter(seeded.touched);
+    if (seeded.followUp) setFollowUpFilter(seeded.followUp);
+    if (seeded.leadSource) setLeadSourceFilter(seeded.leadSource);
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
   // Modals

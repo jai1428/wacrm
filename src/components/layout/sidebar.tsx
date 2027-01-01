@@ -40,6 +40,7 @@ import {
   X,
   Zap,
   BarChart3,
+  TrendingUp,
 } from "lucide-react";
 import type { AccountRole } from "@/lib/auth/roles";
 
@@ -115,6 +116,7 @@ const navGroups: { labelKey: string | null; items: NavItem[] }[] = [
     labelKey: null,
     items: [
       { href: "/dashboard", labelKey: "dashboard", icon: LayoutDashboard },
+      { href: "/reports", labelKey: "reports", icon: TrendingUp },
       { href: "/inbox", labelKey: "inbox", icon: MessageSquare },
       { href: "/inbox/comments", labelKey: "comments", icon: MessageCircle, instagramOnly: true },
       { href: "/inbox/calls", labelKey: "calls", icon: PhoneCall },

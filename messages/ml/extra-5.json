@@ -205,7 +205,8 @@
     "comments": "കമന്റുകൾ",
     "openComments": "{count} തുറന്ന {count, plural, =1 {കമന്റ്} other {കമന്റുകൾ}}",
     "calls": "കോളുകൾ",
-    "insights": "സോഷ്യൽ ഇൻസൈറ്റ്സ്"
+    "insights": "സോഷ്യൽ ഇൻസൈറ്റ്സ്",
+    "reports": "റിപ്പോർട്ടുകൾ"
   },
   "Partner": {
     "title": "ക്ലയന്റുകൾ",
@@ -386,8 +387,7 @@
       "filterInstagram": "Instagram",
       "channelInstagram": "Instagram",
       "sourceLabel": "ഇവിടെനിന്നുള്ള ചാറ്റുകൾ കാണിക്കുക",
-      "sourceAll": "എല്ലാ ചാനലുകളും",
-      "filterMessenger": "Messenger"
+      "sourceAll": "എല്ലാ ചാനലുകളും"
     }
   }
 }

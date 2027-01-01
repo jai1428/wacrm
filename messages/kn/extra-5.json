@@ -57,7 +57,8 @@
     "comments": "ಕಾಮೆಂಟ್‌ಗಳು",
     "openComments": "{count} ತೆರೆದ {count, plural, =1 {ಕಾಮೆಂಟ್} other {ಕಾಮೆಂಟ್‌ಗಳು}}",
     "calls": "ಕರೆಗಳು",
-    "insights": "ಸೋಷಿಯಲ್ ಇನ್‌ಸೈಟ್ಸ್"
+    "insights": "ಸೋಷಿಯಲ್ ಇನ್‌ಸೈಟ್ಸ್",
+    "reports": "ವರದಿಗಳು"
   },
   "Partner": {
     "title": "ಕ್ಲೈಂಟ್‌ಗಳು",

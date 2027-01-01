@@ -1,6 +1,7 @@
 {
   "Inbox": {
     "conversationList": {
+      "filterMessenger": "Messenger",
       "channelMessenger": "Messenger"
     },
     "messageThread": {
@@ -345,8 +346,6 @@
     "colMessages": "വന്ന / അയച്ച സന്ദേശങ്ങൾ",
     "colReplied": "മറുപടി നൽകിയവ",
     "colReplyTime": "സാധാരണ മറുപടി സമയം",
-    "repliedHelp": "ഉപഭോക്തൃ സന്ദേശങ്ങളിൽ ടീം, AI അല്ലെങ്കിൽ ബോട്ടിൽ നിന്ന് മറുപടി ലഭിച്ചവയുടെ പങ്ക്.",
-    "replyTimeHelp": "ഉപഭോക്താവിന്റെ സന്ദേശം മുതൽ ആദ്യ മറുപടി വരെയുള്ള സമയത്തിന്റെ മധ്യ മൂല്യം.",
-    "none": "—"
+    "repliedHelp": "ഉപഭോക്തൃ സന്ദേശങ്ങളിൽ ടീം, AI അല്ലെങ്കിൽ ബോട്ടിൽ നിന്ന് മറുപടി ലഭിച്ചവയുടെ പങ്ക്."
   }
 }
