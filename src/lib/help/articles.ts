@@ -188,6 +188,13 @@ export const HELP_ARTICLES: HelpArticle[] = [
         heading: 'After sending',
         paragraphs: ['The broadcast page shows delivered, read, replied and failed, with the reason for each failure. You can send a follow-up to any group, for example everyone who read but didn\'t reply.'],
       },
+      {
+        heading: 'Broadcast safety',
+        paragraphs: [
+          `${BRAND.name} sends broadcasts at a steady pace and watches them while they go out. It slows down when your number's or the template's quality is medium, and pauses the broadcast by itself when Meta starts limiting your number, the quality drops to low, more than 3% of the people reached ask you to stop or turn off your messages, or 30% or more of the messages fail.`,
+          'Owners and admins get a notification. The broadcast page says why it paused and what to change; press Resume to send to the people still waiting. If the problem is still there, it pauses again.',
+        ],
+      },
     ],
     links: [{ label: 'New broadcast', href: '/broadcasts/new' }],
   },
