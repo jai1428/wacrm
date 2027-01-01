@@ -554,6 +554,19 @@
         "wonAll": "এখন পর্যন্ত জেতা",
         "revenue": "আয়"
       }
+    },
+    "export": {
+      "download": "ডাউনলোড",
+      "excel": "Excel",
+      "excelHint": "এই ট্যাবের প্রতিটি টেবিল, প্রতিটি আলাদা শিটে",
+      "excelEmpty": "এই ট্যাবে এখনও ডাউনলোড করার মতো কোনো টেবিল নেই।",
+      "pdf": "PDF",
+      "pdfHint": "প্রিন্ট খোলে; Save as PDF বেছে নিন",
+      "aboutSheet": "তথ্য",
+      "aboutField": "বিবরণ",
+      "aboutValue": "মান",
+      "report": "রিপোর্ট",
+      "period": "সময়কাল"
     }
   }
 }
