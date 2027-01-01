@@ -329,7 +329,8 @@
     "comments": "કોમેન્ટ",
     "openComments": "{count} ખુલ્લી {count, plural, =1 {કોમેન્ટ} other {કોમેન્ટ}}",
     "calls": "કૉલ",
-    "insights": "સોશિયલ ઇનસાઇટ્સ"
+    "insights": "સોશિયલ ઇનસાઇટ્સ",
+    "reports": "રિપોર્ટ"
   },
   "Partner": {
     "title": "ક્લાયન્ટ",
