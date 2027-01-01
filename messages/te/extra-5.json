@@ -68,7 +68,8 @@
     "comments": "కామెంట్‌లు",
     "openComments": "{count} ఓపెన్ {count, plural, =1 {కామెంట్} other {కామెంట్‌లు}}",
     "calls": "కాల్స్",
-    "insights": "సోషల్ ఇన్‌సైట్స్"
+    "insights": "సోషల్ ఇన్‌సైట్స్",
+    "reports": "రిపోర్టులు"
   },
   "Partner": {
     "title": "క్లయింట్‌లు",
