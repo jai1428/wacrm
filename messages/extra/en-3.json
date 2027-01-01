@@ -879,7 +879,8 @@
     "descriptionMine": "Your chats, follow-ups and results, for any period.",
     "tabs": {
       "business": "Business",
-      "team": "Team"
+      "team": "Team",
+      "health": "Health"
     },
     "vsPrevious": "vs the previous {days, plural, one {# day} other {# days}}",
     "csv": "CSV",
@@ -1147,6 +1148,106 @@
       "saved": "Targets saved",
       "saveFailed": "Some targets couldn't be saved. Try again.",
       "ofTarget": "{percent}% of {target} target"
+    },
+    "health": {
+      "credits": "{credits} credits",
+      "never": "Never",
+      "topReasons": "Most common reasons",
+      "wallet": {
+        "message": "Message wallet",
+        "messageDescription": "Pays for WhatsApp template messages.",
+        "topUp": "Top up",
+        "left": "left in the wallet",
+        "usedPeriod": "Used in this period",
+        "perDay": "Average per day (last 30 days)",
+        "lasts": "Lasts about",
+        "noRecentUse": "No use in the last 30 days",
+        "days": "{days, plural, one {# day} other {# days}}",
+        "lastTopup": "Last top-up",
+        "ai": "AI wallet",
+        "aiDescription": "Pays for Metawox AI: auto-replies, suggestions, briefs, follow-ups and more.",
+        "aiLeft": "{topup} topped up + {plan} of {allowance} monthly plan credits",
+        "worth": "worth {amount}",
+        "aiUsage": "See AI usage and limits"
+      },
+      "number": {
+        "title": "WhatsApp number",
+        "description": "Whether the number is connected and how Meta rates it.",
+        "notConnected": "No WhatsApp number is connected.",
+        "disconnected": "The WhatsApp number is disconnected. Reconnect it in Connections.",
+        "registrationError": "Meta reported a problem registering the number.",
+        "ok": "Connected and in good standing.",
+        "lowQuality": "Quality rating is {quality}. Send fewer promotional messages and check opt-outs before the next broadcast.",
+        "quality": "Quality rating",
+        "q": {
+          "GREEN": "High",
+          "YELLOW": "Medium",
+          "RED": "Low",
+          "UNKNOWN": "Not rated"
+        },
+        "unknown": "Not checked yet",
+        "connected": "Connected since"
+      },
+      "broadcasts": {
+        "title": "Broadcast delivery",
+        "description": "Broadcasts created in this period.",
+        "open": "Open broadcasts",
+        "none": "No broadcasts in this period.",
+        "sentCount": "Broadcasts",
+        "recipients": "{count} recipients",
+        "delivered": "Delivered",
+        "read": "Read",
+        "replied": "Replied",
+        "failed": "Failed",
+        "paused": "Paused by safety checks"
+      },
+      "messages": {
+        "title": "Failed messages",
+        "description": "Messages your team, AI and automations sent in this period that WhatsApp didn't deliver.",
+        "outgoing": "Messages sent",
+        "failed": "Failed",
+        "top": "Most common Meta errors",
+        "unknown": "Unknown error"
+      },
+      "automations": {
+        "title": "Automations and flows",
+        "description": "Runs in this period and the ones that went wrong.",
+        "open": "Open automations",
+        "runs": "Automation runs",
+        "failed": "Failed or partly failed",
+        "partial": "{count} partly",
+        "flowRuns": "Flow runs",
+        "flowDone": "{count} completed",
+        "flowProblems": "Flows that failed or timed out",
+        "flowSplit": "{failed} failed, {timedOut} timed out, {handedOff} handed to a person",
+        "top": "Automations failing most"
+      },
+      "integrations": {
+        "title": "Integrations",
+        "description": "Leads and events coming in and going out of the workspace.",
+        "open": "Open connections",
+        "incoming": "Incoming webhook events",
+        "issues": "{count} with problems",
+        "leadForms": "Meta lead form leads",
+        "formIssues": "{errors} errors, {noPhone} without a phone number",
+        "outgoing": "Outgoing webhooks",
+        "noneSet": "None set up",
+        "outgoingTo": "Webhook to {host}",
+        "failures": "{count} failures in a row",
+        "healthy": "Working",
+        "paused": "Turned off",
+        "last": "last {date}",
+        "allGood": "No problems in this period."
+      },
+      "ai": {
+        "title": "AI problems",
+        "description": "AI calls in this period that failed or were stopped by a limit.",
+        "open": "Open the AI log",
+        "calls": "AI calls",
+        "failed": "Failed",
+        "blocked": "Stopped by a limit or setting",
+        "blockedNote": "Check AI agents → Usage & limits: a monthly limit, a daily limit per person or a switched-off AI tool stopped these."
+      }
     }
   }
 }
