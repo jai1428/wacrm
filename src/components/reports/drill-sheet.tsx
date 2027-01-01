@@ -56,7 +56,7 @@ export function DrillSheet({ request, period, onClose }: { request: DrillRequest
 
   return (
     <Sheet open={!!request} onOpenChange={(open) => !open && onClose()}>
-      <SheetContent side="right" className="w-full gap-0 sm:max-w-3xl">
+      <SheetContent side="right" className="w-full gap-0 data-[side=right]:w-full data-[side=right]:sm:max-w-3xl">
         <SheetHeader className="border-b border-border">
           <SheetTitle>{request?.title}</SheetTitle>
           <SheetDescription>

@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { Briefcase, TrendingUp, Users } from 'lucide-react'
+import { Activity, Briefcase, TrendingUp, Users } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -10,6 +10,7 @@ import { useAuth } from '@/hooks/use-auth'
 import { canEditSettings } from '@/lib/auth/roles'
 import { periodFromParams, periodParams, todayIn, type Period } from '@/lib/reports/period'
 import { BusinessReport } from './business-report'
+import { HealthReport } from './health-report'
 import { MyReport } from './my-report'
 import { PeriodPicker } from './period-picker'
 import { ReportSkeleton } from './report-parts'
@@ -17,7 +18,7 @@ import { ReportProvider } from './report-context'
 import { TargetsButton } from './targets'
 import { TeamReport } from './team-report'
 
-type Tab = 'business' | 'team'
+type Tab = 'business' | 'team' | 'health'
 
 /**
  * Reports (roadmap #73). Owners and admins see the business and the
@@ -33,7 +34,8 @@ export function ReportsView() {
   const manager = accountRole ? canEditSettings(accountRole) : false
   const today = todayIn()
   const period = useMemo(() => periodFromParams(new URLSearchParams(searchParams.toString()), today), [searchParams, today])
-  const tab: Tab = searchParams.get('tab') === 'team' ? 'team' : 'business'
+  const wanted = searchParams.get('tab')
+  const tab: Tab = wanted === 'team' || wanted === 'health' ? wanted : 'business'
 
   const update = useCallback(
     (next: { period?: Period; tab?: Tab }) => {
@@ -41,7 +43,7 @@ export function ReportsView() {
       const p = next.period ?? period
       for (const [k, v] of Object.entries(periodParams(p))) params.set(k, v)
       const nt = next.tab ?? tab
-      if (nt === 'team') params.set('tab', 'team')
+      if (nt !== 'business') params.set('tab', nt)
       router.replace(`${pathname}?${params.toString()}`, { scroll: false })
     },
     [period, tab, pathname, router],
@@ -76,12 +78,18 @@ export function ReportsView() {
               <TabsTrigger value="team">
                 <Users className="mr-1.5 h-4 w-4" aria-hidden /> {t('tabs.team')}
               </TabsTrigger>
+              <TabsTrigger value="health">
+                <Activity className="mr-1.5 h-4 w-4" aria-hidden /> {t('tabs.health')}
+              </TabsTrigger>
             </TabsList>
             <TabsContent value="business" className="mt-4">
               {tab === 'business' ? <BusinessReport period={period} /> : null}
             </TabsContent>
             <TabsContent value="team" className="mt-4">
               {tab === 'team' ? <TeamReport period={period} /> : null}
+            </TabsContent>
+            <TabsContent value="health" className="mt-4">
+              {tab === 'health' ? <HealthReport period={period} /> : null}
             </TabsContent>
           </Tabs>
         ) : (
