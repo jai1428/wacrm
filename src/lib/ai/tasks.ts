@@ -1,10 +1,9 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-import { chargeAiTokens, hasAiBalance } from '@/lib/wallets/server'
+import { hasAiBalance } from '@/lib/wallets/server'
 import { loadAiConfig } from './config'
-import { generateReply } from './generate'
-import { logAiUsage } from './usage'
-import type { AiConfig, ChatMessage } from './types'
+import { checkAiUse, generateAndRecord } from './controls-server'
+import { AiError, type AiConfig, type ChatMessage } from './types'
 
 export type AiTaskMode = 'insight' | 'follow_up' | 'intent'
 
@@ -22,7 +21,11 @@ export async function loadTaskAi(db: SupabaseClient, accountId: string): Promise
   return { ok: true, config }
 }
 
-/** One AI call for a background task: logged, and charged to the AI wallet for Metawox AI. */
+/**
+ * One AI call for a background task: checked against the AI controls,
+ * logged, and charged to the AI wallet for Metawox AI. Throws AiError
+ * 'ai_blocked' when a control stops it (callers treat it like a failure).
+ */
 export async function runAiTask(
   db: SupabaseClient,
   args: {
@@ -32,31 +35,19 @@ export async function runAiTask(
     messages: ChatMessage[]
     mode: AiTaskMode
     conversationId: string | null
+    channel?: string | null
+    /** Details about the answer for the AI log (never the text itself). */
+    outcome?: (text: string) => Record<string, unknown>
   },
 ): Promise<string> {
-  const { text, usage } = await generateReply({
+  const use = { accountId: args.accountId, feature: args.mode, conversationId: args.conversationId, channel: args.channel ?? null }
+  const allowed = await checkAiUse(db, use)
+  if (!allowed.ok) throw new AiError(allowed.message, { code: 'ai_blocked', status: 403 })
+  const outcome = args.outcome
+  const { text } = await generateAndRecord(db, { ...use, outcome: outcome ? (r) => outcome(r.text) : undefined }, {
     config: args.config,
     systemPrompt: args.systemPrompt,
     messages: args.messages,
   })
-  await logAiUsage(db, {
-    accountId: args.accountId,
-    conversationId: args.conversationId,
-    mode: args.mode,
-    provider: args.config.provider,
-    model: args.config.model,
-    usage,
-    billedToWallet: args.config.billing === 'metawox',
-  })
-  if (args.config.billing === 'metawox') {
-    await chargeAiTokens(db, {
-      accountId: args.accountId,
-      usage,
-      fallbackText: args.systemPrompt + args.messages.map((m) => m.content).join('\n') + text,
-      mode: args.mode,
-      model: args.config.model,
-      conversationId: args.conversationId,
-    })
-  }
   return text
 }

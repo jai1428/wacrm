@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
+import { isAiFeature } from '@/lib/ai/controls';
 import { Loader2, MessageSquareText, Sparkles } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { SettingsPanelHead } from './settings-panel-head';
@@ -69,6 +70,7 @@ export function WalletsPanel() {
   const [data, setData] = useState<WalletsResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const t = useTranslations('WalletsPanel');
+  const tAi = useTranslations('AiControls');
 
   useEffect(() => {
     let cancelled = false;
@@ -173,7 +175,7 @@ export function WalletsPanel() {
               const input = l.details.input_tokens ?? 0;
               const output = l.details.output_tokens ?? 0;
               return {
-                what: `${t(`mode.${MODES.includes(l.details.mode ?? '') ? l.details.mode : 'other'}`)}${l.details.estimated ? t('estimated') : ''}`,
+                what: `${MODES.includes(l.details.mode ?? '') ? t(`mode.${l.details.mode}`) : isAiFeature(l.details.mode) ? tAi(`feature.${l.details.mode}`) : t('mode.other')}${l.details.estimated ? t('estimated') : ''}`,
                 detail: `${t('usageDetail', { input: formatTokens(input), output: formatTokens(output), total: formatTokens(-l.amount) })}${l.details.plan_tokens ? t('fromPlan', { credits: formatCredits(l.details.plan_tokens, perCredit) }) : ''}`,
                 change: `−${t('cr', { value: formatCredits(-l.charged, perCredit) })}`,
                 after: t('cr', { value: formatCredits(l.balance_after, perCredit) }),

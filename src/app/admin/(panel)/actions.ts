@@ -647,3 +647,47 @@ export async function endAnnouncement(_: ActionResult | null, fd: FormData): Pro
   revalidatePath('/admin/announcements')
   return { ok: true, message: 'Announcement ended.' }
 }
+
+// ------------------------------------------------------------
+// AI controls set by the platform (roadmap #80)
+// ------------------------------------------------------------
+
+/**
+ * Turn AI off for a workspace, or set a monthly AI limit it can't raise
+ * itself. Both apply to every AI use, including the workspace's own key.
+ */
+export async function saveAiPlatformControls(_: ActionResult | null, fd: FormData): Promise<ActionResult> {
+  const session = await requireAdmin('manage_customers')
+  const accountId = accountIdFrom(fd)
+  const blocked = str(fd, 'blocked') === 'on'
+  const cap = intOrNull(str(fd, 'cap'))
+  if (cap === 'invalid' || (cap !== null && cap < 1)) return { ok: false, message: 'The monthly limit must be a whole number of credits, or empty.' }
+  const note = str(fd, 'note').slice(0, 300) || null
+  if (blocked && !note) return { ok: false, message: 'Add a note saying why AI is turned off (the workspace sees it).' }
+
+  const db = supabaseAdmin()
+  const { data: before } = await db
+    .from('ai_controls')
+    .select('platform_blocked, platform_cap_credits, platform_note')
+    .eq('account_id', accountId)
+    .maybeSingle()
+  const capChanged = (before?.platform_cap_credits ?? null) !== cap
+  const { error } = await db.from('ai_controls').upsert(
+    {
+      account_id: accountId,
+      platform_blocked: blocked,
+      platform_cap_credits: cap,
+      platform_note: note,
+      platform_updated_at: new Date().toISOString(),
+      ...(capChanged ? { alert_period: null, alert_level: 0 } : {}),
+    },
+    { onConflict: 'account_id' },
+  )
+  if (error) return { ok: false, message: error.message }
+  await audit(session, 'changed AI limits', accountId, {
+    before: before ?? null,
+    after: { platform_blocked: blocked, platform_cap_credits: cap, platform_note: note },
+  })
+  refreshCustomer(accountId)
+  return { ok: true, message: blocked ? 'AI turned off for this workspace.' : 'AI limits saved.' }
+}

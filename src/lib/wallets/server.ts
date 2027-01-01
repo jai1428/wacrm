@@ -1,3 +1,4 @@
+import type { AiFeature } from '@/lib/ai/controls'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { AiUsage } from '@/lib/ai/types'
 import {
@@ -101,7 +102,7 @@ export interface ChargeAiArgs {
   usage: AiUsage | null
   /** Used when the provider returned no usage. */
   fallbackText: string
-  mode: 'auto_reply' | 'draft' | 'playground' | 'insight' | 'follow_up' | 'help' | 'web_chat' | 'translate' | 'intent'
+  mode: AiFeature
   model: string
   conversationId?: string | null
   actorUserId?: string | null

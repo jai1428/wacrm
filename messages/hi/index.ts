@@ -14,6 +14,7 @@ import extra3 from './extra-3.json'
 import extra4 from './extra-4.json'
 import extra5 from './extra-5.json'
 import extra6 from './extra-6.json'
+import extra7 from './extra-7.json'
 import extraX from './extra-x.json'
 import inbox from './inbox.json'
 import inboxX from './inbox-x.json'
@@ -25,5 +26,5 @@ import settingsB from './settings-b.json'
 import settingsBX from './settings-b-x.json'
 
 export const PARTS: Record<string, unknown>[] = [
-  api, apiX, automation, automationX, core, coreX, errors, errorsX, extra, extra2, extra3, extra4, extra5, extra6, extraX, inbox, inboxX, sales, salesX, settingsA, settingsAX, settingsB, settingsBX,
+  api, apiX, automation, automationX, core, coreX, errors, errorsX, extra, extra2, extra3, extra4, extra5, extra6, extra7, extraX, inbox, inboxX, sales, salesX, settingsA, settingsAX, settingsB, settingsBX,
 ]

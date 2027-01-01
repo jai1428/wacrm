@@ -381,5 +381,57 @@
     "waiting": "{count, plural, one {# ਵਿਅਕਤੀ ਅਜੇ ਬਾਕੀ} other {# ਲੋਕ ਅਜੇ ਬਾਕੀ}}",
     "resume": "{count, plural, one {ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ (# ਬਾਕੀ)} other {ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ (# ਬਾਕੀ)}}",
     "resumeNote": "ਮੁੜ ਸ਼ੁਰੂ ਕਰਨ 'ਤੇ ਬਾਕੀ ਲੋਕਾਂ ਨੂੰ ਭੇਜਿਆ ਜਾਵੇਗਾ। ਜੇ ਸਮੱਸਿਆ ਰਹੀ, ਤਾਂ ਬ੍ਰੌਡਕਾਸਟ ਮੁੜ ਰੁਕ ਜਾਵੇਗਾ।"
+  },
+  "AiControls": {
+    "tab": "ਵਰਤੋਂ ਅਤੇ ਸੀਮਾਵਾਂ",
+    "feature": {
+      "auto_reply": "ਆਟੋ-ਰਿਪਲਾਈ",
+      "suggest": "ਸੁਝਾਏ ਜਵਾਬ",
+      "brief": "AI ਸਾਰ",
+      "draft": "ਡਰਾਫ਼ਟ ਜਵਾਬ",
+      "translate": "ਅਨੁਵਾਦ",
+      "playground": "ਪਲੇਗ੍ਰਾਊਂਡ",
+      "insight": "AI ਇਨਸਾਈਟਸ",
+      "follow_up": "AI ਫ਼ਾਲੋ-ਅੱਪ",
+      "intent": "ਇਰਾਦਾ ਪਛਾਣ",
+      "web_chat": "ਵੈੱਬਸਾਈਟ ਚੈਟ",
+      "knowledge": "ਨੌਲੇਜ ਖੋਜ",
+      "voice": "ਵੌਇਸ ਏਜੰਟ",
+      "help": "Ask Metawox"
+    },
+    "channel": {
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "messenger": "Messenger",
+      "facebook": "Facebook",
+      "web_chat": "ਵੈੱਬਸਾਈਟ ਚੈਟ",
+      "whatsapp_call": "WhatsApp ਕਾਲ",
+      "none": "ਕੋਈ ਚੈਨਲ ਨਹੀਂ"
+    },
+    "status": {
+      "ok": "ਹੋ ਗਿਆ",
+      "failed": "ਅਸਫਲ",
+      "blocked": "ਰੋਕਿਆ"
+    },
+    "blocked": {
+      "platform_blocked": "ਪਲੇਟਫ਼ਾਰਮ ਨੇ AI ਬੰਦ ਕੀਤਾ",
+      "platform_cap": "ਪਲੇਟਫ਼ਾਰਮ ਦੀ ਮਹੀਨਾਵਾਰ ਸੀਮਾ ਪੂਰੀ",
+      "feature_off": "ਟੂਲ ਬੰਦ ਹੈ",
+      "role": "ਸਿਰਫ਼ ਐਡਮਿਨ ਲਈ",
+      "workspace_cap": "ਮਹੀਨਾਵਾਰ ਸੀਮਾ ਪੂਰੀ",
+      "feature_cap": "ਟੂਲ ਦੀ ਮਹੀਨਾਵਾਰ ਸੀਮਾ ਪੂਰੀ",
+      "person_cap": "ਹਰ ਵਿਅਕਤੀ ਦੀ ਰੋਜ਼ਾਨਾ ਸੀਮਾ ਪੂਰੀ"
+    },
+    "usage": {
+      "title": "AI ਵਰਤੋਂ",
+      "description": "ਇਸ ਵਰਕਸਪੇਸ ਵਿੱਚ AI ਦੀ ਹਰ ਵਰਤੋਂ: ਕਿਹੜਾ AI ਟੂਲ, ਕਿਸ ਨੇ ਜਾਂ ਕਿਸ ਚੀਜ਼ ਨੇ ਵਰਤਿਆ, ਚੈਨਲ, ਅਤੇ ਕਿੰਨੇ ਕ੍ਰੈਡਿਟ ਲੱਗੇ।",
+      "window": "ਪਿਛਲੇ {days} ਦਿਨ",
+      "loadFailed": "AI ਵਰਤੋਂ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ",
+      "empty": "ਪਿਛਲੇ {days} ਦਿਨਾਂ ਵਿੱਚ AI ਦੀ ਕੋਈ ਵਰਤੋਂ ਨਹੀਂ।",
+      "credits": "ਵਰਤੇ AI ਕ੍ਰੈਡਿਟ",
+      "uses": "AI ਵਰਤੋਂ",
+      "charged": "AI ਵਾਲਿਟ ਤੋਂ ਕੱਟੇ",
+      "failed": "ਅਸਫਲ"
+    }
   }
 }

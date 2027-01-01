@@ -6,6 +6,8 @@ import { Bot, Sparkles, Settings2, BarChart3, PieChart } from 'lucide-react';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { AiPlayground } from '@/components/agents/ai-playground';
 import { AiUsageCard } from '@/components/agents/ai-usage';
+import { AiControlsCard } from '@/components/agents/ai-controls-card';
+import { AiUsageLog } from '@/components/agents/ai-usage-log';
 import { AiConfig } from '@/components/settings/ai-config';
 import { AiFeaturesCard } from '@/components/agents/ai-features-card';
 import { VoiceAgentCard } from '@/components/agents/voice-agent-card';
@@ -17,6 +19,7 @@ type Tab = 'playground' | 'setup' | 'insights' | 'usage';
 
 export default function AgentsPage() {
   const t = useTranslations('Agents');
+  const tc = useTranslations('AiControls');
   const { accountRole } = useAuth();
   const canViewUsage = accountRole ? canEditSettings(accountRole) : false;
   const [tab, setTab] = useState<Tab>('playground');
@@ -27,6 +30,12 @@ export default function AgentsPage() {
     let cancelled = false;
     (async () => {
       try {
+        // A link such as a limit notification can open a tab directly.
+        const wanted = new URLSearchParams(window.location.search).get('tab');
+        if (wanted === 'usage' || wanted === 'insights' || wanted === 'setup' || wanted === 'playground') {
+          if (!cancelled) setTab(wanted);
+          return;
+        }
         const res = await fetch('/api/ai/config');
         const data = await res.json().catch(() => ({}));
         if (!cancelled) setTab(data?.configured ? 'playground' : 'setup');
@@ -71,7 +80,7 @@ export default function AgentsPage() {
             </TabsTrigger>
             {canViewUsage && (
               <TabsTrigger value="usage">
-                <BarChart3 className="mr-1.5 h-4 w-4" /> {t('tabUsage')}
+                <BarChart3 className="mr-1.5 h-4 w-4" /> {tc('tab')}
               </TabsTrigger>
             )}
           </TabsList>
@@ -91,8 +100,10 @@ export default function AgentsPage() {
           </TabsContent>
 
           {canViewUsage && (
-            <TabsContent value="usage" className="mt-4">
+            <TabsContent value="usage" className="mt-4 space-y-6">
+              <AiControlsCard />
               <AiUsageCard />
+              <AiUsageLog />
             </TabsContent>
           )}
         </Tabs>

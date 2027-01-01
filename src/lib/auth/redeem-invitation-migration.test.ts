@@ -88,6 +88,9 @@ const tablesWithoutDomainData = new Set([
   "lead_ad_leads",
   // AI briefs of open chats (116) only exist for conversations, which are checked.
   "conversation_briefs",
+  // AI controls (118): access and limit settings, no customer data. AI use is
+  // in ai_usage_log, which is checked.
+  "ai_controls",
 ]);
 
 function accountScopedTables(): Set<string> {

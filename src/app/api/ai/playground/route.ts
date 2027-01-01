@@ -3,13 +3,13 @@ import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit'
 import { loadAiConfig } from '@/lib/ai/config'
 import { retrieveKnowledge } from '@/lib/ai/knowledge'
-import { generateReply } from '@/lib/ai/generate'
+import { checkAiUse, generateAndRecord } from '@/lib/ai/controls-server'
 import { buildSystemPrompt } from '@/lib/ai/defaults'
 import { latestUserMessage } from '@/lib/ai/query'
 import { AiError, type ChatMessage } from '@/lib/ai/types'
 import { getT } from '@/lib/i18n/translate'
 import { supabaseAdmin } from '@/lib/ai/admin-client'
-import { chargeAiTokens, hasAiBalance } from '@/lib/wallets/server'
+import { hasAiBalance } from '@/lib/wallets/server'
 import { BRAND } from '@/lib/brand'
 
 const t = getT('Api')
@@ -29,7 +29,7 @@ const MAX_TURNS = 20
  */
 export async function POST(request: Request) {
   try {
-    const { supabase, accountId, userId } = await requireRole('agent')
+    const { supabase, accountId, userId, role } = await requireRole('agent')
 
     const limit = checkRateLimit(`ai-playground:${userId}`, RATE_LIMITS.aiDraft)
     if (!limit.success) return rateLimitResponse(limit)
@@ -57,6 +57,12 @@ export async function POST(request: Request) {
         { error: t('ai.sendMessageToTest') },
         { status: 400 },
       )
+    }
+
+    const use = { accountId, feature: 'playground' as const, userId, role }
+    const allowed = await checkAiUse(supabaseAdmin(), use)
+    if (!allowed.ok) {
+      return NextResponse.json({ error: allowed.message, code: `ai_${allowed.code}` }, { status: 403 })
     }
 
     const config = await loadAiConfig(supabase, accountId, {
@@ -101,18 +107,12 @@ export async function POST(request: Request) {
       knowledge,
     })
 
-    const { text, handoff, usage } = await generateReply({ config, systemPrompt, messages })
-    // Test chats on Metawox AI use real tokens, so they are charged too.
-    if (config.billing === 'metawox') {
-      await chargeAiTokens(supabaseAdmin(), {
-        accountId,
-        usage,
-        fallbackText: systemPrompt + messages.map((m) => m.content).join('\n') + text,
-        mode: 'playground',
-        model: config.model,
-        actorUserId: userId,
-      })
-    }
+    // Test chats use real tokens: logged, and charged for Metawox AI.
+    const { text, handoff } = await generateAndRecord(supabaseAdmin(), { ...use, details: { turns: messages.length } }, {
+      config,
+      systemPrompt,
+      messages,
+    })
     return NextResponse.json({ reply: text, handoff })
   } catch (err) {
     if (err instanceof AiError) {

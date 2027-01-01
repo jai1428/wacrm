@@ -277,6 +277,41 @@ export const HELP_ARTICLES: HelpArticle[] = [
     links: [{ label: 'Open the inbox', href: '/inbox' }, { label: 'Open AI Agents', href: '/agents' }],
   },
   {
+    slug: 'ai-usage-limits',
+    title: 'AI usage, limits and the AI log',
+    category: 'Team and account',
+    summary: 'See every AI use in your workspace, choose who can use each AI tool, and set monthly and daily AI limits.',
+    sections: [
+      {
+        paragraphs: [
+          'Owners and admins find this in AI Agents → Usage & limits. It covers all AI in the workspace: auto-reply, suggested replies, AI briefs, drafts, translation, insights, follow-ups, intent capture, the website chat, knowledge search, the voice agent and the playground.',
+        ],
+      },
+      {
+        heading: 'Who can use each AI tool',
+        paragraphs: [
+          'For the tools people use themselves (suggested replies, AI brief, draft reply, translation, playground and Ask), choose Everyone, Owners and admins, or Nobody. The button disappears for people who can\'t use it, and the server refuses it too. Automatic AI such as auto-reply and insights keeps its own switches in Setup.',
+        ],
+      },
+      {
+        heading: 'Limits',
+        paragraphs: [
+          'Set a monthly AI limit for the whole workspace, a monthly limit for any single AI tool, and a daily limit per person. Limits are in AI credits (1 credit = 1,000 tokens) and count all AI, including use on your own AI key. Months and days follow India time.',
+          'Choose what happens at a limit: stop the AI until it resets, or keep going and only alert. Owners and admins get a notification at 80% and at 100% of the monthly limit. When the AI stops, messages stay in the inbox for your team to answer.',
+          `${BRAND.name} can also turn AI off for a workspace or set a monthly limit, for example for an unpaid account. You'll see this on the same screen with a note, but you can't change it.`,
+        ],
+      },
+      {
+        heading: 'The AI log',
+        paragraphs: [
+          'Every AI use gets one line in the AI log: when, which AI tool, who asked (or Automatic), the channel and chat, the model, the credits used, what was taken from the AI wallet, and whether it worked, failed or was blocked by a limit. Lines can never be changed or deleted, and they are kept for as long as the workspace exists.',
+          'Filter the log and press Download CSV to check any charge. Downloads are recorded in the activity log. Messages themselves are never stored in the AI log, only counts.',
+        ],
+      },
+    ],
+    links: [{ label: 'Open AI Agents', href: '/agents' }, { label: 'Open the wallet', href: '/wallet' }],
+  },
+  {
     slug: 'click-to-whatsapp-ads',
     title: 'Track click-to-WhatsApp ads',
     category: 'Leads and contacts',

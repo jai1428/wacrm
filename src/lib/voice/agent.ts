@@ -5,6 +5,8 @@
 // if no teammate picked up ("unanswered"). The call row is claimed first
 // (ringing → connecting) so the AI and a teammate never both answer.
 
+import { checkAiUse } from '@/lib/ai/controls-server'
+import { logAiUsage } from '@/lib/ai/usage'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { loadAiConfig } from '@/lib/ai/config'
@@ -101,6 +103,7 @@ export async function maybeAnswerWithAi(db: SupabaseClient, accountId: string, c
   try {
     const settings = await loadVoiceSettings(db, accountId)
     if (!settings?.enabled || !settings.apiKey) return
+    if (!(await checkAiUse(db, { accountId, feature: 'voice', channel: 'whatsapp_call' })).ok) return
     if (settings.answerMode === 'unanswered') await sleep(settings.ringSeconds * 1000)
 
     // Claim the call: only a call still ringing (no teammate answered).
@@ -114,7 +117,22 @@ export async function maybeAnswerWithAi(db: SupabaseClient, accountId: string, c
       .maybeSingle()
     if (!claimed?.offer_sdp) return
 
+    // Voice runs on the workspace's own OpenAI key; each AI-answered call is logged (#80).
+    const logCall = (status: 'ok' | 'failed', error?: string, details?: Record<string, unknown>) =>
+      logAiUsage(db, {
+        accountId,
+        conversationId: null,
+        mode: 'voice',
+        provider: 'openai',
+        model: settings.model,
+        usage: null,
+        channel: 'whatsapp_call',
+        status,
+        error: error ?? null,
+        details: { call_id: callId, ...(details ?? {}) },
+      })
     const fail = async (message: string) => {
+      await logCall('failed', message)
       await db
         .from('whatsapp_calls')
         .update({ status: 'ringing', ai_handled: false, ai_error: message.slice(0, 300) })
@@ -169,6 +187,7 @@ export async function maybeAnswerWithAi(db: SupabaseClient, accountId: string, c
         offer_sdp: null,
       })
       .eq('id', claimed.id)
+    await logCall('ok', undefined, { session_id: answer.callId, voice: settings.voice })
   } catch (err) {
     console.error('[voice] answer failed:', err instanceof Error ? err.message : err)
   }

@@ -390,5 +390,36 @@
     "waiting": "{count, plural, one {# व्यक्ती अजून बाकी} other {# लोक अजून बाकी}}",
     "resume": "{count, plural, one {पुन्हा सुरू करा (# बाकी)} other {पुन्हा सुरू करा (# बाकी)}}",
     "resumeNote": "पुन्हा सुरू केल्यावर बाकी लोकांना पाठवले जाईल. समस्या कायम असल्यास ब्रॉडकास्ट पुन्हा थांबेल."
+  },
+  "AiControls": {
+    "tab": "वापर आणि मर्यादा",
+    "feature": {
+      "auto_reply": "ऑटो-रिप्लाय",
+      "suggest": "सुचवलेली उत्तरे",
+      "brief": "AI सारांश",
+      "draft": "मसुदा उत्तर",
+      "translate": "भाषांतर",
+      "playground": "प्लेग्राउंड",
+      "insight": "AI इनसाइट्स",
+      "follow_up": "AI फॉलो-अप",
+      "intent": "हेतू ओळख",
+      "web_chat": "वेबसाइट चॅट",
+      "knowledge": "नॉलेज शोध",
+      "voice": "व्हॉइस एजंट",
+      "help": "Ask Metawox"
+    },
+    "channel": {
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "messenger": "Messenger",
+      "facebook": "Facebook",
+      "web_chat": "वेबसाइट चॅट",
+      "whatsapp_call": "WhatsApp कॉल",
+      "none": "चॅनल नाही"
+    },
+    "status": {
+      "ok": "झाले",
+      "failed": "अयशस्वी"
+    }
   }
 }

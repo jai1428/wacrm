@@ -4,13 +4,12 @@ import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit
 import { loadAiConfig } from '@/lib/ai/config'
 import { buildConversationContext } from '@/lib/ai/context'
 import { retrieveKnowledge } from '@/lib/ai/knowledge'
-import { generateReply } from '@/lib/ai/generate'
 import { buildSystemPrompt } from '@/lib/ai/defaults'
 import { latestUserMessage } from '@/lib/ai/query'
-import { logAiUsage } from '@/lib/ai/usage'
+import { checkAiUse, generateAndRecord } from '@/lib/ai/controls-server'
 import { supabaseAdmin } from '@/lib/ai/admin-client'
 import { AiError } from '@/lib/ai/types'
-import { chargeAiTokens, hasAiBalance } from '@/lib/wallets/server'
+import { hasAiBalance } from '@/lib/wallets/server'
 import { getT } from '@/lib/i18n/translate'
 import { BRAND } from '@/lib/brand'
 
@@ -30,7 +29,7 @@ const AI_WALLET_EMPTY =
  */
 export async function POST(request: Request) {
   try {
-    const { supabase, accountId, userId } = await requireRole('agent')
+    const { supabase, accountId, userId, role } = await requireRole('agent')
 
     const userLimit = checkRateLimit(`ai-draft:${userId}`, RATE_LIMITS.aiDraft)
     if (!userLimit.success) return rateLimitResponse(userLimit)
@@ -55,7 +54,7 @@ export async function POST(request: Request) {
     // row means "not yours / not found" either way.
     const { data: conversation, error: convErr } = await supabase
       .from('conversations')
-      .select('id')
+      .select('id, channel')
       .eq('id', conversationId)
       .maybeSingle()
     if (convErr) {
@@ -64,6 +63,19 @@ export async function POST(request: Request) {
     }
     if (!conversation) {
       return NextResponse.json({ error: t('common.conversationNotFound') }, { status: 404 })
+    }
+
+    const use = {
+      accountId,
+      feature: 'draft' as const,
+      userId,
+      role,
+      conversationId,
+      channel: (conversation.channel as string | null) ?? 'whatsapp',
+    }
+    const allowed = await checkAiUse(supabaseAdmin(), use)
+    if (!allowed.ok) {
+      return NextResponse.json({ error: allowed.message, code: `ai_${allowed.code}` }, { status: 403 })
     }
 
     const config = await loadAiConfig(supabase, accountId).catch((err) => {
@@ -119,40 +131,12 @@ export async function POST(request: Request) {
       knowledge,
     })
 
-    const { text, usage } = await generateReply({ config, systemPrompt, messages })
-
-    // Record spend on the account's BYO key. Best-effort + via the
-    // service role (the log has no `authenticated` INSERT policy). This
-    // must not fail or delay the draft the agent is waiting on, so:
-    //  - the whole thing is wrapped (constructing the admin client throws
-    //    if the service-role key is unset — that must not 500 the draft);
-    //  - it's fire-and-forget (`void`), not awaited, so the response
-    //    isn't held for a DB round-trip.
-    try {
-      void logAiUsage(supabaseAdmin(), {
-        accountId,
-        conversationId,
-        mode: 'draft',
-        provider: config.provider,
-        model: config.model,
-        usage,
-        billedToWallet: config.billing === 'metawox',
-      })
-    } catch (logErr) {
-      console.error('[ai/draft] usage log skipped:', logErr)
-    }
-
-    if (config.billing === 'metawox') {
-      await chargeAiTokens(supabaseAdmin(), {
-        accountId,
-        usage,
-        fallbackText: systemPrompt + messages.map((m) => m.content).join('\n') + text,
-        mode: 'draft',
-        model: config.model,
-        conversationId,
-        actorUserId: userId,
-      })
-    }
+    // Logged (with who asked) and charged for Metawox AI; a provider error is logged as failed.
+    const { text } = await generateAndRecord(supabaseAdmin(), { ...use, details: { knowledge: knowledge.length } }, {
+      config,
+      systemPrompt,
+      messages,
+    })
 
     return NextResponse.json({ draft: text })
   } catch (err) {

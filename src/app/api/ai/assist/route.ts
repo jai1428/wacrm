@@ -6,7 +6,7 @@
 //   POST { conversation_id, action: 'brief' }    intent, sentiment, lead score,
 //        summary and next step for the chat; saved so teammates see it too
 // Uses the workspace's AI set-up (own key or the AI wallet). Suggestions are
-// charged as 'draft', briefs as 'insight'.
+// logged and charged as 'suggest' and 'brief'; both respect the AI controls (#80).
 
 import { NextResponse } from 'next/server'
 import type { SupabaseClient } from '@supabase/supabase-js'
@@ -16,12 +16,11 @@ import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit
 import { loadAiConfig } from '@/lib/ai/config'
 import { buildConversationContext } from '@/lib/ai/context'
 import { retrieveKnowledge } from '@/lib/ai/knowledge'
-import { generateReply } from '@/lib/ai/generate'
 import { buildSystemPrompt } from '@/lib/ai/defaults'
 import { latestUserMessage } from '@/lib/ai/query'
-import { logAiUsage } from '@/lib/ai/usage'
+import { checkAiUse, generateAndRecord } from '@/lib/ai/controls-server'
 import { supabaseAdmin } from '@/lib/ai/admin-client'
-import { AiError, type AiConfig, type AiUsage, type ChatMessage } from '@/lib/ai/types'
+import { AiError, type ChatMessage } from '@/lib/ai/types'
 import {
   AUTO_BRIEF_MIN_MESSAGES,
   BRIEF_MESSAGE_LIMIT,
@@ -31,7 +30,7 @@ import {
   parseBrief,
   parseSuggestions,
 } from '@/lib/ai/assist'
-import { chargeAiTokens, hasAiBalance } from '@/lib/wallets/server'
+import { hasAiBalance } from '@/lib/wallets/server'
 import { BRAND } from '@/lib/brand'
 
 export const dynamic = 'force-dynamic'
@@ -109,45 +108,9 @@ export async function GET(request: Request) {
   }
 }
 
-async function charge(args: {
-  accountId: string
-  userId: string
-  conversationId: string
-  config: AiConfig
-  mode: 'draft' | 'insight'
-  usage: AiUsage | null
-  fallbackText: string
-}) {
-  const admin = supabaseAdmin()
-  try {
-    void logAiUsage(admin, {
-      accountId: args.accountId,
-      conversationId: args.conversationId,
-      mode: args.mode,
-      provider: args.config.provider,
-      model: args.config.model,
-      usage: args.usage,
-      billedToWallet: args.config.billing === 'metawox',
-    })
-  } catch (err) {
-    console.error('[ai/assist] usage log skipped:', err)
-  }
-  if (args.config.billing === 'metawox') {
-    await chargeAiTokens(admin, {
-      accountId: args.accountId,
-      usage: args.usage,
-      fallbackText: args.fallbackText,
-      mode: args.mode,
-      model: args.config.model,
-      conversationId: args.conversationId,
-      actorUserId: args.userId,
-    })
-  }
-}
-
 export async function POST(request: Request) {
   try {
-    const { supabase, accountId, userId } = await requireRole('agent')
+    const { supabase, accountId, userId, role } = await requireRole('agent')
 
     const userLimit = checkRateLimit(`ai-draft:${userId}`, RATE_LIMITS.aiDraft)
     if (!userLimit.success) return rateLimitResponse(userLimit)
@@ -161,6 +124,12 @@ export async function POST(request: Request) {
     const conversation = await loadConversation(supabase, conversationId)
     if (!conversation) return fail('Chat not found.', 404)
 
+    const channel: Channel =
+      conversation.channel === 'instagram' ? 'instagram' : conversation.channel === 'messenger' ? 'messenger' : 'whatsapp'
+    const use = { accountId, feature: action, userId, role, conversationId, channel } as const
+    const allowed = await checkAiUse(supabaseAdmin(), use)
+    if (!allowed.ok) return fail(allowed.message, 403, `ai_${allowed.code}`)
+
     const config = await loadAiConfig(supabase, accountId).catch((err) => {
       console.error('[ai/assist] loadAiConfig error:', err)
       throw new AiError('The saved AI key could not be read. Save it again in AI agents → Setup.', {
@@ -173,23 +142,15 @@ export async function POST(request: Request) {
       return fail(`Your AI wallet is empty, so ${BRAND.name} AI is paused. Recharge in Settings → Wallet.`, 402, 'ai_wallet_empty')
     }
 
-    const channel: Channel =
-      conversation.channel === 'instagram' ? 'instagram' : conversation.channel === 'messenger' ? 'messenger' : 'whatsapp'
-
     if (action === 'suggest') {
       const messages: ChatMessage[] = await buildConversationContext(supabase, conversationId)
       if (messages.length === 0) return fail('There is nothing in this chat to reply to yet.', 400, 'no_messages')
       const knowledge = await retrieveKnowledge(supabase, accountId, config, latestUserMessage(messages))
       const systemPrompt = `${buildSystemPrompt({ userPrompt: config.systemPrompt, mode: 'draft', knowledge, channel })}\n\n${SUGGEST_INSTRUCTIONS}`
-      const { text, usage } = await generateReply({ config, systemPrompt, messages })
-      await charge({
-        accountId,
-        userId,
-        conversationId,
+      const { text } = await generateAndRecord(supabaseAdmin(), { ...use, details: { knowledge: knowledge.length } }, {
         config,
-        mode: 'draft',
-        usage,
-        fallbackText: systemPrompt + messages.map((m) => m.content).join('\n') + text,
+        systemPrompt,
+        messages,
       })
       const suggestions = parseSuggestions(text)
       if (!suggestions) return fail('The AI did not return a reply. Try again.', 502, 'empty')
@@ -206,15 +167,10 @@ export async function POST(request: Request) {
     const systemPrompt = config.systemPrompt?.trim()
       ? `${BRIEF_SYSTEM_PROMPT}\n\nAbout the business (context only):\n${config.systemPrompt.trim().slice(0, 1500)}`
       : BRIEF_SYSTEM_PROMPT
-    const { text, usage } = await generateReply({ config, systemPrompt, messages })
-    await charge({
-      accountId,
-      userId,
-      conversationId,
+    const { text } = await generateAndRecord(supabaseAdmin(), { ...use, details: { messages: chat.length } }, {
       config,
-      mode: 'insight',
-      usage,
-      fallbackText: systemPrompt + messages[0].content + text,
+      systemPrompt,
+      messages,
     })
     const brief = parseBrief(text)
     if (!brief) return fail('The AI did not return a brief. Try again.', 502, 'empty')

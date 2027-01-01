@@ -43,6 +43,8 @@ export const ACTIVITY_AREAS: Record<string, { noun: string; area: string }> = {
   instagram: { noun: 'Instagram connection', area: 'Instagram' },
   ad_account: { noun: 'ad account', area: 'Ads' },
   lead_ads: { noun: 'lead form', area: 'Lead forms' },
+  ai_controls: { noun: 'AI usage limits', area: 'AI usage' },
+  ai_usage: { noun: 'AI usage log', area: 'AI usage' },
 };
 
 /** Filter options: one per area, each covering one or more record kinds. */
@@ -55,6 +57,11 @@ export function activityAreaOptions(): { label: string; types: string[] }[] {
 }
 
 const COLUMN_WORDS: Record<string, string> = {
+  feature_access: 'who can use AI tools',
+  monthly_cap_credits: 'monthly AI limit (credits)',
+  feature_caps: 'AI limits per tool (credits)',
+  person_daily_cap_credits: 'daily AI limit per person (credits)',
+  at_cap: 'at the limit',
   field_name: 'name',
   field_type: 'type',
   field_options: 'options',
