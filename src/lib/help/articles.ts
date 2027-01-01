@@ -299,6 +299,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
           'Set a monthly AI limit for the whole workspace, a monthly limit for any single AI tool, and a daily limit per person. Limits are in AI credits (1 credit = 1,000 tokens) and count all AI, including use on your own AI key. Months and days follow India time.',
           'Choose what happens at a limit: stop the AI until it resets, or keep going and only alert. Owners and admins get a notification at 80% and at 100% of the monthly limit. When the AI stops, messages stay in the inbox for your team to answer.',
           `${BRAND.name} can also turn AI off for a workspace or set a monthly limit, for example for an unpaid account. You'll see this on the same screen with a note, but you can't change it.`,
+          `AI runs on ${BRAND.name} AI and is paid from the AI wallet. Using your own OpenAI or Anthropic account instead (also needed for the voice agent) is available on request: contact support and we'll turn it on for your workspace.`,
         ],
       },
       {
