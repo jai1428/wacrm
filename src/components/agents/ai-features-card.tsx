@@ -2,7 +2,7 @@
 
 import { useFormatter, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
-import { Loader2, MessageCircleReply, PieChart, Sparkles } from 'lucide-react';
+import { Loader2, MessageCircleReply, NotebookText, PieChart, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import { toast } from 'sonner';
 
@@ -15,6 +15,7 @@ import { createClient } from '@/lib/supabase/client';
 interface Features {
   insights_enabled: boolean;
   intent_capture_enabled: boolean;
+  auto_brief: boolean;
   follow_up_enabled: boolean;
   follow_up_after_hours: number;
   follow_up_start_hour: number;
@@ -24,6 +25,7 @@ interface Features {
 const DEFAULTS: Features = {
   insights_enabled: false,
   intent_capture_enabled: false,
+  auto_brief: false,
   follow_up_enabled: false,
   follow_up_after_hours: 4,
   follow_up_start_hour: 9,
@@ -37,6 +39,7 @@ export function AiFeaturesCard() {
   const isAdmin = useCan('edit-settings');
   const t = useTranslations('AiFeatures');
   const ti = useTranslations('Intent');
+  const ta = useTranslations('AiAssist');
   const format = useFormatter();
   const hourLabel = (h: number) => format.dateTime(new Date(2020, 0, 1, h % 24), { hour: 'numeric' });
   const [features, setFeatures] = useState<Features | null>(null);
@@ -47,7 +50,7 @@ export function AiFeaturesCard() {
     if (!accountId) return;
     createClient()
       .from('ai_features')
-      .select('insights_enabled, intent_capture_enabled, follow_up_enabled, follow_up_after_hours, follow_up_start_hour, follow_up_end_hour')
+      .select('insights_enabled, intent_capture_enabled, auto_brief, follow_up_enabled, follow_up_after_hours, follow_up_start_hour, follow_up_end_hour')
       .eq('account_id', accountId)
       .maybeSingle()
       .then(({ data }) => setFeatures({ ...DEFAULTS, ...((data as Partial<Features> | null) ?? {}) }));
@@ -130,6 +133,22 @@ export function AiFeaturesCard() {
                 onCheckedChange={(v) => save({ intent_capture_enabled: v })}
                 disabled={locked}
                 aria-label={ti('switchTitle')}
+              />
+            </div>
+
+            <div className="flex items-start justify-between gap-4 border-t border-border pt-4">
+              <div>
+                <p className="flex items-center gap-2 text-sm font-medium text-foreground">
+                  <NotebookText className="size-4 text-primary" aria-hidden />
+                  {ta('autoTitle')}
+                </p>
+                <p className="mt-0.5 text-xs text-muted-foreground">{ta('autoHint')}</p>
+              </div>
+              <Switch
+                checked={features.auto_brief}
+                onCheckedChange={(v) => save({ auto_brief: v })}
+                disabled={locked}
+                aria-label={ta('autoTitle')}
               />
             </div>
 
