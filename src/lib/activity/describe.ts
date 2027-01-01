@@ -42,6 +42,7 @@ export const ACTIVITY_AREAS: Record<string, { noun: string; area: string }> = {
   partner: { noun: 'partner access', area: 'Partner' },
   instagram: { noun: 'Instagram connection', area: 'Instagram' },
   ad_account: { noun: 'ad account', area: 'Ads' },
+  lead_ads: { noun: 'lead form', area: 'Lead forms' },
 };
 
 /** Filter options: one per area, each covering one or more record kinds. */
@@ -164,6 +165,10 @@ function describeInstagram(row: ActivityRow, who: string): string | null {
   // Ad spend (roadmap #61).
   if (row.entity_type === 'ad_account' && row.action === 'connected') return `${who} connected the ad account ${row.entity_label ?? ''}`.trimEnd();
   if (row.entity_type === 'ad_account' && row.action === 'disconnected') return `${who} disconnected the ad account ${row.entity_label ?? ''}`.trimEnd();
+  // Meta Lead Ads (roadmap #72).
+  if (row.entity_type === 'lead_ads' && row.action === 'connected') return `${who} turned on lead forms for the Page ${row.entity_label ?? ''}`.trimEnd();
+  if (row.entity_type === 'lead_ads' && row.action === 'form_updated') return `${who} changed the lead form ${row.entity_label ?? ''}`.trimEnd();
+  if (row.entity_type === 'lead_ads' && row.action === 'imported') return `${who} imported past leads from ${row.entity_label ?? 'a lead form'}`;
   // Number tools (roadmap #39).
   if (row.entity_type === 'whatsapp' && row.action === 'voice_agent_on') return `${who} turned on the voice AI agent for WhatsApp calls`;
   if (row.entity_type === 'whatsapp' && row.action === 'voice_agent_off') return `${who} turned off the voice AI agent for WhatsApp calls`;

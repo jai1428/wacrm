@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 import { useFormatter, useTranslations } from 'next-intl';
 
 import { CrmSyncCard } from '@/components/integrations/crm-sync-card';
+import { LeadAdsCard } from '@/components/integrations/lead-ads-card';
 import { PageHeader } from '@/components/layout/page-header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -87,6 +88,8 @@ export default function IntegrationsPage() {
           </Button>
         )}
       </div>
+
+      {isAdmin && accountId && <LeadAdsCard accountId={accountId} />}
 
       <Card>
         <CardHeader>
