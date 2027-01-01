@@ -32,8 +32,8 @@ describe('logAiUsage', () => {
     })
   })
 
-  it('is a no-op when the provider reported no usage', async () => {
-    const { db, from } = fakeDb()
+  it('still logs a row when the provider reported no usage', async () => {
+    const { db, insert } = fakeDb()
     await logAiUsage(db, {
       accountId: 'acct-1',
       conversationId: null,
@@ -41,8 +41,37 @@ describe('logAiUsage', () => {
       provider: 'openai',
       model: 'gpt-x',
       usage: null,
+      estimatedTokens: 120,
     })
-    expect(from).not.toHaveBeenCalled()
+    expect(insert).toHaveBeenCalledWith(
+      expect.objectContaining({ mode: 'draft', total_tokens: 120, prompt_tokens: 0, details: { estimated: true } }),
+    )
+  })
+
+  it('records who asked, the channel, a block and wallet tokens', async () => {
+    const { db, insert } = fakeDb()
+    await logAiUsage(db, {
+      accountId: 'acct-1',
+      conversationId: 'conv-1',
+      mode: 'suggest',
+      provider: null,
+      model: null,
+      usage: null,
+      userId: 'user-1',
+      channel: 'instagram',
+      status: 'blocked',
+      error: 'role',
+    })
+    expect(insert).toHaveBeenCalledWith(
+      expect.objectContaining({ user_id: 'user-1', channel: 'instagram', status: 'blocked', error: 'role', total_tokens: 0 }),
+    )
+    const { db: db2, insert: insert2 } = fakeDb()
+    await logAiUsage(db2, {
+      accountId: 'a', conversationId: null, mode: 'insight', provider: 'openai', model: 'm',
+      usage: { promptTokens: 10, completionTokens: 5, totalTokens: 15 }, billedToWallet: true, walletTokens: 15,
+    })
+    expect(insert2).toHaveBeenCalledWith(expect.objectContaining({ billed_to_wallet: true, wallet_tokens: 15 }))
+    expect(insert2.mock.calls[0][0]).not.toHaveProperty('status')
   })
 
   it('never throws when the insert errors', async () => {
