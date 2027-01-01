@@ -226,7 +226,8 @@
       "web_chat": "వెబ్‌సైట్ చాట్",
       "knowledge": "నాలెడ్జ్ శోధన",
       "voice": "వాయిస్ ఏజెంట్",
-      "help": "Ask Metawox"
+      "help": "Ask Metawox",
+      "setup_check": "కనెక్షన్ పరీక్ష"
     },
     "channel": {
       "whatsapp": "WhatsApp",

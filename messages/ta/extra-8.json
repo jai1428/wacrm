@@ -97,7 +97,8 @@
       "web_chat": "இணையதள சாட்",
       "knowledge": "அறிவுத் தேடல்",
       "voice": "குரல் முகவர்",
-      "help": "Ask Metawox"
+      "help": "Ask Metawox",
+      "setup_check": "இணைப்பு சோதனை"
     },
     "channel": {
       "whatsapp": "WhatsApp",
