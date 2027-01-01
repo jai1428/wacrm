@@ -201,3 +201,51 @@ describe('workspace health', () => {
     expect(lowBalance(50, 0)).toBe(false)
   })
 })
+
+describe('compare, stages and cohorts', () => {
+  it('compares and pairs rows', async () => {
+    const { changePct, pairRows } = await import('./report')
+    expect(changePct(150, 100)).toBe(50)
+    expect(changePct(50, 100)).toBe(-50)
+    expect(changePct(5, 0)).toBeNull()
+    const rowsOut = pairRows(
+      [{ k: 'a', n: 5 }, { k: 'b', n: 1 }],
+      [{ k: 'b', n: 9 }, { k: 'c', n: 2 }],
+      (x) => x.k,
+      (x) => x.n,
+    )
+    expect(rowsOut.map((r) => r.key)).toEqual(['b', 'a', 'c'])
+    expect(rowsOut[0].a?.n).toBe(1)
+    expect(rowsOut[2].a).toBeNull()
+  })
+
+  it('reads stage timing and finds the slow and leaky stages', async () => {
+    const { parseStages, leakiestStage, slowestStage } = await import('./report')
+    const r = parseStages({
+      pipelines: [{ id: 'p', name: 'Sales', stages: [
+        { id: 'a', name: 'New', medianDays: '1.5', lost: 3 },
+        { id: 'b', name: 'Quote', medianDays: '6.0', lost: 1 },
+        { id: 'c', name: 'Won', medianDays: null },
+      ] }],
+    })
+    expect(r.pipelines[0].stages[1].medianDays).toBe(6)
+    expect(slowestStage(r.pipelines[0])?.name).toBe('Quote')
+    expect(leakiestStage(r.pipelines[0])?.name).toBe('New')
+    expect(leakiestStage({ ...r.pipelines[0], stages: [] })).toBeNull()
+  })
+
+  it('reads cohorts and knows when a window is complete', async () => {
+    const { parseCohorts, cohortReady } = await import('./report')
+    const c = parseCohorts({ months: [{ month: '2026-12-01', ageDays: 31, leads: '10', won30: 2, medianReplyHours: '3.5' }] })
+    expect(c.months[0].leads).toBe(10)
+    expect(c.months[0].medianReplyHours).toBe(3.5)
+    expect(cohortReady(c.months[0], 30)).toBe(true)
+    expect(cohortReady(c.months[0], 60)).toBe(false)
+  })
+
+  it('shifts a period back a year', async () => {
+    const { sameLastYear } = await import('./period')
+    expect(sameLastYear({ from: '2026-12-03', to: '2027-01-01' })).toEqual({ from: '2025-12-03', to: '2026-01-01' })
+    expect(sameLastYear({ from: '2028-02-01', to: '2028-02-29' })).toEqual({ from: '2027-02-01', to: '2027-02-28' })
+  })
+})
