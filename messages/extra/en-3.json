@@ -83,7 +83,8 @@
     "comments": "Comments",
     "openComments": "{count} open {count, plural, =1 {comment} other {comments}}",
     "calls": "Calls",
-    "insights": "Social insights"
+    "insights": "Social insights",
+    "reports": "Reports"
   },
   "IgComments": {
     "title": "Comments",
@@ -870,6 +871,210 @@
     },
     "ownAccount": {
       "off": "Using your own AI account is not enabled for this workspace, so AI is paused. Choose Metawox AI and save, or contact support to turn it on."
+    }
+  },
+  "Reports": {
+    "title": "Reports",
+    "descriptionManager": "How the business and the team are doing, for any period.",
+    "descriptionMine": "Your chats, follow-ups and results, for any period.",
+    "tabs": {
+      "business": "Business",
+      "team": "Team"
+    },
+    "vsPrevious": "vs the previous {days, plural, one {# day} other {# days}}",
+    "csv": "CSV",
+    "loadFailed": "The report couldn't load. Check your connection and try again.",
+    "period": {
+      "label": "Period",
+      "today": "Today",
+      "7d": "Last 7 days",
+      "30d": "Last 30 days",
+      "thisMonth": "This month",
+      "lastMonth": "Last month",
+      "90d": "Last 90 days",
+      "custom": "Custom dates",
+      "from": "From",
+      "to": "To",
+      "apply": "Show",
+      "invalid": "Pick dates up to today, at most a year apart."
+    },
+    "business": {
+      "kpi": {
+        "leads": "New leads",
+        "leadsInfo": "Contacts created in this period, from every channel and import.",
+        "adLeads": "{count, plural, =0 {None from ads} one {# from ads} other {# from ads}}",
+        "replyRate": "Replied to",
+        "replyRateInfo": "Share of this period's new leads that a teammate has replied to, called, noted or given an outcome.",
+        "replied": "{count, plural, one {# lead} other {# leads}}",
+        "dealsWon": "Deals won",
+        "dealsWonInfo": "Deals marked won in this period, whenever the lead came in.",
+        "wonLeads": "{count, plural, =0 {No new lead won yet} one {# of the new leads won} other {# of the new leads won}}",
+        "revenue": "Revenue won",
+        "revenueInfo": "Total value of the deals won in this period, in your workspace currency.",
+        "average": "{amount} per deal",
+        "noSales": "No deals won",
+        "costPerLead": "Cost per ad lead",
+        "costPerLeadInfo": "Meta ad spend in this period divided by the leads that came from ads (click-to-WhatsApp ads and lead forms).",
+        "adSpend": "{amount} on ads",
+        "openPipeline": "Open pipeline",
+        "openPipelineInfo": "Total value of all deals still open, right now.",
+        "rightNow": "right now",
+        "openDeals": "{count, plural, one {# open deal} other {# open deals}}"
+      },
+      "otherCurrency": "{count, plural, one {# deal is} other {# deals are}} in a currency other than {currency} and {count, plural, one {isn't} other {aren't}} included in the totals.",
+      "funnel": {
+        "title": "Lead funnel",
+        "description": "What this period's new leads have turned into so far.",
+        "empty": "No new leads in this period.",
+        "leads": "New leads",
+        "replied": "Replied to",
+        "inPipeline": "In the pipeline (a deal was created)",
+        "wonLeads": "Won",
+        "ofPrevious": "{percent}% of the step before"
+      },
+      "spend": {
+        "title": "Spend and return",
+        "description": "What the workspace spent in this period against the revenue it won.",
+        "ads": "Meta ads",
+        "messageFees": "WhatsApp message fees",
+        "ai": "AI",
+        "aiCredits": "{credits} credits",
+        "total": "Total spend",
+        "revenue": "Revenue won",
+        "previous": "before: {amount}",
+        "multiple": "Revenue won was {multiple}× the spend.",
+        "noSpend": "No spend recorded in this period.",
+        "mixedCurrency": "Ads, the wallet and your deals use different currencies, so they aren't added together.",
+        "adsLink": "Ads",
+        "walletLink": "Wallet"
+      },
+      "sources": {
+        "title": "Lead sources",
+        "description": "New leads by where they came from, and the deals won from each source in this period.",
+        "empty": "No leads or won deals in this period.",
+        "source": "Source",
+        "leads": "New leads",
+        "replied": "Replied to",
+        "replyRate": "Replied",
+        "wonLeads": "Leads won",
+        "conversion": "Conversion",
+        "dealsWon": "Deals won",
+        "revenue": "Revenue"
+      },
+      "campaigns": {
+        "title": "Ad campaigns",
+        "description": "Spend from your Meta ad account next to the leads and sales each campaign brought in. A lead counts for the first ad that brought it.",
+        "empty": "No ad spend or ad leads in this period.",
+        "connect": "Connect your ad account",
+        "campaign": "Campaign",
+        "spend": "Spend",
+        "clicks": "Clicks",
+        "leads": "Leads",
+        "costPerLead": "Per lead",
+        "noLeads": "No leads",
+        "dealsWon": "Deals won",
+        "costPerSale": "Per sale",
+        "revenue": "Revenue",
+        "return": "Return"
+      },
+      "pipeline": {
+        "title": "Open pipeline by stage",
+        "description": "Deals that are still open, right now.",
+        "empty": "No open deals.",
+        "open": "Open pipelines",
+        "pipeline": "Pipeline",
+        "stage": "Stage",
+        "deals": "Deals",
+        "value": "Value",
+        "total": "Total"
+      }
+    },
+    "team": {
+      "attention": {
+        "unassignedChats": "Open chats with no one assigned",
+        "untouched": "Leads no one has replied to yet",
+        "overdue": "Overdue follow-ups",
+        "aiReplies": "Replies sent by AI"
+      },
+      "leaderboard": {
+        "title": "Teammates",
+        "description": "Each teammate's work and results in this period. Reply times above your {minutes}-minute target are in orange.",
+        "empty": "No teammates yet.",
+        "notes": "Reply time is the middle (median) wait before this teammate answered a customer. Untouched leads and overdue follow-ups are as of now, for the contacts on each teammate's chats. Conversion is deals won per new chat."
+      },
+      "col": {
+        "name": "Teammate",
+        "role": "Role",
+        "openChats": "Open chats",
+        "newChats": "New chats",
+        "replies": "Replies",
+        "replyTime": "Reply time",
+        "replyTimeMinutes": "Reply time (minutes)",
+        "overTarget": "Replies over target",
+        "untouched": "Untouched",
+        "followUpsDue": "Follow-ups due",
+        "followUpsOverdue": "Overdue",
+        "followUpsSet": "Follow-ups set",
+        "outcomes": "Outcomes",
+        "converted": "Converted",
+        "dealsWon": "Won",
+        "wonValue": "Won value",
+        "dealsLost": "Lost",
+        "openValue": "Open deals value",
+        "conversion": "Conversion",
+        "calls": "Calls",
+        "callMinutes": "Call minutes"
+      },
+      "roles": {
+        "owner": "Owner",
+        "admin": "Admin",
+        "agent": "Agent",
+        "viewer": "Viewer"
+      },
+      "unnamed": "Unnamed teammate",
+      "openChats": "{count} open",
+      "overTarget": "{count} over target",
+      "dueInPeriod": "{count} due in period",
+      "convertedCount": "{count} converted",
+      "lostCount": "{count} lost",
+      "openValue": "{amount} open",
+      "callMinutes": "{minutes} min",
+      "teams": {
+        "title": "Teams",
+        "description": "Each team's totals from its members.",
+        "team": "Team",
+        "members": "Members",
+        "none": "Group teammates into teams in Settings → Teams & routing to compare departments here."
+      }
+    },
+    "mine": {
+      "overdue": "Your overdue follow-ups",
+      "untouched": "Your leads with no reply yet",
+      "openChats": "Your open chats",
+      "followUpsDue": "Follow-ups that fell due in this period",
+      "conversations": {
+        "title": "Conversations",
+        "description": "Chats assigned to you and how quickly you answered.",
+        "newChats": "New chats assigned",
+        "replies": "Replies sent",
+        "replyTime": "Your reply time",
+        "onTarget": "within the {minutes}-minute target",
+        "overTarget": "over the {minutes}-minute target",
+        "calls": "WhatsApp calls",
+        "callMinutes": "{minutes} min"
+      },
+      "results": {
+        "title": "Results",
+        "description": "Follow-ups, outcomes and deals in this period.",
+        "followUpsSet": "Follow-ups set",
+        "outcomes": "Outcomes set",
+        "converted": "{count} converted",
+        "dealsWon": "Deals won",
+        "lost": "{count} lost",
+        "wonValue": "Value won",
+        "openValue": "Your open deals",
+        "conversion": "Deals won per new chat"
+      }
     }
   }
 }
