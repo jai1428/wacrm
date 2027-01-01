@@ -28,6 +28,9 @@ import {
 import { resolveTemplateRow } from '@/lib/whatsapp/template-body';
 import type { MessageTemplate } from '@/types';
 import { findOrCreateContact } from '@/lib/api/v1/contacts';
+import { supabaseAdmin } from '@/lib/ai/admin-client';
+import { guardBroadcast } from '@/lib/broadcasts/safety-server';
+import { isMetaLimitError } from '@/lib/broadcasts/safety';
 
 /** Thrown by createBroadcast on a caller-visible failure; route maps it. */
 export class BroadcastError extends Error {
@@ -269,7 +272,16 @@ export async function deliverBroadcast(
   db: SupabaseClient,
   plan: BroadcastPlan
 ): Promise<void> {
+  // Broadcast safety (roadmap #63): check every 10 sends and stop if the
+  // broadcast was paused; whatever is left stays pending for Resume.
+  const SAFETY_EVERY = 10;
+  let index = 0;
   for (const recipient of plan.planned) {
+    if (index % SAFETY_EVERY === 0) {
+      const guard = await guardBroadcast(supabaseAdmin(), plan.accountId, plan.broadcastId).catch(() => null);
+      if (guard?.paused) return;
+    }
+    index++;
     const variants = phoneVariants(recipient.phone);
     let sentMessageId: string | null = null;
     let lastError: string | null = null;
@@ -317,6 +329,11 @@ export async function deliverBroadcast(
           error_message: lastError || 'Unknown error',
         })
         .eq('id', recipient.recipientRowId);
+      // Meta is throttling the number: check now rather than after the next 10.
+      if (isMetaLimitError(lastError)) {
+        const guard = await guardBroadcast(supabaseAdmin(), plan.accountId, plan.broadcastId).catch(() => null);
+        if (guard?.paused) return;
+      }
     }
   }
 
