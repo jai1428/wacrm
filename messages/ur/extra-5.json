@@ -497,7 +497,8 @@
     "descriptionMine": "کسی بھی مدت کے لیے آپ کی چیٹس، فالو اپ اور نتائج۔",
     "tabs": {
       "business": "کاروبار",
-      "team": "ٹیم"
+      "team": "ٹیم",
+      "health": "ہیلتھ"
     },
     "vsPrevious": "پچھلے {days, plural, one {# دن} other {# دنوں}} کے مقابلے میں",
     "csv": "CSV",

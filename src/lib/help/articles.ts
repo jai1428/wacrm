@@ -345,6 +345,13 @@ export const HELP_ARTICLES: HelpArticle[] = [
         ],
       },
       {
+        heading: 'Health (owners and admins)',
+        paragraphs: [
+          'What is left in the message wallet and the AI wallet (top-up credits plus this month\'s plan credits), what was used in the period, the average per day over the last 30 days and about how many days the balance lasts. It turns orange when a wallet lasts less than a week.',
+          'It also shows what can go wrong quietly: whether the WhatsApp number is connected and its quality rating, broadcast delivery with the most common failure reasons, messages WhatsApp didn\'t deliver by Meta error, failing automations and flows, incoming webhooks, Meta lead forms and outgoing webhooks with problems, and AI calls that failed or were stopped by a limit.',
+        ],
+      },
+      {
         heading: 'My numbers (agents)',
         paragraphs: [
           'Agents see only their own numbers: overdue follow-ups, leads with no reply yet, open chats, reply time, and the outcomes and deals they closed. Tap a number to open the list behind it.',

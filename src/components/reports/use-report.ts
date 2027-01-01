@@ -12,7 +12,7 @@ type State<T> = { key: string; data: T | null; error: boolean }
  * Loads one report function for a period. A newer period replaces the
  * answer to an older one, so switching quickly never shows stale numbers.
  */
-export function useReport<T>(fn: 'report_business' | 'report_team' | 'report_trend', period: Period, parse: (raw: unknown) => T, enabled = true) {
+export function useReport<T>(fn: 'report_business' | 'report_team' | 'report_trend' | 'report_health', period: Period, parse: (raw: unknown) => T, enabled = true) {
   const key = `${fn}:${period.from}:${period.to}`
   const [state, setState] = useState<State<T>>({ key: '', data: null, error: false })
 

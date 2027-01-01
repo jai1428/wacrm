@@ -447,7 +447,8 @@
     "descriptionMine": "કોઈપણ સમયગાળા માટે તમારી ચેટ, ફોલો-અપ અને પરિણામો.",
     "tabs": {
       "business": "વ્યવસાય",
-      "team": "ટીમ"
+      "team": "ટીમ",
+      "health": "હેલ્થ"
     },
     "vsPrevious": "પાછલા {days, plural, one {# દિવસની} other {# દિવસોની}} સરખામણીમાં",
     "csv": "CSV"
