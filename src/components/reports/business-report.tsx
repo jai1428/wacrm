@@ -18,12 +18,24 @@ import {
   sameMoney,
   toCsv,
   totalSpend,
+  findTarget,
   type BusinessReport as Report,
+  type FunnelStep,
 } from '@/lib/reports/report'
-import { DASH, ReportCard, ReportError, ReportSkeleton } from './report-parts'
+import { DASH, DrillButton, ReportCard, ReportError, ReportSkeleton } from './report-parts'
+import { useReportContext } from './report-context'
+import { TargetProgress } from './targets'
+import { TrendCard } from './trend-card'
 import { useReport } from './use-report'
 
 const NO_CHANGE = { percent: null, trend: 'flat', tone: 'neutral' } as const
+
+const FUNNEL_DRILL: Record<FunnelStep, 'leads' | 'replied' | 'in_pipeline' | 'won_leads'> = {
+  leads: 'leads',
+  replied: 'replied',
+  inPipeline: 'in_pipeline',
+  wonLeads: 'won_leads',
+}
 
 function pctText(v: number | null) {
   return v == null ? DASH : `${v}%`
@@ -41,6 +53,7 @@ function BusinessReportBody({ report, period }: { report: Report; period: Period
   const t = useTranslations('Reports.business')
   const tr = useTranslations('Reports')
   const sourceLabel = useLeadSourceLabel()
+  const { drill, targets } = useReportContext()
   const { current: c, previous: p, currency } = report
   const money = (v: number) => formatCurrency(v, currency)
   const adMoney = (v: number) => formatCurrency(v, report.adCurrency ?? currency)
@@ -68,7 +81,12 @@ function BusinessReportBody({ report, period }: { report: Report; period: Period
           value={c.leads.toLocaleString()}
           change={compare(c.leads, p.leads)}
           comparisonLabel={vs}
-          footer={<p className="text-xs text-muted-foreground">{t('kpi.adLeads', { count: c.adLeads })}</p>}
+          footer={
+            <>
+              <p className="text-xs text-muted-foreground">{t('kpi.adLeads', { count: c.adLeads })}</p>
+              <TargetProgress actual={c.leads} monthly={findTarget(targets, 'leads')} />
+            </>
+          }
         />
         <KpiTile
           title={t('kpi.replyRate')}
@@ -84,7 +102,18 @@ function BusinessReportBody({ report, period }: { report: Report; period: Period
           value={c.dealsWon.toLocaleString()}
           change={compare(c.dealsWon, p.dealsWon)}
           comparisonLabel={vs}
-          footer={<p className="text-xs text-muted-foreground">{t('kpi.wonLeads', { count: c.wonLeads })}</p>}
+          footer={
+            <>
+              <p className="text-xs text-muted-foreground">
+                {c.dealsWon ? (
+                  <DrillButton onClick={() => drill({ kind: 'deals_won', title: t('kpi.dealsWon') })}>{t('kpi.seeDeals')}</DrillButton>
+                ) : (
+                  t('kpi.wonLeads', { count: c.wonLeads })
+                )}
+              </p>
+              <TargetProgress actual={c.dealsWon} monthly={findTarget(targets, 'deals_won')} />
+            </>
+          }
         />
         <KpiTile
           title={t('kpi.revenue')}
@@ -93,9 +122,12 @@ function BusinessReportBody({ report, period }: { report: Report; period: Period
           change={compare(c.revenue, p.revenue)}
           comparisonLabel={vs}
           footer={
-            <p className="text-xs text-muted-foreground">
-              {c.dealsWon ? t('kpi.average', { amount: money(c.revenue / c.dealsWon) }) : t('kpi.noSales')}
-            </p>
+            <>
+              <p className="text-xs text-muted-foreground">
+                {c.dealsWon ? t('kpi.average', { amount: money(c.revenue / c.dealsWon) }) : t('kpi.noSales')}
+              </p>
+              <TargetProgress actual={c.revenue} monthly={findTarget(targets, 'revenue')} format={money} />
+            </>
           }
         />
         <KpiTile
@@ -122,6 +154,8 @@ function BusinessReportBody({ report, period }: { report: Report; period: Period
         </p>
       ) : null}
 
+      <TrendCard period={period} adCurrency={report.adCurrency} />
+
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <ReportCard title={t('funnel.title')} description={t('funnel.description')}>
           {c.leads === 0 ? (
@@ -133,7 +167,16 @@ function BusinessReportBody({ report, period }: { report: Report; period: Period
                   <div className="mb-1 flex items-baseline justify-between gap-3 text-sm">
                     <span className="text-foreground">{t(`funnel.${s.step}`)}</span>
                     <span className="tabular-nums text-muted-foreground">
-                      <span className="font-medium text-foreground">{s.count.toLocaleString()}</span>
+                      {s.count > 0 ? (
+                        <DrillButton
+                          onClick={() => drill({ kind: FUNNEL_DRILL[s.step], title: t(`funnel.${s.step}`) })}
+                          className="font-medium text-foreground"
+                        >
+                          {s.count.toLocaleString()}
+                        </DrillButton>
+                      ) : (
+                        <span className="font-medium text-foreground">0</span>
+                      )}
                       {s.ofLeads != null ? ` (${s.ofLeads}%)` : ''}
                     </span>
                   </div>
@@ -144,7 +187,20 @@ function BusinessReportBody({ report, period }: { report: Report; period: Period
                     />
                   </div>
                   {s.ofPrevious != null ? (
-                    <p className="mt-0.5 text-xs text-muted-foreground">{t('funnel.ofPrevious', { percent: s.ofPrevious })}</p>
+                    <p className="mt-0.5 text-xs text-muted-foreground">
+                      {t('funnel.ofPrevious', { percent: s.ofPrevious })}
+                      {s.step === 'replied' && c.leads > c.replied ? (
+                        <>
+                          {' · '}
+                          <DrillButton
+                            onClick={() => drill({ kind: 'not_replied', title: t('funnel.notReplied') })}
+                            className="font-medium text-primary"
+                          >
+                            {t('funnel.seeNotReplied', { count: c.leads - c.replied })}
+                          </DrillButton>
+                        </>
+                      ) : null}
+                    </p>
                   ) : null}
                 </li>
               ))}
@@ -229,12 +285,16 @@ function BusinessReportBody({ report, period }: { report: Report; period: Period
                 {report.bySource.map((s) => (
                   <TableRow key={s.source}>
                     <TableCell className="font-medium">
-                      {s.source === 'unknown' ? (
-                        sourceLabel(null)
+                      {s.leads > 0 ? (
+                        <DrillButton
+                          onClick={() =>
+                            drill({ kind: 'source', key: s.source, title: sourceLabel(s.source === 'unknown' ? null : s.source) })
+                          }
+                        >
+                          {sourceLabel(s.source === 'unknown' ? null : s.source)}
+                        </DrillButton>
                       ) : (
-                        <Link href={`/contacts?source=${encodeURIComponent(s.source)}`} className="hover:underline">
-                          {sourceLabel(s.source)}
-                        </Link>
+                        sourceLabel(s.source === 'unknown' ? null : s.source)
                       )}
                     </TableCell>
                     <TableCell className="text-right tabular-nums">{s.leads.toLocaleString()}</TableCell>
@@ -307,7 +367,11 @@ function BusinessReportBody({ report, period }: { report: Report; period: Period
                   return (
                     <TableRow key={x.key}>
                       <TableCell className="max-w-64 truncate font-medium" title={x.name}>
-                        {x.name}
+                        {x.leads > 0 ? (
+                          <DrillButton onClick={() => drill({ kind: 'campaign', key: x.key, title: x.name })}>{x.name}</DrillButton>
+                        ) : (
+                          x.name
+                        )}
                       </TableCell>
                       <TableCell className="text-right tabular-nums">{adMoney(x.spend)}</TableCell>
                       <TableCell className="text-right tabular-nums">{x.leads.toLocaleString()}</TableCell>
