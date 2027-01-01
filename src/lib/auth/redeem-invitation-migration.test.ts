@@ -91,6 +91,8 @@ const tablesWithoutDomainData = new Set([
   // AI controls (118): access and limit settings, no customer data. AI use is
   // in ai_usage_log, which is checked.
   "ai_controls",
+  // Report targets (121): monthly numbers to aim for, no customer data.
+  "report_targets",
 ]);
 
 function accountScopedTables(): Set<string> {
