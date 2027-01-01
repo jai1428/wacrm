@@ -169,3 +169,35 @@ describe('trend, drill-down and targets', () => {
     expect(progress(5, null)).toBeNull()
   })
 })
+
+describe('workspace health', () => {
+  it('reads wallets and health numbers', async () => {
+    const { parseHealth } = await import('./report')
+    const h = parseHealth({
+      creditPriceInr: '1.00',
+      wallets: { message: { balance: '1250.00', used30d: '85.00' }, ai: { topupCredits: '250.00', planCredits: 40, planAllowance: 100 } },
+      number: null,
+      messages: { failed: 1, topErrors: [{ code: 131042, title: 'Payment issue', count: 1 }] },
+      outgoingWebhooks: [{ host: 'hooks.example.com', active: true, failures: 3 }],
+    })
+    expect(h.creditPriceInr).toBe(1)
+    expect(h.wallets.message.balance).toBe(1250)
+    expect(h.wallets.ai.topupCredits + h.wallets.ai.planCredits).toBe(290)
+    expect(h.messages.topErrors[0].code).toBe(131042)
+    expect(h.broadcasts.count).toBe(0)
+    expect(h.flows.runs).toBe(0)
+    expect(h.outgoingWebhooks[0].failures).toBe(3)
+    expect(h.number).toBeNull()
+  })
+
+  it('works out days left and low balance', async () => {
+    const { daysLeft, lowBalance } = await import('./report')
+    expect(daysLeft(1250, 85)).toBe(441)
+    expect(daysLeft(100, 0)).toBeNull()
+    expect(daysLeft(10, 300)).toBe(1)
+    expect(lowBalance(0, 0)).toBe(true)
+    expect(lowBalance(10, 300)).toBe(true)
+    expect(lowBalance(1250, 85)).toBe(false)
+    expect(lowBalance(50, 0)).toBe(false)
+  })
+})

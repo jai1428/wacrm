@@ -490,3 +490,106 @@ export function progress(actual: number, target: number | null): number | null {
   if (!target) return null
   return Math.round((actual / target) * 100)
 }
+
+// ------------------------------------------------------------
+// Workspace health and wallets (report_health)
+// ------------------------------------------------------------
+
+export interface HealthReport {
+  creditPriceInr: number | null
+  wallets: {
+    message: { balance: number; usedPeriod: number; used30d: number; lastTopupAt: string | null }
+    ai: {
+      topupCredits: number
+      planCredits: number
+      planAllowance: number
+      usedPeriod: number
+      used30d: number
+      lastTopupAt: string | null
+    }
+  }
+  number: { status: string | null; connectedAt: string | null; registrationError: string | null; quality: string | null; qualityAt: string | null } | null
+  broadcasts: { count: number; recipients: number; sent: number; delivered: number; read: number; replied: number; failed: number; paused: number; topErrors: { error: string; count: number }[] }
+  messages: { outgoing: number; failed: number; topErrors: { code: number | null; title: string; count: number }[] }
+  automations: { runs: number; failed: number; partial: number; top: { id: string; name: string; failed: number; lastError: string | null; lastAt: string | null }[] }
+  flows: { runs: number; completed: number; handedOff: number; timedOut: number; failed: number }
+  incomingHooks: { received: number; errors: number; partial: number; off: number }
+  outgoingWebhooks: { host: string | null; active: boolean; failures: number; lastDeliveryAt: string | null }[]
+  leadForms: { received: number; errors: number; noPhone: number; partial: number; off: number }
+  ai: { calls: number; failed: number; blocked: number }
+}
+
+const obj = (v: unknown): Record<string, unknown> => (v && typeof v === 'object' ? (v as Record<string, unknown>) : {})
+const nums = <K extends string>(v: unknown, keys: K[]): Record<K, number> => {
+  const o = obj(v)
+  return Object.fromEntries(keys.map((k) => [k, num(o[k])])) as Record<K, number>
+}
+
+export function parseHealth(raw: unknown): HealthReport {
+  const r = obj(raw)
+  const w = obj(r.wallets)
+  const m = obj(w.message)
+  const a = obj(w.ai)
+  const n = r.number ? obj(r.number) : null
+  const b = obj(r.broadcasts)
+  const msg = obj(r.messages)
+  const au = obj(r.automations)
+  return {
+    creditPriceInr: numOrNull(r.creditPriceInr),
+    wallets: {
+      message: { balance: num(m.balance), usedPeriod: num(m.usedPeriod), used30d: num(m.used30d), lastTopupAt: str(m.lastTopupAt) },
+      ai: {
+        topupCredits: num(a.topupCredits),
+        planCredits: num(a.planCredits),
+        planAllowance: num(a.planAllowance),
+        usedPeriod: num(a.usedPeriod),
+        used30d: num(a.used30d),
+        lastTopupAt: str(a.lastTopupAt),
+      },
+    },
+    number: n
+      ? { status: str(n.status), connectedAt: str(n.connectedAt), registrationError: str(n.registrationError), quality: str(n.quality), qualityAt: str(n.qualityAt) }
+      : null,
+    broadcasts: {
+      ...nums(b, ['count', 'recipients', 'sent', 'delivered', 'read', 'replied', 'failed', 'paused']),
+      topErrors: rows(b.topErrors).map((e) => ({ error: String(e.error ?? ''), count: num(e.count) })),
+    },
+    messages: {
+      ...nums(msg, ['outgoing', 'failed']),
+      topErrors: rows(msg.topErrors).map((e) => ({ code: numOrNull(e.code), title: String(e.title ?? ''), count: num(e.count) })),
+    },
+    automations: {
+      ...nums(au, ['runs', 'failed', 'partial']),
+      top: rows(au.top).map((x) => ({
+        id: String(x.id ?? ''),
+        name: String(x.name ?? ''),
+        failed: num(x.failed),
+        lastError: str(x.lastError),
+        lastAt: str(x.lastAt),
+      })),
+    },
+    flows: nums(r.flows, ['runs', 'completed', 'handedOff', 'timedOut', 'failed']),
+    incomingHooks: nums(r.incomingHooks, ['received', 'errors', 'partial', 'off']),
+    outgoingWebhooks: rows(r.outgoingWebhooks).map((x) => ({
+      host: str(x.host),
+      active: x.active === true,
+      failures: num(x.failures),
+      lastDeliveryAt: str(x.lastDeliveryAt),
+    })),
+    leadForms: nums(r.leadForms, ['received', 'errors', 'noPhone', 'partial', 'off']),
+    ai: nums(r.ai, ['calls', 'failed', 'blocked']),
+  }
+}
+
+/** About how many days a balance lasts at the last 30 days' pace; null with no recent use. */
+export function daysLeft(balance: number, used30d: number): number | null {
+  if (used30d <= 0) return null
+  return Math.max(0, Math.floor(balance / (used30d / 30)))
+}
+
+/** A balance is running low when it lasts under a week, or is empty. */
+export function lowBalance(balance: number, used30d: number): boolean {
+  if (balance <= 0) return true
+  const d = daysLeft(balance, used30d)
+  return d != null && d < 7
+}
