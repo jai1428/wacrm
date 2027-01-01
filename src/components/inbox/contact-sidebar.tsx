@@ -33,6 +33,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { format } from "date-fns";
 import { useLocale, useTranslations } from "next-intl";
 import { BlockContactButton } from "@/components/inbox/block-contact-button";
+import { ChatBrief } from "@/components/inbox/chat-brief";
 import { getDateLocale } from "@/i18n/date-locale";
 import { contactHandle } from "@/lib/whatsapp/wa-identity";
 import { InstagramGlyph, MessengerGlyph } from "@/components/inbox/channel-badge";
@@ -275,6 +276,13 @@ export function ContactSidebar({ contact, conversationId = null }: ContactSideba
               </div>
             )}
           </div>
+
+          {/* AI brief of the open chat (roadmap #62) */}
+          {conversationId && (
+            <div className="mt-4">
+              <ChatBrief conversationId={conversationId} />
+            </div>
+          )}
 
           {/* Divider */}
           <div className="my-4 border-t border-border" />

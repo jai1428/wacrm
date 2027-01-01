@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GatedButton } from "@/components/ui/gated-button";
+import { SuggestedReplies, type SuggestionsState } from "./suggested-replies";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -168,6 +169,8 @@ export function MessageComposer({
   const igTooLong = igBytes > IG_TEXT_MAX_BYTES;
   const [sending, setSending] = useState(false);
   const [drafting, setDrafting] = useState(false);
+  const [suggestions, setSuggestions] = useState<SuggestionsState | null>(null);
+  useEffect(() => setSuggestions(null), [conversationId]);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   // Enter-to-send only on devices with a mouse/keyboard (fine pointer).
@@ -291,17 +294,17 @@ export function MessageComposer({
     [adjustHeight]
   );
 
-  // Ask the AI assistant for a suggested reply and drop it into the
-  // composer for the agent to edit + send. Read-only server-side —
-  // nothing is sent until the agent hits Send.
+  // Ask the AI assistant for three suggested replies (roadmap #62) in the
+  // customer's language. Tapping one drops it into the composer for the
+  // agent to edit + send. Read-only server-side.
   const handleDraft = useCallback(async () => {
     if (drafting) return;
     setDrafting(true);
     try {
-      const res = await fetch("/api/ai/draft", {
+      const res = await fetch("/api/ai/assist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ conversation_id: conversationId }),
+        body: JSON.stringify({ conversation_id: conversationId, action: "suggest" }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -312,12 +315,27 @@ export function MessageComposer({
         }
         return;
       }
-      const draftText = typeof data.draft === "string" ? data.draft.trim() : "";
-      if (!draftText) {
+      const replies = Array.isArray(data.replies)
+        ? (data.replies as { label?: unknown; text?: unknown }[])
+            .map((r) => ({ label: typeof r.label === "string" ? r.label : "", text: typeof r.text === "string" ? r.text.trim() : "" }))
+            .filter((r) => r.text)
+        : [];
+      if (replies.length === 0) {
         toast.error(t("draftEmpty"));
         return;
       }
-      setText(draftText);
+      setSuggestions({ replies, unsure: data.unsure === true, language: typeof data.language === "string" ? data.language : null });
+    } catch {
+      toast.error(t("aiUnreachable"));
+    } finally {
+      setDrafting(false);
+    }
+  }, [drafting, conversationId, t]);
+
+  const pickSuggestion = useCallback(
+    (reply: string) => {
+      setText(reply);
+      setSuggestions(null);
       // Let the textarea grow to fit and drop the cursor at the end so
       // the agent can tweak immediately.
       requestAnimationFrame(() => {
@@ -328,12 +346,9 @@ export function MessageComposer({
           el.setSelectionRange(el.value.length, el.value.length);
         }
       });
-    } catch {
-      toast.error(t("aiUnreachable"));
-    } finally {
-      setDrafting(false);
-    }
-  }, [drafting, conversationId, adjustHeight, t]);
+    },
+    [adjustHeight],
+  );
 
   // ---- Interactive message + quick replies --------------------------
 
@@ -656,6 +671,10 @@ export function MessageComposer({
           e.target.value = "";
         }}
       />
+
+      {suggestions && !draft && !recording && (
+        <SuggestedReplies suggestions={suggestions} onPick={pickSuggestion} onClose={() => setSuggestions(null)} />
+      )}
 
       {draft ? (
         <MediaDraftPreview

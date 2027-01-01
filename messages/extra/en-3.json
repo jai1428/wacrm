@@ -679,5 +679,51 @@
       "facebook_lead_form": "Facebook lead form",
       "instagram_lead_form": "Instagram lead form"
     }
+  },
+  "AiAssist": {
+    "suggestTitle": "Suggested replies: tap one to edit and send",
+    "suggestTitleLang": "Suggested replies in {language}: tap one to edit and send",
+    "close": "Close suggestions",
+    "unsure": "The AI couldn't find this in your business details or knowledge base, so these replies don't promise anything. Check before sending.",
+    "kindAnswer": "Answer",
+    "kindAsk": "Ask a question",
+    "kindNext": "Next step",
+    "briefTitle": "AI brief",
+    "refresh": "Refresh",
+    "briefEmpty": "Catch up on this chat: what the customer wants, how likely they are to buy, and what to do next.",
+    "briefMe": "Brief me",
+    "briefing": "Reading the chat…",
+    "tooShort": "This chat is too short to brief yet.",
+    "briefFailed": "Couldn't brief this chat. Try again.",
+    "scoreHint": "How likely this customer is to buy soon, from 0 to 100",
+    "score": "Lead score {score}",
+    "temp": {
+      "hot": "Hot",
+      "warm": "Warm",
+      "cold": "Cold"
+    },
+    "intent": {
+      "sales": "Sales enquiry",
+      "pricing": "Price",
+      "booking": "Booking or appointment",
+      "order": "Order or delivery",
+      "payment": "Payment or billing",
+      "support": "Support or how-to",
+      "complaint": "Complaint",
+      "feedback": "Feedback",
+      "spam": "Spam",
+      "other": "Other"
+    },
+    "sentiment": {
+      "positive": "Happy",
+      "neutral": "Neutral",
+      "negative": "Unhappy"
+    },
+    "nextStep": "Next step:",
+    "updated": "Updated {when}",
+    "speaks": "writes in {language}",
+    "newSince": "{count, plural, one {# new message since} other {# new messages since}}",
+    "autoTitle": "Catch-up briefs",
+    "autoHint": "When a teammate opens a chat with 12 or more messages, the AI writes a short brief in the contact panel: what the customer wants, a lead score and the next step. Charged from the AI wallet; anyone can also press Brief me."
   }
 }

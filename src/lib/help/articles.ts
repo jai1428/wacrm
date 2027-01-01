@@ -244,6 +244,32 @@ export const HELP_ARTICLES: HelpArticle[] = [
     links: [{ label: 'Open AI Agents', href: '/agents' }],
   },
   {
+    slug: 'ai-sales-assistant',
+    title: 'AI sales assistant in the inbox',
+    category: 'Messaging',
+    summary: 'One-tap reply suggestions in the customer\'s language, and a quick brief of any chat with a lead score.',
+    sections: [
+      {
+        paragraphs: [`Uses your AI setup in AI Agents → Setup. With ${BRAND.name} AI, each use is paid from the AI wallet. Nothing is sent to the customer until you press Send.`],
+      },
+      {
+        heading: 'Suggested replies',
+        paragraphs: [
+          'In a chat, press the sparkle button next to the message box. You get three replies: an answer, a question that helps you understand what they need, and one that moves to the next step (a call, a visit, a quote or an order). Tap one to put it in the message box, change it if you like, and send.',
+          'Replies come in the language and script the customer writes in, including Hinglish. They use your business details and knowledge base. If those don\'t cover the question, you\'ll see a warning and the replies won\'t promise anything, so check before sending.',
+        ],
+      },
+      {
+        heading: 'AI brief and lead score',
+        paragraphs: [
+          'In the contact panel, press Brief me. AI reads the chat and shows a lead score from 0 to 100 (hot, warm or cold), what the chat is about, how the customer feels, up to three key points and the next step to take. Everyone on your team sees the same brief, with how many messages came in since it was made; press Refresh to update it.',
+          'Owners and admins can turn on Catch-up briefs in AI Agents → Setup → More AI help, so chats with 12 or more messages are briefed automatically when someone opens them.',
+        ],
+      },
+    ],
+    links: [{ label: 'Open the inbox', href: '/inbox' }, { label: 'Open AI Agents', href: '/agents' }],
+  },
+  {
     slug: 'click-to-whatsapp-ads',
     title: 'Track click-to-WhatsApp ads',
     category: 'Leads and contacts',

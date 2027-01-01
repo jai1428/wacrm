@@ -86,6 +86,8 @@ const tablesWithoutDomainData = new Set([
   // received, which only exist for that Page (checked).
   "lead_ad_forms",
   "lead_ad_leads",
+  // AI briefs of open chats (116) only exist for conversations, which are checked.
+  "conversation_briefs",
 ]);
 
 function accountScopedTables(): Set<string> {
