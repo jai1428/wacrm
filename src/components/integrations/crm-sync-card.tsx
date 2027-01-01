@@ -180,7 +180,7 @@ export function CrmSyncCard({ accountId }: { accountId: string }) {
                 </ol>
                 <div className="space-y-1.5">
                   <Label htmlFor="crm-hs">{t('accessKey')}</Label>
-                  <Input id="crm-hs" type="password" autoComplete="off" value={f.access ?? ''} placeholder="pat-na1-…" onChange={(e) => set('access', e.target.value)} />
+                  <Input id="crm-hs" type="password" autoComplete="new-password" value={f.access ?? ''} placeholder="pat-na1-…" onChange={(e) => set('access', e.target.value)} />
                 </div>
               </div>
             )}
@@ -216,11 +216,11 @@ export function CrmSyncCard({ accountId }: { accountId: string }) {
                   </div>
                   <div className="space-y-1.5">
                     <Label htmlFor="crm-zs">{t('clientSecret')}</Label>
-                    <Input id="crm-zs" type="password" autoComplete="off" value={f.client_key ?? ''} onChange={(e) => set('client_key', e.target.value)} />
+                    <Input id="crm-zs" type="password" autoComplete="new-password" value={f.client_key ?? ''} onChange={(e) => set('client_key', e.target.value)} />
                   </div>
                   <div className="space-y-1.5 sm:col-span-2">
                     <Label htmlFor="crm-zc">{t('grantCode')}</Label>
-                    <Input id="crm-zc" type="password" autoComplete="off" value={f.code ?? ''} onChange={(e) => set('code', e.target.value)} />
+                    <Input id="crm-zc" type="password" autoComplete="new-password" value={f.code ?? ''} onChange={(e) => set('code', e.target.value)} />
                   </div>
                 </div>
               </div>
@@ -239,11 +239,11 @@ export function CrmSyncCard({ accountId }: { accountId: string }) {
                   </div>
                   <div className="space-y-1.5">
                     <Label htmlFor="crm-la">{t('accessKey')}</Label>
-                    <Input id="crm-la" type="password" autoComplete="off" value={f.access_key ?? ''} onChange={(e) => set('access_key', e.target.value)} />
+                    <Input id="crm-la" type="password" autoComplete="new-password" value={f.access_key ?? ''} onChange={(e) => set('access_key', e.target.value)} />
                   </div>
                   <div className="space-y-1.5">
                     <Label htmlFor="crm-ls">{t('secretKey')}</Label>
-                    <Input id="crm-ls" type="password" autoComplete="off" value={f.secret_key ?? ''} onChange={(e) => set('secret_key', e.target.value)} />
+                    <Input id="crm-ls" type="password" autoComplete="new-password" value={f.secret_key ?? ''} onChange={(e) => set('secret_key', e.target.value)} />
                   </div>
                 </div>
               </div>
