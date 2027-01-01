@@ -26,7 +26,7 @@ import { decrypt } from '@/lib/whatsapp/encryption';
 import { buildSignatureHeader } from '@/lib/webhooks/sign';
 import { isDeliverableUrl } from '@/lib/webhooks/ssrf';
 import { pinnedFetch } from '@/lib/webhooks/pinned-fetch';
-import type { WebhookEvent } from '@/lib/webhooks/events';
+import type { AnyWebhookEvent } from '@/lib/webhooks/events';
 
 /** Per-endpoint HTTP timeout. Kept short — this runs in `after()`. */
 export const DELIVERY_TIMEOUT_MS = 5000;
@@ -47,7 +47,7 @@ interface EndpointRow {
 export async function dispatchWebhookEvent(
   db: SupabaseClient,
   accountId: string,
-  event: WebhookEvent,
+  event: AnyWebhookEvent,
   data: unknown
 ): Promise<void> {
   try {
@@ -87,7 +87,7 @@ export async function dispatchWebhookEvent(
 async function deliverOne(
   db: SupabaseClient,
   row: EndpointRow,
-  event: WebhookEvent,
+  event: AnyWebhookEvent,
   payload: string,
   tsSeconds: number
 ): Promise<void> {

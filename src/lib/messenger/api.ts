@@ -63,27 +63,40 @@ export async function fetchPageProfile(token: string, fetchImpl: FetchLike = fet
 const MESSAGE_FIELDS = 'messages,messaging_postbacks,message_echoes'
 
 /**
- * Ask Facebook to send this Page's Messenger events, and comments on its
- * posts (feed), to our webhook. Without the permissions for the feed the
- * Page is still subscribed to messages.
+ * Ask Facebook to send this Page's Messenger events, comments on its posts
+ * (feed) and lead form submissions (leadgen, roadmap #72) to our webhook.
+ * Facebook replaces the whole list on each call, so every field is sent
+ * together; when the Page's access lacks a permission we retry with fewer
+ * fields, and messages always stay on.
  */
-export async function subscribePage(token: string, pageId: string, fetchImpl: FetchLike = fetch): Promise<{ feed: boolean }> {
-  try {
-    await call<{ success?: boolean }>(
-      `${fbApiBase()}/${pageId}/subscribed_apps?subscribed_fields=${MESSAGE_FIELDS},feed`,
-      { method: 'POST', headers: auth(token) },
-      fetchImpl
-    )
-    return { feed: true }
-  } catch (err) {
-    if (err instanceof MetaApiError && err.code === 190) throw err
-    await call<{ success?: boolean }>(
-      `${fbApiBase()}/${pageId}/subscribed_apps?subscribed_fields=${MESSAGE_FIELDS}`,
-      { method: 'POST', headers: auth(token) },
-      fetchImpl
-    )
-    return { feed: false }
+export async function subscribePage(
+  token: string,
+  pageId: string,
+  fetchImpl: FetchLike = fetch
+): Promise<{ feed: boolean; leadgen: boolean; leadgenError: string | null }> {
+  const attempts: { fields: string; feed: boolean; leadgen: boolean }[] = [
+    { fields: `${MESSAGE_FIELDS},feed,leadgen`, feed: true, leadgen: true },
+    { fields: `${MESSAGE_FIELDS},leadgen`, feed: false, leadgen: true },
+    { fields: `${MESSAGE_FIELDS},feed`, feed: true, leadgen: false },
+    { fields: MESSAGE_FIELDS, feed: false, leadgen: false },
+  ]
+  let leadgenError: string | null = null
+  for (let i = 0; i < attempts.length; i++) {
+    const a = attempts[i]
+    try {
+      await call<{ success?: boolean }>(
+        `${fbApiBase()}/${pageId}/subscribed_apps?subscribed_fields=${a.fields}`,
+        { method: 'POST', headers: auth(token) },
+        fetchImpl
+      )
+      return { feed: a.feed, leadgen: a.leadgen, leadgenError: a.leadgen ? null : leadgenError }
+    } catch (err) {
+      if (err instanceof MetaApiError && err.code === 190) throw err
+      if (a.leadgen && !leadgenError) leadgenError = err instanceof Error ? err.message : String(err)
+      if (i === attempts.length - 1) throw err
+    }
   }
+  throw new MetaApiError('Could not subscribe the Page', 502)
 }
 
 /** Apps subscribed to the Page's webhooks, and their fields (for diagnostics). */

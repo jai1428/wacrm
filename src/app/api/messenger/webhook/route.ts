@@ -14,6 +14,8 @@ import { loadPageByPageId, processMessengerEvent, type MessengerPageRow } from '
 import { dispatchMessengerInbound } from '@/lib/messenger/inbound'
 import { parseFbFeedComments } from '@/lib/messenger/feed'
 import { processFbComment } from '@/lib/messenger/comments'
+import { parseLeadgenWebhook } from '@/lib/lead-ads/leads'
+import { processLead } from '@/lib/lead-ads/server'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
@@ -110,6 +112,17 @@ export async function POST(request: Request) {
           await processFbComment(db, page, c)
         } catch (err) {
           console.error('[messenger] comment failed:', err instanceof Error ? err.message : err)
+        }
+      }
+      // Lead form submissions (roadmap #72).
+      for (const lead of parseLeadgenWebhook(body)) {
+        try {
+          if (!pages.has(lead.pageId)) pages.set(lead.pageId, await loadPageByPageId(db, lead.pageId))
+          const page = pages.get(lead.pageId)
+          if (!page || page.status !== 'connected') continue
+          await processLead(db, page, lead.leadgenId, lead.formId, 'webhook')
+        } catch (err) {
+          console.error('[lead-ads] lead failed:', err instanceof Error ? err.message : err)
         }
       }
     })

@@ -583,7 +583,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
     slug: 'google-sheets-and-facebook-leads',
     title: 'Google Sheets and Facebook Lead Ads',
     category: 'Automation',
-    summary: 'Turn new sheet rows, Google Forms responses and Facebook lead form submissions into WhatsApp leads.',
+    summary: 'Turn new sheet rows, Google Forms responses and Facebook and Instagram lead form submissions into WhatsApp leads.',
     sections: [
       {
         heading: 'Google Sheets (and Google Forms)',
@@ -597,9 +597,11 @@ export const HELP_ARTICLES: HelpArticle[] = [
       {
         heading: 'Facebook and Instagram Lead Ads',
         steps: [
-          'Create a webhook in Integrations, for example "Facebook leads".',
-          'In Pabbly Connect, Zapier or Make, use the trigger "Facebook Lead Ads → New lead" and an action that posts to your webhook URL.',
-          'Test once, match the fields, and turn on a WhatsApp template to greet each new lead.',
+          'Connect your Facebook Page in Settings → Messenger. Its access needs the lead forms permission (leads_retrieval) as well as the Messenger ones.',
+          'Open Integrations → Facebook and Instagram lead forms and click Turn on lead forms. Your Page\'s forms are listed and new leads arrive the moment someone submits a form; anything Facebook fails to send is picked up within 15 minutes.',
+          'Open a form to add tags, copy answers into your contact fields and, if you like, greet each new lead with an approved WhatsApp template. Every answer is also saved as a note on the contact.',
+          'Click Import past leads to bring in the last 90 days (Facebook keeps leads that long). Imported leads are never greeted.',
+          'To get every lead in your own system too, create an API connection in Settings → API and subscribe a webhook to the lead.created event.',
         ],
       },
     ],

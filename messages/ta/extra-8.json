@@ -1,0 +1,9 @@
+{
+  "LeadAds": {
+    "ownSystem": "ஒவ்வொரு லீடும் உங்கள் சொந்த அமைப்பிலும் வேண்டுமா? <link>Settings → API</link>-இல் API இணைப்பை உருவாக்கி lead.created நிகழ்வுக்கு வெப்ஹுக்கைச் சந்தா செய்யவும்.",
+    "sources": {
+      "facebook_lead_form": "Facebook லீட் படிவம்",
+      "instagram_lead_form": "Instagram லீட் படிவம்"
+    }
+  }
+}

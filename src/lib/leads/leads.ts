@@ -67,10 +67,12 @@ const SOURCE_LABELS: Record<string, string> = {
   messenger: 'Messenger',
   instagram_comment: 'Instagram comment',
   facebook_comment: 'Facebook comment',
+  facebook_lead_form: 'Facebook lead form',
+  instagram_lead_form: 'Instagram lead form',
 };
 
 /** Sources people can filter by, in the order they are listed. */
-export const LEAD_SOURCES = ['whatsapp', 'whatsapp_ad', 'instagram', 'instagram_comment', 'messenger', 'facebook_comment', 'link', 'manual', 'import', 'api', 'integration', 'website_chat'] as const;
+export const LEAD_SOURCES = ['whatsapp', 'whatsapp_ad', 'instagram', 'instagram_comment', 'messenger', 'facebook_comment', 'facebook_lead_form', 'instagram_lead_form', 'link', 'manual', 'import', 'api', 'integration', 'website_chat'] as const;
 
 export function leadSourceLabel(source: string | null | undefined): string {
   if (!source) return 'Unknown';
@@ -116,6 +118,8 @@ export function describeEvent(e: Pick<ContactEvent, 'kind' | 'detail'>, actor?: 
       return `Came back from an ad${str('ad') ? `: ${str('ad')}` : ''}`;
     case 'social_comment':
       return `Came to WhatsApp from a ${str('channel') === 'facebook' ? 'Facebook' : 'Instagram'} comment${str('post') ? ` on "${str('post')}"` : ''}`;
+    case 'lead_form':
+      return `Filled in the ${str('platform') === 'instagram' ? 'Instagram' : 'Facebook'} lead form${str('form') ? ` "${str('form')}"` : ''}${str('campaign') ? ` (${str('campaign')})` : ''}`;
     default:
       return e.kind.replace(/_/g, ' ');
   }

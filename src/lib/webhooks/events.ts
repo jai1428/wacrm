@@ -15,6 +15,14 @@ export const WEBHOOK_EVENTS = [
 
 export type WebhookEvent = (typeof WEBHOOK_EVENTS)[number];
 
+/**
+ * Events that endpoints can subscribe to but that aren't in the generated
+ * API reference yet (roadmap #72: a lead form lead became a contact).
+ */
+export const EXTRA_WEBHOOK_EVENTS = ['lead.created'] as const;
+export type AnyWebhookEvent = WebhookEvent | (typeof EXTRA_WEBHOOK_EVENTS)[number];
+export const ALL_WEBHOOK_EVENTS: readonly AnyWebhookEvent[] = [...WEBHOOK_EVENTS, ...EXTRA_WEBHOOK_EVENTS];
+
 /** Human-readable descriptions (surfaced in docs / a future UI). */
 export const WEBHOOK_EVENT_DESCRIPTIONS: Record<WebhookEvent, string> = {
   'message.received': 'An inbound message was received from a contact',
@@ -24,10 +32,10 @@ export const WEBHOOK_EVENT_DESCRIPTIONS: Record<WebhookEvent, string> = {
 };
 
 /** Type-narrow an unknown value into a valid `WebhookEvent`. */
-export function isWebhookEvent(value: unknown): value is WebhookEvent {
+export function isWebhookEvent(value: unknown): value is AnyWebhookEvent {
   return (
     typeof value === 'string' &&
-    (WEBHOOK_EVENTS as readonly string[]).includes(value)
+    (ALL_WEBHOOK_EVENTS as readonly string[]).includes(value)
   );
 }
 
@@ -37,9 +45,9 @@ export function isWebhookEvent(value: unknown): value is WebhookEvent {
  * into a 400). An empty list is rejected as `null` too — an endpoint
  * subscribed to nothing is almost certainly a mistake.
  */
-export function normalizeEvents(input: unknown): WebhookEvent[] | null {
+export function normalizeEvents(input: unknown): AnyWebhookEvent[] | null {
   if (!Array.isArray(input) || input.length === 0) return null;
-  const out: WebhookEvent[] = [];
+  const out: AnyWebhookEvent[] = [];
   for (const entry of input) {
     if (!isWebhookEvent(entry)) return null;
     if (!out.includes(entry)) out.push(entry);
