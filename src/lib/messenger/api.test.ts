@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fetchPageProfile, pageIdFromDebug } from './api'
+import { fetchPageProfile, pageIdFromDebug, subscribePage } from './api'
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
@@ -57,3 +57,32 @@ describe('explainFbPageError', () => {
     expect(explainFbPageError(new Error('x'), 'read')).toContain('could not be reached')
   })
 })
+
+describe('subscribePage', () => {
+  it('asks for messages, comments and lead forms together, dropping what the Page access lacks', async () => {
+    const tried: string[] = []
+    const fetchImpl = (async (url: string) => {
+      const fields = new URL(String(url)).searchParams.get('subscribed_fields') ?? ''
+      tried.push(fields)
+      if (fields.includes('feed')) return json({ error: { message: 'requires pages_read_engagement', code: 200 } }, 400)
+      return json({ success: true })
+    }) as typeof fetch
+    await expect(subscribePage('EAAtoken', '769526139583285', fetchImpl)).resolves.toEqual({ feed: false, leadgen: true, leadgenError: null })
+    expect(tried[0]).toBe('messages,messaging_postbacks,message_echoes,feed,leadgen')
+    expect(tried[1]).toBe('messages,messaging_postbacks,message_echoes,leadgen')
+  })
+
+  it('keeps messages on and explains why lead forms failed', async () => {
+    const fetchImpl = (async (url: string) => {
+      const fields = new URL(String(url)).searchParams.get('subscribed_fields') ?? ''
+      if (fields.includes('leadgen')) return json({ error: { message: 'requires leads_retrieval', code: 200 } }, 400)
+      return json({ success: true })
+    }) as typeof fetch
+    await expect(subscribePage('EAAtoken', '769526139583285', fetchImpl)).resolves.toEqual({
+      feed: true,
+      leadgen: false,
+      leadgenError: 'requires leads_retrieval',
+    })
+  })
+})
+

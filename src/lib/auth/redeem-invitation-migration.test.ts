@@ -82,6 +82,10 @@ const tablesWithoutDomainData = new Set([
   // Ad spend (113): the ad account link and Meta spend figures, no customer data.
   "ad_spend_settings",
   "ad_spend_daily",
+  // Meta Lead Ads (115): form settings for the connected Page and the leads
+  // received, which only exist for that Page (checked).
+  "lead_ad_forms",
+  "lead_ad_leads",
 ]);
 
 function accountScopedTables(): Set<string> {

@@ -71,11 +71,14 @@ const PRESET_KEYS = ['inHours', 'tomorrow', 'inDays', 'nextMonday'] as const;
 const KNOWN_SOURCES = ['whatsapp', 'whatsapp_ad', 'link', 'manual', 'import', 'api', 'broadcast_csv', 'integration', 'website_chat'];
 /** Social sources, labelled in the Intent messages (roadmap #60). */
 const SOCIAL_SOURCES = ['instagram', 'messenger', 'instagram_comment', 'facebook_comment'];
+/** Lead form sources, labelled in the LeadAds messages (roadmap #72). */
+const LEAD_FORM_SOURCES = ['facebook_lead_form', 'instagram_lead_form'];
 
 /** Lead source names in the person's language. */
 export function useLeadSourceLabel(): (source: string | null | undefined) => string {
   const t = useTranslations('Leads');
   const ti = useTranslations('Intent');
+  const tl = useTranslations('LeadAds');
   return (source) =>
     !source
       ? t('sources.unknown')
@@ -83,7 +86,9 @@ export function useLeadSourceLabel(): (source: string | null | undefined) => str
         ? t(`sources.${source}`)
         : SOCIAL_SOURCES.includes(source)
           ? ti(`sources.${source}`)
-          : leadSourceLabel(source);
+          : LEAD_FORM_SOURCES.includes(source)
+            ? tl(`sources.${source}`)
+            : leadSourceLabel(source);
 }
 
 /**
