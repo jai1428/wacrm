@@ -224,7 +224,8 @@
       "web_chat": "ವೆಬ್‌ಸೈಟ್ ಚಾಟ್",
       "knowledge": "ಜ್ಞಾನ ಹುಡುಕಾಟ",
       "voice": "ಧ್ವನಿ ಏಜೆಂಟ್",
-      "help": "Ask Metawox"
+      "help": "Ask Metawox",
+      "setup_check": "ಸಂಪರ್ಕ ಪರೀಕ್ಷೆ"
     },
     "channel": {
       "whatsapp": "WhatsApp",

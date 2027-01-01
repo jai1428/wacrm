@@ -40,7 +40,8 @@
       "web_chat": "വെബ്സൈറ്റ് ചാറ്റ്",
       "knowledge": "നോളജ് തിരയൽ",
       "voice": "വോയ്സ് ഏജന്റ്",
-      "help": "Ask Metawox"
+      "help": "Ask Metawox",
+      "setup_check": "കണക്ഷൻ പരിശോധന"
     },
     "channel": {
       "whatsapp": "WhatsApp",
