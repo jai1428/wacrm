@@ -448,7 +448,9 @@
     "tabs": {
       "business": "વ્યવસાય",
       "team": "ટીમ",
-      "health": "હેલ્થ"
+      "health": "હેલ્થ",
+      "compare": "સરખામણી",
+      "stages": "તબક્કા અને કોહોર્ટ"
     },
     "vsPrevious": "પાછલા {days, plural, one {# દિવસની} other {# દિવસોની}} સરખામણીમાં",
     "csv": "CSV"

@@ -93,6 +93,7 @@ const tablesWithoutDomainData = new Set([
   "ai_controls",
   // Report targets (121): monthly numbers to aim for, no customer data.
   "report_targets",
+  "deal_stage_events",
 ]);
 
 function accountScopedTables(): Set<string> {

@@ -209,7 +209,9 @@
     "tabs": {
       "business": "வணிகம்",
       "team": "குழு",
-      "health": "நலம்"
+      "health": "நலம்",
+      "compare": "ஒப்பீடு",
+      "stages": "நிலைகள் & கோஹார்ட்"
     },
     "vsPrevious": "முந்தைய {days, plural, one {# நாளுடன்} other {# நாட்களுடன்}} ஒப்பிடுகையில்",
     "csv": "CSV",
@@ -444,11 +446,7 @@
     "trend": {
       "title": "போக்கு",
       "descriptionDay": "இந்தக் காலத்தில் நாள் வாரியாக.",
-      "descriptionWeek": "இந்தக் காலத்தில் வாரம் வாரியாக.",
-      "metricLabel": "எதைக் காட்ட வேண்டும்",
-      "metric": {
-        "leads": "புதிய லீட்கள்"
-      }
+      "descriptionWeek": "இந்தக் காலத்தில் வாரம் வாரியாக."
     }
   }
 }

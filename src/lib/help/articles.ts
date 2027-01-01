@@ -345,6 +345,19 @@ export const HELP_ARTICLES: HelpArticle[] = [
         ],
       },
       {
+        heading: 'Compare (owners and admins)',
+        paragraphs: [
+          'Put the period you picked next to the period before it, the same dates last year or any dates you choose. The headline numbers, lead sources, ad campaigns and teammates are shown side by side with the change in percent, and each table downloads as CSV.',
+        ],
+      },
+      {
+        heading: 'Stages and cohorts (owners and admins)',
+        paragraphs: [
+          'Stage timing shows, for each pipeline stage, how many deals reached it, how many sit there now and their value, the typical days deals spend in it, how long the current ones have waited, and how many moved on, moved back, were won or were lost there. The slowest stage and the stage that loses the most deals are called out. Stage moves are recorded from the day this was switched on, so timing fills in as deals move.',
+          'Cohorts group leads by the month they arrived and follow them: how many were replied to (and within a day), the typical hours to the first reply, how many reached the pipeline, how many were won within 30, 60 and 90 days, and the revenue they have brought so far.',
+        ],
+      },
+      {
         heading: 'Health (owners and admins)',
         paragraphs: [
           'What is left in the message wallet and the AI wallet (top-up credits plus this month\'s plan credits), what was used in the period, the average per day over the last 30 days and about how many days the balance lasts. It turns orange when a wallet lasts less than a week.',

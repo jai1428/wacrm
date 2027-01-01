@@ -593,3 +593,147 @@ export function lowBalance(balance: number, used30d: number): boolean {
   const d = daysLeft(balance, used30d)
   return d != null && d < 7
 }
+
+// ------------------------------------------------------------
+// Compare two periods
+// ------------------------------------------------------------
+
+/** Change from b to a in whole percent; null when b is zero or either is missing. */
+export function changePct(a: number | null, b: number | null): number | null {
+  if (a == null || b == null || b === 0) return null
+  return Math.round(((a - b) / b) * 100)
+}
+
+/** Rows keyed by `key` from two lists, in the order of the bigger side. */
+export function pairRows<T>(a: T[], b: T[], key: (x: T) => string, size: (x: T) => number): { key: string; a: T | null; b: T | null }[] {
+  const map = new Map<string, { key: string; a: T | null; b: T | null }>()
+  for (const x of a) map.set(key(x), { key: key(x), a: x, b: null })
+  for (const x of b) {
+    const cur = map.get(key(x))
+    if (cur) cur.b = x
+    else map.set(key(x), { key: key(x), a: null, b: x })
+  }
+  return [...map.values()].sort(
+    (p, q) => Math.max(q.a ? size(q.a) : 0, q.b ? size(q.b) : 0) - Math.max(p.a ? size(p.a) : 0, p.b ? size(p.b) : 0),
+  )
+}
+
+// ------------------------------------------------------------
+// Stage timing (report_stages) and cohorts (report_cohorts)
+// ------------------------------------------------------------
+
+export interface StageTiming {
+  id: string
+  name: string
+  entered: number
+  openNow: number
+  openValue: number
+  medianDays: number | null
+  waitingDays: number | null
+  movedOn: number
+  movedBack: number
+  won: number
+  lost: number
+}
+
+export interface PipelineTiming {
+  id: string
+  name: string
+  newDeals: number
+  won: number
+  lost: number
+  daysToWin: number | null
+  stages: StageTiming[]
+}
+
+export interface StagesReport {
+  currency: string
+  trackedMoves: number
+  backfilledDeals: number
+  pipelines: PipelineTiming[]
+}
+
+export function parseStages(raw: unknown): StagesReport {
+  const r = obj(raw)
+  return {
+    currency: String(r.currency ?? 'INR'),
+    trackedMoves: num(r.trackedMoves),
+    backfilledDeals: num(r.backfilledDeals),
+    pipelines: rows(r.pipelines).map((p) => ({
+      id: String(p.id ?? ''),
+      name: String(p.name ?? ''),
+      newDeals: num(p.newDeals),
+      won: num(p.won),
+      lost: num(p.lost),
+      daysToWin: numOrNull(p.daysToWin),
+      stages: rows(p.stages).map((s) => ({
+        id: String(s.id ?? ''),
+        name: String(s.name ?? ''),
+        entered: num(s.entered),
+        openNow: num(s.openNow),
+        openValue: num(s.openValue),
+        medianDays: numOrNull(s.medianDays),
+        waitingDays: numOrNull(s.waitingDays),
+        movedOn: num(s.movedOn),
+        movedBack: num(s.movedBack),
+        won: num(s.won),
+        lost: num(s.lost),
+      })),
+    })),
+  }
+}
+
+/** The stage where the most deals that left it were lost: the biggest leak. */
+export function leakiestStage(p: PipelineTiming): StageTiming | null {
+  let best: StageTiming | null = null
+  for (const s of p.stages) if (s.lost > 0 && (!best || s.lost > best.lost)) best = s
+  return best
+}
+
+/** The stage deals wait in longest (by middle days). */
+export function slowestStage(p: PipelineTiming): StageTiming | null {
+  let best: StageTiming | null = null
+  for (const s of p.stages) if (s.medianDays != null && (!best || s.medianDays > (best.medianDays ?? 0))) best = s
+  return best
+}
+
+export interface CohortMonth {
+  month: string
+  ageDays: number
+  leads: number
+  replied: number
+  repliedSameDay: number
+  inPipeline: number
+  won: number
+  won30: number
+  won60: number
+  won90: number
+  revenue: number
+  medianReplyHours: number | null
+}
+
+export function parseCohorts(raw: unknown): { currency: string; months: CohortMonth[] } {
+  const r = obj(raw)
+  return {
+    currency: String(r.currency ?? 'INR'),
+    months: rows(r.months).map((m) => ({
+      month: String(m.month ?? ''),
+      ageDays: num(m.ageDays),
+      leads: num(m.leads),
+      replied: num(m.replied),
+      repliedSameDay: num(m.repliedSameDay),
+      inPipeline: num(m.inPipeline),
+      won: num(m.won),
+      won30: num(m.won30),
+      won60: num(m.won60),
+      won90: num(m.won90),
+      revenue: num(m.revenue),
+      medianReplyHours: numOrNull(m.medianReplyHours),
+    })),
+  }
+}
+
+/** A "won within N days" figure only means something once the month's leads are N days old. */
+export function cohortReady(m: Pick<CohortMonth, 'ageDays'>, days: number): boolean {
+  return m.ageDays >= days
+}
