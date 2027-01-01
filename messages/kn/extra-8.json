@@ -1,7 +1,14 @@
 {
   "Reports": {
+    "business": {
+      "pipeline": {
+        "total": "ಒಟ್ಟು"
+      }
+    },
     "team": {
       "attention": {
+        "unassignedChats": "ಯಾರಿಗೂ ನಿಯೋಜಿಸದ ತೆರೆದ ಚಾಟ್‌ಗಳು",
+        "untouched": "ಇನ್ನೂ ಯಾರೂ ಉತ್ತರಿಸದ ಲೀಡ್‌ಗಳು",
         "overdue": "ಬಾಕಿ ಫಾಲೋ-ಅಪ್‌ಗಳು",
         "aiReplies": "AI ಕಳುಹಿಸಿದ ಉತ್ತರಗಳು"
       },
