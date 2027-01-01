@@ -390,7 +390,8 @@
       "web_chat": "ویب سائٹ چیٹ",
       "knowledge": "نالج تلاش",
       "voice": "وائس ایجنٹ",
-      "help": "Ask Metawox"
+      "help": "Ask Metawox",
+      "setup_check": "کنکشن ٹیسٹ"
     },
     "channel": {
       "whatsapp": "WhatsApp",
