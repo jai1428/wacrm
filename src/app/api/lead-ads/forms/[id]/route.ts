@@ -41,7 +41,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
         .select('id')
         .eq('account_id', ctx.accountId)
         .eq('name', s.template.name)
-        .eq('status', 'Approved')
+        .eq('status', 'APPROVED')
         .limit(1)
       if (!tpl?.length) return NextResponse.json({ error: 'template_not_approved' }, { status: 400 })
     }

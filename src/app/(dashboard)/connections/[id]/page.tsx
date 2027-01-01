@@ -205,7 +205,7 @@ export default function HookPage({ params }: { params: Promise<{ id: string }> }
     createClient()
       .from('message_templates')
       .select('id, name, language, body_text')
-      .eq('status', 'Approved')
+      .eq('status', 'APPROVED')
       .order('name')
       .then(({ data }) => setTemplates((data ?? []) as TemplateRow[]));
     return () => {

@@ -106,7 +106,7 @@ export function LeadAdsCard({ accountId }: { accountId: string }) {
       .then(({ data }) => setFields((data ?? []) as { id: string; field_name: string }[]));
     db.from('message_templates')
       .select('id, name, language, body_text')
-      .eq('status', 'Approved')
+      .eq('status', 'APPROVED')
       .order('name')
       .then(({ data }) => setTemplates((data ?? []) as TemplateRow[]));
   }, [accountId, load]);
@@ -381,7 +381,7 @@ function FormItem({
         <div className="mt-4 space-y-4 border-t pt-4">
           <div className="space-y-1.5">
             <Label htmlFor={`tags-${form.id}`}>{t('tags')}</Label>
-            <Input id={`tags-${form.id}`} value={tags} onChange={(e) => setTags(e.target.value)} placeholder={t('tagsPlaceholder')} />
+            <Input id={`tags-${form.id}`} name={`lead-form-tags-${form.id}`} autoComplete="off" value={tags} onChange={(e) => setTags(e.target.value)} placeholder={t('tagsPlaceholder')} />
           </div>
 
           <div className="space-y-2">
