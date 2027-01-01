@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const h = vi.hoisted(() => ({
+  ownKeys: true,
   stored: null as Record<string, unknown> | null,
   validateCalls: [] as { provider: string; apiKey: string; baseUrl: string | null }[],
   updates: [] as Record<string, unknown>[],
@@ -24,10 +25,10 @@ vi.mock('@/lib/auth/account', () => ({
     userId: 'user-1',
     role: 'admin',
     supabase: {
-      from: () => ({
+      from: (table: string) => ({
         select: () => ({
           eq: () => ({
-            maybeSingle: async () => ({ data: h.stored, error: null }),
+            maybeSingle: async () => ({ data: table === 'ai_controls' ? { own_keys_allowed: h.ownKeys } : h.stored, error: null }),
           }),
         }),
         update: (patch: Record<string, unknown>) => ({
@@ -75,6 +76,7 @@ function post(body: Record<string, unknown>) {
 
 beforeEach(() => {
   __resetRateLimitForTests()
+  h.ownKeys = true
   h.validateCalls = []
   h.updates = []
   h.stored = {
@@ -134,5 +136,15 @@ describe('POST /api/ai/config stored key reuse', () => {
       { provider: 'openai_compatible', apiKey: 'new-key', baseUrl: 'https://1.1.1.1/v1' },
     ])
     expect(h.updates[0]).toMatchObject({ base_url: 'https://1.1.1.1/v1', api_key: 'enc:new-key' })
+  })
+})
+
+describe('POST /api/ai/config own keys', () => {
+  it('refuses an own key when the platform has not allowed it', async () => {
+    h.ownKeys = false
+    const res = await post({ provider: 'openai', model: 'gpt-x', api_key: 'sk-new' })
+    expect(res.status).toBe(403)
+    expect(res.body.code).toBe('own_keys_off')
+    expect(h.updates).toHaveLength(0)
   })
 })
