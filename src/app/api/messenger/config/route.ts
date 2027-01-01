@@ -1,6 +1,8 @@
 // /api/messenger/config — the workspace's Facebook Page for Messenger.
 //   GET    status, webhook URL and verify token (admins and owners)
-//   POST   { token } connect or replace: checks the Page access token,
+//   POST   { token } connect or replace: a Page access, or a person's or
+//          system user's access (we then use the Page's own access, which
+//          for a system user never expires); checks it,
 //          subscribes the Page to Messenger webhooks, stores it encrypted
 //   PATCH  { aiReplies?, automations? } what answers Messenger chats
 //   DELETE disconnect (keeps contacts and conversations)
@@ -12,8 +14,9 @@ import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { supabaseAdmin } from '@/lib/ai/admin-client'
 import { getBaseUrl } from '@/lib/http/base-url'
 import { decrypt, encrypt } from '@/lib/whatsapp/encryption'
-import { explainMessengerError, fetchPageProfile, fetchPageSubscriptions, subscribePage } from '@/lib/messenger/api'
+import { explainMessengerError, fetchPageProfile, fetchPageSubscriptions, resolvePageAccess, subscribePage } from '@/lib/messenger/api'
 import { logMessengerActivity } from '@/lib/messenger/server'
+import { explainLeadAdsError } from '@/lib/lead-ads/api'
 import { debugUnifiedToken } from '@/lib/instagram/api'
 
 export const dynamic = 'force-dynamic'
@@ -118,15 +121,20 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'bad_format' }, { status: 400 })
     }
 
+    const db = supabaseAdmin()
+    const { data: current } = await db.from('messenger_pages').select('page_id').eq('account_id', ctx.accountId).maybeSingle()
+
     let profile
+    let pageToken: string
+    let sub: Awaited<ReturnType<typeof subscribePage>>
     try {
-      profile = await fetchPageProfile(token)
-      await subscribePage(token, profile.pageId)
+      pageToken = (await resolvePageAccess(token, (current?.page_id as string | undefined) ?? null)).token
+      profile = await fetchPageProfile(pageToken)
+      sub = await subscribePage(pageToken, profile.pageId)
     } catch (err) {
       return NextResponse.json({ error: 'facebook_rejected', message: explainMessengerError(err) }, { status: 400 })
     }
 
-    const db = supabaseAdmin()
     const { data: taken } = await db.from('messenger_pages').select('account_id').eq('page_id', profile.pageId).maybeSingle()
     if (taken && taken.account_id !== ctx.accountId) {
       return NextResponse.json({ error: 'in_use' }, { status: 409 })
@@ -141,7 +149,9 @@ export async function POST(request: Request) {
       page_id: profile.pageId,
       name: profile.name,
       picture_url: profile.pictureUrl,
-      access_token: encrypt(token),
+      access_token: encrypt(pageToken),
+      leadgen_at: sub.leadgen ? new Date().toISOString() : null,
+      leadgen_error: sub.leadgen ? null : explainLeadAdsError({ message: sub.leadgenError ?? 'permission' }).slice(0, 500),
       verify_token: (existing?.verify_token as string | undefined) ?? encrypt(crypto.randomBytes(18).toString('base64url')),
       status: 'connected',
       last_error: null,
