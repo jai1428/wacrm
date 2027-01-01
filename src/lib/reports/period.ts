@@ -113,3 +113,13 @@ export function previousPeriod(p: Pick<Period, 'from' | 'to'>): { from: string; 
   const days = periodDays(p.from, p.to)
   return { from: addDays(p.from, -days), to: addDays(p.from, -1) }
 }
+
+/** The same dates one year earlier (29 Feb becomes 28 Feb). */
+export function sameLastYear(p: Pick<Period, 'from' | 'to'>): { from: string; to: string } {
+  const shift = (s: string) => {
+    const y = Number(s.slice(0, 4)) - 1
+    const md = s.slice(5)
+    return md === '02-29' ? `${y}-02-28` : `${y}-${md}`
+  }
+  return { from: shift(p.from), to: shift(p.to) }
+}

@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { Activity, Briefcase, TrendingUp, Users } from 'lucide-react'
+import { Activity, Briefcase, GitCompareArrows, Layers, TrendingUp, Users } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -10,6 +10,8 @@ import { useAuth } from '@/hooks/use-auth'
 import { canEditSettings } from '@/lib/auth/roles'
 import { periodFromParams, periodParams, todayIn, type Period } from '@/lib/reports/period'
 import { BusinessReport } from './business-report'
+import { CompareReport } from './compare-report'
+import { StagesReport } from './stages-report'
 import { HealthReport } from './health-report'
 import { MyReport } from './my-report'
 import { PeriodPicker } from './period-picker'
@@ -18,7 +20,8 @@ import { ReportProvider } from './report-context'
 import { TargetsButton } from './targets'
 import { TeamReport } from './team-report'
 
-type Tab = 'business' | 'team' | 'health'
+type Tab = 'business' | 'team' | 'compare' | 'stages' | 'health'
+const TABS: Tab[] = ['business', 'team', 'compare', 'stages', 'health']
 
 /**
  * Reports (roadmap #73). Owners and admins see the business and the
@@ -35,7 +38,7 @@ export function ReportsView() {
   const today = todayIn()
   const period = useMemo(() => periodFromParams(new URLSearchParams(searchParams.toString()), today), [searchParams, today])
   const wanted = searchParams.get('tab')
-  const tab: Tab = wanted === 'team' || wanted === 'health' ? wanted : 'business'
+  const tab: Tab = TABS.includes(wanted as Tab) ? (wanted as Tab) : 'business'
 
   const update = useCallback(
     (next: { period?: Period; tab?: Tab }) => {
@@ -78,6 +81,12 @@ export function ReportsView() {
               <TabsTrigger value="team">
                 <Users className="mr-1.5 h-4 w-4" aria-hidden /> {t('tabs.team')}
               </TabsTrigger>
+              <TabsTrigger value="compare">
+                <GitCompareArrows className="mr-1.5 h-4 w-4" aria-hidden /> {t('tabs.compare')}
+              </TabsTrigger>
+              <TabsTrigger value="stages">
+                <Layers className="mr-1.5 h-4 w-4" aria-hidden /> {t('tabs.stages')}
+              </TabsTrigger>
               <TabsTrigger value="health">
                 <Activity className="mr-1.5 h-4 w-4" aria-hidden /> {t('tabs.health')}
               </TabsTrigger>
@@ -87,6 +96,12 @@ export function ReportsView() {
             </TabsContent>
             <TabsContent value="team" className="mt-4">
               {tab === 'team' ? <TeamReport period={period} /> : null}
+            </TabsContent>
+            <TabsContent value="compare" className="mt-4">
+              {tab === 'compare' ? <CompareReport period={period} today={today} /> : null}
+            </TabsContent>
+            <TabsContent value="stages" className="mt-4">
+              {tab === 'stages' ? <StagesReport period={period} /> : null}
             </TabsContent>
             <TabsContent value="health" className="mt-4">
               {tab === 'health' ? <HealthReport period={period} /> : null}
