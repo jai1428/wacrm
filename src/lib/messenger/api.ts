@@ -60,6 +60,39 @@ export async function fetchPageProfile(token: string, fetchImpl: FetchLike = fet
   }
 }
 
+/**
+ * What was pasted may be a Page access, or a person's or system user's
+ * access that manages Pages. For the latter we look up the Page's own
+ * access, which for a system user never expires. `preferredPageId` is the
+ * Page the workspace already uses, when several Pages come back.
+ */
+export async function resolvePageAccess(
+  token: string,
+  preferredPageId: string | null = null,
+  fetchImpl: FetchLike = fetch
+): Promise<{ token: string; fromUser: boolean }> {
+  let body: { data?: { id?: string | number; name?: string; access_token?: string }[] }
+  try {
+    body = await call(`${fbApiBase()}/me/accounts?fields=id,name,access_token&limit=100`, { headers: auth(token) }, fetchImpl)
+  } catch (err) {
+    // A Page access has no "accounts"; anything but an expired access means it is one.
+    if (err instanceof MetaApiError && err.code === 190) throw err
+    return { token, fromUser: false }
+  }
+  const pages = (body.data ?? [])
+    .map((p) => ({ id: String(p.id ?? ''), name: p.name ?? '', token: p.access_token ?? '' }))
+    .filter((p) => /^\d{5,30}$/.test(p.id) && p.token)
+  if (pages.length === 0) {
+    throw new MetaApiError('This access manages no Facebook Page. Give it the Page (with full control) and try again, or paste a Page access.', 400)
+  }
+  const pick = pages.find((p) => p.id === preferredPageId) ?? (pages.length === 1 ? pages[0] : null)
+  if (!pick) {
+    const names = pages.map((p) => p.name || p.id).slice(0, 5).join(', ')
+    throw new MetaApiError(`This access manages several Pages (${names}). Give it only the Page this workspace should use, or paste that Page's own access.`, 400)
+  }
+  return { token: pick.token, fromUser: true }
+}
+
 const MESSAGE_FIELDS = 'messages,messaging_postbacks,message_echoes'
 
 /**
