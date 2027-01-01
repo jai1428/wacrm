@@ -173,7 +173,7 @@ export function AiUsageCard() {
                 items={data.byModel.map((m) => ({ key: `${m.provider}:${m.model}`, label: `${m.model} (${m.provider})`, value: row(m) }))}
               />
             </div>
-            <p className="text-xs text-muted-foreground">{t('usage.ownKeyNote', { tokens: perCredit })}</p>
+            <p className="text-xs text-muted-foreground">{t('usage.ownAccountNote')}</p>
           </>
         )}
       </CardContent>

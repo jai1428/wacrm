@@ -814,7 +814,7 @@
       "byModel": "By model",
       "automatic": "Automatic",
       "row": "{credits} credits · {count, plural, =1 {# use} other {# uses}}",
-      "ownKeyNote": "1 credit = {tokens} tokens. Uses on your own AI key are counted here but not taken from the AI wallet."
+      "ownAccountNote": "Use on your own AI account is counted here but not taken from the AI wallet."
     },
     "log": {
       "title": "AI log",
@@ -851,7 +851,7 @@
       "off": "Nobody (off)",
       "monthlyCap": "Monthly AI limit for the workspace (credits)",
       "noLimit": "No limit",
-      "creditNote": "1 credit = {tokens} tokens. Applies to all AI, on your own key too.",
+      "creditNote": "Applies to all AI, on your own AI account too.",
       "personCap": "Daily limit per person (credits)",
       "personCapHint": "For the tools people use themselves. Resets every day.",
       "featureCaps": "Monthly limit per AI tool (credits)",
