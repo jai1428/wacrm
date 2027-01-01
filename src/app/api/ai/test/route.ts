@@ -3,6 +3,8 @@ import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit'
 import { decrypt } from '@/lib/whatsapp/encryption'
 import { testLog, validateAiCredentials } from '@/lib/ai/validate'
+import { ownKeysAllowed } from '@/lib/ai/config'
+import { OWN_KEYS_OFF_MESSAGE } from '@/lib/ai/controls'
 import { AiError, type AiProvider } from '@/lib/ai/types'
 import { normalizeOpenAiCompatibleBaseUrl } from '@/lib/ai/providers/openai-compatible'
 import { canReuseStoredAiKey } from '@/lib/ai/stored-key'
@@ -37,6 +39,9 @@ export async function POST(request: Request) {
         { error: t('ai.providerInvalid') },
         { status: 400 },
       )
+    }
+    if (!(await ownKeysAllowed(supabase, accountId))) {
+      return NextResponse.json({ error: OWN_KEYS_OFF_MESSAGE, code: 'own_keys_off' }, { status: 403 })
     }
     const model = typeof body.model === 'string' ? body.model.trim() : ''
     if (!model) {
