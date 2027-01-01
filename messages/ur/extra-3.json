@@ -670,7 +670,8 @@
     "comments": "کمنٹس",
     "openComments": "{count} کھلے {count, plural, =1 {کمنٹ} other {کمنٹس}}",
     "calls": "کالز",
-    "insights": "سوشل انسائٹس"
+    "insights": "سوشل انسائٹس",
+    "reports": "رپورٹس"
   },
   "Partner": {
     "title": "کلائنٹس"
