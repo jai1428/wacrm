@@ -381,5 +381,57 @@
     "waiting": "{count, plural, one {# व्यक्ति अभी बाकी} other {# लोग अभी बाकी}}",
     "resume": "{count, plural, one {फिर शुरू करें (# बाकी)} other {फिर शुरू करें (# बाकी)}}",
     "resumeNote": "फिर शुरू करने पर बाकी लोगों को भेजा जाएगा। अगर समस्या बनी रही, तो ब्रॉडकास्ट फिर रुक जाएगा।"
+  },
+  "AiControls": {
+    "tab": "उपयोग और सीमाएँ",
+    "feature": {
+      "auto_reply": "ऑटो-रिप्लाई",
+      "suggest": "सुझाए गए जवाब",
+      "brief": "AI सारांश",
+      "draft": "ड्राफ़्ट जवाब",
+      "translate": "अनुवाद",
+      "playground": "प्लेग्राउंड",
+      "insight": "AI इनसाइट्स",
+      "follow_up": "AI फ़ॉलो-अप",
+      "intent": "इरादा पहचान",
+      "web_chat": "वेबसाइट चैट",
+      "knowledge": "नॉलेज खोज",
+      "voice": "वॉइस एजेंट",
+      "help": "Ask Metawox"
+    },
+    "channel": {
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "messenger": "Messenger",
+      "facebook": "Facebook",
+      "web_chat": "वेबसाइट चैट",
+      "whatsapp_call": "WhatsApp कॉल",
+      "none": "कोई चैनल नहीं"
+    },
+    "status": {
+      "ok": "हो गया",
+      "failed": "विफल",
+      "blocked": "रोका गया"
+    },
+    "blocked": {
+      "platform_blocked": "प्लेटफ़ॉर्म ने AI बंद किया है",
+      "platform_cap": "प्लेटफ़ॉर्म की मासिक सीमा पूरी",
+      "feature_off": "टूल बंद है",
+      "role": "सिर्फ़ एडमिन के लिए",
+      "workspace_cap": "मासिक सीमा पूरी",
+      "feature_cap": "टूल की मासिक सीमा पूरी",
+      "person_cap": "हर व्यक्ति की दैनिक सीमा पूरी"
+    },
+    "usage": {
+      "title": "AI उपयोग",
+      "description": "इस वर्कस्पेस में AI का हर उपयोग: कौन सा AI टूल, किसने या किस चीज़ ने इस्तेमाल किया, चैनल, और कितने क्रेडिट लगे।",
+      "window": "पिछले {days} दिन",
+      "loadFailed": "AI उपयोग लोड नहीं हो सका",
+      "empty": "पिछले {days} दिनों में AI का कोई उपयोग नहीं।",
+      "credits": "इस्तेमाल हुए AI क्रेडिट",
+      "uses": "AI उपयोग",
+      "charged": "AI वॉलेट से कटे",
+      "failed": "विफल"
+    }
   }
 }
