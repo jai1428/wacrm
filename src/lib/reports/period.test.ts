@@ -66,4 +66,11 @@ describe('report periods', () => {
     expect(todayIn('America/New_York', now)).toBe('2027-01-01')
     expect(todayIn('Not/AZone', now)).toBe('2027-01-01')
   })
+
+  it('ignores impossible dates in a link instead of crashing', async () => {
+    const { isDateString, periodFromParams } = await import('./period')
+    expect(isDateString('2026-13-01')).toBe(false)
+    expect(isDateString('2026-02-30')).toBe(false)
+    expect(periodFromParams(new URLSearchParams('period=custom&from=2026-13-01&to=2026-12-31'), '2027-01-01').preset).not.toBe('custom')
+  })
 })

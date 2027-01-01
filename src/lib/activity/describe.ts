@@ -46,6 +46,8 @@ export const ACTIVITY_AREAS: Record<string, { noun: string; area: string }> = {
   ai_controls: { noun: 'AI usage limits', area: 'AI usage' },
   ai_usage: { noun: 'AI usage log', area: 'AI usage' },
   report_target: { noun: 'monthly target', area: 'Reports' },
+  report_digest: { noun: 'report digest', area: 'Reports' },
+  report_settings: { noun: 'report settings', area: 'Reports' },
 };
 
 /** Filter options: one per area, each covering one or more record kinds. */
@@ -61,6 +63,14 @@ const COLUMN_WORDS: Record<string, string> = {
   feature_access: 'who can use AI tools',
   monthly_cap_credits: 'monthly AI limit (credits)',
   monthly: 'monthly target',
+  send_hour: 'send time (hour)',
+  month_day: 'day of the month',
+  time_zone: 'time zone',
+  notify: 'notification',
+  whatsapp_numbers: 'WhatsApp numbers',
+  recipients: 'recipients',
+  frequency: 'how often',
+  weekday: 'day of the week',
   feature_caps: 'AI limits per tool (credits)',
   person_daily_cap_credits: 'daily AI limit per person (credits)',
   at_cap: 'at the limit',
