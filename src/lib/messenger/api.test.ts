@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fetchPageProfile, pageIdFromDebug, subscribePage } from './api'
+import { fetchPageProfile, pageIdFromDebug, resolvePageAccess, subscribePage } from './api'
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
@@ -86,3 +86,32 @@ describe('subscribePage', () => {
   })
 })
 
+describe('resolvePageAccess', () => {
+  it('keeps a Page access as it is', async () => {
+    const fetchImpl = (async () => json({ error: { message: '(#100) Tried accessing nonexisting field (accounts)', code: 100 } }, 400)) as typeof fetch
+    await expect(resolvePageAccess('EAApage', null, fetchImpl)).resolves.toEqual({ token: 'EAApage', fromUser: false })
+  })
+
+  it("uses the Page's own access from a system user's access", async () => {
+    const fetchImpl = (async () =>
+      json({ data: [{ id: '769526139583285', name: 'Growwlisting', access_token: 'EAApageFromSystemUser' }] })) as typeof fetch
+    await expect(resolvePageAccess('EAAsystem', null, fetchImpl)).resolves.toEqual({ token: 'EAApageFromSystemUser', fromUser: true })
+  })
+
+  it('picks the workspace Page when several come back, and explains otherwise', async () => {
+    const fetchImpl = (async () =>
+      json({
+        data: [
+          { id: '111111', name: 'Shop A', access_token: 'EAAa' },
+          { id: '222222', name: 'Shop B', access_token: 'EAAb' },
+        ],
+      })) as typeof fetch
+    await expect(resolvePageAccess('EAAuser', '222222', fetchImpl)).resolves.toEqual({ token: 'EAAb', fromUser: true })
+    await expect(resolvePageAccess('EAAuser', null, fetchImpl)).rejects.toThrow(/several Pages \(Shop A, Shop B\)/)
+  })
+
+  it('stops on an expired access', async () => {
+    const fetchImpl = (async () => json({ error: { message: 'Session has expired', code: 190 } }, 400)) as typeof fetch
+    await expect(resolvePageAccess('EAAold', null, fetchImpl)).rejects.toThrow(/expired/)
+  })
+})
