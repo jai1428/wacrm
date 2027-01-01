@@ -57,6 +57,7 @@ export function AiConfig() {
   const canEdit = accountRole ? canEditSettings(accountRole) : false;
   const t = useTranslations('Settings.aiConfig');
   const tm = useTranslations('More.ai');
+  const tc = useTranslations('AiControls');
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -64,7 +65,9 @@ export function AiConfig() {
   const [removing, setRemoving] = useState(false);
 
   const [configured, setConfigured] = useState(false);
-  const [provider, setProvider] = useState<StoredAiProvider>('openai');
+  // Metawox AI is the default; own keys only when the platform allows them (#80).
+  const [provider, setProvider] = useState<StoredAiProvider>('metawox');
+  const [ownKeysAllowed, setOwnKeysAllowed] = useState(false);
   const [model, setModel] = useState(AI_PROVIDER_DEFAULT_MODEL.openai);
   const [baseUrl, setBaseUrl] = useState('');
   const [apiKey, setApiKey] = useState('');
@@ -97,6 +100,7 @@ export function AiConfig() {
         toast.error(data.error ?? t('loadFailed'));
         return;
       }
+      setOwnKeysAllowed(data.own_keys_allowed === true);
       if (data.configured) {
         setConfigured(true);
         setProvider(data.provider);
@@ -301,13 +305,17 @@ export function AiConfig() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="metawox">Metawox AI (paid from AI wallet)</SelectItem>
-                    <SelectItem value="openai">{PROVIDER_LABEL.openai}</SelectItem>
-                    <SelectItem value="anthropic">
-                      {PROVIDER_LABEL.anthropic}
-                    </SelectItem>
-                    <SelectItem value="openai_compatible">
-                      {t('providerOpenAiCompatible')}
-                    </SelectItem>
+                    {(ownKeysAllowed || !isMetawox) && (
+                      <>
+                        <SelectItem value="openai">{PROVIDER_LABEL.openai}</SelectItem>
+                        <SelectItem value="anthropic">
+                          {PROVIDER_LABEL.anthropic}
+                        </SelectItem>
+                        <SelectItem value="openai_compatible">
+                          {t('providerOpenAiCompatible')}
+                        </SelectItem>
+                      </>
+                    )}
                   </SelectContent>
                 </Select>
               </div>
@@ -342,6 +350,12 @@ export function AiConfig() {
                 </div>
               )}
             </div>
+
+            {!isMetawox && !ownKeysAllowed && (
+              <div className="rounded-md border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-700 dark:text-amber-400">
+                {tc('ownAccount.off')}
+              </div>
+            )}
 
             {isMetawox ? (
               <div className="rounded-md border border-border bg-muted/40 p-3 text-sm text-muted-foreground">
