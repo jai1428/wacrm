@@ -498,7 +498,9 @@
     "tabs": {
       "business": "کاروبار",
       "team": "ٹیم",
-      "health": "ہیلتھ"
+      "health": "ہیلتھ",
+      "compare": "موازنہ",
+      "stages": "مراحل اور کوہورٹ"
     },
     "vsPrevious": "پچھلے {days, plural, one {# دن} other {# دنوں}} کے مقابلے میں",
     "csv": "CSV",
@@ -563,8 +565,7 @@
         "aiCredits": "{credits} کریڈٹ",
         "total": "کل خرچ",
         "revenue": "جیتی گئی آمدنی",
-        "previous": "پہلے: {amount}",
-        "multiple": "جیتی گئی آمدنی خرچ کی {multiple}× رہی۔"
+        "previous": "پہلے: {amount}"
       }
     }
   }
