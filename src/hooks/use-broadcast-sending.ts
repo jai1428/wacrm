@@ -57,7 +57,8 @@ interface BroadcastPayload {
   headerMediaUrl?: string;
 }
 
-export type BroadcastSendInterruption = 'lease_lost' | 'lease_error';
+/** 'paused': broadcast safety (roadmap #63) paused it to protect the number. */
+export type BroadcastSendInterruption = 'lease_lost' | 'lease_error' | 'paused';
 
 export interface BroadcastSendOutcome {
   broadcastId: string;
@@ -90,6 +91,12 @@ function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+class BroadcastPaused extends Error {
+  constructor() {
+    super('paused');
+  }
+}
+
 class DeliveryLeaseInterrupted extends Error {
   constructor(readonly interruption: BroadcastSendInterruption) {
     super(interruption);
@@ -108,7 +115,7 @@ function heldLeaseOrThrow(result: DeliveryLeaseResult): string {
 
 interface BroadcastApiResult {
   phone: string;
-  status: 'sent' | 'failed';
+  status: 'sent' | 'failed' | 'skipped';
   whatsapp_message_id?: string;
   error?: string;
 }
@@ -483,6 +490,8 @@ export function useBroadcastSending(): UseBroadcastSendingReturn {
         );
       };
       let interruption: BroadcastSendInterruption | null = null;
+      // Pace between batches, set by the server's safety check (#63).
+      let batchDelayMs = SEND_BATCH_DELAY_MS;
 
       for (let i = 0; i < recipients.length; i += SEND_BATCH_SIZE) {
         const batch = recipients.slice(i, i + SEND_BATCH_SIZE);
@@ -511,7 +520,7 @@ export function useBroadcastSending(): UseBroadcastSendingReturn {
           // Send the batch, waiting out a 429 rather than writing the
           // whole batch off as failed. Only 429 is replayed — see
           // batchRetryDelayMs for why nothing else can be.
-          let data: { error?: string; results?: BroadcastApiResult[] } = {};
+          let data: { error?: string; code?: string; results?: BroadcastApiResult[]; next_delay_ms?: number } = {};
           for (let attempt = 1; ; attempt++) {
             const res = await fetch('/api/whatsapp/broadcast', {
               method: 'POST',
@@ -520,11 +529,15 @@ export function useBroadcastSending(): UseBroadcastSendingReturn {
                 recipients: apiRecipients,
                 template_name: payload.template.name,
                 template_language: payload.template.language ?? 'en_US',
+                broadcast_id: broadcast.id,
               }),
             });
 
             data = await res.json();
             if (res.ok) break;
+            if (res.status === 409 && data.code === 'broadcast_paused') {
+              throw new BroadcastPaused();
+            }
 
             const retryIn =
               attempt < BATCH_SEND_ATTEMPTS
@@ -542,9 +555,17 @@ export function useBroadcastSending(): UseBroadcastSendingReturn {
             resultsByPhone.set(r.phone, r);
           }
 
+          if (typeof data.next_delay_ms === 'number' && data.next_delay_ms >= 0) {
+            batchDelayMs = Math.min(Math.max(data.next_delay_ms, 0), 30_000);
+          }
+
           for (const recipient of batch) {
             const phone = recipient.contact?.phone;
             const result = phone ? resultsByPhone.get(phone) : undefined;
+
+            // Not tried: Meta started limiting the number mid-batch. It stays
+            // pending so Resume sends it later.
+            if (result?.status === 'skipped') continue;
 
             if (!result) {
               failedCount++;
@@ -584,6 +605,11 @@ export function useBroadcastSending(): UseBroadcastSendingReturn {
             interruption = err.interruption;
             break;
           }
+          // Paused by broadcast safety: leave the rest pending for Resume.
+          if (err instanceof BroadcastPaused) {
+            interruption = 'paused';
+            break;
+          }
           for (const recipient of batch) {
             failedCount++;
             await supabase
@@ -601,7 +627,7 @@ export function useBroadcastSending(): UseBroadcastSendingReturn {
         setProgress(progressPct);
 
         if (i + SEND_BATCH_SIZE < recipients.length) {
-          await sleep(SEND_BATCH_DELAY_MS);
+          await sleep(batchDelayMs);
         }
       }
 
@@ -609,6 +635,14 @@ export function useBroadcastSending(): UseBroadcastSendingReturn {
       // Aggregate counts are maintained by the DB trigger (migration
       // 003); we only flip the final status here.
       setProgress(95);
+      if (interruption === 'paused' && heldLease !== null) {
+        // Let Resume take over straight away instead of waiting for the lease to go stale.
+        await supabase
+          .from('broadcasts')
+          .update({ delivery_lease_until: null })
+          .eq('id', broadcast.id)
+          .eq('delivery_lease_until', heldLease);
+      }
       if (!interruption) {
         const finalStatus = failedCount === totalRecipients ? 'failed' : 'sent';
         const finalize = supabase
