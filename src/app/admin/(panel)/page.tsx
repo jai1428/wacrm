@@ -13,6 +13,8 @@ import {
 } from '@/lib/admin/data'
 import { Kpi, PageHeader, Panel, Pill, StatusPill, Th, Td, Empty, type Tone } from './ui'
 import { BRAND } from '@/lib/brand'
+import { loadWalletSettings } from '@/lib/wallets/server'
+import { formatCredits } from '@/lib/wallets/levels'
 
 export const metadata = { title: 'Overview' }
 
@@ -25,7 +27,10 @@ export default async function AdminOverviewPage({
 }) {
   await requireAdmin('view')
   const { error } = await searchParams
-  const [workspaces, plans, lowWallets] = await Promise.all([
+  // AI use this month (India time) across workspaces, roadmap #80.
+  const istNow = new Date(requestTime() + 330 * 60_000)
+  const aiSince = new Date(Date.UTC(istNow.getUTCFullYear(), istNow.getUTCMonth(), 1) - 330 * 60_000)
+  const [workspaces, plans, lowWallets, aiUse, walletSettings] = await Promise.all([
     loadWorkspaces(),
     loadPlans(),
     supabaseAdmin()
@@ -35,7 +40,15 @@ export default async function AdminOverviewPage({
       .gt('cycle_base', 0)
       .order('alert_level', { ascending: false })
       .limit(20),
+    supabaseAdmin().rpc('ai_usage_by_account', { p_since: aiSince.toISOString() }),
+    loadWalletSettings(supabaseAdmin()),
   ])
+  type AiUseRow = { account_id: string; calls: number; total_tokens: number; wallet_tokens: number; failed: number; blocked: number }
+  const aiRows = ((aiUse.data ?? []) as AiUseRow[])
+    .map((r) => ({ ...r, calls: Number(r.calls), total_tokens: Number(r.total_tokens), wallet_tokens: Number(r.wallet_tokens) }))
+    .sort((a, b) => b.total_tokens - a.total_tokens)
+  const aiPer = walletSettings.tokensPerCredit
+  const aiTotalWallet = aiRows.reduce((n, r) => n + r.wallet_tokens, 0)
   const now = requestTime()
   const planById = new Map(plans.map((p) => [p.id, p]))
 
@@ -251,6 +264,37 @@ export default async function AdminOverviewPage({
               </tbody>
             </table>
           </div>
+        </Panel>
+
+        <Panel title="AI use this month" aside={`${formatCredits(aiTotalWallet, aiPer)} credits from AI wallets`}>
+          {aiRows.length === 0 ? (
+            <Empty>No AI use this month yet.</Empty>
+          ) : (
+            <table className="w-full text-sm">
+              <thead>
+                <tr>
+                  <Th>Workspace</Th>
+                  <Th>Uses</Th>
+                  <Th>Credits</Th>
+                  <Th>From wallet</Th>
+                </tr>
+              </thead>
+              <tbody>
+                {aiRows.slice(0, 10).map((r) => (
+                  <tr key={r.account_id}>
+                    <Td>
+                      <Link href={`/admin/customers/${r.account_id}`} className="font-medium hover:underline">
+                        {nameById.get(r.account_id) ?? 'Workspace'}
+                      </Link>
+                    </Td>
+                    <Td>{formatNumber(r.calls)}</Td>
+                    <Td>{formatCredits(r.total_tokens, aiPer)}</Td>
+                    <Td>{formatCredits(r.wallet_tokens, aiPer)}</Td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
         </Panel>
 
         <Panel title="Plan mix" aside={`${payingTotal} paying`}>
