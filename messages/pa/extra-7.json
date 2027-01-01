@@ -1,6 +1,8 @@
 {
   "AiControls": {
     "usage": {
+      "charged": "AI ਵਾਲਿਟ ਤੋਂ ਕੱਟੇ",
+      "failed": "ਅਸਫਲ",
       "blocked": "ਸੀਮਾਵਾਂ ਨਾਲ ਰੁਕੇ",
       "perDay": "ਰੋਜ਼ਾਨਾ ਕ੍ਰੈਡਿਟ",
       "byFeature": "AI ਟੂਲ ਮੁਤਾਬਕ",
