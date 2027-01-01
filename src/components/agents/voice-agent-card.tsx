@@ -59,7 +59,12 @@ export function VoiceAgentCard() {
       setHidden(true);
       return;
     }
-    const body = (await res?.json().catch(() => ({}))) as { settings?: Settings | null; hasKey?: boolean; lastCalls?: LastCall[] };
+    const body = (await res?.json().catch(() => ({}))) as { settings?: Settings | null; hasKey?: boolean; ownKeysAllowed?: boolean; lastCalls?: LastCall[] };
+    // The voice agent runs on the workspace's own OpenAI key: hidden until the platform allows own keys (#80).
+    if (body.ownKeysAllowed === false) {
+      setHidden(true);
+      return;
+    }
     setS(body.settings ?? DEFAULTS);
     setHasKey(Boolean(body.hasKey));
     setCalls(body.lastCalls ?? []);

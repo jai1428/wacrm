@@ -4,6 +4,7 @@
 // in controls-server.ts.
 
 import { hasMinRole, type AccountRole } from '@/lib/auth/roles'
+import { BRAND } from '@/lib/brand'
 
 /** Every kind of AI use that is logged (ai_usage_log.mode). */
 export const AI_FEATURES = [
@@ -48,6 +49,8 @@ export interface AiControls {
   platformBlocked: boolean
   platformCapCredits: number | null
   platformNote: string | null
+  /** Platform admin allows this workspace to use its own AI keys (off by default). */
+  ownKeysAllowed: boolean
 }
 
 export const DEFAULT_CONTROLS: AiControls = {
@@ -60,6 +63,7 @@ export const DEFAULT_CONTROLS: AiControls = {
   platformBlocked: false,
   platformCapCredits: null,
   platformNote: null,
+  ownKeysAllowed: false,
 }
 
 export function isAiFeature(v: unknown): v is AiFeature {
@@ -101,6 +105,7 @@ export function parseControls(row: Record<string, unknown> | null | undefined): 
     platformBlocked: row.platform_blocked === true,
     platformCapCredits: positiveInt(row.platform_cap_credits),
     platformNote: typeof row.platform_note === 'string' && row.platform_note.trim() ? row.platform_note.trim() : null,
+    ownKeysAllowed: row.own_keys_allowed === true,
   }
 }
 
@@ -221,3 +226,7 @@ export function periodKey(date: Date, timeZone: string): string {
   }
   return date.toISOString().slice(0, 7)
 }
+
+/** Shown when a workspace tries to use its own AI key without the platform's permission. */
+export const OWN_KEYS_OFF_MESSAGE =
+  `Using your own AI account is not enabled for this workspace. Use ${BRAND.name} AI, or contact support to turn it on.`
