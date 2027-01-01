@@ -203,6 +203,106 @@
       "saved": "اہداف محفوظ ہو گئے",
       "saveFailed": "کچھ اہداف محفوظ نہیں ہو سکے۔ دوبارہ کوشش کریں۔",
       "ofTarget": "{target} ہدف کا {percent}%"
+    },
+    "health": {
+      "credits": "{credits} کریڈٹ",
+      "never": "کبھی نہیں",
+      "topReasons": "سب سے عام وجوہات",
+      "wallet": {
+        "message": "میسج والیٹ",
+        "messageDescription": "WhatsApp ٹیمپلیٹ میسجز کی ادائیگی اس سے ہوتی ہے۔",
+        "topUp": "ٹاپ اپ کریں",
+        "left": "والیٹ میں باقی",
+        "usedPeriod": "اس مدت میں استعمال",
+        "perDay": "روزانہ اوسط (پچھلے 30 دن)",
+        "lasts": "تقریباً چلے گا",
+        "noRecentUse": "پچھلے 30 دنوں میں کوئی استعمال نہیں",
+        "days": "{days, plural, one {# دن} other {# دن}}",
+        "lastTopup": "آخری ٹاپ اپ",
+        "ai": "AI والیٹ",
+        "aiDescription": "Metawox AI کی ادائیگی: آٹو رپلائی، تجاویز، خلاصے، فالو اپ اور مزید۔",
+        "aiLeft": "{topup} ٹاپ اپ + {allowance} میں سے {plan} ماہانہ پلان کریڈٹ",
+        "worth": "قیمت {amount}",
+        "aiUsage": "AI استعمال اور حدود دیکھیں"
+      },
+      "number": {
+        "title": "WhatsApp نمبر",
+        "description": "نمبر جڑا ہے یا نہیں اور Meta اسے کیسی ریٹنگ دیتا ہے۔",
+        "notConnected": "کوئی WhatsApp نمبر نہیں جڑا۔",
+        "disconnected": "WhatsApp نمبر منقطع ہے۔ کنکشنز میں دوبارہ جوڑیں۔",
+        "registrationError": "Meta نے نمبر رجسٹر کرنے میں مسئلہ بتایا ہے۔",
+        "ok": "جڑا ہوا اور اچھی حالت میں۔",
+        "lowQuality": "کوالٹی ریٹنگ {quality} ہے۔ اگلے براڈکاسٹ سے پہلے پروموشنل میسجز کم بھیجیں اور آپٹ آؤٹ چیک کریں۔",
+        "quality": "کوالٹی ریٹنگ",
+        "q": {
+          "GREEN": "اعلیٰ",
+          "YELLOW": "درمیانی",
+          "RED": "کم",
+          "UNKNOWN": "ریٹنگ نہیں"
+        },
+        "unknown": "ابھی چیک نہیں ہوا",
+        "connected": "جڑنے کی تاریخ"
+      },
+      "broadcasts": {
+        "title": "براڈکاسٹ ڈیلیوری",
+        "description": "اس مدت میں بنے براڈکاسٹ۔",
+        "open": "براڈکاسٹ کھولیں",
+        "none": "اس مدت میں کوئی براڈکاسٹ نہیں۔",
+        "sentCount": "براڈکاسٹ",
+        "recipients": "{count} وصول کنندگان",
+        "delivered": "پہنچے",
+        "read": "پڑھے گئے",
+        "replied": "جواب آئے",
+        "failed": "ناکام",
+        "paused": "حفاظتی جانچ سے رکے"
+      },
+      "messages": {
+        "title": "ناکام میسجز",
+        "description": "اس مدت میں آپ کی ٹیم، AI اور آٹومیشنز کے بھیجے میسجز جو WhatsApp نے نہیں پہنچائے۔",
+        "outgoing": "بھیجے گئے میسجز",
+        "failed": "ناکام",
+        "top": "Meta کی سب سے عام خرابیاں",
+        "unknown": "نامعلوم خرابی"
+      },
+      "automations": {
+        "title": "آٹومیشنز اور فلوز",
+        "description": "اس مدت کے رنز اور جن میں گڑبڑ ہوئی۔",
+        "open": "آٹومیشنز کھولیں",
+        "runs": "آٹومیشن رنز",
+        "failed": "ناکام یا جزوی ناکام",
+        "partial": "{count} جزوی",
+        "flowRuns": "فلو رنز",
+        "flowDone": "{count} مکمل",
+        "flowProblems": "ناکام یا ٹائم آؤٹ ہونے والے فلوز",
+        "flowSplit": "{failed} ناکام، {timedOut} ٹائم آؤٹ، {handedOff} کسی شخص کو سونپے",
+        "top": "سب سے زیادہ ناکام آٹومیشنز"
+      },
+      "integrations": {
+        "title": "انٹیگریشنز",
+        "description": "ورک اسپیس میں آنے اور جانے والی لیڈز اور ایونٹس۔",
+        "open": "کنکشنز کھولیں",
+        "incoming": "آنے والے ویب ہک ایونٹس",
+        "issues": "{count} میں مسئلہ",
+        "leadForms": "Meta لیڈ فارم کی لیڈز",
+        "formIssues": "{errors} خرابیاں، {noPhone} بغیر فون نمبر",
+        "outgoing": "جانے والے ویب ہکس",
+        "noneSet": "کوئی سیٹ نہیں",
+        "outgoingTo": "{host} کو ویب ہک",
+        "failures": "مسلسل {count} بار ناکام",
+        "healthy": "کام کر رہا ہے",
+        "paused": "بند ہے",
+        "last": "آخری {date}",
+        "allGood": "اس مدت میں کوئی مسئلہ نہیں۔"
+      },
+      "ai": {
+        "title": "AI مسائل",
+        "description": "اس مدت میں AI کالز جو ناکام ہوئیں یا کسی حد سے رکیں۔",
+        "open": "AI لاگ کھولیں",
+        "calls": "AI کالز",
+        "failed": "ناکام",
+        "blocked": "حد یا سیٹنگ سے رکیں",
+        "blockedNote": "AI ایجنٹس → استعمال اور حدود دیکھیں: ماہانہ حد، فی شخص روزانہ حد یا بند AI ٹول نے انہیں روکا۔"
+      }
     }
   }
 }
