@@ -1,10 +1,9 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { loadAiConfig } from '@/lib/ai/config'
-import { generateReply } from '@/lib/ai/generate'
+import { checkAiUse, generateAndRecord } from '@/lib/ai/controls-server'
 import { retrieveKnowledge } from '@/lib/ai/knowledge'
-import { logAiUsage } from '@/lib/ai/usage'
-import { chargeAiTokens, hasAiBalance } from '@/lib/wallets/server'
+import { hasAiBalance } from '@/lib/wallets/server'
 
 import { MAX_LINES, PUBLIC_ID, toAiMessages, VISITOR_ID, webChatPrompt, type WebChatLine, type WebChatSettings } from './core'
 
@@ -79,29 +78,12 @@ export async function aiAnswer(db: SupabaseClient, settings: WebChatSettings, li
     if (config.billing === 'metawox' && !(await hasAiBalance(db, settings.account_id))) return { kind: 'unavailable' }
     const messages = toAiMessages(lines)
     if (!messages.length) return { kind: 'unavailable' }
+    const use = { accountId: settings.account_id, feature: 'web_chat' as const, channel: 'web_chat' }
+    if (!(await checkAiUse(db, use)).ok) return { kind: 'unavailable' }
     const question = [...messages].reverse().find((m) => m.role === 'user')?.content ?? ''
     const knowledge = await retrieveKnowledge(db, settings.account_id, config, question)
     const systemPrompt = webChatPrompt({ businessPrompt: config.systemPrompt, knowledge, canHandOver: true })
-    const { text, handoff, usage } = await generateReply({ config, systemPrompt, messages })
-    void logAiUsage(db, {
-      accountId: settings.account_id,
-      conversationId: null,
-      mode: 'web_chat',
-      provider: config.provider,
-      model: config.model,
-      usage,
-      billedToWallet: config.billing === 'metawox',
-    })
-    if (config.billing === 'metawox') {
-      await chargeAiTokens(db, {
-        accountId: settings.account_id,
-        usage,
-        fallbackText: systemPrompt + messages.map((m) => m.content).join('\n') + text,
-        mode: 'web_chat',
-        model: config.model,
-        conversationId: null,
-      })
-    }
+    const { text, handoff } = await generateAndRecord(db, use, { config, systemPrompt, messages })
     if (handoff || !text.trim()) return { kind: 'handover' }
     return { kind: 'reply', text: text.trim().slice(0, 2000) }
   } catch (err) {

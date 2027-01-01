@@ -70,6 +70,18 @@ describe('replyParent', () => {
     expect(replyParent('111_222', '111_222')).toBeNull()
     expect(replyParent('111_333', '111_222')).toBeNull()
   })
+  it('uses the comment id: a reply sits on the same object as its parent', async () => {
+    const { replyParent } = await import('./feed')
+    // Top-level comment on a photo post: the parent is the photo, not a comment.
+    expect(
+      replyParent('40827466880229806_122131249233045986', '769526139583285_122131248867045986', '122131248867045986_1183026521254186'),
+    ).toBeNull()
+    // A real reply: parent comment and reply both on object 122131248867045986.
+    expect(
+      replyParent('122131248867045986_555', '769526139583285_122131248867045986', '122131248867045986_1183026521254186'),
+    ).toBe('122131248867045986_555')
+    expect(replyParent('769526139583285_122131248867045986', '769526139583285_122131248867045986', '122131248867045986_1')).toBeNull()
+  })
   it('keeps a comment parent as a reply', async () => {
     const { replyParent } = await import('./feed')
     expect(replyParent('222_999', '111_222')).toBe('222_999')

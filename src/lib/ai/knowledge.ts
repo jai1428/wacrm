@@ -1,7 +1,28 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { AiConfig } from './types'
 import { chunkText } from './chunk'
-import { embedTexts, toVectorLiteral } from './embeddings'
+import { EMBEDDING_MODEL, embedTexts, toVectorLiteral } from './embeddings'
+import { supabaseAdmin } from './admin-client'
+import { logAiUsage } from './usage'
+
+/** Knowledge-base embeddings run on the workspace's own key; logged like every AI use (#80). */
+function logEmbedding(accountId: string, tokens: number, details: Record<string, unknown>, error?: unknown) {
+  try {
+    void logAiUsage(supabaseAdmin(), {
+      accountId,
+      conversationId: null,
+      mode: 'knowledge',
+      provider: 'openai',
+      model: EMBEDDING_MODEL,
+      usage: error ? null : { promptTokens: tokens, completionTokens: 0, totalTokens: tokens },
+      status: error ? 'failed' : 'ok',
+      error: error ? (error instanceof Error ? error.message : String(error)) : null,
+      details,
+    })
+  } catch {
+    // No service role (tests, local): nothing to log to.
+  }
+}
 
 // ============================================================
 // Knowledge base: ingest (chunk + optionally embed) and hybrid
@@ -42,9 +63,12 @@ export async function ingestDocument(
   let embedError: unknown = null
   if (config.embeddingsApiKey && chunks.length > 0) {
     try {
-      embeddings = await embedTexts(config.embeddingsApiKey, chunks)
+      embeddings = await embedTexts(config.embeddingsApiKey, chunks, (tokens) =>
+        logEmbedding(accountId, tokens, { action: 'index', document_id: documentId, chunks: chunks.length }),
+      )
     } catch (err) {
       embedError = err
+      logEmbedding(accountId, 0, { action: 'index', document_id: documentId, chunks: chunks.length }, err)
     }
   }
 
@@ -116,7 +140,9 @@ export async function retrieveKnowledge(
   // Semantic path.
   if (config.embeddingsApiKey) {
     try {
-      const [queryEmbedding] = await embedTexts(config.embeddingsApiKey, [query])
+      const [queryEmbedding] = await embedTexts(config.embeddingsApiKey, [query], (tokens) =>
+        logEmbedding(accountId, tokens, { action: 'search' }),
+      )
       if (queryEmbedding) {
         const { data, error } = await db.rpc('match_ai_knowledge_semantic', {
           p_account_id: accountId,
@@ -128,6 +154,7 @@ export async function retrieveKnowledge(
         }
       }
     } catch (err) {
+      logEmbedding(accountId, 0, { action: 'search' }, err)
       console.error('[ai knowledge] semantic retrieval failed, falling back to FTS:', err)
     }
   }

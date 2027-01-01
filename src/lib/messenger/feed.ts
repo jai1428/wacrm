@@ -24,9 +24,14 @@ const str = (v: unknown): string | null => (typeof v === 'string' && v ? v : typ
  * ("{owner}_{object}"). A reply's parent is a comment, whose id starts
  * with the post's object id instead.
  */
-export function replyParent(parent: string | null, postId: string | null): string | null {
+export function replyParent(parent: string | null, postId: string | null, commentId?: string | null): string | null {
   if (!parent || parent === postId) return null
   const owner = (id: string) => (id.includes('_') ? id.split('_')[0] : null)
+  // A reply's parent is a comment on the same object as the reply itself
+  // ("objectId_commentId" for both). On photo posts Facebook sends the
+  // photo ("photoOwner_postObject") as the parent of a top-level comment,
+  // which matches neither the post nor the comment (seen 1 Jan 2027).
+  if (commentId && owner(commentId) && owner(parent)) return owner(parent) === owner(commentId) ? parent : null
   if (postId && owner(parent) && owner(parent) === owner(postId)) return null
   return parent
 }
@@ -53,7 +58,7 @@ export function parseFbFeedComments(body: unknown): FbCommentEvent[] {
       out.push({
         pageId,
         commentId,
-        parentId: replyParent(parent, postId),
+        parentId: replyParent(parent, postId, commentId),
         postId,
         fromId,
         fromName: str(from.name),

@@ -2,11 +2,10 @@ import { supabaseAdmin } from './admin-client'
 import { loadAiConfig } from './config'
 import { buildConversationContext } from './context'
 import { retrieveKnowledge } from './knowledge'
-import { generateReply } from './generate'
+import { checkAiUse, generateAndRecord } from './controls-server'
 import { buildSystemPrompt } from './defaults'
 import { buildHandoffSummary } from './handoff'
-import { logAiUsage } from './usage'
-import { chargeAiTokens, hasAiBalance } from '@/lib/wallets/server'
+import { hasAiBalance } from '@/lib/wallets/server'
 import { latestUserMessage } from './query'
 import {
   engineSendText,
@@ -120,6 +119,11 @@ export async function dispatchInboundToAiReply(
       return
     }
 
+    // AI controls (roadmap #80): a workspace or platform limit stops the
+    // auto-reply; the message stays in the inbox for a person. Logged.
+    const allowed = await checkAiUse(db, { accountId, feature: 'auto_reply', conversationId })
+    if (!allowed.ok) return
+
     // Every gate has passed — we're committed to attempting a reply, so
     // show the customer "typing…" (and mark their message read) while the
     // retrieval + LLM round trips run. Meta clears the indicator after
@@ -150,36 +154,14 @@ export async function dispatchInboundToAiReply(
       channel: ig ? 'instagram' : fb ? 'messenger' : 'whatsapp',
     })
 
-    const { text, handoff, usage } = await generateReply({
-      config,
-      systemPrompt,
-      messages,
-    })
-
-    // Record token spend on the account's BYO key. Fire-and-forget so it
-    // never adds latency to the customer-facing send: `logAiUsage`
-    // swallows its own errors, so the floating promise can't reject.
-    // Logged regardless of handoff — the provider call happened either
-    // way.
-    void logAiUsage(db, {
-      accountId,
-      conversationId,
-      mode: 'auto_reply',
-      provider: config.provider,
-      model: config.model,
-      usage,
-      billedToWallet: config.billing === 'metawox',
-    })
-    if (config.billing === 'metawox') {
-      await chargeAiTokens(db, {
-        accountId,
-        usage,
-        fallbackText: systemPrompt + messages.map((m) => m.content).join('\n') + text,
-        mode: 'auto_reply',
-        model: config.model,
-        conversationId,
-      })
-    }
+    const channel = ig ? 'instagram' : fb ? 'messenger' : 'whatsapp'
+    // Logged (failed calls too) and charged for Metawox AI — regardless of
+    // handoff, since the provider call happened either way.
+    const { text, handoff } = await generateAndRecord(
+      db,
+      { accountId, feature: 'auto_reply', conversationId, channel, details: { knowledge: knowledge.length } },
+      { config, systemPrompt, messages },
+    )
 
     if (handoff || !text) {
       // The model can't (or shouldn't) answer — stop auto-replying on
