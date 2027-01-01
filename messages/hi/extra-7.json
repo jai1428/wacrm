@@ -1,6 +1,8 @@
 {
   "AiControls": {
     "usage": {
+      "charged": "AI वॉलेट से कटे",
+      "failed": "विफल",
       "blocked": "सीमाओं से रुके",
       "perDay": "रोज़ के क्रेडिट",
       "byFeature": "AI टूल के अनुसार",

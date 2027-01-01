@@ -397,7 +397,8 @@
       "web_chat": "वेबसाइट चैट",
       "knowledge": "नॉलेज खोज",
       "voice": "वॉइस एजेंट",
-      "help": "Ask Metawox"
+      "help": "Ask Metawox",
+      "setup_check": "कनेक्शन टेस्ट"
     },
     "channel": {
       "whatsapp": "WhatsApp",
@@ -429,9 +430,7 @@
       "loadFailed": "AI उपयोग लोड नहीं हो सका",
       "empty": "पिछले {days} दिनों में AI का कोई उपयोग नहीं।",
       "credits": "इस्तेमाल हुए AI क्रेडिट",
-      "uses": "AI उपयोग",
-      "charged": "AI वॉलेट से कटे",
-      "failed": "विफल"
+      "uses": "AI उपयोग"
     }
   }
 }
