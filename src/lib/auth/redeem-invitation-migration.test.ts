@@ -94,6 +94,11 @@ const tablesWithoutDomainData = new Set([
   // Report targets (121): monthly numbers to aim for, no customer data.
   "report_targets",
   "deal_stage_events",
+  "report_settings",
+  "report_daily",
+  "saved_reports",
+  "report_digests",
+  "report_digest_runs",
 ]);
 
 function accountScopedTables(): Set<string> {
