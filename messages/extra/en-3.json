@@ -919,7 +919,8 @@
         "openPipeline": "Open pipeline",
         "openPipelineInfo": "Total value of all deals still open, right now.",
         "rightNow": "right now",
-        "openDeals": "{count, plural, one {# open deal} other {# open deals}}"
+        "openDeals": "{count, plural, one {# open deal} other {# open deals}}",
+        "seeDeals": "See the deals"
       },
       "otherCurrency": "{count, plural, one {# deal is} other {# deals are}} in a currency other than {currency} and {count, plural, one {isn't} other {aren't}} included in the totals.",
       "funnel": {
@@ -930,7 +931,9 @@
         "replied": "Replied to",
         "inPipeline": "In the pipeline (a deal was created)",
         "wonLeads": "Won",
-        "ofPrevious": "{percent}% of the step before"
+        "ofPrevious": "{percent}% of the step before",
+        "notReplied": "New leads not replied to yet",
+        "seeNotReplied": "see the {count} not replied"
       },
       "spend": {
         "title": "Spend and return",
@@ -1046,7 +1049,10 @@
         "team": "Team",
         "members": "Members",
         "none": "Group teammates into teams in Settings → Teams & routing to compare departments here."
-      }
+      },
+      "drillUntouched": "{name}: leads with no reply yet",
+      "drillOverdue": "{name}: overdue follow-ups",
+      "drillWon": "{name}: deals won"
     },
     "mine": {
       "overdue": "Your overdue follow-ups",
@@ -1074,8 +1080,73 @@
         "lost": "{count} lost",
         "wonValue": "Value won",
         "openValue": "Your open deals",
-        "conversion": "Deals won per new chat"
+        "conversion": "Deals won per new chat",
+        "targets": "Your monthly targets, for this period"
       }
+    },
+    "drill": {
+      "asOfNow": "As of now",
+      "showing": "showing the latest {shown} of {total}",
+      "count": "{count, plural, one {# record} other {# records}}",
+      "failed": "The list couldn't load. Check your connection and try again.",
+      "empty": "Nothing in this list.",
+      "csv": "CSV",
+      "untitled": "Untitled deal",
+      "unnamed": "Unnamed contact",
+      "nobody": "No one",
+      "openChat": "Open chat",
+      "col": {
+        "deal": "Deal",
+        "value": "Value",
+        "currency": "Currency",
+        "closed": "Won on",
+        "contact": "Contact",
+        "phone": "Phone",
+        "source": "Source",
+        "owner": "Handled by",
+        "created": "Came in",
+        "firstReply": "First reply",
+        "followUp": "Follow-up due",
+        "outcome": "Outcome",
+        "chat": "Chat"
+      }
+    },
+    "trend": {
+      "title": "Trend",
+      "descriptionDay": "Day by day in this period.",
+      "descriptionWeek": "Week by week in this period.",
+      "metricLabel": "What to show",
+      "metric": {
+        "leads": "New leads",
+        "replied": "New leads replied to",
+        "dealsWon": "Deals won",
+        "revenue": "Revenue won",
+        "adSpend": "Ad spend",
+        "replies": "Replies sent by the team",
+        "incoming": "Customer messages"
+      },
+      "weekOf": "Week of {date}",
+      "failed": "The trend couldn't load.",
+      "empty": "No {metric} in this period.",
+      "summary": "{total} in total ({metric}).",
+      "peakDay": "Busiest day: {date} with {value}.",
+      "peakWeek": "Busiest week: {date} with {value}."
+    },
+    "targets": {
+      "button": "Targets",
+      "title": "Monthly targets",
+      "description": "Set what the workspace and each teammate should reach in a month. Revenue is in {currency}. Leave a box empty for no target.",
+      "leads": "New leads",
+      "dealsWon": "Deals won",
+      "revenue": "Revenue ({currency})",
+      "workspace": "Whole workspace",
+      "none": "No target",
+      "note": "Reports scale each target to the period you pick: a full month shows the whole target, 15 days of a 30-day month show half. Teammates see the workspace targets and their own. Changes are recorded in the activity log.",
+      "cancel": "Cancel",
+      "save": "Save targets",
+      "saved": "Targets saved",
+      "saveFailed": "Some targets couldn't be saved. Try again.",
+      "ofTarget": "{percent}% of {target} target"
     }
   }
 }
