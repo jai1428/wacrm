@@ -56,6 +56,8 @@ function BusinessReportBody({ report, period }: { report: Report; period: Period
   const canAdd = sameMoney(report)
   const multiple = canAdd ? returnMultiple(c.revenue, spend) : null
   const steps = funnel(c)
+  // AI credits have no rupee price until the platform sets one: show credits, not ₹0.
+  const aiUnpriced = c.aiCredits > 0 && c.aiSpend === 0
 
   return (
     <div className="space-y-4">
@@ -156,8 +158,8 @@ function BusinessReportBody({ report, period }: { report: Report; period: Period
             <SpendRow label={t('spend.messageFees')} value={walletMoney(c.messageFees)} previous={p.messageFees ? walletMoney(p.messageFees) : null} />
             <SpendRow
               label={t('spend.ai')}
-              value={walletMoney(c.aiSpend)}
-              hint={t('spend.aiCredits', { credits: c.aiCredits })}
+              value={aiUnpriced ? t('spend.aiCredits', { credits: c.aiCredits }) : walletMoney(c.aiSpend)}
+              hint={aiUnpriced || !c.aiCredits ? undefined : t('spend.aiCredits', { credits: c.aiCredits })}
               previous={p.aiSpend ? walletMoney(p.aiSpend) : null}
             />
             {canAdd ? <SpendRow label={t('spend.total')} value={money(spend)} strong /> : null}
@@ -170,6 +172,7 @@ function BusinessReportBody({ report, period }: { report: Report; period: Period
                 ? t('spend.noSpend')
                 : t('spend.multiple', { multiple })}
           </p>
+          {aiUnpriced ? <p className="mt-2 text-xs text-muted-foreground">{t('spend.aiUnpriced')}</p> : null}
           <p className="mt-2 text-xs text-muted-foreground">
             <Link href="/ads" className="font-medium text-primary hover:underline">
               {t('spend.adsLink')}

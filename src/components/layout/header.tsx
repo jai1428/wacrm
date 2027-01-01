@@ -17,45 +17,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ModeToggle } from "@/components/layout/mode-toggle";
-
-// Titles for pages added after the translation files (plain English for now).
-const PLAIN_TITLES: Record<string, string> = {
-  companies: 'Companies',
-  help: 'Help',
-  ads: 'Ads',
-  links: 'Links & QR',
-  templates: 'Templates',
-  wallet: 'Wallet',
-  forms: 'Forms',
-  integrations: 'Integrations',
-};
-
-const pageTitles: Record<string, string> = {
-  "/dashboard": "dashboard",
-  "/inbox": "inbox",
-  "/notifications": "notifications",
-  "/contacts": "contacts",
-  "/companies": "companies",
-  "/help": "help",
-  "/ads": "ads",
-  "/links": "links",
-  "/templates": "templates",
-  "/wallet": "wallet",
-  "/forms": "forms",
-  "/connections": "integrations",
-  "/pipelines": "pipelines",
-  "/broadcasts": "broadcasts",
-  "/automations": "automations",
-  "/settings": "settings",
-};
-
-function getPageTitleKey(pathname: string): string {
-  if (pageTitles[pathname]) return pageTitles[pathname];
-  const match = Object.entries(pageTitles).find(([path]) =>
-    pathname.startsWith(path),
-  );
-  return match ? match[1] : "dashboard";
-}
+import { pageTitleKey } from "@/lib/layout/page-title";
 
 interface HeaderProps {
   /** Wired to the shell's drawer state. Used only on mobile — the
@@ -67,9 +29,10 @@ import { useTranslations } from "next-intl";
 
 export function Header({ onOpenSidebar }: HeaderProps) {
   const t = useTranslations("Header");
+  const ts = useTranslations("Sidebar");
   const pathname = usePathname();
   const { profile, signOut } = useAuth();
-  const titleKey = getPageTitleKey(pathname);
+  const titleKey = pageTitleKey(pathname);
 
   const initial =
     profile?.full_name?.charAt(0)?.toUpperCase() ??
@@ -89,7 +52,7 @@ export function Header({ onOpenSidebar }: HeaderProps) {
           <Menu className="h-5 w-5" />
         </button>
         <h1 className="truncate text-base font-semibold text-foreground sm:text-lg">
-          {PLAIN_TITLES[titleKey as string] ?? t(titleKey as string)}
+          {ts(titleKey)}
         </h1>
       </div>
 
