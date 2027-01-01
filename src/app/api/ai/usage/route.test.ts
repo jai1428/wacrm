@@ -1,18 +1,25 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const h = vi.hoisted(() => ({
   rows: [] as Record<string, unknown>[],
-  since: null as string | null,
-  ranges: [] as [number, number][],
+  args: null as Record<string, unknown> | null,
+  error: null as { message: string } | null,
 }))
 
 vi.mock('next/server', () => ({
   NextResponse: {
-    json: (body: unknown, init?: { status?: number }) => ({
-      body,
-      status: init?.status ?? 200,
-    }),
+    json: (body: unknown, init?: { status?: number }) => ({ body, status: init?.status ?? 200 }),
   },
+}))
+
+vi.mock('@/lib/ai/admin-client', () => ({
+  supabaseAdmin: () => ({
+    from: () => ({
+      select: () => ({
+        in: async () => ({ data: [{ user_id: 'u1', full_name: 'Asha', email: 'a@x.in' }], error: null }),
+      }),
+    }),
+  }),
 }))
 
 vi.mock('@/lib/auth/account', () => ({
@@ -21,22 +28,9 @@ vi.mock('@/lib/auth/account', () => ({
     userId: 'user-1',
     role: 'admin',
     supabase: {
-      from: () => {
-        const chain = {
-          select: () => chain,
-          eq: () => chain,
-          gte: (_col: string, value: string) => {
-            h.since = value
-            return chain
-          },
-          order: () => chain,
-          range: async (from: number, to: number) => {
-            h.ranges.push([from, to])
-            const end = Math.min(to + 1, from + 1000)
-            return { data: h.rows.slice(from, end), error: null }
-          },
-        }
-        return chain
+      rpc: async (_fn: string, args: Record<string, unknown>) => {
+        h.args = args
+        return { data: h.error ? null : h.rows, error: h.error }
       },
     },
   }),
@@ -45,77 +39,48 @@ vi.mock('@/lib/auth/account', () => ({
 
 import { GET } from './route'
 
-type UsageBody = {
-  truncated: boolean
+type Body = {
+  window_days: number
   time_zone: string
-  totals: { calls: number; total_tokens: number }
-  daily: { date: string; tokens: number; calls: number }[]
+  totals: { calls: number; tokens: number; blocked: number }
+  byPerson: { userId: string | null; name: string | null }[]
+  daily: { date: string }[]
 }
 
 function get(query: string) {
-  return GET(new Request(`http://t/api/ai/usage?${query}`)) as unknown as Promise<{
-    status: number
-    body: UsageBody
-  }>
-}
-
-function row(createdAt: string, tokens = 10) {
-  return {
-    created_at: createdAt,
-    mode: 'draft',
-    provider: 'openai',
-    model: 'gpt-test',
-    prompt_tokens: tokens,
-    completion_tokens: 0,
-    total_tokens: tokens,
-  }
+  return GET(new Request(`http://t/api/ai/usage?${query}`)) as unknown as Promise<{ status: number; body: Body }>
 }
 
 beforeEach(() => {
-  vi.useFakeTimers()
-  vi.setSystemTime(new Date('2026-05-18T12:00:00Z'))
   h.rows = []
-  h.since = null
-  h.ranges = []
-})
-
-afterEach(() => {
-  vi.useRealTimers()
+  h.args = null
+  h.error = null
 })
 
 describe('GET /api/ai/usage', () => {
-  it('buckets days in the caller time zone', async () => {
-    h.rows = [row('2026-05-18T03:00:00Z')]
-    const la = await get('days=2&tz=America/Los_Angeles')
-    expect(la.body.time_zone).toBe('America/Los_Angeles')
-    expect(h.since).toBe('2026-05-17T07:00:00.000Z')
-    expect(la.body.daily).toEqual([
-      { date: '2026-05-17', tokens: 10, calls: 1 },
-      { date: '2026-05-18', tokens: 0, calls: 0 },
-    ])
-
-    const utc = await get('days=2')
-    expect(utc.body.time_zone).toBe('UTC')
-    expect(utc.body.daily[1]).toEqual({ date: '2026-05-18', tokens: 10, calls: 1 })
+  it('defaults to 30 days and caps at 366', async () => {
+    expect((await get('')).body.window_days).toBe(30)
+    expect((await get('days=5000')).body.window_days).toBe(366)
+    const r = await get('days=7&tz=Europe/London')
+    expect(r.body.daily).toHaveLength(7)
+    expect(r.body.time_zone).toBe('Europe/London')
+    expect(h.args).toMatchObject({ p_account_id: 'acc-1', p_time_zone: 'Europe/London' })
   })
 
-  it('falls back to UTC for an invalid zone', async () => {
-    const res = await get('days=2&tz=Mars/Olympus')
-    expect(res.body.time_zone).toBe('UTC')
+  it('adds up rows and names people; automatic uses have no name', async () => {
+    h.rows = [
+      { day: '2027-01-01', mode: 'suggest', user_id: 'u1', channel: 'whatsapp', provider: 'openai', model: 'm', status: 'ok', calls: 2, prompt_tokens: 1, completion_tokens: 1, total_tokens: 500, wallet_tokens: 500 },
+      { day: '2027-01-01', mode: 'auto_reply', user_id: null, channel: 'whatsapp', provider: 'openai', model: 'm', status: 'blocked', calls: 1, prompt_tokens: 0, completion_tokens: 0, total_tokens: 0, wallet_tokens: 0 },
+    ]
+    const r = await get('days=3')
+    expect(r.body.totals).toMatchObject({ calls: 3, tokens: 500, blocked: 1 })
+    expect(r.body.byPerson).toEqual(
+      expect.arrayContaining([expect.objectContaining({ userId: 'u1', name: 'Asha' }), expect.objectContaining({ userId: null, name: null })]),
+    )
   })
 
-  it('pages past the 1000-row response cap', async () => {
-    h.rows = Array.from({ length: 2500 }, () => row('2026-05-18T10:00:00Z', 1))
-    const res = await get('days=1')
-    expect(res.body.totals.calls).toBe(2500)
-    expect(res.body.truncated).toBe(false)
-    expect(h.ranges.length).toBeGreaterThan(2)
-  })
-
-  it('flags truncation once the row cap is exceeded', async () => {
-    h.rows = Array.from({ length: 10_050 }, () => row('2026-05-18T10:00:00Z', 1))
-    const res = await get('days=1')
-    expect(res.body.truncated).toBe(true)
-    expect(res.body.totals.calls).toBe(10_000)
+  it('500s when the summary fails', async () => {
+    h.error = { message: 'boom' }
+    expect((await get('')).status).toBe(500)
   })
 })

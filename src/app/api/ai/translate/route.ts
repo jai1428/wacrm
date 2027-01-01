@@ -2,13 +2,12 @@ import { NextResponse } from 'next/server'
 
 import { supabaseAdmin } from '@/lib/ai/admin-client'
 import { loadAiConfig } from '@/lib/ai/config'
-import { generateReply } from '@/lib/ai/generate'
+import { checkAiUse, generateAndRecord } from '@/lib/ai/controls-server'
 import { AiError } from '@/lib/ai/types'
-import { logAiUsage } from '@/lib/ai/usage'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { checkRateLimit, rateLimitResponse } from '@/lib/rate-limit'
 import { isChatLanguage, parseTranslation, translatePrompt } from '@/lib/translate/core'
-import { chargeAiTokens, hasAiBalance } from '@/lib/wallets/server'
+import { hasAiBalance } from '@/lib/wallets/server'
 
 const MAX_CHARS = 4000
 
@@ -20,7 +19,7 @@ const MAX_CHARS = 4000
  */
 export async function POST(request: Request) {
   try {
-    const { supabase, accountId, userId } = await requireRole('agent')
+    const { supabase, accountId, userId, role } = await requireRole('agent')
     const userLimit = checkRateLimit(`ai-translate:${userId}`, { limit: 60, windowMs: 60_000 })
     if (!userLimit.success) return rateLimitResponse(userLimit)
     const acctLimit = checkRateLimit(`ai-translate-acct:${accountId}`, { limit: 300, windowMs: 60_000 })
@@ -55,6 +54,10 @@ export async function POST(request: Request) {
     if (!source) return NextResponse.json({ error: 'There is no text to translate.' }, { status: 400 })
     if (source.length > MAX_CHARS) return NextResponse.json({ error: 'That text is too long to translate at once.' }, { status: 400 })
 
+    const use = { accountId, feature: 'translate' as const, userId, role, conversationId }
+    const allowed = await checkAiUse(admin, use)
+    if (!allowed.ok) return NextResponse.json({ error: allowed.message, code: `ai_${allowed.code}` }, { status: 403 })
+
     const config = await loadAiConfig(supabase, accountId).catch(() => {
       throw new AiError('The saved AI key could not be read. Save it again in AI Agents.', { code: 'key_decrypt_failed', status: 400 })
     })
@@ -66,22 +69,14 @@ export async function POST(request: Request) {
     }
 
     const systemPrompt = translatePrompt(target)
-    const { text: raw, usage } = await generateReply({ config, systemPrompt, messages: [{ role: 'user', content: source }] })
+    const { text: raw } = await generateAndRecord(admin, { ...use, details: { target, chars: source.length } }, {
+      config,
+      systemPrompt,
+      messages: [{ role: 'user', content: source }],
+    })
     const result = parseTranslation(raw)
     if (!result) return NextResponse.json({ error: 'The translation came back empty. Try again.' }, { status: 502 })
 
-    void logAiUsage(admin, { accountId, conversationId, mode: 'translate', provider: config.provider, model: config.model, usage, billedToWallet: config.billing === 'metawox' })
-    if (config.billing === 'metawox') {
-      await chargeAiTokens(admin, {
-        accountId,
-        usage,
-        fallbackText: systemPrompt + source + raw,
-        mode: 'translate',
-        model: config.model,
-        conversationId,
-        actorUserId: userId,
-      })
-    }
     if (messageId) {
       await admin
         .from('message_translations')

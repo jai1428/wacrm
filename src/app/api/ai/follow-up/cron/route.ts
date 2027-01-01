@@ -84,6 +84,10 @@ export async function GET(request: Request) {
         messages: chat,
         mode: 'follow_up',
         conversationId: c.conversation_id,
+        // Say in the AI log whether the AI chose to skip or wrote a usable nudge.
+        outcome: (answer) => ({
+          follow_up: /^\s*skip\b/i.test(answer) ? 'ai_skipped' : cleanFollowUp(answer, chat) ? 'ready_to_send' : 'not_usable',
+        }),
       })
       const text = cleanFollowUp(raw, chat)
       if (!text) {

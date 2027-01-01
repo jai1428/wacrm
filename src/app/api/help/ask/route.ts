@@ -2,8 +2,7 @@ import { NextResponse } from 'next/server'
 
 import { supabaseAdmin } from '@/lib/ai/admin-client'
 import { metawoxAiPlatform } from '@/lib/ai/config'
-import { generateReply } from '@/lib/ai/generate'
-import { logAiUsage } from '@/lib/ai/usage'
+import { checkAiUse, generateAndRecord } from '@/lib/ai/controls-server'
 import { getCurrentAccount, toErrorResponse } from '@/lib/auth/account'
 import { rankArticles } from '@/lib/help/articles'
 import { cleanHelpAnswer, helpSystemPrompt } from '@/lib/help/assistant'
@@ -23,7 +22,7 @@ const DAILY_QUESTIONS = 30
  */
 export async function POST(request: Request) {
   try {
-    const { userId, accountId } = await getCurrentAccount()
+    const { userId, accountId, role } = await getCurrentAccount()
     const body = (await request.json().catch(() => ({}))) as { question?: unknown }
     const question = typeof body.question === 'string' ? body.question.trim().slice(0, 500) : ''
     if (question.length < 3) return NextResponse.json({ error: 'Please type a question.' }, { status: 400 })
@@ -39,7 +38,12 @@ export async function POST(request: Request) {
       return NextResponse.json({ answer: null, articles, reason: 'limit', error: 'You have asked a lot today. The guides below should help.' })
     }
 
-    const { text, usage } = await generateReply({
+    const use = { accountId, feature: 'help' as const, userId, role }
+    const allowed = await checkAiUse(supabaseAdmin(), use)
+    if (!allowed.ok) return NextResponse.json({ answer: null, articles, reason: 'blocked', error: allowed.message })
+
+    // Free for workspaces (platform key), but logged like every AI use.
+    const { text } = await generateAndRecord(supabaseAdmin(), use, {
       config: {
         ...platform,
         billing: 'own_key',
@@ -53,14 +57,6 @@ export async function POST(request: Request) {
       },
       systemPrompt: helpSystemPrompt(matches.length ? matches : rankArticles('whatsapp contacts templates', 3)),
       messages: [{ role: 'user', content: question }],
-    })
-    await logAiUsage(supabaseAdmin(), {
-      accountId,
-      conversationId: null,
-      mode: 'help',
-      provider: platform.provider,
-      model: platform.model,
-      usage,
     })
     return NextResponse.json({ answer: cleanHelpAnswer(text) || null, articles })
   } catch (err) {
