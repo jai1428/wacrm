@@ -16,12 +16,16 @@ import {
   RATE_LIMITS,
 } from '@/lib/rate-limit'
 import { getT } from '@/lib/i18n/translate'
+import { supabaseAdmin } from '@/lib/ai/admin-client'
+import { guardBroadcast } from '@/lib/broadcasts/safety-server'
+import { isMetaLimitError } from '@/lib/broadcasts/safety'
 
 const t = getT('Api')
 
 interface BroadcastResult {
   phone: string
-  status: 'sent' | 'failed'
+  /** 'skipped': not tried because Meta started limiting the number mid-batch; stays pending. */
+  status: 'sent' | 'failed' | 'skipped'
   whatsapp_message_id?: string
   error?: string
 }
@@ -92,7 +96,10 @@ export async function POST(request: Request) {
       template_name,
       template_language,
       template_params,
+      broadcast_id,
     } = body
+    const broadcastId =
+      typeof broadcast_id === 'string' && /^[0-9a-f-]{36}$/i.test(broadcast_id) ? broadcast_id : null
 
     // Normalize to a list of {phone, params} regardless of shape.
     let recipients: NewRecipient[]
@@ -163,11 +170,30 @@ export async function POST(request: Request) {
     }
     const templateRow = resolvedTemplate.row
 
+    // Broadcast safety (roadmap #63): before each batch of a saved
+    // broadcast, check it's still safe to send, and pause it if not.
+    let nextDelayMs = 1000
+    if (broadcastId) {
+      const guard = await guardBroadcast(supabaseAdmin(), accountId, broadcastId)
+      if (guard.paused) {
+        return NextResponse.json(
+          { error: 'This broadcast is paused to protect your number.', code: 'broadcast_paused', reason: guard.reason },
+          { status: 409 },
+        )
+      }
+      nextDelayMs = guard.delayMs
+    }
+
     const results: BroadcastResult[] = []
     let sentCount = 0
     let failedCount = 0
+    let metaLimited = false
 
     for (const recipient of recipients) {
+      if (metaLimited) {
+        results.push({ phone: recipient.phone, status: 'skipped' })
+        continue
+      }
       const sanitized = sanitizePhoneForMeta(recipient.phone)
 
       if (!isValidE164(sanitized)) {
@@ -205,11 +231,14 @@ export async function POST(request: Request) {
         } catch (error) {
           const errorMessage =
             error instanceof Error ? error.message : t('common.unknownError')
+          // Keep Meta's code with the text so results and safety checks can group failures.
+          const metaCode = (error as { code?: unknown } | null)?.code
+          const withCode = typeof metaCode === 'number' ? `[${metaCode}] ${errorMessage}` : errorMessage
           if (!isRecipientNotAllowedError(errorMessage)) {
-            lastError = errorMessage
+            lastError = withCode
             break
           }
-          lastError = errorMessage
+          lastError = withCode
           // retry with next variant
         }
       }
@@ -232,6 +261,8 @@ export async function POST(request: Request) {
           error: lastError || t('common.unknownError'),
         })
         failedCount++
+        // Meta is throttling the number: don't push the rest of this batch.
+        if (broadcastId && isMetaLimitError(lastError)) metaLimited = true
       }
     }
 
@@ -241,6 +272,7 @@ export async function POST(request: Request) {
       sent: sentCount,
       failed: failedCount,
       results,
+      next_delay_ms: metaLimited ? 0 : nextDelayMs,
     })
   } catch (error) {
     // requireRole throws Unauthorized/Forbidden; toErrorResponse maps
