@@ -1,6 +1,7 @@
 {
   "AiControls": {
     "blocked": {
+      "platform_cap": "প্ল্যাটফর্মের মাসিক সীমা শেষ",
       "feature_off": "টুল বন্ধ",
       "role": "শুধু অ্যাডমিনদের জন্য",
       "workspace_cap": "মাসিক সীমা শেষ",

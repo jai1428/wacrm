@@ -771,7 +771,8 @@
       "web_chat": "Website chat",
       "knowledge": "Knowledge search",
       "voice": "Voice agent",
-      "help": "Ask Metawox"
+      "help": "Ask Metawox",
+      "setup_check": "Connection test"
     },
     "channel": {
       "whatsapp": "WhatsApp",
