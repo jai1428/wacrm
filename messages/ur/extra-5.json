@@ -537,7 +537,8 @@
         "openPipeline": "کھلی پائپ لائن",
         "openPipelineInfo": "ابھی کھلی تمام ڈیلز کی کل قیمت۔",
         "rightNow": "ابھی",
-        "openDeals": "{count, plural, one {# کھلی ڈیل} other {# کھلی ڈیلز}}"
+        "openDeals": "{count, plural, one {# کھلی ڈیل} other {# کھلی ڈیلز}}",
+        "seeDeals": "ڈیلز دیکھیں"
       },
       "otherCurrency": "{count, plural, one {# ڈیل} other {# ڈیلز}} {currency} کے علاوہ کسی اور کرنسی میں ہیں اور کل میں شامل نہیں۔",
       "funnel": {
@@ -548,7 +549,9 @@
         "replied": "جواب دیا گیا",
         "inPipeline": "پائپ لائن میں (ڈیل بنائی گئی)",
         "wonLeads": "جیتی گئیں",
-        "ofPrevious": "پچھلے مرحلے کا {percent}%"
+        "ofPrevious": "پچھلے مرحلے کا {percent}%",
+        "notReplied": "نئی لیڈز جنہیں ابھی جواب نہیں ملا",
+        "seeNotReplied": "بغیر جواب والی {count} دیکھیں"
       },
       "spend": {
         "title": "خرچ اور منافع",
@@ -560,9 +563,7 @@
         "total": "کل خرچ",
         "revenue": "جیتی گئی آمدنی",
         "previous": "پہلے: {amount}",
-        "multiple": "جیتی گئی آمدنی خرچ کی {multiple}× رہی۔",
-        "noSpend": "اس مدت میں کوئی خرچ درج نہیں۔",
-        "mixedCurrency": "اشتہارات، والیٹ اور آپ کی ڈیلز مختلف کرنسیوں میں ہیں، اس لیے انہیں جوڑا نہیں گیا۔"
+        "multiple": "جیتی گئی آمدنی خرچ کی {multiple}× رہی۔"
       }
     }
   }

@@ -5,14 +5,17 @@ import { useTranslations } from 'next-intl'
 import { useFormatDuration } from '@/components/dashboard/use-format-duration'
 import { formatCurrency } from '@/lib/currency'
 import type { Period } from '@/lib/reports/period'
-import { memberConversion, parseTeamReport } from '@/lib/reports/report'
+import { findTarget, memberConversion, parseTeamReport } from '@/lib/reports/report'
 import { AttentionStat, DASH, ReportCard, ReportError, ReportSkeleton } from './report-parts'
+import { useReportContext } from './report-context'
+import { TargetProgress } from './targets'
 import { useReport } from './use-report'
 
 /** Agents and viewers: their own numbers for the period. */
 export function MyReport({ period }: { period: Period }) {
   const t = useTranslations('Reports.mine')
   const formatDuration = useFormatDuration()
+  const { drill, targets } = useReportContext()
   const { data, error, loading } = useReport('report_team', period, parseTeamReport)
   if (error) return <ReportError />
   if (loading || !data) return <ReportSkeleton />
@@ -25,8 +28,18 @@ export function MyReport({ period }: { period: Period }) {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <AttentionStat label={t('overdue')} value={me.followUpsOverdue} href="/contacts?followUp=overdue" tone="warn" />
-        <AttentionStat label={t('untouched')} value={me.untouched} href="/contacts?touched=untouched" tone="warn" />
+        <AttentionStat
+          label={t('overdue')}
+          value={me.followUpsOverdue}
+          onClick={me.followUpsOverdue ? () => drill({ kind: 'overdue', title: t('overdue') }) : undefined}
+          tone="warn"
+        />
+        <AttentionStat
+          label={t('untouched')}
+          value={me.untouched}
+          onClick={me.untouched ? () => drill({ kind: 'untouched', title: t('untouched') }) : undefined}
+          tone="warn"
+        />
         <AttentionStat label={t('openChats')} value={me.openChats} href="/inbox" />
         <AttentionStat label={t('followUpsDue')} value={me.followUpsDue} />
       </div>
@@ -58,6 +71,23 @@ export function MyReport({ period }: { period: Period }) {
             <Line label={t('results.outcomes')} value={me.outcomes.toLocaleString()} note={me.converted ? t('results.converted', { count: me.converted }) : undefined} />
             <Line label={t('results.dealsWon')} value={me.dealsWon.toLocaleString()} note={me.dealsLost ? t('results.lost', { count: me.dealsLost }) : undefined} />
             <Line label={t('results.wonValue')} value={money(me.wonValue)} />
+            {findTarget(targets, 'deals_won', me.userId) || findTarget(targets, 'revenue', me.userId) ? (
+              <div className="space-y-2 py-2">
+                <p className="text-muted-foreground">{t('results.targets')}</p>
+                {findTarget(targets, 'deals_won', me.userId) ? (
+                  <div>
+                    <p className="text-xs text-foreground">{t('results.dealsWon')}</p>
+                    <TargetProgress actual={me.dealsWon} monthly={findTarget(targets, 'deals_won', me.userId)} />
+                  </div>
+                ) : null}
+                {findTarget(targets, 'revenue', me.userId) ? (
+                  <div>
+                    <p className="text-xs text-foreground">{t('results.wonValue')}</p>
+                    <TargetProgress actual={me.wonValue} monthly={findTarget(targets, 'revenue', me.userId)} format={money} />
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
             <Line label={t('results.openValue')} value={money(me.openValue)} />
             <Line label={t('results.conversion')} value={conversion == null ? DASH : `${conversion}%`} />
           </dl>

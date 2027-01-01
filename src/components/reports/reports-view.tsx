@@ -13,6 +13,8 @@ import { BusinessReport } from './business-report'
 import { MyReport } from './my-report'
 import { PeriodPicker } from './period-picker'
 import { ReportSkeleton } from './report-parts'
+import { ReportProvider } from './report-context'
+import { TargetsButton } from './targets'
 import { TeamReport } from './team-report'
 
 type Tab = 'business' | 'team'
@@ -27,7 +29,7 @@ export function ReportsView() {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
-  const { accountRole, profileLoading } = useAuth()
+  const { accountRole, profileLoading, defaultCurrency } = useAuth()
   const manager = accountRole ? canEditSettings(accountRole) : false
   const today = todayIn()
   const period = useMemo(() => periodFromParams(new URLSearchParams(searchParams.toString()), today), [searchParams, today])
@@ -46,6 +48,7 @@ export function ReportsView() {
   )
 
   return (
+    <ReportProvider period={period}>
     <div>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
@@ -55,7 +58,10 @@ export function ReportsView() {
           </div>
           <p className="mt-1 text-sm text-muted-foreground">{manager ? t('descriptionManager') : t('descriptionMine')}</p>
         </div>
-        <PeriodPicker key={`${period.preset}:${period.from}:${period.to}`} period={period} today={today} onChange={(p) => update({ period: p })} />
+        <div className="flex flex-wrap items-center gap-2">
+          <PeriodPicker key={`${period.preset}:${period.from}:${period.to}`} period={period} today={today} onChange={(p) => update({ period: p })} />
+          {manager ? <TargetsButton currency={defaultCurrency || 'INR'} /> : null}
+        </div>
       </div>
 
       <div className="mt-6">
@@ -83,5 +89,6 @@ export function ReportsView() {
         )}
       </div>
     </div>
+    </ReportProvider>
   )
 }

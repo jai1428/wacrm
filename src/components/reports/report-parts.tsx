@@ -73,11 +73,13 @@ export function AttentionStat({
   label,
   value,
   href,
+  onClick,
   tone = 'neutral',
 }: {
   label: string
   value: number
   href?: string
+  onClick?: () => void
   tone?: 'neutral' | 'warn'
 }) {
   const body = (
@@ -95,6 +97,17 @@ export function AttentionStat({
     </>
   )
   const cls = 'flex flex-col gap-1 rounded-lg border border-border bg-card px-4 py-3'
+  if (onClick) {
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        className={`${cls} text-left transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none`}
+      >
+        {body}
+      </button>
+    )
+  }
   return href ? (
     <Link href={href} className={`${cls} transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none`}>
       {body}
@@ -106,3 +119,16 @@ export function AttentionStat({
 
 /** "—" for numbers that can't be worked out (nothing to divide by). */
 export const DASH = '—'
+
+/** A number that opens the list behind it. */
+export function DrillButton({ onClick, children, className }: { onClick: () => void; children: ReactNode; className?: string }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`rounded underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${className ?? ''}`}
+    >
+      {children}
+    </button>
+  )
+}

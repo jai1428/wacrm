@@ -331,6 +331,14 @@ export const HELP_ARTICLES: HelpArticle[] = [
         ],
       },
       {
+        heading: 'Trends, lists and targets',
+        paragraphs: [
+          'The trend chart shows new leads, replies, deals won, revenue, ad spend or customer messages day by day (week by week for periods over two months).',
+          'Click a number to see the exact contacts or deals behind it, with a link to each chat and a CSV download: funnel steps, a lead source, a campaign, deals won, untouched leads and overdue follow-ups (overall or for one teammate).',
+          'Owners and admins press Targets to set monthly targets: new leads, deals won and revenue for the workspace, and deals won and revenue for each teammate. Progress shows under the numbers, scaled to the period you pick. Teammates see the workspace targets and their own. Changes are recorded in the activity log.',
+        ],
+      },
+      {
         heading: 'Team (owners and admins)',
         paragraphs: [
           'Each teammate\'s new chats, replies, reply time against your reply target, untouched leads, overdue follow-ups, outcomes set, deals won and their value, conversion and WhatsApp calls. Click a column to sort. If you group teammates into teams in Settings → Teams & routing, each team\'s totals appear too.',

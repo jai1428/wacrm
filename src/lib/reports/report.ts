@@ -320,3 +320,173 @@ export function sortMembers(members: MemberRow[], by: MemberSort): MemberRow[] {
 export function toCsv(headers: string[], data: unknown[][]): string {
   return [headers, ...data].map((row) => row.map(csvField).join(',')).join('\r\n')
 }
+
+// ------------------------------------------------------------
+// Trend (report_trend)
+// ------------------------------------------------------------
+
+export const TREND_METRICS = ['leads', 'replied', 'dealsWon', 'revenue', 'adSpend', 'replies', 'incoming'] as const
+export type TrendMetric = (typeof TREND_METRICS)[number]
+
+export interface TrendPoint extends Record<TrendMetric, number> {
+  t: string
+  aiReplies: number
+}
+
+export interface TrendReport {
+  unit: 'day' | 'week'
+  currency: string
+  points: TrendPoint[]
+}
+
+export function parseTrend(raw: unknown): TrendReport {
+  const r = (raw ?? {}) as Record<string, unknown>
+  return {
+    unit: r.unit === 'week' ? 'week' : 'day',
+    currency: String(r.currency ?? 'INR'),
+    points: rows(r.points).map((p) => ({
+      t: String(p.t ?? ''),
+      leads: num(p.leads),
+      replied: num(p.replied),
+      dealsWon: num(p.dealsWon),
+      revenue: num(p.revenue),
+      adSpend: num(p.adSpend),
+      replies: num(p.replies),
+      incoming: num(p.incoming),
+      aiReplies: num(p.aiReplies),
+    })),
+  }
+}
+
+/** The busiest point of a metric, for a one-line summary under the chart. */
+export function peak(points: TrendPoint[], metric: TrendMetric): TrendPoint | null {
+  let best: TrendPoint | null = null
+  for (const p of points) if (p[metric] > 0 && (!best || p[metric] > best[metric])) best = p
+  return best
+}
+
+// ------------------------------------------------------------
+// Drill-down (report_drill)
+// ------------------------------------------------------------
+
+export const DRILL_KINDS = ['leads', 'replied', 'not_replied', 'in_pipeline', 'won_leads', 'source', 'campaign', 'untouched', 'overdue', 'deals_won'] as const
+export type DrillKind = (typeof DRILL_KINDS)[number]
+
+export interface DrillRequest {
+  kind: DrillKind
+  /** Lead source, campaign key, or 'unassigned'. */
+  key?: string | null
+  /** A teammate's user id. */
+  user?: string | null
+  title: string
+}
+
+export interface DrillRow {
+  contactId: string | null
+  name: string | null
+  phone: string | null
+  source: string | null
+  conversationId: string | null
+  agent: string | null
+  createdAt?: string | null
+  firstTouchedAt?: string | null
+  nextFollowUpAt?: string | null
+  disposition?: string | null
+  dealId?: string
+  title?: string | null
+  value?: number
+  currency?: string | null
+  closedAt?: string | null
+}
+
+export interface DrillResult {
+  kind: 'contacts' | 'deals'
+  total: number
+  rows: DrillRow[]
+}
+
+const str = (v: unknown): string | null => (v == null || v === '' ? null : String(v))
+
+export function parseDrill(raw: unknown): DrillResult {
+  const r = (raw ?? {}) as Record<string, unknown>
+  return {
+    kind: r.kind === 'deals' ? 'deals' : 'contacts',
+    total: num(r.total),
+    rows: rows(r.rows).map((x) => ({
+      contactId: str(x.contactId),
+      name: str(x.name),
+      phone: str(x.phone),
+      source: str(x.source),
+      conversationId: str(x.conversationId),
+      agent: str(x.agent),
+      createdAt: str(x.createdAt),
+      firstTouchedAt: str(x.firstTouchedAt),
+      nextFollowUpAt: str(x.nextFollowUpAt),
+      disposition: str(x.disposition),
+      dealId: x.dealId ? String(x.dealId) : undefined,
+      title: str(x.title),
+      value: x.value == null ? undefined : num(x.value),
+      currency: str(x.currency),
+      closedAt: str(x.closedAt),
+    })),
+  }
+}
+
+// ------------------------------------------------------------
+// Monthly targets (report_targets)
+// ------------------------------------------------------------
+
+export type TargetMetric = 'leads' | 'deals_won' | 'revenue'
+
+export interface Target {
+  userId: string | null
+  metric: TargetMetric
+  monthly: number
+}
+
+export function parseTargets(raw: unknown): Target[] {
+  return rows(raw)
+    .map((t) => ({
+      userId: t.user_id ? String(t.user_id) : null,
+      metric: String(t.metric) as TargetMetric,
+      monthly: num(t.monthly),
+    }))
+    .filter((t) => (t.metric === 'leads' || t.metric === 'deals_won' || t.metric === 'revenue') && t.monthly > 0)
+}
+
+export function findTarget(targets: Target[], metric: TargetMetric, userId: string | null = null): number | null {
+  return targets.find((t) => t.metric === metric && t.userId === userId)?.monthly ?? null
+}
+
+function daysInMonth(year: number, month0: number): number {
+  return new Date(Date.UTC(year, month0 + 1, 0)).getUTCDate()
+}
+
+/**
+ * A monthly target scaled to a period: each calendar month it touches
+ * counts for the share of its days inside the period. So a full month is
+ * the monthly target, the first 15 days of a 30-day month are half of it,
+ * and a period across two months takes a part of each.
+ */
+export function targetForPeriod(monthly: number, from: string, to: string): number {
+  let total = 0
+  let cur = new Date(`${from}T00:00:00Z`)
+  const end = new Date(`${to}T00:00:00Z`)
+  while (cur <= end) {
+    const y = cur.getUTCFullYear()
+    const m = cur.getUTCMonth()
+    const dim = daysInMonth(y, m)
+    const monthEnd = new Date(Date.UTC(y, m, dim))
+    const last = monthEnd < end ? monthEnd : end
+    const days = Math.round((last.getTime() - cur.getTime()) / 86_400_000) + 1
+    total += (monthly * days) / dim
+    cur = new Date(Date.UTC(y, m + 1, 1))
+  }
+  return Math.round(total * 100) / 100
+}
+
+/** Progress against a target in percent (can pass 100), or null without a target. */
+export function progress(actual: number, target: number | null): number | null {
+  if (!target) return null
+  return Math.round((actual / target) * 100)
+}

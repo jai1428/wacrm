@@ -373,7 +373,8 @@
         "openPipeline": "ఓపెన్ పైప్‌లైన్",
         "openPipelineInfo": "ప్రస్తుతం ఓపెన్‌గా ఉన్న అన్ని డీల్‌ల మొత్తం విలువ.",
         "rightNow": "ప్రస్తుతం",
-        "openDeals": "{count, plural, one {# ఓపెన్ డీల్} other {# ఓపెన్ డీల్‌లు}}"
+        "openDeals": "{count, plural, one {# ఓపెన్ డీల్} other {# ఓపెన్ డీల్‌లు}}",
+        "seeDeals": "డీల్‌లు చూడండి"
       },
       "otherCurrency": "{count, plural, one {# డీల్} other {# డీల్‌లు}} {currency} కాకుండా వేరే కరెన్సీలో ఉన్నాయి, మొత్తంలో చేర్చలేదు.",
       "funnel": {
@@ -384,7 +385,9 @@
         "replied": "జవాబిచ్చినవి",
         "inPipeline": "పైప్‌లైన్‌లో (డీల్ సృష్టించారు)",
         "wonLeads": "గెలిచినవి",
-        "ofPrevious": "ముందు దశలో {percent}%"
+        "ofPrevious": "ముందు దశలో {percent}%",
+        "notReplied": "ఇంకా జవాబు రాని కొత్త లీడ్‌లు",
+        "seeNotReplied": "జవాబు రాని {count} చూడండి"
       },
       "spend": {
         "title": "ఖర్చు, రాబడి",
@@ -433,10 +436,7 @@
         "return": "రాబడి"
       },
       "pipeline": {
-        "title": "దశల వారీగా ఓపెన్ పైప్‌లైన్",
-        "description": "ఇంకా ఓపెన్‌గా ఉన్న డీల్‌లు.",
-        "empty": "ఓపెన్ డీల్‌లు లేవు.",
-        "open": "పైప్‌లైన్‌లు తెరవండి"
+        "title": "దశల వారీగా ఓపెన్ పైప్‌లైన్"
       }
     }
   }

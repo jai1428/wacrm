@@ -371,7 +371,8 @@
         "openPipeline": "ತೆರೆದ ಪೈಪ್‌ಲೈನ್",
         "openPipelineInfo": "ಈಗ ತೆರೆದಿರುವ ಎಲ್ಲಾ ಡೀಲ್‌ಗಳ ಒಟ್ಟು ಮೌಲ್ಯ.",
         "rightNow": "ಈಗ",
-        "openDeals": "{count, plural, one {# ತೆರೆದ ಡೀಲ್} other {# ತೆರೆದ ಡೀಲ್‌ಗಳು}}"
+        "openDeals": "{count, plural, one {# ತೆರೆದ ಡೀಲ್} other {# ತೆರೆದ ಡೀಲ್‌ಗಳು}}",
+        "seeDeals": "ಡೀಲ್‌ಗಳನ್ನು ನೋಡಿ"
       },
       "otherCurrency": "{count, plural, one {# ಡೀಲ್} other {# ಡೀಲ್‌ಗಳು}} {currency} ಅಲ್ಲದ ಬೇರೆ ಕರೆನ್ಸಿಯಲ್ಲಿವೆ ಮತ್ತು ಒಟ್ಟಿನಲ್ಲಿ ಸೇರಿಸಿಲ್ಲ.",
       "funnel": {
@@ -382,7 +383,9 @@
         "replied": "ಉತ್ತರಿಸಲಾಗಿದೆ",
         "inPipeline": "ಪೈಪ್‌ಲೈನ್‌ನಲ್ಲಿ (ಡೀಲ್ ರಚಿಸಲಾಗಿದೆ)",
         "wonLeads": "ಗೆದ್ದವು",
-        "ofPrevious": "ಹಿಂದಿನ ಹಂತದ {percent}%"
+        "ofPrevious": "ಹಿಂದಿನ ಹಂತದ {percent}%",
+        "notReplied": "ಇನ್ನೂ ಉತ್ತರ ಸಿಗದ ಹೊಸ ಲೀಡ್‌ಗಳು",
+        "seeNotReplied": "ಉತ್ತರವಿಲ್ಲದ {count} ನೋಡಿ"
       },
       "spend": {
         "title": "ವೆಚ್ಚ ಮತ್ತು ಲಾಭ",
@@ -433,12 +436,7 @@
       "pipeline": {
         "title": "ಹಂತವಾರು ತೆರೆದ ಪೈಪ್‌ಲೈನ್",
         "description": "ಈಗಲೂ ತೆರೆದಿರುವ ಡೀಲ್‌ಗಳು.",
-        "empty": "ತೆರೆದ ಡೀಲ್‌ಗಳಿಲ್ಲ.",
-        "open": "ಪೈಪ್‌ಲೈನ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ",
-        "pipeline": "ಪೈಪ್‌ಲೈನ್",
-        "stage": "ಹಂತ",
-        "deals": "ಡೀಲ್‌ಗಳು",
-        "value": "ಮೌಲ್ಯ"
+        "empty": "ತೆರೆದ ಡೀಲ್‌ಗಳಿಲ್ಲ."
       }
     }
   }

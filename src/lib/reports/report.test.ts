@@ -1,14 +1,21 @@
 import { describe, expect, it } from 'vitest'
 import {
   costPer,
+  findTarget,
   funnel,
   memberConversion,
   parseBusinessReport,
+  parseDrill,
+  parseTargets,
   parseTeamReport,
+  parseTrend,
+  peak,
   percent,
+  progress,
   returnMultiple,
   sameMoney,
   sortMembers,
+  targetForPeriod,
   teamTotals,
   toCsv,
   totalSpend,
@@ -116,5 +123,49 @@ describe('team report', () => {
     expect(sortMembers(members, 'conversion').map((m) => m.userId)).toEqual(['b', 'a', 'c'])
     expect(sortMembers(members, 'dealsWon').map((m) => m.userId)).toEqual(['a', 'b', 'c'])
     expect(memberConversion(members[1])).toBe(50)
+  })
+})
+
+
+describe('trend, drill-down and targets', () => {
+  it('reads the trend', () => {
+    const t = parseTrend({ unit: 'week', points: [{ t: '2026-12-28', leads: '3', revenue: '25000.00' }, { t: '2027-01-04', leads: 5 }] })
+    expect(t.unit).toBe('week')
+    expect(t.points[0].revenue).toBe(25000)
+    expect(t.points[1].dealsWon).toBe(0)
+    expect(peak(t.points, 'leads')?.t).toBe('2027-01-04')
+    expect(peak(t.points, 'adSpend')).toBeNull()
+    expect(parseTrend(null).points).toEqual([])
+  })
+
+  it('reads a drill-down list', () => {
+    const d = parseDrill({ kind: 'deals', total: '2', rows: [{ dealId: 'x', title: 'Order', value: '500.00', name: 'Sita' }] })
+    expect(d.kind).toBe('deals')
+    expect(d.total).toBe(2)
+    expect(d.rows[0].value).toBe(500)
+    expect(parseDrill({ rows: [{ contactId: 'c', name: '' }] }).rows[0].name).toBeNull()
+  })
+
+  it('reads targets and finds the right one', () => {
+    const t = parseTargets([
+      { user_id: null, metric: 'revenue', monthly: '100000.00' },
+      { user_id: 'u', metric: 'deals_won', monthly: 12 },
+      { user_id: 'u', metric: 'other', monthly: 1 },
+    ])
+    expect(t).toHaveLength(2)
+    expect(findTarget(t, 'revenue')).toBe(100000)
+    expect(findTarget(t, 'deals_won', 'u')).toBe(12)
+    expect(findTarget(t, 'deals_won')).toBeNull()
+  })
+
+  it('scales a monthly target to the period', () => {
+    expect(targetForPeriod(3000, '2027-01-01', '2027-01-31')).toBe(3000)
+    expect(targetForPeriod(3100, '2027-01-01', '2027-01-15')).toBe(1500)
+    expect(targetForPeriod(2800, '2027-02-01', '2027-02-14')).toBe(1400)
+    // 17 days of December (31) + 15 days of January (31)
+    expect(targetForPeriod(3100, '2026-12-15', '2027-01-15')).toBe(3200)
+    expect(targetForPeriod(1200, '2026-01-01', '2026-12-31')).toBe(14400)
+    expect(progress(62, 100)).toBe(62)
+    expect(progress(5, null)).toBeNull()
   })
 })
