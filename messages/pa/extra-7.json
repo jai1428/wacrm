@@ -539,6 +539,26 @@
         "wonAll": "ਹੁਣ ਤੱਕ ਜਿੱਤੀਆਂ",
         "revenue": "ਆਮਦਨ"
       }
+    },
+    "export": {
+      "download": "ਡਾਊਨਲੋਡ",
+      "excel": "Excel",
+      "excelHint": "ਇਸ ਟੈਬ ਦੀ ਹਰ ਸਾਰਣੀ, ਹਰ ਇੱਕ ਵੱਖਰੀ ਸ਼ੀਟ ਵਿੱਚ",
+      "excelEmpty": "ਇਸ ਟੈਬ 'ਤੇ ਅਜੇ ਡਾਊਨਲੋਡ ਕਰਨ ਲਈ ਕੋਈ ਸਾਰਣੀ ਨਹੀਂ।",
+      "pdf": "PDF",
+      "pdfHint": "ਪ੍ਰਿੰਟ ਖੁੱਲ੍ਹਦਾ ਹੈ; Save as PDF ਚੁਣੋ",
+      "aboutSheet": "ਜਾਣਕਾਰੀ",
+      "aboutField": "ਵੇਰਵਾ",
+      "aboutValue": "ਮੁੱਲ",
+      "report": "ਰਿਪੋਰਟ",
+      "period": "ਸਮਾਂ",
+      "downloaded": "ਡਾਊਨਲੋਡ ਕੀਤਾ"
+    },
+    "saved": {
+      "button": "ਸੇਵ ਕੀਤੀਆਂ",
+      "saveView": "ਇਹ ਵਿਊ ਸੇਵ ਕਰੋ",
+      "mine": "ਤੁਹਾਡੀਆਂ ਸੇਵ ਕੀਤੀਆਂ ਰਿਪੋਰਟਾਂ",
+      "sharedWithMe": "ਵਰਕਸਪੇਸ ਨਾਲ ਸਾਂਝੀਆਂ"
     }
   }
 }
