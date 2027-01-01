@@ -11,7 +11,8 @@ import { EMBEDDING_MODEL, embedTexts } from '@/lib/ai/embeddings'
 import { supabaseAdmin } from '@/lib/ai/admin-client'
 import { logAiUsage } from '@/lib/ai/usage'
 import { AiError, type AiProvider, type StoredAiProvider } from '@/lib/ai/types'
-import { metawoxAiPlatform } from '@/lib/ai/config'
+import { metawoxAiPlatform, ownKeysAllowed } from '@/lib/ai/config'
+import { OWN_KEYS_OFF_MESSAGE } from '@/lib/ai/controls'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { normalizeOpenAiCompatibleBaseUrl } from '@/lib/ai/providers/openai-compatible'
 import { canReuseStoredAiKey } from '@/lib/ai/stored-key'
@@ -61,7 +62,8 @@ export async function GET() {
       )
     }
 
-    if (!data) return NextResponse.json({ configured: false })
+    const allowed = await ownKeysAllowed(supabase, accountId)
+    if (!data) return NextResponse.json({ configured: false, own_keys_allowed: allowed })
     // The keys are selected only to derive the has_* flags; neither is
     // returned to the client.
     const { api_key, embeddings_api_key, ...safe } = data
@@ -69,6 +71,8 @@ export async function GET() {
       configured: true,
       has_key: !!api_key,
       has_embeddings_key: !!embeddings_api_key,
+      // Own keys need the platform admin's permission (#80).
+      own_keys_allowed: allowed,
       ...safe,
     })
   } catch (err) {
@@ -113,6 +117,9 @@ export async function POST(request: Request) {
       return saveMetawoxAi(body, { supabase, accountId, userId })
     }
     const provider: AiProvider = storedProvider
+    if (!(await ownKeysAllowed(supabase, accountId))) {
+      return NextResponse.json({ error: OWN_KEYS_OFF_MESSAGE, code: 'own_keys_off' }, { status: 403 })
+    }
     const model = typeof body.model === 'string' ? body.model.trim() : ''
     if (!model) return bad(t('ai.modelRequired'))
 
