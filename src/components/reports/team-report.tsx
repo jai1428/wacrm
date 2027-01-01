@@ -9,6 +9,7 @@ import { useFormatDuration } from '@/components/dashboard/use-format-duration'
 import { formatCurrency } from '@/lib/currency'
 import type { Period } from '@/lib/reports/period'
 import {
+  findTarget,
   memberConversion,
   parseTeamReport,
   sortMembers,
@@ -19,7 +20,9 @@ import {
   type TeamReport as Report,
 } from '@/lib/reports/report'
 import { cn } from '@/lib/utils'
-import { AttentionStat, DASH, ReportCard, ReportError, ReportSkeleton } from './report-parts'
+import { AttentionStat, DASH, DrillButton, ReportCard, ReportError, ReportSkeleton } from './report-parts'
+import { useReportContext } from './report-context'
+import { TargetProgress } from './targets'
 import { useReport } from './use-report'
 
 /** Owners and admins: every teammate side by side, and each team's totals. */
@@ -33,6 +36,7 @@ export function TeamReport({ period }: { period: Period }) {
 function TeamReportBody({ report, period }: { report: Report; period: Period }) {
   const t = useTranslations('Reports.team')
   const formatDuration = useFormatDuration()
+  const { drill } = useReportContext()
   const [sort, setSort] = useState<MemberSort>('wonValue')
   const money = (v: number) => formatCurrency(v, report.currency)
   const members = sortMembers(report.members, sort)
@@ -79,8 +83,18 @@ function TeamReportBody({ report, period }: { report: Report; period: Period }) 
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <AttentionStat label={t('attention.unassignedChats')} value={report.unassigned?.openChats ?? 0} href="/inbox" tone="warn" />
-        <AttentionStat label={t('attention.untouched')} value={untouched} href="/contacts?touched=untouched" tone="warn" />
-        <AttentionStat label={t('attention.overdue')} value={overdue} href="/contacts?followUp=overdue" tone="warn" />
+        <AttentionStat
+          label={t('attention.untouched')}
+          value={untouched}
+          onClick={untouched ? () => drill({ kind: 'untouched', title: t('attention.untouched') }) : undefined}
+          tone="warn"
+        />
+        <AttentionStat
+          label={t('attention.overdue')}
+          value={overdue}
+          onClick={overdue ? () => drill({ kind: 'overdue', title: t('attention.overdue') }) : undefined}
+          tone="warn"
+        />
         <AttentionStat label={t('attention.aiReplies')} value={report.ai?.replies ?? 0} />
       </div>
 
@@ -191,7 +205,9 @@ function MemberLine({
   reply: (v: number | null) => string
 }) {
   const t = useTranslations('Reports.team')
+  const { drill, targets } = useReportContext()
   const conversion = memberConversion(m)
+  const who = m.name || t('unnamed')
   return (
     <TableRow>
       <TableCell>
@@ -207,9 +223,23 @@ function MemberLine({
         {reply(m.medianMinutes)}
         {m.overTarget > 0 ? <div className="text-xs text-muted-foreground">{t('overTarget', { count: m.overTarget })}</div> : null}
       </TableCell>
-      <TableCell className={cn('text-right tabular-nums', m.untouched > 0 && 'text-status-serious')}>{m.untouched.toLocaleString()}</TableCell>
+      <TableCell className={cn('text-right tabular-nums', m.untouched > 0 && 'text-status-serious')}>
+        {m.untouched > 0 ? (
+          <DrillButton onClick={() => drill({ kind: 'untouched', user: m.userId, title: t('drillUntouched', { name: who }) })}>
+            {m.untouched.toLocaleString()}
+          </DrillButton>
+        ) : (
+          0
+        )}
+      </TableCell>
       <TableCell className={cn('text-right tabular-nums', m.followUpsOverdue > 0 && 'text-status-serious')}>
-        {m.followUpsOverdue.toLocaleString()}
+        {m.followUpsOverdue > 0 ? (
+          <DrillButton onClick={() => drill({ kind: 'overdue', user: m.userId, title: t('drillOverdue', { name: who }) })}>
+            {m.followUpsOverdue.toLocaleString()}
+          </DrillButton>
+        ) : (
+          0
+        )}
         {m.followUpsDue > 0 ? <div className="text-xs text-muted-foreground">{t('dueInPeriod', { count: m.followUpsDue })}</div> : null}
       </TableCell>
       <TableCell className="text-right tabular-nums">
@@ -217,12 +247,20 @@ function MemberLine({
         {m.converted > 0 ? <div className="text-xs text-status-good">{t('convertedCount', { count: m.converted })}</div> : null}
       </TableCell>
       <TableCell className="text-right tabular-nums">
-        {m.dealsWon.toLocaleString()}
+        {m.dealsWon > 0 ? (
+          <DrillButton onClick={() => drill({ kind: 'deals_won', user: m.userId, title: t('drillWon', { name: who }) })}>
+            {m.dealsWon.toLocaleString()}
+          </DrillButton>
+        ) : (
+          0
+        )}
         {m.dealsLost > 0 ? <div className="text-xs text-muted-foreground">{t('lostCount', { count: m.dealsLost })}</div> : null}
+        <TargetProgress actual={m.dealsWon} monthly={findTarget(targets, 'deals_won', m.userId)} compact />
       </TableCell>
       <TableCell className="text-right tabular-nums">
         {money(m.wonValue)}
         {m.openValue > 0 ? <div className="text-xs text-muted-foreground">{t('openValue', { amount: money(m.openValue) })}</div> : null}
+        <TargetProgress actual={m.wonValue} monthly={findTarget(targets, 'revenue', m.userId)} format={money} compact />
       </TableCell>
       <TableCell className="text-right tabular-nums">{conversion == null ? DASH : `${conversion}%`}</TableCell>
       <TableCell className="text-right tabular-nums">
