@@ -1,6 +1,7 @@
 {
   "AiControls": {
     "status": {
+      "failed": "अयशस्वी",
       "blocked": "थांबवले"
     },
     "blocked": {

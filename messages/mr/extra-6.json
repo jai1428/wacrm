@@ -406,7 +406,8 @@
       "web_chat": "वेबसाइट चॅट",
       "knowledge": "नॉलेज शोध",
       "voice": "व्हॉइस एजंट",
-      "help": "Ask Metawox"
+      "help": "Ask Metawox",
+      "setup_check": "कनेक्शन चाचणी"
     },
     "channel": {
       "whatsapp": "WhatsApp",
@@ -418,8 +419,7 @@
       "none": "चॅनल नाही"
     },
     "status": {
-      "ok": "झाले",
-      "failed": "अयशस्वी"
+      "ok": "झाले"
     }
   }
 }
