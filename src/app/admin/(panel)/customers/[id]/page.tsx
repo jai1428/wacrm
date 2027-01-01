@@ -18,6 +18,7 @@ import {
 } from '@/lib/admin/data'
 import { ActionForm, SubmitButton } from '../../action-form'
 import { WalletPanel } from './wallet-panel'
+import { AiPanel } from './ai-panel'
 import {
   addNote,
   changePlan,
@@ -212,6 +213,8 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
           </Panel>
 
           <WalletPanel accountId={id} canRecharge={can(session.role, 'billing')} />
+
+          <AiPanel accountId={id} canManage={can(session.role, 'manage_customers')} />
 
           <Panel title="Usage" aside="Against this workspace's limits">
             {usageRows.map((u) => (
