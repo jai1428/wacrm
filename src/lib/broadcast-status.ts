@@ -32,6 +32,11 @@ export const broadcastStatusConfig: Record<BroadcastStatus, StatusDisplay> = {
     label: "scheduled",
     classes: "bg-blue-500/10 text-blue-400 border-blue-500/20",
   },
+  paused: {
+    // Label comes from the BroadcastSafety namespace (roadmap #63).
+    label: "paused",
+    classes: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20",
+  },
   sending: {
     label: "sending",
     classes: "bg-yellow-500/10 text-yellow-400 border-yellow-500/20",

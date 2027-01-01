@@ -278,7 +278,7 @@ export interface Conversation {
 // Notifications (migration 027)
 // ============================================================
 
-export type NotificationType = 'conversation_assigned' | 'wallet_low' | 'mention' | 'follow_up_due' | 'partner_request';
+export type NotificationType = 'conversation_assigned' | 'wallet_low' | 'mention' | 'follow_up_due' | 'partner_request' | 'broadcast_paused';
 
 export interface Notification {
   id: string;
@@ -490,7 +490,7 @@ export interface Deal {
   assignee?: Profile;
 }
 
-export type BroadcastStatus = 'draft' | 'scheduled' | 'sending' | 'sent' | 'failed';
+export type BroadcastStatus = 'draft' | 'scheduled' | 'sending' | 'sent' | 'failed' | 'paused';
 export type RecipientStatus = 'pending' | 'sent' | 'delivered' | 'read' | 'replied' | 'failed';
 
 export interface Broadcast {
@@ -516,6 +516,12 @@ export interface Broadcast {
    */
   delivery_locked_at?: string | null;
   delivery_lease_until?: string | null;
+  /** Broadcast safety (roadmap #63, migration 117). */
+  paused_at?: string | null;
+  pause_reason?: 'meta_limit' | 'quality' | 'template_quality' | 'opt_outs' | 'failures' | null;
+  pause_detail?: Record<string, number | string> | null;
+  resumed_at?: string | null;
+  number_quality?: string | null;
   created_at: string;
 }
 
