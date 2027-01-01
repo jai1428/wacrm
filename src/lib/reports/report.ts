@@ -734,6 +734,9 @@ export function parseCohorts(raw: unknown): { currency: string; months: CohortMo
 }
 
 /** A "won within N days" figure only means something once the month's leads are N days old. */
-export function cohortReady(m: Pick<CohortMonth, 'ageDays'>, days: number): boolean {
-  return m.ageDays >= days
+export function cohortReady(m: Pick<CohortMonth, 'ageDays' | 'month'>, days: number): boolean {
+  // ageDays counts from the 1st; the month's last leads need the full window too.
+  const [y, mo] = m.month.split('-').map(Number)
+  const length = y && mo ? new Date(Date.UTC(y, mo, 0)).getUTCDate() : 31
+  return m.ageDays - (length - 1) >= days
 }

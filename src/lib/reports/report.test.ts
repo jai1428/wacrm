@@ -239,8 +239,12 @@ describe('compare, stages and cohorts', () => {
     const c = parseCohorts({ months: [{ month: '2026-12-01', ageDays: 31, leads: '10', won30: 2, medianReplyHours: '3.5' }] })
     expect(c.months[0].leads).toBe(10)
     expect(c.months[0].medianReplyHours).toBe(3.5)
-    expect(cohortReady(c.months[0], 30)).toBe(true)
-    expect(cohortReady(c.months[0], 60)).toBe(false)
+    // 1 Jan: a lead from 31 Dec has had 1 day, so no window is complete yet.
+    expect(cohortReady(c.months[0], 30)).toBe(false)
+    // 31 Dec + 30 days = 30 Jan, which is 60 days after 1 Dec.
+    expect(cohortReady({ month: '2026-12-01', ageDays: 60 }, 30)).toBe(true)
+    expect(cohortReady({ month: '2026-12-01', ageDays: 59 }, 30)).toBe(false)
+    expect(cohortReady({ month: '2026-02-01', ageDays: 57 }, 30)).toBe(true)
   })
 
   it('shifts a period back a year', async () => {
