@@ -946,7 +946,8 @@
         "noSpend": "No spend recorded in this period.",
         "mixedCurrency": "Ads, the wallet and your deals use different currencies, so they aren't added together.",
         "adsLink": "Ads",
-        "walletLink": "Wallet"
+        "walletLink": "Wallet",
+        "aiUnpriced": "AI is shown in credits because no price per AI credit is set yet, so it isn't in the total."
       },
       "sources": {
         "title": "Lead sources",

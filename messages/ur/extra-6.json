@@ -3,7 +3,8 @@
     "business": {
       "spend": {
         "adsLink": "اشتہارات",
-        "walletLink": "والیٹ"
+        "walletLink": "والیٹ",
+        "aiUnpriced": "فی AI کریڈٹ قیمت ابھی طے نہیں، اس لیے AI کریڈٹ میں دکھایا گیا ہے اور کل میں شامل نہیں۔"
       },
       "sources": {
         "title": "لیڈز کے ذرائع",
