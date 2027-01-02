@@ -407,7 +407,8 @@
       "knowledge": "नॉलेज शोध",
       "voice": "व्हॉइस एजंट",
       "help": "Ask Metawox",
-      "setup_check": "कनेक्शन चाचणी"
+      "setup_check": "कनेक्शन चाचणी",
+      "advisor": "व्यवसाय सल्लागार"
     },
     "channel": {
       "whatsapp": "WhatsApp",
@@ -415,11 +416,7 @@
       "messenger": "Messenger",
       "facebook": "Facebook",
       "web_chat": "वेबसाइट चॅट",
-      "whatsapp_call": "WhatsApp कॉल",
-      "none": "चॅनल नाही"
-    },
-    "status": {
-      "ok": "झाले"
+      "whatsapp_call": "WhatsApp कॉल"
     }
   }
 }
