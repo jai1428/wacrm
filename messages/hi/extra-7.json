@@ -1,6 +1,7 @@
 {
   "AiControls": {
     "usage": {
+      "uses": "AI उपयोग",
       "charged": "AI वॉलेट से कटे",
       "failed": "विफल",
       "blocked": "सीमाओं से रुके",
@@ -77,7 +78,8 @@
       "team": "टीम",
       "health": "हेल्थ",
       "compare": "तुलना",
-      "stages": "चरण और कोहॉर्ट"
+      "stages": "चरण और कोहॉर्ट",
+      "advisor": "सलाहकार"
     },
     "vsPrevious": "पिछले {days, plural, one {# दिन} other {# दिनों}} की तुलना में",
     "csv": "CSV",
