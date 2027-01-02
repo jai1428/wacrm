@@ -1,7 +1,7 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
-import { Loader2 } from 'lucide-react'
+import { useRef, useState, type FormEvent } from 'react'
+import { ImagePlus, Loader2 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 
@@ -12,6 +12,33 @@ import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
 import { TAX_MODES, type QuoteSettings, type TaxMode } from '@/lib/quotes/quotes'
+import { uploadAccountMedia } from '@/lib/storage/upload-media'
+
+const LOGO_TYPES = 'image/png,image/jpeg,image/webp'
+const LOGO_MAX_UPLOAD = 5 * 1024 * 1024
+
+/**
+ * Turns the chosen image into a JPEG on white, at most 800 × 400 px, so
+ * it prints sharply in the PDF and stays small (transparent PNGs too).
+ */
+async function logoAsJpeg(file: File): Promise<File> {
+  const bitmap = await createImageBitmap(file)
+  const scale = Math.min(1, 800 / bitmap.width, 400 / bitmap.height)
+  const w = Math.max(1, Math.round(bitmap.width * scale))
+  const h = Math.max(1, Math.round(bitmap.height * scale))
+  const canvas = document.createElement('canvas')
+  canvas.width = w
+  canvas.height = h
+  const ctx = canvas.getContext('2d')
+  if (!ctx) throw new Error('canvas')
+  ctx.fillStyle = '#ffffff'
+  ctx.fillRect(0, 0, w, h)
+  ctx.drawImage(bitmap, 0, 0, w, h)
+  bitmap.close()
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.92))
+  if (!blob) throw new Error('encode')
+  return new File([blob], 'quotation-logo.jpg', { type: 'image/jpeg' })
+}
 
 /** Business details printed on quotations, numbering and defaults. Owners and admins. */
 export function QuoteSettingsDialog({ open, onOpenChange, settings, onSaved }: { open: boolean; onOpenChange: (o: boolean) => void; settings: QuoteSettings; onSaved: (s: QuoteSettings) => void }) {
@@ -21,6 +48,24 @@ export function QuoteSettingsDialog({ open, onOpenChange, settings, onSaved }: {
   const [saving, setSaving] = useState(false)
   const [bad, setBad] = useState<string | null>(null)
   const set = <K extends keyof QuoteSettings>(k: K, v: QuoteSettings[K]) => setS((x) => ({ ...x, [k]: v }))
+  const [uploading, setUploading] = useState(false)
+  const logoInput = useRef<HTMLInputElement>(null)
+
+  const uploadLogo = async (files: FileList | null) => {
+    const file = files?.[0]
+    if (!file) return
+    setUploading(true)
+    try {
+      if (file.size > LOGO_MAX_UPLOAD || !LOGO_TYPES.split(',').includes(file.type)) throw new Error('type')
+      const { mediaUrl } = await uploadAccountMedia('flow-media', await logoAsJpeg(file))
+      set('logoUrl', mediaUrl)
+    } catch {
+      toast.error(t('logoFailed'))
+    } finally {
+      setUploading(false)
+      if (logoInput.current) logoInput.current.value = ''
+    }
+  }
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
@@ -71,7 +116,27 @@ export function QuoteSettingsDialog({ open, onOpenChange, settings, onSaved }: {
               {field('businessPhone', t('businessPhone'), { max: 40 })}
             </div>
             {field('businessEmail', t('businessEmail'), { max: 200 })}
-            {field('logoUrl', t('logoUrl'), { max: 1000, placeholder: 'https://' })}
+            <div className="space-y-1.5">
+              <Label>{t('logoUrl')}</Label>
+              <div className="flex items-center gap-3">
+                {s.logoUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={s.logoUrl} alt="" className="h-14 w-auto max-w-[180px] rounded border border-border bg-white object-contain p-1" />
+                ) : null}
+                <Button type="button" variant="outline" size="sm" onClick={() => logoInput.current?.click()} disabled={uploading}>
+                  {uploading ? <Loader2 className="size-4 animate-spin" /> : <ImagePlus className="size-4" />}
+                  {s.logoUrl ? t('changeLogo') : t('uploadLogo')}
+                </Button>
+                {s.logoUrl ? (
+                  <Button type="button" variant="ghost" size="sm" onClick={() => set('logoUrl', null)} disabled={uploading}>
+                    {t('removeLogo')}
+                  </Button>
+                ) : null}
+              </div>
+              <p className="text-xs text-muted-foreground">{t('logoHint')}</p>
+              {bad === 'logoUrl' ? <p className="text-xs text-destructive">{t('invalid')}</p> : null}
+              <input ref={logoInput} type="file" accept={LOGO_TYPES} hidden onChange={(e) => void uploadLogo(e.target.files)} />
+            </div>
           </section>
           <section className="space-y-3">
             <h3 className="text-sm font-medium text-foreground">{t('numbering')}</h3>

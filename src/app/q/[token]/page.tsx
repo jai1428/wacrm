@@ -33,9 +33,9 @@ export default async function PublicQuotePage({ params }: { params: Promise<{ to
         <article className="rounded-xl border border-border bg-background p-6 shadow-sm sm:p-10">
           <header className="flex flex-wrap items-start justify-between gap-6">
             <div className="min-w-0">
-              {b?.logoUrl?.startsWith('https://') ? (
+              {b?.logoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={b.logoUrl} alt="" className="mb-3 h-12 w-auto object-contain" />
+                <img src={b.logoUrl.startsWith('https://') ? b.logoUrl : `/api/quotes/public/${token}/logo`} alt={b.name ?? ''} className="mb-3 h-12 w-auto max-w-[200px] object-contain" />
               ) : null}
               {b?.name ? <h1 className="text-xl font-semibold">{b.name}</h1> : null}
               <div className="mt-1 space-y-0.5 text-sm text-muted-foreground">
