@@ -1,5 +1,11 @@
 {
+  "ChannelsCard": {
+    "channel": {
+      "messenger": "Messenger"
+    }
+  },
   "NumberTools": {
+    "title": "نمبر ٹولز",
     "description": "آپ کے WhatsApp نمبر کا نام اور بلیو ٹک، اس کا یوزرنیم، جنہیں آپ نے بلاک کیا ہے، اور کسی نمبر کو Metawox پر کیسے لائیں۔",
     "loading": "آپ کا نمبر لوڈ ہو رہا ہے…",
     "notConnected": "یہ ٹولز استعمال کرنے کے لیے اوپر اپنا WhatsApp نمبر کنیکٹ کریں۔",
@@ -564,8 +570,7 @@
         "ads": "Meta اشتہارات",
         "messageFees": "WhatsApp میسج فیس",
         "ai": "AI",
-        "aiCredits": "{credits} کریڈٹ",
-        "total": "کل خرچ"
+        "aiCredits": "{credits} کریڈٹ"
       }
     }
   }
