@@ -398,7 +398,8 @@
       "knowledge": "ਨੌਲੇਜ ਖੋਜ",
       "voice": "ਵੌਇਸ ਏਜੰਟ",
       "help": "Ask Metawox",
-      "setup_check": "ਕਨੈਕਸ਼ਨ ਟੈਸਟ"
+      "setup_check": "ਕਨੈਕਸ਼ਨ ਟੈਸਟ",
+      "advisor": "ਕਾਰੋਬਾਰ ਸਲਾਹਕਾਰ"
     },
     "channel": {
       "whatsapp": "WhatsApp",
@@ -429,8 +430,7 @@
       "window": "ਪਿਛਲੇ {days} ਦਿਨ",
       "loadFailed": "AI ਵਰਤੋਂ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ",
       "empty": "ਪਿਛਲੇ {days} ਦਿਨਾਂ ਵਿੱਚ AI ਦੀ ਕੋਈ ਵਰਤੋਂ ਨਹੀਂ।",
-      "credits": "ਵਰਤੇ AI ਕ੍ਰੈਡਿਟ",
-      "uses": "AI ਵਰਤੋਂ"
+      "credits": "ਵਰਤੇ AI ਕ੍ਰੈਡਿਟ"
     }
   }
 }
