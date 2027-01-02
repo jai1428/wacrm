@@ -1,5 +1,6 @@
 {
   "IgComments": {
+    "channelLabel": "ఎవరి కామెంట్‌లు చూపాలి",
     "channelAll": "అన్ని ఛానెల్‌లు",
     "ruleChannel": "ఎక్కడి కామెంట్‌లు",
     "fbPrivateReplyHelp": "ప్రతి కామెంట్‌కు ఒకసారి, కామెంట్ వచ్చిన 7 రోజులలో Messenger మెసేజ్‌గా పంపబడుతుంది. గరిష్టంగా 1,000 అక్షరాలు. {username} వ్యక్తి మొదటి పేరుగా మారుతుంది."
@@ -366,8 +367,5 @@
       "instagram_comment": "Instagram కామెంట్",
       "facebook_comment": "Facebook కామెంట్"
     }
-  },
-  "AdSpend": {
-    "title": "ప్రకటనల ఖర్చు"
   }
 }

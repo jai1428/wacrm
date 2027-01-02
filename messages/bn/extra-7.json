@@ -1,5 +1,13 @@
 {
   "AiControls": {
+    "channel": {
+      "none": "কোনো চ্যানেল নেই"
+    },
+    "status": {
+      "ok": "সম্পন্ন",
+      "failed": "ব্যর্থ",
+      "blocked": "আটকানো"
+    },
     "blocked": {
       "platform_blocked": "প্ল্যাটফর্ম AI বন্ধ করেছে",
       "platform_cap": "প্ল্যাটফর্মের মাসিক সীমা শেষ",
@@ -560,12 +568,7 @@
     "export": {
       "download": "ডাউনলোড",
       "excel": "Excel",
-      "excelHint": "এই ট্যাবের প্রতিটি টেবিল, প্রতিটি আলাদা শিটে",
-      "excelEmpty": "এই ট্যাবে এখনও ডাউনলোড করার মতো কোনো টেবিল নেই।",
-      "pdf": "PDF",
-      "pdfHint": "প্রিন্ট খোলে; Save as PDF বেছে নিন",
-      "aboutSheet": "তথ্য",
-      "aboutField": "বিবরণ"
+      "excelHint": "এই ট্যাবের প্রতিটি টেবিল, প্রতিটি আলাদা শিটে"
     }
   }
 }

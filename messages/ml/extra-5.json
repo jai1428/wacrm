@@ -27,7 +27,8 @@
       "reopenHint": "ഉപഭോക്താവിന് മറുപടി നൽകി ചാറ്റ് തുടരാൻ നിങ്ങളുടെ റീഓപ്പൺ ടെംപ്ലേറ്റ് അയയ്ക്കുക",
       "reopen": "ചാറ്റ് വീണ്ടും തുറക്കുക",
       "form": "WhatsApp ഫോം",
-      "product": "ഉൽപ്പന്നം"
+      "product": "ഉൽപ്പന്നം",
+      "quotation": "ക്വട്ടേഷൻ"
     },
     "signup": {
       "industry": "നിങ്ങളുടെ ഇൻഡസ്ട്രി",
@@ -208,7 +209,8 @@
     "calls": "കോളുകൾ",
     "insights": "സോഷ്യൽ ഇൻസൈറ്റ്സ്",
     "reports": "റിപ്പോർട്ടുകൾ",
-    "products": "ഉൽപ്പന്നങ്ങൾ"
+    "products": "ഉൽപ്പന്നങ്ങൾ",
+    "quotes": "ക്വട്ടേഷനുകൾ"
   },
   "Partner": {
     "title": "ക്ലയന്റുകൾ",
@@ -386,8 +388,7 @@
   "Inbox": {
     "conversationList": {
       "filterWhatsApp": "WhatsApp",
-      "filterInstagram": "Instagram",
-      "channelInstagram": "Instagram"
+      "filterInstagram": "Instagram"
     }
   }
 }

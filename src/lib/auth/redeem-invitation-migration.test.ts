@@ -45,6 +45,9 @@ const tablesWithoutDomainData = new Set([
   "advisor_settings",
   // Product catalog (132): what the business sells, not customer data.
   "products",
+  // Quotations (133): the workspace's quotations and their settings.
+  "quote_settings",
+  "quotations",
   // Security & privacy settings (098): no customer data.
   "account_security",
   // AI switches (087) are settings; insights only exist for conversations,

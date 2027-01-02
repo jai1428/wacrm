@@ -280,7 +280,7 @@ export interface Conversation {
 // Notifications (migration 027)
 // ============================================================
 
-export type NotificationType = 'conversation_assigned' | 'wallet_low' | 'mention' | 'follow_up_due' | 'partner_request' | 'broadcast_paused' | 'ai_limit' | 'report_digest' | 'lead_assigned' | 'ab_test' | 'advisor';
+export type NotificationType = 'conversation_assigned' | 'wallet_low' | 'mention' | 'follow_up_due' | 'partner_request' | 'broadcast_paused' | 'ai_limit' | 'report_digest' | 'lead_assigned' | 'ab_test' | 'advisor' | 'quote';
 
 export interface Notification {
   id: string;
@@ -290,6 +290,8 @@ export interface Notification {
   type: NotificationType;
   conversation_id?: string;
   contact_id?: string;
+  /** The quotation it's about (type 'quote'). */
+  quotation_id?: string | null;
   /** Who triggered it. Null when an automation/system assigned it. */
   actor_user_id?: string;
   title: string;

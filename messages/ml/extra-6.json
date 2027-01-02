@@ -1,6 +1,7 @@
 {
   "Inbox": {
     "conversationList": {
+      "channelInstagram": "Instagram",
       "sourceLabel": "ഇവിടെനിന്നുള്ള ചാറ്റുകൾ കാണിക്കുക",
       "sourceAll": "എല്ലാ ചാനലുകളും",
       "filterMessenger": "Messenger",

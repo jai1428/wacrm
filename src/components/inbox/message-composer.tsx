@@ -25,6 +25,7 @@ import {
   MessageCircleReply,
   ClipboardList,
   Package,
+  FileSpreadsheet,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GatedButton } from "@/components/ui/gated-button";
@@ -132,6 +133,8 @@ interface MessageComposerProps {
   onClearReply?: () => void;
   /** Instagram (roadmap #35) and Messenger threads take text and media only. */
   channel?: "whatsapp" | "instagram" | "messenger";
+  /** The chat's contact, to start a quotation for them. */
+  contactId?: string | null;
 }
 
 function formatDuration(seconds: number): string {
@@ -157,6 +160,7 @@ export function MessageComposer({
   replyTo,
   onClearReply,
   channel = "whatsapp",
+  contactId = null,
 }: MessageComposerProps) {
   const isInstagram = channel === "instagram";
   // Instagram and Messenger: no templates, buttons or WhatsApp-only tools.
@@ -810,6 +814,12 @@ export function MessageComposer({
                 <DropdownMenuItem onClick={() => setProductPickerOpen(true)}>
                   <Package className="mr-2 h-4 w-4" />
                   {tm("product")}
+                </DropdownMenuItem>
+              )}
+              {!isMetaDm && contactId && (
+                <DropdownMenuItem onClick={() => window.open(`/quotes/new?contact=${encodeURIComponent(contactId)}`, "_blank", "noopener")}>
+                  <FileSpreadsheet className="mr-2 h-4 w-4" />
+                  {tm("quotation")}
                 </DropdownMenuItem>
               )}
               {!isMetaDm && (

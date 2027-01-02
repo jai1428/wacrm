@@ -1,6 +1,11 @@
 {
   "Reports": {
     "export": {
+      "excelEmpty": "এই ট্যাবে এখনও ডাউনলোড করার মতো কোনো টেবিল নেই।",
+      "pdf": "PDF",
+      "pdfHint": "প্রিন্ট খোলে; Save as PDF বেছে নিন",
+      "aboutSheet": "তথ্য",
+      "aboutField": "বিবরণ",
       "aboutValue": "মান",
       "report": "রিপোর্ট",
       "period": "সময়কাল",
@@ -494,13 +499,7 @@
       "title": "আপনার সংখ্যা নিয়ে জিজ্ঞেস করুন",
       "description": "যেকোনো ভাষায় জিজ্ঞেস করুন, Hinglish-এও। উত্তর আসে শুধু এই পরামর্শের পেছনের সংখ্যা থেকে।",
       "placeholder": "কোন সোর্স সবচেয়ে বেশি ডিল আনে?",
-      "send": "জিজ্ঞেস করুন",
-      "thinking": "ভাবছে…",
-      "examples": {
-        "source": "কোন লিড সোর্স সবচেয়ে বেশি ডিল আনে?",
-        "team": "টিমে সবচেয়ে ধীরে উত্তর দেয় কে?",
-        "hinglish": "Kaunsa template sabse achha chal raha hai?"
-      }
+      "send": "জিজ্ঞেস করুন"
     }
   }
 }

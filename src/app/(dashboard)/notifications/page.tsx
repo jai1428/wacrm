@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { notificationsAccountFilter } from "@/lib/notifications/unread-count";
 import type { Notification } from "@/types";
-import { AtSign, Bell, CalendarClock, CheckCheck, Gauge, FlaskConical, Handshake, Loader2, PauseCircle, TrendingUp, UserPlus, Wallet, Sparkles } from "lucide-react";
+import { AtSign, Bell, CalendarClock, CheckCheck, Gauge, FlaskConical, Handshake, Loader2, PauseCircle, TrendingUp, UserPlus, Wallet, Sparkles, FileSpreadsheet } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -28,6 +28,7 @@ const TYPE_ICON: Record<Notification["type"], typeof Bell> = {
   report_digest: TrendingUp,
   ab_test: FlaskConical,
   advisor: Sparkles,
+  quote: FileSpreadsheet,
   lead_assigned: UserPlus,
 };
 
@@ -167,6 +168,8 @@ export default function NotificationsPage() {
         router.push('/reports');
       } else if (n.type === 'advisor') {
         router.push('/reports?tab=advisor');
+      } else if (n.type === 'quote') {
+        router.push(n.quotation_id ? `/quotes/${n.quotation_id}` : '/quotes');
       } else if (n.type === 'lead_assigned' && n.contact_id) {
         router.push(`/contacts?contact=${n.contact_id}`);
       } else if (n.conversation_id) {
