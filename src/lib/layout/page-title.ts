@@ -14,6 +14,7 @@ const PAGE_TITLES: [string, string][] = [
   ["/companies", "companies"],
   ["/pipelines", "pipelines"],
   ["/products", "products"],
+  ["/quotes", "quotes"],
   ["/broadcasts", "broadcasts"],
   ["/insights", "insights"],
   ["/ads", "ads"],
