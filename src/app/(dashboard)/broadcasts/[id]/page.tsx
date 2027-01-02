@@ -36,7 +36,9 @@ import {
   PlayCircle,
   RotateCcw,
   CalendarClock,
+  FlaskConical,
 } from 'lucide-react';
+import Link from 'next/link';
 import { toast } from 'sonner';
 import {
   getBroadcastStatus,
@@ -157,6 +159,7 @@ export default function BroadcastDetailPage() {
   const tStatus = useTranslations('Broadcasts.status');
   const tSafety = useTranslations('BroadcastSafety');
   const tSchedule = useTranslations('BroadcastSchedule');
+  const tAb = useTranslations('AbTest');
   const broadcastId = params.id as string;
 
   const [broadcast, setBroadcast] = useState<Broadcast | null>(null);
@@ -488,6 +491,19 @@ export default function BroadcastDetailPage() {
           canResume={!deliveryInFlight}
           onResume={() => handleResume('pending')}
         />
+      )}
+
+      {/* Part of an A/B test (roadmap #77). */}
+      {broadcast.experiment_id && (
+        <Link
+          href={`/broadcasts/tests/${broadcast.experiment_id}`}
+          className="flex items-center gap-2 rounded-xl border border-border bg-card p-3 text-sm hover:border-primary/40"
+        >
+          <FlaskConical className="h-4 w-4 text-primary" />
+          {broadcast.variant_label === 'rest'
+            ? tAb('partOfRest')
+            : tAb('partOf', { label: broadcast.variant_label ?? '' })}
+        </Link>
       )}
 
       {/* Scheduled (migration 128): when, send now, or cancel. */}

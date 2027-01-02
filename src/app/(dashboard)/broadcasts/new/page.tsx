@@ -10,6 +10,9 @@ import { Step1ChooseTemplate } from '@/components/broadcasts/step1-choose-templa
 import { Step2SelectAudience } from '@/components/broadcasts/step2-select-audience';
 import { Step3Personalize } from '@/components/broadcasts/step3-personalize';
 import { Step4ScheduleSend } from '@/components/broadcasts/step4-schedule-send';
+import { AbTestSetup, DEFAULT_AB_SETTINGS, type AbSettings } from '@/components/broadcasts/ab-test-setup';
+import type { ExperimentVariant } from '@/hooks/use-broadcast-sending';
+import { countAudience } from '@/lib/broadcast-audience';
 import { useBroadcastSending } from '@/hooks/use-broadcast-sending';
 import type { AudienceConfig } from '@/lib/broadcast-audience';
 import { Check, Target } from 'lucide-react';
@@ -29,7 +32,9 @@ export default function NewBroadcastPage() {
   const tSafety = useTranslations('BroadcastSafety');
   const tSchedule = useTranslations('BroadcastSchedule');
   const { accountId } = useAuth();
-  const { createAndSendBroadcast, isProcessing, progress } = useBroadcastSending();
+  const { createAndSendBroadcast, createAndSendExperiment, isProcessing, progress } = useBroadcastSending();
+  const tAb = useTranslations('AbTest');
+
 
   const [currentStep, setCurrentStep] = useState(0);
   const [template, setTemplate] = useState<MessageTemplate | null>(null);
@@ -40,6 +45,25 @@ export default function NewBroadcastPage() {
   const [headerMediaUrl, setHeaderMediaUrl] = useState('');
   const [name, setName] = useState('');
   const [retargetNote, setRetargetNote] = useState<string | null>(null);
+  const [abEnabled, setAbEnabled] = useState(false);
+  const [abSettings, setAbSettings] = useState<AbSettings>(DEFAULT_AB_SETTINGS);
+  const [abExtra, setAbExtra] = useState<ExperimentVariant[]>([]);
+  const [reach, setReach] = useState(0);
+  const abActive = abEnabled && abExtra.length >= 1;
+
+  // Audience size for the A/B split, once the last step is open.
+  useEffect(() => {
+    if (currentStep !== 3) return;
+    let cancelled = false;
+    countAudience(createClient(), audience)
+      .then((n) => {
+        if (!cancelled) setReach(n ?? 0);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [currentStep, audience]);
 
   // A "Retarget" button on a broadcast's results hands over a group of
   // phone numbers; start the wizard with them as the audience.
@@ -66,6 +90,28 @@ export default function NewBroadcastPage() {
 
   async function handleSend(scheduledAt?: string) {
     if (!template) return;
+
+    if (abActive) {
+      try {
+        const { experimentId } = await createAndSendExperiment(
+          {
+            name,
+            audience,
+            variants: [{ template, variables, headerMediaUrl }, ...abExtra],
+            testShare: abSettings.testShare,
+            waitMinutes: abSettings.waitMinutes,
+            metric: abSettings.metric,
+            autoSend: abSettings.autoSend,
+          },
+          { scheduledAt: scheduledAt ?? null },
+        );
+        toast.success(tAb('toastStarted'));
+        router.push(`/broadcasts/tests/${experimentId}`);
+      } catch (err) {
+        toast.error(err instanceof Error ? err.message : t('broadcastFailed'));
+      }
+      return;
+    }
 
     try {
       const { broadcastId, interruption } = await createAndSendBroadcast({
@@ -266,6 +312,23 @@ export default function NewBroadcastPage() {
               onBack={() => setCurrentStep(2)}
               isProcessing={isProcessing}
               progress={progress}
+              abActive={abActive}
+              abBlocked={abEnabled && abExtra.length === 0}
+              abTest={
+                <AbTestSetup
+                  enabled={abEnabled}
+                  onEnabledChange={setAbEnabled}
+                  settings={abSettings}
+                  onSettingsChange={setAbSettings}
+                  mainTemplate={template}
+                  extra={abExtra}
+                  onExtraChange={setAbExtra}
+                  reach={reach}
+                  csvColumns={audience.type === 'csv' ? audience.csvColumns : undefined}
+                  csvSample={audience.type === 'csv' ? audience.csvContacts?.[0]?.values : undefined}
+                  disabled={isProcessing}
+                />
+              }
             />
           )}
         </div>

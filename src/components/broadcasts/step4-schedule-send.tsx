@@ -31,6 +31,12 @@ interface Step4Props {
   audience: AudienceConfig;
   /** `scheduledAt` (ISO) schedules it; without it the broadcast starts now. */
   onSend: (scheduledAt?: string) => void;
+  /** A/B test setup (roadmap #77), owned by the page. */
+  abTest?: React.ReactNode;
+  /** True when an A/B test with at least two versions will be started instead. */
+  abActive?: boolean;
+  /** The A/B test is switched on but has only one version. */
+  abBlocked?: boolean;
   onSaveDraft?: () => void;
   onBack: () => void;
   isProcessing: boolean;
@@ -47,7 +53,11 @@ export function Step4ScheduleSend({
   onBack,
   isProcessing,
   progress,
+  abTest,
+  abActive = false,
+  abBlocked = false,
 }: Step4Props) {
+  const tab = useTranslations('AbTest');
   const t = useTranslations('Broadcasts.wizard');
   const locale = useLocale();
   const [showConfirm, setShowConfirm] = useState(false);
@@ -156,6 +166,8 @@ export function Step4ScheduleSend({
         <BroadcastTimeHint />
       </div>
 
+      {abTest}
+
       <ScheduleChoice
         when={when}
         onWhenChange={setWhen}
@@ -211,21 +223,23 @@ export function Step4ScheduleSend({
           <DialogTrigger
             render={
               <Button
-                disabled={!name.trim() || isProcessing || scheduleBlocked}
+                disabled={!name.trim() || isProcessing || scheduleBlocked || abBlocked}
                 className="bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
               />
             }
           >
             {when === 'later' ? <CalendarClock className="h-4 w-4" /> : <Send className="h-4 w-4" />}
-            {when === 'later' ? ts('schedule') : t('scheduleSend.sendNow')}
+            {abActive ? tab('start') : when === 'later' ? ts('schedule') : t('scheduleSend.sendNow')}
           </DialogTrigger>
           <DialogContent className="border-border bg-popover sm:max-w-md">
             <DialogHeader>
               <DialogTitle className="text-popover-foreground">
-                {when === 'later' ? ts('confirmTitle') : t('scheduleSend.confirmTitle')}
+                {abActive ? tab('confirmTitle') : when === 'later' ? ts('confirmTitle') : t('scheduleSend.confirmTitle')}
               </DialogTitle>
               <DialogDescription className="text-muted-foreground">
-                {when === 'later'
+                {abActive
+                  ? tab('confirmDesc', { count: estimatedReach, when: when === 'later' ? whenLabel : tab('now') })
+                  : when === 'later'
                   ? ts.rich('confirmDesc', {
                       count: estimatedReach,
                       template: template.name,
@@ -257,7 +271,7 @@ export function Step4ScheduleSend({
                 className="bg-primary text-primary-foreground hover:bg-primary/90"
               >
                 {when === 'later' ? <CalendarClock className="h-4 w-4" /> : <Send className="h-4 w-4" />}
-                {when === 'later' ? ts('schedule') : t('scheduleSend.sendNow')}
+                {abActive ? tab('start') : when === 'later' ? ts('schedule') : t('scheduleSend.sendNow')}
               </Button>
             </DialogFooter>
           </DialogContent>

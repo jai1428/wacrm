@@ -11,6 +11,7 @@ import {
 import { normalizeKey } from '@/lib/contacts/dedupe';
 import { contactVariableValue } from '@/lib/broadcast-variables';
 import { fetchAllInChunks } from '@/lib/supabase/paged-query';
+import { AB_LABELS, splitAudience, type AbMetric } from '@/lib/broadcasts/ab-test';
 import { Contact, MessageTemplate } from '@/types';
 import { getT } from '@/lib/i18n/translate';
 
@@ -56,7 +57,28 @@ export interface BroadcastSendOutcome {
   interruption: BroadcastSendInterruption | null;
 }
 
+export interface ExperimentVariant {
+  template: MessageTemplate;
+  variables: Record<string, VariableMapping>;
+  headerMediaUrl?: string;
+}
+
+export interface ExperimentPayload {
+  name: string;
+  audience: AudienceConfig;
+  /** Version A first. */
+  variants: ExperimentVariant[];
+  testShare: number;
+  waitMinutes: number;
+  metric: AbMetric;
+  autoSend: boolean;
+}
+
 interface UseBroadcastSendingReturn {
+  createAndSendExperiment: (
+    payload: ExperimentPayload,
+    opts?: { scheduledAt?: string | null },
+  ) => Promise<{ experimentId: string }>;
   /** Saves the broadcast and hands it to the server; `scheduledAt` (ISO) sends it later. */
   createAndSendBroadcast: (
     payload: BroadcastPayload,
@@ -152,6 +174,7 @@ function mediaHeaderUrl(payload: BroadcastPayload): string | null {
 export function useBroadcastSending(): UseBroadcastSendingReturn {
   const t = getT('Broadcasts.sending');
   const tStart = getT('BroadcastSchedule');
+  const tAb = getT('AbTest');
   const { accountId } = useAuth();
   const [isProcessing, setIsProcessing] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -451,5 +474,171 @@ export function useBroadcastSending(): UseBroadcastSendingReturn {
     }
   }
 
-  return { createAndSendBroadcast, isProcessing, progress };
+  /**
+   * A/B test (roadmap #77): one server broadcast per version for a
+   * share of the audience, and the rest held with every version's
+   * values worked out, so the winner can be sent from the server.
+   */
+  async function createAndSendExperiment(
+    payload: ExperimentPayload,
+    opts: { scheduledAt?: string | null } = {},
+  ): Promise<{ experimentId: string }> {
+    setIsProcessing(true);
+    setProgress(0);
+    const supabase = createClient();
+    try {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+      const user = session?.user;
+      if (!user) throw new Error(t('notSignedIn'));
+      if (!accountId) throw new Error(t('notLinkedToAccount'));
+      if (payload.variants.length < 2) throw new Error(tAb('needTwo'));
+
+      setProgress(5);
+      const contacts = await resolveAudience(payload.audience);
+      if (contacts.length < payload.variants.length) throw new Error(t('noContactsForAudience'));
+
+      setProgress(15);
+      const customValueIndex = await fetchCustomValueIndex(supabase, contacts.map((c) => c.id));
+      const csvValuesByPhone = new Map<string, Record<string, string>>();
+      if (payload.audience.type === 'csv') {
+        for (const row of payload.audience.csvContacts ?? []) {
+          if (row.values) csvValuesByPhone.set(normalizeKey(row.phone), row.values);
+        }
+      }
+      const paramsFor = (variant: ExperimentVariant, contact: Contact) =>
+        resolveVariables(
+          variant.variables,
+          contact,
+          customValueIndex.get(contact.id),
+          csvValuesByPhone.get(normalizeKey(contact.phone ?? '')),
+        );
+
+      const { groups, rest } = splitAudience(contacts, payload.testShare, payload.variants.length);
+      const start = opts.scheduledAt ? new Date(opts.scheduledAt) : new Date();
+      const decideAt = new Date(start.getTime() + payload.waitMinutes * 60_000);
+
+      setProgress(25);
+      const { data: experiment, error: expError } = await supabase
+        .from('broadcast_experiments')
+        .insert({
+          account_id: accountId,
+          created_by: user.id,
+          name: payload.name,
+          test_share: payload.testShare,
+          wait_minutes: payload.waitMinutes,
+          metric: payload.metric,
+          auto_send: payload.autoSend,
+          status: 'draft',
+          starts_at: start.toISOString(),
+          decide_at: decideAt.toISOString(),
+        })
+        .select('id')
+        .single();
+      if (expError || !experiment) {
+        throw new Error(t('createBroadcastFailed', { error: expError?.message ?? t('unknownErrorLower') }));
+      }
+
+      const audienceFilter = {
+        type: payload.audience.type,
+        tagIds: payload.audience.tagIds,
+        customField: payload.audience.customField,
+        excludeTagIds: payload.audience.excludeTagIds,
+        countryCode: payload.audience.countryCode,
+        segmentId: payload.audience.segmentId,
+        segmentName: payload.audience.segmentName,
+        segmentFilters: payload.audience.segmentFilters,
+      };
+
+      // One draft broadcast per version, with its share of people.
+      const broadcastIds: string[] = [];
+      for (let i = 0; i < payload.variants.length; i++) {
+        const variant = payload.variants[i];
+        const label = AB_LABELS[i];
+        const people = groups[i];
+        const { data: b, error: bErr } = await supabase
+          .from('broadcasts')
+          .insert({
+            user_id: user.id,
+            account_id: accountId,
+            name: `${payload.name} · ${label}`,
+            template_name: variant.template.name,
+            template_language: variant.template.language ?? 'en_US',
+            template_variables: variant.variables,
+            audience_filter: audienceFilter,
+            status: 'draft',
+            send_mode: 'server',
+            header_media_url: mediaHeaderUrl({ ...payload, template: variant.template, variables: variant.variables, headerMediaUrl: variant.headerMediaUrl }),
+            experiment_id: experiment.id,
+            variant_label: label,
+            total_recipients: people.length,
+            sent_count: 0,
+            delivered_count: 0,
+            read_count: 0,
+            replied_count: 0,
+            failed_count: 0,
+          })
+          .select('id')
+          .single();
+        if (bErr || !b) throw new Error(t('createBroadcastFailed', { error: bErr?.message ?? t('unknownErrorLower') }));
+        broadcastIds.push(b.id);
+        const rows = people.map((c) => ({
+          broadcast_id: b.id,
+          contact_id: c.id,
+          status: 'pending' as const,
+          template_params: paramsFor(variant, c),
+        }));
+        for (let j = 0; j < rows.length; j += INSERT_BATCH_SIZE) {
+          const { error: rErr } = await supabase.from('broadcast_recipients').insert(rows.slice(j, j + INSERT_BATCH_SIZE));
+          if (rErr) throw new Error(t('insertRecipientBatchFailed', { batch: j / INSERT_BATCH_SIZE + 1, error: rErr.message }));
+        }
+        setProgress(25 + Math.round(((i + 1) / payload.variants.length) * 30));
+      }
+
+      // Everyone else waits for the winner, with every version's values ready.
+      const holdRows = rest.map((c) => ({
+        experiment_id: experiment.id,
+        contact_id: c.id,
+        params: Object.fromEntries(payload.variants.map((v, i) => [AB_LABELS[i], paramsFor(v, c)])),
+      }));
+      for (let j = 0; j < holdRows.length; j += INSERT_BATCH_SIZE) {
+        const { error: hErr } = await supabase.from('experiment_holdouts').insert(holdRows.slice(j, j + INSERT_BATCH_SIZE));
+        if (hErr) throw new Error(t('insertRecipientBatchFailed', { batch: j / INSERT_BATCH_SIZE + 1, error: hErr.message }));
+        setProgress(55 + Math.round(((j + INSERT_BATCH_SIZE) / Math.max(holdRows.length, 1)) * 30));
+      }
+
+      // Start every version (or schedule them), then the test.
+      setProgress(90);
+      for (const id of broadcastIds) {
+        const { error: sErr } = await supabase
+          .from('broadcasts')
+          .update(
+            opts.scheduledAt
+              ? { status: 'scheduled', scheduled_at: opts.scheduledAt, scheduled_by: user.id }
+              : { status: 'sending' },
+          )
+          .eq('id', id);
+        if (sErr) throw new Error(tStart('startFailed', { error: sErr.message }));
+      }
+      await supabase.from('broadcast_experiments').update({ status: 'testing' }).eq('id', experiment.id);
+      if (!opts.scheduledAt) {
+        await Promise.all(
+          broadcastIds.map((id) =>
+            fetch(`/api/whatsapp/broadcast/${id}/resume`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ scope: 'pending' }),
+            }).catch(() => null),
+          ),
+        );
+      }
+      setProgress(100);
+      return { experimentId: experiment.id };
+    } finally {
+      setIsProcessing(false);
+    }
+  }
+
+  return { createAndSendBroadcast, createAndSendExperiment, isProcessing, progress };
 }

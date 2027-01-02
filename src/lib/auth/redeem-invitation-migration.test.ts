@@ -37,6 +37,9 @@ const tablesWithoutDomainData = new Set([
   "activity_log",
   // Template quality history (126) only exists for templates, which are checked.
   "template_quality_history",
+  // A/B tests (130) only exist alongside broadcasts, which are checked.
+  "broadcast_experiments",
+  "experiment_holdouts",
   // Security & privacy settings (098): no customer data.
   "account_security",
   // AI switches (087) are settings; insights only exist for conversations,

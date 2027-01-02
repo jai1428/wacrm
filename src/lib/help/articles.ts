@@ -196,6 +196,13 @@ export const HELP_ARTICLES: HelpArticle[] = [
         ],
       },
       {
+        heading: 'A/B test a broadcast',
+        paragraphs: [
+          'On the last step switch on A/B test this broadcast and add up to three more versions (another template, wording or image). Choose how many people get the test (10% to 50%), how long to wait, what decides the winner (replies, reads, button taps or sales) and whether the winner goes to everyone else by itself or after you approve.',
+          'The test page shows each version\'s results and how sure the lead is. You can send any version to the rest early, or cancel the test so nobody else gets it. Results also count towards the template scores on Templates → Performance.',
+        ],
+      },
+      {
         heading: 'Broadcast safety',
         paragraphs: [
           `${BRAND.name} sends broadcasts at a steady pace and watches them while they go out. It slows down when your number's or the template's quality is medium, and pauses the broadcast by itself when Meta starts limiting your number, the quality drops to low, more than 3% of the people reached ask you to stop or turn off your messages, or 30% or more of the messages fail.`,
