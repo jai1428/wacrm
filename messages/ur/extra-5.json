@@ -391,7 +391,8 @@
       "knowledge": "نالج تلاش",
       "voice": "وائس ایجنٹ",
       "help": "Ask Metawox",
-      "setup_check": "کنکشن ٹیسٹ"
+      "setup_check": "کنکشن ٹیسٹ",
+      "advisor": "کاروباری مشیر"
     },
     "channel": {
       "whatsapp": "WhatsApp",
@@ -500,7 +501,8 @@
       "team": "ٹیم",
       "health": "ہیلتھ",
       "compare": "موازنہ",
-      "stages": "مراحل اور کوہورٹ"
+      "stages": "مراحل اور کوہورٹ",
+      "advisor": "مشیر"
     },
     "vsPrevious": "پچھلے {days, plural, one {# دن} other {# دنوں}} کے مقابلے میں",
     "csv": "CSV",
@@ -563,9 +565,7 @@
         "messageFees": "WhatsApp میسج فیس",
         "ai": "AI",
         "aiCredits": "{credits} کریڈٹ",
-        "total": "کل خرچ",
-        "revenue": "جیتی گئی آمدنی",
-        "previous": "پہلے: {amount}"
+        "total": "کل خرچ"
       }
     }
   }
