@@ -411,7 +411,8 @@
       "knowledge": "নলেজ খোঁজ",
       "voice": "ভয়েস এজেন্ট",
       "help": "Ask Metawox",
-      "setup_check": "সংযোগ পরীক্ষা"
+      "setup_check": "সংযোগ পরীক্ষা",
+      "advisor": "ব্যবসায়িক পরামর্শদাতা"
     },
     "channel": {
       "whatsapp": "WhatsApp",
@@ -426,9 +427,6 @@
       "ok": "সম্পন্ন",
       "failed": "ব্যর্থ",
       "blocked": "আটকানো"
-    },
-    "blocked": {
-      "platform_blocked": "প্ল্যাটফর্ম AI বন্ধ করেছে"
     }
   }
 }
