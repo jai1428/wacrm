@@ -841,7 +841,10 @@ export const HELP_ARTICLES: HelpArticle[] = [
       },
       {
         heading: 'Teams and auto-assign',
-        paragraphs: ['In Settings → Teams & routing, create teams and turn on auto-assign. New chats go to agents in turn, optionally only to those online.'],
+        paragraphs: [
+          'In Settings → Teams & routing, create teams and turn on auto-assign. New chats go to agents in turn, optionally only to those online.',
+          'Tick "Give new leads an owner" and leads from Meta lead forms, webhooks, links and new chats also get a lead owner from the same rotation, even when nobody is online. The owner gets a notification, and a later chat from that lead goes to them. Owners and admins can change the lead owner on any contact; agents can take a lead that has no owner or hand back their own. On Contacts, filter by lead owner (for example My leads).',
+        ],
       },
     ],
     links: [
