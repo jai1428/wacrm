@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { ArrowLeft, Copy, ExternalLink, FileDown, FileText, Loader2, Package, Plus, RefreshCw, Save, Search, Send, Trash2 } from 'lucide-react'
@@ -14,6 +14,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { quoteCurrencyOptions, suggestQuoteCurrency } from '@/lib/quotes/currency'
 import { Textarea } from '@/components/ui/textarea'
 import { formatPrice, useCaptionWords, useProducts } from '@/components/products/use-products'
 import { useAuth } from '@/hooks/use-auth'
@@ -80,6 +81,8 @@ export function QuoteEditor({ id, initialContactId, initialDealId }: { id: strin
   const [dealId, setDealId] = useState<string | null>(initialDealId ?? null)
   const [title, setTitle] = useState('')
   const [currency, setCurrency] = useState(defaultCurrency || 'INR')
+  // Once a teammate picks the currency (or it's a saved quotation), the customer no longer changes it.
+  const [currencyPicked, setCurrencyPicked] = useState(false)
   const [taxMode, setTaxMode] = useState<TaxMode | null>(null)
   const [items, setItems] = useState<QuoteLine[]>([emptyLine()])
   const [extraDiscount, setExtraDiscount] = useState('')
@@ -93,6 +96,15 @@ export function QuoteEditor({ id, initialContactId, initialDealId }: { id: strin
 
   const readOnly = !canEdit || (quote !== null && quote.status !== 'draft')
   const mode = taxMode ?? settings?.taxMode ?? 'single'
+
+  /** Picks the customer; until a currency is chosen, the customer's number sets it (+91 → INR…). */
+  const pickContact = useCallback(
+    (c: ContactOption) => {
+      setContact(c)
+      if (!currencyPicked) setCurrency(suggestQuoteCurrency(c.phone, defaultCurrency))
+    },
+    [currencyPicked, defaultCurrency],
+  )
 
   // Load an existing quotation.
   useEffect(() => {
@@ -114,6 +126,7 @@ export function QuoteEditor({ id, initialContactId, initialDealId }: { id: strin
         setDealId(q.dealId)
         setTitle(q.title ?? '')
         setCurrency(q.currency)
+        setCurrencyPicked(true)
         setTaxMode(q.taxMode)
         setItems(q.items.length ? q.items : [emptyLine()])
         setExtraDiscount(numText(q.extraDiscount))
@@ -145,7 +158,8 @@ export function QuoteEditor({ id, initialContactId, initialDealId }: { id: strin
       .eq('id', initialContactId)
       .eq('account_id', accountId)
       .maybeSingle()
-      .then(({ data }) => data && setContact(data as ContactOption))
+      .then(({ data }) => data && pickContact(data as ContactOption))
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, for the contact in the link
   }, [id, initialContactId, accountId])
 
   // Contact search.
@@ -375,7 +389,7 @@ export function QuoteEditor({ id, initialContactId, initialDealId }: { id: strin
                     <ul className="max-h-48 divide-y divide-border overflow-y-auto rounded-md border border-border">
                       {contactOptions.map((c) => (
                         <li key={c.id}>
-                          <button type="button" onClick={() => setContact(c)} className="flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-muted">
+                          <button type="button" onClick={() => pickContact(c)} className="flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-muted">
                             <span className="font-medium text-foreground">{c.name || c.phone}</span>
                             {c.name ? <span className="text-muted-foreground">{c.phone}</span> : null}
                           </button>
@@ -511,7 +525,25 @@ export function QuoteEditor({ id, initialContactId, initialDealId }: { id: strin
               <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-1.5">
                   <Label htmlFor="q-currency">{t('currency')}</Label>
-                  <Input id="q-currency" value={currency} maxLength={3} onChange={(e) => setCurrency(e.target.value.toUpperCase())} disabled={readOnly} />
+                  <Select
+                    value={currency}
+                    onValueChange={(v) => {
+                      setCurrency(String(v))
+                      setCurrencyPicked(true)
+                    }}
+                    disabled={readOnly}
+                  >
+                    <SelectTrigger id="q-currency" className="w-full">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {quoteCurrencyOptions(currency).map((c) => (
+                        <SelectItem key={c.code} value={c.code}>
+                          {c.code === c.symbol ? c.code : `${c.symbol} ${c.code}`}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="q-valid">{t('validUntil')}</Label>
