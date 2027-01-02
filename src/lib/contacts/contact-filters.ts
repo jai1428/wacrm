@@ -61,6 +61,8 @@ export interface ContactFilters {
   /** Conditions on custom lead fields; all must match. */
   fields?: FieldFilter[];
   channel?: ChannelFilter;
+  /** Lead owner: a teammate's user id, or 'none' for leads without an owner. */
+  owner?: string;
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -90,6 +92,8 @@ export function normalizeFilters(raw: unknown): ContactFilters {
   const company = id(r.companyId);
   if (company) out.companyId = company;
   if (CHANNELS.includes(r.channel as ChannelFilter)) out.channel = r.channel as ChannelFilter;
+  if (r.owner === 'none') out.owner = 'none';
+  else if (id(r.owner)) out.owner = r.owner as string;
   if (Array.isArray(r.fields)) {
     const fields: FieldFilter[] = [];
     for (const raw of r.fields.slice(0, 10)) {
@@ -152,6 +156,8 @@ export function applyContactFilters<Q extends FilterQuery<Q>>(query: Q, f: Conta
   if (f.channel === 'whatsapp') q = q.not('phone', 'is', null).not('phone', 'eq', '');
   if (f.channel === 'instagram') q = q.not('instagram_id', 'is', null);
   if (f.channel === 'messenger') q = q.not('messenger_id', 'is', null);
+  if (f.owner === 'none') q = q.is('assigned_to', null);
+  else if (f.owner) q = q.eq('assigned_to', f.owner);
   return q;
 }
 
@@ -171,6 +177,7 @@ export function filterRpcParams(f: ContactFilters, now = new Date()) {
     p_company_id: f.companyId || null,
     p_field_filters: f.fields?.length ? f.fields : null,
     p_channel: f.channel || null,
+    p_owner: f.owner || null,
   };
 }
 
@@ -212,6 +219,7 @@ export function describeFilters(
     dispositions?: Map<string, string>;
     companies?: Map<string, string>;
     fields?: Map<string, Pick<FieldDef, 'field_name' | 'field_type'>>;
+    members?: Map<string, string>;
   } = {},
 ): string[] {
   const parts: string[] = [];
@@ -227,6 +235,7 @@ export function describeFilters(
   if (f.leadSource) parts.push(`Source: ${leadSourceLabel(f.leadSource)}`);
   if (f.companyId) parts.push(`Company: ${names.companies?.get(f.companyId) ?? 'a company'}`);
   if (f.channel) parts.push(`Channel: ${CHANNEL_LABELS[f.channel]}`);
+  if (f.owner) parts.push(f.owner === 'none' ? 'No lead owner' : `Lead owner: ${names.members?.get(f.owner) ?? 'a teammate'}`);
   for (const ff of f.fields ?? []) parts.push(describeFieldFilter(ff, names.fields?.get(ff.field)));
   return parts;
 }
