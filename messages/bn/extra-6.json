@@ -1,5 +1,14 @@
 {
+  "SocialInsights": {
+    "type": {
+      "VIDEO": "ভিডিও",
+      "CAROUSEL_ALBUM": "ক্যারোসেল",
+      "REELS": "রিল",
+      "POST": "পোস্ট"
+    }
+  },
   "ChannelsCard": {
+    "title": "চ্যানেল অনুযায়ী চ্যাট",
     "description": "গত {days, plural, =1 {দিনে} other {# দিনে}} WhatsApp, Instagram এবং Messenger।",
     "inbox": "ইনবক্স",
     "colChannel": "চ্যানেল",
@@ -420,13 +429,7 @@
       "messenger": "Messenger",
       "facebook": "Facebook",
       "web_chat": "ওয়েবসাইট চ্যাট",
-      "whatsapp_call": "WhatsApp কল",
-      "none": "কোনো চ্যানেল নেই"
-    },
-    "status": {
-      "ok": "সম্পন্ন",
-      "failed": "ব্যর্থ",
-      "blocked": "আটকানো"
+      "whatsapp_call": "WhatsApp কল"
     }
   }
 }
