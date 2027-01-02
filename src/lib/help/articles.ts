@@ -189,6 +189,13 @@ export const HELP_ARTICLES: HelpArticle[] = [
         paragraphs: ['The broadcast page shows delivered, read, replied and failed, with the reason for each failure. You can send a follow-up to any group, for example everyone who read but didn\'t reply.'],
       },
       {
+        heading: 'Send now or schedule',
+        paragraphs: [
+          `On the last step choose Send now or Schedule for later and pick a day and time (up to 60 days ahead). ${BRAND.name} suggests the best times for your customers from Templates → Performance. ${BRAND.name} sends broadcasts from its servers, so you can close the page once it has started or been scheduled.`,
+          'A scheduled broadcast shows on its page with Send now and Cancel schedule. Cancelling turns it back into a draft.',
+        ],
+      },
+      {
         heading: 'Broadcast safety',
         paragraphs: [
           `${BRAND.name} sends broadcasts at a steady pace and watches them while they go out. It slows down when your number's or the template's quality is medium, and pauses the broadcast by itself when Meta starts limiting your number, the quality drops to low, more than 3% of the people reached ask you to stop or turn off your messages, or 30% or more of the messages fail.`,
