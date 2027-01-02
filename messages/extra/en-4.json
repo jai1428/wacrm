@@ -164,5 +164,125 @@
     "routingToggle": "Give new leads an owner",
     "routingHint": "Leads from Meta lead forms, webhooks, links and new chats get a lead owner from this rotation, even when nobody is online, and the owner gets a notification. A chat from a lead with an owner goes to that owner.",
     "routingNeedsOn": "Turn on automatic assignment above for this to work."
+  },
+  "TemplateStats": {
+    "tab": "Performance",
+    "basis": "Counts every template message sent in the period, from broadcasts, flows, automations and chats.",
+    "empty": "No template messages were sent in this period.",
+    "notEnough": "Not enough data",
+    "unknown": "Not known",
+    "unknownLanguage": "Language not known",
+    "qualityNow": "Meta quality now: {quality}",
+    "grade": {
+      "excellent": "Excellent",
+      "good": "Good",
+      "fair": "Fair",
+      "poor": "Poor"
+    },
+    "quality": {
+      "GREEN": "High quality",
+      "YELLOW": "Medium quality",
+      "RED": "Low quality",
+      "none": "No rating yet"
+    },
+    "tile": {
+      "templates": "Templates used",
+      "delivered": "Delivered",
+      "ofSent": "of {sent} sent",
+      "readRate": "Read rate",
+      "replyRate": "Reply rate",
+      "conversionRate": "Conversion rate",
+      "cost": "Cost",
+      "optOutRate": "Opt-out rate"
+    },
+    "ranking": {
+      "title": "Template ranking",
+      "description": "Scored out of 100 on delivery, reads, replies, button taps and conversions, minus opt-outs. Templates need {min} delivered messages for a score."
+    },
+    "col": {
+      "rank": "Rank",
+      "template": "Template",
+      "language": "Language",
+      "category": "Category",
+      "score": "Score",
+      "sent": "Sent",
+      "failed": "Failed",
+      "delivered": "Delivered",
+      "read": "Read",
+      "replied": "Replied",
+      "clicked": "Button taps",
+      "optOuts": "Opt-outs",
+      "converted": "Converted",
+      "deliveredPct": "Delivered",
+      "readPct": "Read",
+      "repliedPct": "Replied",
+      "clickedPct": "Taps",
+      "convertedPct": "Converted",
+      "optOutPct": "Opt-outs",
+      "cost": "Cost",
+      "costPerReply": "Cost per reply",
+      "costInr": "Cost (INR)",
+      "costPerReplyInr": "Cost per reply (INR)",
+      "templates": "Templates"
+    },
+    "how": {
+      "title": "How these numbers are worked out",
+      "score": "Score: delivery 10, reads 15, replies 35, quick-reply taps 15 and conversions 25 points, minus up to 25 for opt-outs. Without quick-reply buttons, replies are worth 50.",
+      "replies": "Replied: the customer wrote back within 24 hours of the message.",
+      "clicks": "Taps: the customer tapped one of the template's quick-reply buttons. Meta does not report taps on link or call buttons.",
+      "conversions": "Converted: within 7 days the contact got a new deal, a won deal, a WhatsApp form answer or a store order.",
+      "optOuts": "Opt-outs: the customer replied STOP, unsubscribe or similar within 24 hours. Meta does not tell businesses who blocked them; blocks show up in the template's quality rating.",
+      "cost": "Cost: Meta's charge plus the Metawox fee, for messages taken from the message wallet.",
+      "small": "Templates with fewer than {min} delivered messages get no score, and small numbers are pulled towards your average so luck does not decide the ranking."
+    },
+    "compare": {
+      "title": "Compare templates",
+      "description": "Which kinds of template get more reads, replies and sales for you.",
+      "by": "Compare by",
+      "group": "Group",
+      "category": "Category",
+      "kind": "Type",
+      "buttons": "Buttons",
+      "language": "Language",
+      "length": "Length",
+      "mostReplies": "Most replies"
+    },
+    "group": {
+      "category": {
+        "marketing": "Marketing",
+        "utility": "Utility",
+        "otp": "One-time code"
+      },
+      "kind": {
+        "text": "Text only",
+        "textHeader": "Text with heading",
+        "image": "Image",
+        "video": "Video",
+        "document": "Document"
+      },
+      "buttons": {
+        "quickReplies": "Quick-reply buttons",
+        "linkButtons": "Link or call buttons",
+        "noButtons": "No buttons"
+      },
+      "length": {
+        "short": "Short (up to 160 characters)",
+        "medium": "Medium (161 to 500)",
+        "long": "Long (over 500)"
+      }
+    },
+    "history": {
+      "open": "Quality history",
+      "openFor": "Quality history of {name}",
+      "title": "Quality history: {name}",
+      "description": "Each change of Meta's quality rating or status for this template.",
+      "loading": "Loading…",
+      "empty": "No changes recorded yet."
+    },
+    "hint": {
+      "better": "Gets {times}x more replies than your average",
+      "worse": "Gets fewer replies than your average",
+      "average": "Gets about your average replies"
+    }
   }
 }
