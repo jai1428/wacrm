@@ -280,7 +280,7 @@ export interface Conversation {
 // Notifications (migration 027)
 // ============================================================
 
-export type NotificationType = 'conversation_assigned' | 'wallet_low' | 'mention' | 'follow_up_due' | 'partner_request' | 'broadcast_paused' | 'ai_limit' | 'report_digest' | 'lead_assigned' | 'ab_test';
+export type NotificationType = 'conversation_assigned' | 'wallet_low' | 'mention' | 'follow_up_due' | 'partner_request' | 'broadcast_paused' | 'ai_limit' | 'report_digest' | 'lead_assigned' | 'ab_test' | 'advisor';
 
 export interface Notification {
   id: string;

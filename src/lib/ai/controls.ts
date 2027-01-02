@@ -22,6 +22,7 @@ export const AI_FEATURES = [
   'voice',
   'help',
   'setup_check',
+  'advisor',
 ] as const
 export type AiFeature = (typeof AI_FEATURES)[number]
 
