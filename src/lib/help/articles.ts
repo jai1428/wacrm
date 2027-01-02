@@ -367,7 +367,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
       {
         heading: 'Digests (owners and admins)',
         paragraphs: [
-          'Digests send the numbers to your team every day, week or month at the time you choose: yesterday, the 7 days up to yesterday, or last month, each compared with the period before. Owners and admins get the business numbers, the team and anything that needs attention (an empty wallet, undelivered messages, failing automations); agents get only their own numbers.',
+          'Digests send the numbers to your team every day, week or month at the time you choose: yesterday, the 7 days up to yesterday, or last month, each compared with the period before. A daily digest sent at noon or later covers today until the send time instead, so a second daily digest makes an evening report next to the morning one. Owners and admins get the business numbers, the team and anything that needs attention (an empty wallet, undelivered messages, failing automations); agents get only their own numbers.',
           'A digest can go out as a notification (also on phones where notifications are on), by email, and on WhatsApp. WhatsApp digests are sent from your own WhatsApp number to the numbers you list, with an approved template that has 1 or 2 variables, and use your message wallet like any template. Send now sends the last finished period straight away, and History shows every send and any problem.',
           'Reports for long periods read from a daily summary that is updated every hour, so they stay quick in busy workspaces.',
         ],

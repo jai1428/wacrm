@@ -29,6 +29,8 @@ export interface DigestPeriod {
   to: string
   /** "Thu 31 Dec 2026", "21 – 27 Dec 2026" or "December 2026". */
   label: string
+  /** True for an evening daily digest: today so far, not a finished day, so no change figures. */
+  partial?: boolean
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -51,15 +53,35 @@ function rangeLabel(from: string, to: string): string {
   return `${a.d} ${MONTHS[a.m - 1]} ${a.y} – ${b.d} ${MONTHS[b.m - 1]} ${b.y}`
 }
 
+/** The hour (0–23) at `at` in a time zone. */
+export function hourIn(timeZone: string, at: Date): number {
+  try {
+    const h = new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', hourCycle: 'h23' }).format(at)
+    return Number(h) % 24
+  } catch {
+    return at.getUTCHours()
+  }
+}
+
+/** Daily digests sent at this hour or later cover today so far. */
+export const EVENING_FROM_HOUR = 12
+
 /**
- * The finished period a digest sent at `at` covers, in the digest's
- * time zone: yesterday (daily), the 7 days up to yesterday (weekly) or
- * the previous calendar month (monthly).
+ * The period a digest sent at `at` covers, in the digest's time zone:
+ * daily - yesterday when sent before noon, today until the send time
+ * when sent at noon or later (an evening report); weekly - the 7 days
+ * up to yesterday; monthly - the previous calendar month.
  */
 export function digestPeriod(frequency: DigestFrequency, at: Date, timeZone: string): DigestPeriod {
   const today = todayIn(timeZone, at)
   const yesterday = addDays(today, -1)
-  if (frequency === 'daily') return { from: yesterday, to: yesterday, label: dayLabel(yesterday) }
+  if (frequency === 'daily') {
+    const hour = hourIn(timeZone, at)
+    if (hour >= EVENING_FROM_HOUR) {
+      return { from: today, to: today, label: `${dayLabel(today)}, until ${String(hour).padStart(2, '0')}:00`, partial: true }
+    }
+    return { from: yesterday, to: yesterday, label: dayLabel(yesterday) }
+  }
   if (frequency === 'weekly') {
     const from = addDays(today, -7)
     return { from, to: yesterday, label: rangeLabel(from, yesterday) }
@@ -161,23 +183,25 @@ function line(label: string, value: string, a?: number, b?: number, higherIsBett
   return { label, value, change: c, worse: pct != null && pct !== 0 && (pct > 0) !== higherIsBetter }
 }
 
-function businessSection(b: BusinessReport): DigestSection {
+function businessSection(b: BusinessReport, partial = false): DigestSection {
   const c = b.current
   const p = b.previous
+  // Today so far against a whole earlier day would mislead, so no change figures.
+  const was = (v: number | undefined) => (partial ? undefined : v)
   const money = (v: number) => formatMoney(v, b.currency)
   const adMoney = (v: number) => formatMoney(v, b.adCurrency ?? b.currency)
   const replied = percent(c.replied, c.leads)
   const cpl = costPer(c.adSpend, c.adLeads)
   const prevCpl = costPer(p.adSpend, p.adLeads)
   const lines: DigestLine[] = [
-    line('New leads', count(c.leads), c.leads, p.leads),
+    line('New leads', count(c.leads), c.leads, was(p.leads)),
     line('Replied to', replied == null ? '–' : `${replied}%`),
-    line('Deals won', count(c.dealsWon), c.dealsWon, p.dealsWon),
-    line('Revenue won', money(c.revenue), c.revenue, p.revenue),
+    line('Deals won', count(c.dealsWon), c.dealsWon, was(p.dealsWon)),
+    line('Revenue won', money(c.revenue), c.revenue, was(p.revenue)),
   ]
   if (c.adSpend > 0 || p.adSpend > 0) {
-    lines.push(line('Ad spend', adMoney(c.adSpend), c.adSpend, p.adSpend, false))
-    lines.push(line('Cost per ad lead', cpl == null ? '–' : adMoney(cpl), cpl ?? undefined, prevCpl ?? undefined, false))
+    lines.push(line('Ad spend', adMoney(c.adSpend), c.adSpend, was(p.adSpend), false))
+    lines.push(line('Cost per ad lead', cpl == null ? '–' : adMoney(cpl), cpl ?? undefined, was(prevCpl ?? undefined), false))
   }
   if (b.openPipeline.deals > 0) lines.push(line('Open pipeline', `${money(b.openPipeline.value)} in ${count(b.openPipeline.deals)} deals`))
   return { title: 'Business', lines }
@@ -265,13 +289,13 @@ export function buildDigest(input: DigestInput): DigestContent {
   const currency = input.business?.currency ?? input.team?.currency ?? 'INR'
 
   if (input.admin) {
-    if (input.business) sections.push(businessSection(input.business))
+    if (input.business) sections.push(businessSection(input.business, input.period.partial))
     if (input.team && input.team.members.length) sections.push(teamSection(input.team, currency))
     attention = digestAttention(input.health, input.team)
   } else if (input.team) {
     const me = input.team.members[0]
     if (me) {
-      sections.push(mySection(me, input.previousTeam?.members.find((m) => m.userId === me.userId) ?? null, currency))
+      sections.push(mySection(me, input.period.partial ? null : input.previousTeam?.members.find((m) => m.userId === me.userId) ?? null, currency))
       if (me.followUpsOverdue > 0) attention.push(`You have ${count(me.followUpsOverdue)} overdue follow-ups.`)
       if (me.untouched > 0) attention.push(`${count(me.untouched)} of your leads have no reply yet.`)
     }

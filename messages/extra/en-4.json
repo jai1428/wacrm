@@ -97,7 +97,8 @@
       "timeLabel": "Time",
       "timeZoneLabel": "Time zone",
       "covers": {
-        "daily": "Covers yesterday, compared with the day before.",
+        "daily": "Sent before noon: covers yesterday, compared with the day before.",
+        "dailyEvening": "Sent at noon or later: covers today until the send time (no change figures, as the day is not over). Add a second daily digest for a morning and an evening report.",
         "weekly": "Covers the 7 days up to yesterday, compared with the 7 days before.",
         "monthly": "Covers last month, compared with the month before."
       },
@@ -283,6 +284,7 @@
       "better": "Gets {times}x more replies than your average",
       "worse": "Gets fewer replies than your average",
       "average": "Gets about your average replies"
-    }
+    },
+    "failedCount": "{count, plural, one {# failed} other {# failed}}"
   }
 }

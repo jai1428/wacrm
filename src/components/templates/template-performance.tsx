@@ -107,6 +107,7 @@ export function TemplatePerformance() {
 
   const pct = useMemo(() => new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 1 }), [locale])
   const num = useMemo(() => new Intl.NumberFormat(locale), [locale])
+  const reached = scored.some((x) => x.delivered > 0)
   const money = (v: number | null) => (v === null ? '–' : formatMoney(v, 'INR'))
   const rate = (v: number | null) => (v === null ? '–' : pct.format(v))
 
@@ -117,6 +118,7 @@ export function TemplatePerformance() {
       templates: scored.length,
       sent: sum((x) => x.sent),
       delivered: sum((x) => x.delivered),
+      failed: sum((x) => x.failed),
       cost: costed.length ? costed.reduce((a, x) => a + (x.costInr ?? 0), 0) : null,
     }
   }, [scored])
@@ -162,11 +164,15 @@ export function TemplatePerformance() {
         <>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 xl:grid-cols-6">
             <Tile label={t('tile.templates')} value={num.format(totals.templates)} />
-            <Tile label={t('tile.delivered')} value={num.format(totals.delivered)} hint={t('tile.ofSent', { sent: num.format(totals.sent) })} />
-            <Tile label={t('tile.readRate')} value={rate(avg?.read ?? 0)} />
-            <Tile label={t('tile.replyRate')} value={rate(avg?.reply ?? 0)} />
-            <Tile label={t('tile.conversionRate')} value={rate(avg?.conversion ?? 0)} />
-            {showCost ? <Tile label={t('tile.cost')} value={money(totals.cost)} /> : <Tile label={t('tile.optOutRate')} value={rate(avg?.optOut ?? 0)} />}
+            <Tile
+              label={t('tile.delivered')}
+              value={num.format(totals.delivered)}
+              hint={[t('tile.ofSent', { sent: num.format(totals.sent) }), totals.failed > 0 ? t('failedCount', { count: totals.failed }) : null].filter(Boolean).join(', ')}
+            />
+            <Tile label={t('tile.readRate')} value={rate(reached ? avg?.read ?? 0 : null)} />
+            <Tile label={t('tile.replyRate')} value={rate(reached ? avg?.reply ?? 0 : null)} />
+            <Tile label={t('tile.conversionRate')} value={rate(reached ? avg?.conversion ?? 0 : null)} />
+            {showCost ? <Tile label={t('tile.cost')} value={money(totals.cost)} /> : <Tile label={t('tile.optOutRate')} value={rate(reached ? avg?.optOut ?? 0 : null)} />}
           </div>
 
           <ReportCard
@@ -222,6 +228,7 @@ export function TemplatePerformance() {
                       <TableCell className="text-right tabular-nums">{num.format(x.sent)}</TableCell>
                       <TableCell className={cn('text-right tabular-nums', x.sent > 0 && x.rates.delivery < 0.85 && 'text-status-serious')}>
                         {rate(x.sent > 0 ? x.rates.delivery : null)}
+                        {x.failed > 0 ? <div className="text-[11px] text-muted-foreground">{t('failedCount', { count: x.failed })}</div> : null}
                       </TableCell>
                       <TableCell className="text-right tabular-nums">{rate(x.delivered > 0 ? x.rates.read : null)}</TableCell>
                       <TableCell className="text-right tabular-nums">{rate(x.delivered > 0 ? x.rates.reply : null)}</TableCell>
