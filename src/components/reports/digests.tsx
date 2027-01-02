@@ -28,7 +28,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { useAuth } from '@/hooks/use-auth'
 import { fetchAccountMembers, memberLabel } from '@/lib/account/members'
 import { browserTimeZone } from '@/lib/dashboard/overview'
-import { DIGEST_FREQUENCIES, digestTemplateVariables, parsePhoneList, type DigestFrequency } from '@/lib/reports/digest'
+import { DIGEST_FREQUENCIES, digestTemplateVariables, parsePhoneList, type DigestFrequency, EVENING_FROM_HOUR } from '@/lib/reports/digest'
 import { createClient } from '@/lib/supabase/client'
 import type { AccountMember } from '@/types'
 import { cn } from '@/lib/utils'
@@ -465,7 +465,9 @@ function DigestEditor({
               ))}
             </datalist>
           </div>
-          <p className="text-xs text-muted-foreground">{t(`covers.${d.frequency}`)}</p>
+          <p className="text-xs text-muted-foreground">
+            {t(d.frequency === 'daily' && d.send_hour >= EVENING_FROM_HOUR ? 'covers.dailyEvening' : `covers.${d.frequency}`)}
+          </p>
         </fieldset>
 
         <fieldset className="space-y-2">
