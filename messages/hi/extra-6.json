@@ -398,7 +398,8 @@
       "knowledge": "नॉलेज खोज",
       "voice": "वॉइस एजेंट",
       "help": "Ask Metawox",
-      "setup_check": "कनेक्शन टेस्ट"
+      "setup_check": "कनेक्शन टेस्ट",
+      "advisor": "बिज़नेस सलाहकार"
     },
     "channel": {
       "whatsapp": "WhatsApp",
@@ -429,8 +430,7 @@
       "window": "पिछले {days} दिन",
       "loadFailed": "AI उपयोग लोड नहीं हो सका",
       "empty": "पिछले {days} दिनों में AI का कोई उपयोग नहीं।",
-      "credits": "इस्तेमाल हुए AI क्रेडिट",
-      "uses": "AI उपयोग"
+      "credits": "इस्तेमाल हुए AI क्रेडिट"
     }
   }
 }
