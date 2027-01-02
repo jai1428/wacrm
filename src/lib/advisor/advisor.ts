@@ -608,14 +608,17 @@ export function parseAdvisorReport(raw: unknown): AdvisorReport | null {
   const ids = new Set(signals.map((s) => s.id))
   const tips = (Array.isArray(r.tips) ? r.tips : [])
     .filter((t): t is Tip => !!t && typeof t === 'object' && typeof (t as Tip).signal === 'string' && ids.has((t as Tip).signal))
+  // Reads a database row, or advice the API already read (the page gets the latter).
+  const createdBy = r.created_by ?? r.createdBy
+  const skipped = r.ai_skipped ?? r.aiSkipped
   return {
     id: r.id,
-    createdAt: String(r.created_at ?? ''),
-    createdBy: typeof r.created_by === 'string' ? r.created_by : null,
-    from: String(r.period_from ?? ''),
-    to: String(r.period_to ?? ''),
+    createdAt: String(r.created_at ?? r.createdAt ?? ''),
+    createdBy: typeof createdBy === 'string' ? createdBy : null,
+    from: String(r.period_from ?? r.from ?? ''),
+    to: String(r.period_to ?? r.to ?? ''),
     ai: r.ai === true,
-    aiSkipped: (SKIPPED as readonly string[]).includes(String(r.ai_skipped)) ? (r.ai_skipped as AdvisorReport['aiSkipped']) : null,
+    aiSkipped: (SKIPPED as readonly string[]).includes(String(skipped)) ? (skipped as AdvisorReport['aiSkipped']) : null,
     summary: typeof r.summary === 'string' && r.summary ? r.summary : null,
     signals,
     tips,
