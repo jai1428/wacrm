@@ -23,6 +23,7 @@ import {
 import { cn } from '@/lib/utils'
 import { PeriodPicker } from '@/components/reports/period-picker'
 import { ReportCard, ReportError, ReportSkeleton } from '@/components/reports/report-parts'
+import { SendTimeInsights } from '@/components/templates/send-time-insights'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -299,6 +300,8 @@ export function TemplatePerformance() {
           </ReportCard>
         </>
       )}
+
+      <SendTimeInsights />
 
       <QualityHistory template={history} onClose={() => setHistory(null)} />
     </div>
