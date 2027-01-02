@@ -1,6 +1,7 @@
 {
   "AiControls": {
     "blocked": {
+      "platform_blocked": "প্ল্যাটফর্ম AI বন্ধ করেছে",
       "platform_cap": "প্ল্যাটফর্মের মাসিক সীমা শেষ",
       "feature_off": "টুল বন্ধ",
       "role": "শুধু অ্যাডমিনদের জন্য",
@@ -92,7 +93,8 @@
       "team": "টিম",
       "health": "হেলথ",
       "compare": "তুলনা",
-      "stages": "ধাপ ও কোহর্ট"
+      "stages": "ধাপ ও কোহর্ট",
+      "advisor": "পরামর্শদাতা"
     },
     "vsPrevious": "আগের {days, plural, one {# দিনের} other {# দিনের}} তুলনায়",
     "csv": "CSV",
@@ -563,10 +565,7 @@
       "pdf": "PDF",
       "pdfHint": "প্রিন্ট খোলে; Save as PDF বেছে নিন",
       "aboutSheet": "তথ্য",
-      "aboutField": "বিবরণ",
-      "aboutValue": "মান",
-      "report": "রিপোর্ট",
-      "period": "সময়কাল"
+      "aboutField": "বিবরণ"
     }
   }
 }

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { Activity, Briefcase, GitCompareArrows, Layers, TrendingUp, Users } from 'lucide-react'
+import { Activity, Briefcase, GitCompareArrows, Layers, Sparkles, TrendingUp, Users } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -12,6 +12,7 @@ import { createClient } from '@/lib/supabase/client'
 import { browserTimeZone } from '@/lib/dashboard/overview'
 import { customPeriod, periodFromParams, periodParams, todayIn, type Period } from '@/lib/reports/period'
 import { COHORT_MONTHS } from '@/lib/reports/saved'
+import { AdvisorReport } from './advisor-report'
 import { BusinessReport } from './business-report'
 import { AGAINST, CompareReport, type Against } from './compare-report'
 import { DigestsButton } from './digests'
@@ -26,8 +27,8 @@ import { ReportProvider } from './report-context'
 import { TargetsButton } from './targets'
 import { TeamReport } from './team-report'
 
-type Tab = 'business' | 'team' | 'compare' | 'stages' | 'health'
-const TABS: Tab[] = ['business', 'team', 'compare', 'stages', 'health']
+type Tab = 'business' | 'advisor' | 'team' | 'compare' | 'stages' | 'health'
+const TABS: Tab[] = ['business', 'advisor', 'team', 'compare', 'stages', 'health']
 
 /**
  * Reports (roadmap #73). Owners and admins see the business and the
@@ -124,6 +125,9 @@ export function ReportsView() {
               <TabsTrigger value="business">
                 <Briefcase className="mr-1.5 h-4 w-4" aria-hidden /> {t('tabs.business')}
               </TabsTrigger>
+              <TabsTrigger value="advisor">
+                <Sparkles className="mr-1.5 h-4 w-4" aria-hidden /> {t('tabs.advisor')}
+              </TabsTrigger>
               <TabsTrigger value="team">
                 <Users className="mr-1.5 h-4 w-4" aria-hidden /> {t('tabs.team')}
               </TabsTrigger>
@@ -139,6 +143,9 @@ export function ReportsView() {
             </TabsList>
             <TabsContent value="business" className="mt-4">
               {tab === 'business' ? <BusinessReport period={period} /> : null}
+            </TabsContent>
+            <TabsContent value="advisor" className="mt-4">
+              {tab === 'advisor' ? <AdvisorReport period={period} /> : null}
             </TabsContent>
             <TabsContent value="team" className="mt-4">
               {tab === 'team' ? <TeamReport period={period} /> : null}

@@ -40,6 +40,9 @@ const tablesWithoutDomainData = new Set([
   // A/B tests (130) only exist alongside broadcasts, which are checked.
   "broadcast_experiments",
   "experiment_holdouts",
+  // Advisor (131): advice written from reports, and its schedule. No customer data.
+  "advisor_reports",
+  "advisor_settings",
   // Security & privacy settings (098): no customer data.
   "account_security",
   // AI switches (087) are settings; insights only exist for conversations,

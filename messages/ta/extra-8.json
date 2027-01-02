@@ -102,7 +102,8 @@
       "knowledge": "அறிவுத் தேடல்",
       "voice": "குரல் முகவர்",
       "help": "Ask Metawox",
-      "setup_check": "இணைப்பு சோதனை"
+      "setup_check": "இணைப்பு சோதனை",
+      "advisor": "வணிக ஆலோசகர்"
     },
     "channel": {
       "whatsapp": "WhatsApp",
@@ -211,7 +212,8 @@
       "team": "குழு",
       "health": "நலம்",
       "compare": "ஒப்பீடு",
-      "stages": "நிலைகள் & கோஹார்ட்"
+      "stages": "நிலைகள் & கோஹார்ட்",
+      "advisor": "ஆலோசகர்"
     },
     "vsPrevious": "முந்தைய {days, plural, one {# நாளுடன்} other {# நாட்களுடன்}} ஒப்பிடுகையில்",
     "csv": "CSV",
@@ -445,8 +447,7 @@
     },
     "trend": {
       "title": "போக்கு",
-      "descriptionDay": "இந்தக் காலத்தில் நாள் வாரியாக.",
-      "descriptionWeek": "இந்தக் காலத்தில் வாரம் வாரியாக."
+      "descriptionDay": "இந்தக் காலத்தில் நாள் வாரியாக."
     }
   }
 }

@@ -227,7 +227,8 @@
       "knowledge": "నాలెడ్జ్ శోధన",
       "voice": "వాయిస్ ఏజెంట్",
       "help": "Ask Metawox",
-      "setup_check": "కనెక్షన్ పరీక్ష"
+      "setup_check": "కనెక్షన్ పరీక్ష",
+      "advisor": "వ్యాపార సలహాదారు"
     },
     "channel": {
       "whatsapp": "WhatsApp",
@@ -336,7 +337,8 @@
       "team": "టీమ్",
       "health": "హెల్త్",
       "compare": "పోలిక",
-      "stages": "దశలు & కోహార్ట్‌లు"
+      "stages": "దశలు & కోహార్ట్‌లు",
+      "advisor": "సలహాదారు"
     },
     "vsPrevious": "గత {days, plural, one {# రోజుతో} other {# రోజులతో}} పోలిస్తే",
     "csv": "CSV",
@@ -433,10 +435,7 @@
         "leads": "లీడ్‌లు",
         "costPerLead": "ఒక్కో లీడ్‌కు",
         "noLeads": "లీడ్‌లు లేవు",
-        "dealsWon": "గెలిచిన డీల్‌లు",
-        "costPerSale": "ఒక్కో అమ్మకానికి",
-        "revenue": "ఆదాయం",
-        "return": "రాబడి"
+        "dealsWon": "గెలిచిన డీల్‌లు"
       }
     }
   }

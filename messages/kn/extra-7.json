@@ -225,7 +225,8 @@
       "knowledge": "ಜ್ಞಾನ ಹುಡುಕಾಟ",
       "voice": "ಧ್ವನಿ ಏಜೆಂಟ್",
       "help": "Ask Metawox",
-      "setup_check": "ಸಂಪರ್ಕ ಪರೀಕ್ಷೆ"
+      "setup_check": "ಸಂಪರ್ಕ ಪರೀಕ್ಷೆ",
+      "advisor": "ವ್ಯಾಪಾರ ಸಲಹೆಗಾರ"
     },
     "channel": {
       "whatsapp": "WhatsApp",
@@ -334,7 +335,8 @@
       "team": "ತಂಡ",
       "health": "ಆರೋಗ್ಯ",
       "compare": "ಹೋಲಿಕೆ",
-      "stages": "ಹಂತಗಳು ಮತ್ತು ಕೋಹಾರ್ಟ್‌ಗಳು"
+      "stages": "ಹಂತಗಳು ಮತ್ತು ಕೋಹಾರ್ಟ್‌ಗಳು",
+      "advisor": "ಸಲಹೆಗಾರ"
     },
     "vsPrevious": "ಹಿಂದಿನ {days, plural, one {# ದಿನಕ್ಕೆ} other {# ದಿನಗಳಿಗೆ}} ಹೋಲಿಸಿದರೆ",
     "csv": "CSV",
@@ -435,9 +437,6 @@
         "costPerSale": "ಪ್ರತಿ ಮಾರಾಟಕ್ಕೆ",
         "revenue": "ಆದಾಯ",
         "return": "ಲಾಭ"
-      },
-      "pipeline": {
-        "title": "ಹಂತವಾರು ತೆರೆದ ಪೈಪ್‌ಲೈನ್"
       }
     }
   }

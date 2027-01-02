@@ -341,7 +341,8 @@
       "knowledge": "નોલેજ શોધ",
       "voice": "વોઇસ એજન્ટ",
       "help": "Ask Metawox",
-      "setup_check": "કનેક્શન ટેસ્ટ"
+      "setup_check": "કનેક્શન ટેસ્ટ",
+      "advisor": "બિઝનેસ સલાહકાર"
     },
     "channel": {
       "whatsapp": "WhatsApp",
@@ -450,9 +451,8 @@
       "team": "ટીમ",
       "health": "હેલ્થ",
       "compare": "સરખામણી",
-      "stages": "તબક્કા અને કોહોર્ટ"
-    },
-    "vsPrevious": "પાછલા {days, plural, one {# દિવસની} other {# દિવસોની}} સરખામણીમાં",
-    "csv": "CSV"
+      "stages": "તબક્કા અને કોહોર્ટ",
+      "advisor": "સલાહકાર"
+    }
   }
 }

@@ -330,7 +330,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
     slug: 'reports',
     title: 'Reports for owners, managers and agents',
     category: 'Sales',
-    summary: 'See leads, sales, spend and each teammate\'s work for any period, and download every table as CSV.',
+    summary: 'See leads, sales, spend and each teammate\'s work for any period, get AI advice on what to do next, and download every table as CSV.',
     sections: [
       {
         paragraphs: [
@@ -350,6 +350,14 @@ export const HELP_ARTICLES: HelpArticle[] = [
           'The trend chart shows new leads, replies, deals won, revenue, ad spend or customer messages day by day (week by week for periods over two months).',
           'Click a number to see the exact contacts or deals behind it, with a link to each chat and a CSV download: funnel steps, a lead source, a campaign, deals won, untouched leads and overdue follow-ups (overall or for one teammate).',
           'Owners and admins press Targets to set monthly targets: new leads, deals won and revenue for the workspace, and deals won and revenue for each teammate. Progress shows under the numbers, scaled to the period you pick. Teammates see the workspace targets and their own. Changes are recorded in the activity log.',
+        ],
+      },
+      {
+        heading: 'AI business advisor (owners and admins)',
+        paragraphs: [
+          `Open the Advisor tab and press Write advice. ${BRAND.name} reads the period's leads, replies, team, lead sources, ad campaigns, templates, pipeline stages and wallets, works out what needs attention (leads with no reply, overdue follow-ups, a campaign that costs far more per lead, a template that loses replies, a stage where deals are lost) and what is working, and your AI explains the most important ones in plain words. Each tip shows the numbers behind it and a button to act on it.`,
+          'Writing advice uses a few AI credits from the AI wallet (or your own AI key). If AI is not set up or the wallet is empty, you still get the quick checks from your numbers. AI never makes up numbers: it only uses what the reports show.',
+          'Ask about your numbers answers questions in any language, Hinglish too, from the numbers behind the latest advice. Switch on Weekly advice to have it written every week for the last 7 days on the day and time you pick; owners and admins get a notification.',
         ],
       },
       {

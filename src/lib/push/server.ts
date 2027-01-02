@@ -93,6 +93,8 @@ export async function deliverPush(db: SupabaseClient, kind: 'notification' | 'me
           ? `/inbox?c=${n.conversation_id}`
           : n.type === 'report_digest'
             ? '/reports'
+            : n.type === 'advisor'
+              ? '/reports?tab=advisor'
             : n.type === 'ab_test' || n.type === 'broadcast_paused'
               ? '/broadcasts'
             : n.type === 'lead_assigned' && n.contact_id
