@@ -280,7 +280,7 @@ export interface Conversation {
 // Notifications (migration 027)
 // ============================================================
 
-export type NotificationType = 'conversation_assigned' | 'wallet_low' | 'mention' | 'follow_up_due' | 'partner_request' | 'broadcast_paused' | 'ai_limit' | 'report_digest' | 'lead_assigned';
+export type NotificationType = 'conversation_assigned' | 'wallet_low' | 'mention' | 'follow_up_due' | 'partner_request' | 'broadcast_paused' | 'ai_limit' | 'report_digest' | 'lead_assigned' | 'ab_test';
 
 export interface Notification {
   id: string;
@@ -527,6 +527,9 @@ export interface Broadcast {
   /** 'server': sent by Metawox's servers, can be scheduled (migration 128). */
   send_mode?: 'browser' | 'server';
   header_media_url?: string | null;
+  /** A/B test this broadcast belongs to (roadmap #77): 'A'..'D', or 'rest' for the winner's send to everyone else. */
+  experiment_id?: string | null;
+  variant_label?: 'A' | 'B' | 'C' | 'D' | 'rest' | null;
   created_at: string;
 }
 

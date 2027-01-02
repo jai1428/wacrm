@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { notificationsAccountFilter } from "@/lib/notifications/unread-count";
 import type { Notification } from "@/types";
-import { AtSign, Bell, CalendarClock, CheckCheck, Gauge, Handshake, Loader2, PauseCircle, TrendingUp, UserPlus, Wallet } from "lucide-react";
+import { AtSign, Bell, CalendarClock, CheckCheck, Gauge, FlaskConical, Handshake, Loader2, PauseCircle, TrendingUp, UserPlus, Wallet } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -26,6 +26,7 @@ const TYPE_ICON: Record<Notification["type"], typeof Bell> = {
   broadcast_paused: PauseCircle,
   ai_limit: Gauge,
   report_digest: TrendingUp,
+  ab_test: FlaskConical,
   lead_assigned: UserPlus,
 };
 
@@ -157,7 +158,7 @@ export default function NotificationsPage() {
         router.push('/wallet');
       } else if (n.type === 'partner_request') {
         router.push('/settings?tab=privacy');
-      } else if (n.type === 'broadcast_paused') {
+      } else if (n.type === 'broadcast_paused' || n.type === 'ab_test') {
         router.push('/broadcasts');
       } else if (n.type === 'ai_limit') {
         router.push('/agents?tab=usage');
