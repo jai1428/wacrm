@@ -149,6 +149,9 @@
         "failed": "Failed",
         "skipped": "Skipped"
       }
+    },
+    "tabs": {
+      "advisor": "Advisor"
     }
   },
   "LeadOwner": {
@@ -455,5 +458,206 @@
     "bannerSending": "Version {label} won and is going to everyone else{by, select, auto { (picked automatically)} other {}}.",
     "bannerCancelled": "This test was cancelled. Nobody else will get it.",
     "openRest": "Open the send to everyone else"
+  },
+  "AiControls": {
+    "feature": {
+      "advisor": "Business advisor"
+    }
+  },
+  "Advisor": {
+    "title": "AI business advisor",
+    "description": "Plain advice written from your own numbers, with the numbers behind each tip and a link to act on it.",
+    "write": "Write advice",
+    "rewrite": "Write fresh advice",
+    "writing": "Reading your numbers…",
+    "writeHint": "Covers {period}. Uses a few AI credits.",
+    "writtenAt": "Written {when} for {from} – {to}",
+    "weeklyBadge": "Weekly",
+    "otherPeriod": "This advice covers {from} – {to}. Write fresh advice to cover the period picked above.",
+    "emptyTitle": "No advice yet",
+    "emptyBody": "Metawox reads your leads, replies, team, templates, pipeline and wallets, then tells you what to fix first and what to do more of.",
+    "summary": "How it went",
+    "tipsTitle": "What to do next",
+    "nothing": "Nothing needs attention right now. Keep replying fast and check back next week.",
+    "theNumbers": "The numbers: {finding}",
+    "otherFindings": "{count, plural, one {# more finding} other {# more findings}}",
+    "quickOnly": "These are quick checks from your numbers. AI didn't write advice this time.",
+    "skipped": {
+      "no_ai": "AI isn't set up for this workspace, so only quick checks were made.",
+      "no_balance": "The AI wallet is empty, so only quick checks were made.",
+      "blocked": "An AI limit stopped the advice, so only quick checks were made.",
+      "failed": "AI couldn't write advice this time, so only quick checks were made. Try again in a few minutes."
+    },
+    "fixAi": {
+      "no_ai": "Set up AI",
+      "no_balance": "Top up AI wallet",
+      "blocked": "See AI limits",
+      "failed": "Try again"
+    },
+    "aiNotReady": {
+      "no_ai": "AI isn't set up yet. You'll still get quick checks from your numbers.",
+      "no_balance": "The AI wallet is empty. You'll still get quick checks from your numbers."
+    },
+    "severity": {
+      "high": "Act now",
+      "medium": "Worth a look",
+      "good": "Working well"
+    },
+    "tooSoon": "Advice was just written. Try again in a couple of minutes.",
+    "writeFailed": "Couldn't write advice. Try again.",
+    "loadFailed": "Couldn't load the advisor. Refresh the page to try again.",
+    "ask": {
+      "title": "Ask about your numbers",
+      "description": "Ask in any language, Hinglish too. Answers come only from the numbers behind this advice.",
+      "placeholder": "Which source brings the most deals?",
+      "send": "Ask",
+      "thinking": "Thinking…",
+      "examples": {
+        "source": "Which lead source brings the most deals?",
+        "team": "Who on the team replies slowest?",
+        "hinglish": "Kaunsa template sabse achha chal raha hai?"
+      },
+      "needAdvice": "Write advice first, then ask about the numbers behind it.",
+      "failed": "Couldn't answer that. Try again.",
+      "errors": {
+        "no_ai": "AI isn't set up for this workspace.",
+        "no_balance": "The AI wallet is empty. Top it up to ask questions.",
+        "blocked": "An AI limit stopped this question.",
+        "no_advice": "Write advice first, then ask about the numbers behind it."
+      },
+      "you": "You",
+      "advisor": "Advisor"
+    },
+    "weekly": {
+      "title": "Weekly advice",
+      "description": "Metawox writes advice on the last 7 days and notifies owners and admins. Each week uses a few AI credits.",
+      "switch": "Write advice every week",
+      "day": "Day",
+      "time": "Time",
+      "next": "Next: {when}",
+      "saved": "Weekly advice saved",
+      "saveFailed": "Couldn't save. Try again."
+    },
+    "weekday": {
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday",
+      "7": "Sunday"
+    },
+    "signal": {
+      "number_problem": {
+        "title": "WhatsApp number needs attention ({status})",
+        "hint": "Messages can't go out properly until the number is fixed.",
+        "action": "Open WhatsApp settings"
+      },
+      "message_wallet_low": {
+        "title": "{days, plural, =0 {Message wallet is empty} one {Message wallet lasts about # more day} other {Message wallet lasts about # more days}}",
+        "hint": "Template messages and broadcasts stop when it runs out.",
+        "action": "Top up"
+      },
+      "ai_wallet_low": {
+        "title": "{days, plural, =0 {AI wallet is almost empty} one {AI wallet lasts about # more day} other {AI wallet lasts about # more days}}",
+        "hint": "AI replies and insights stop when it runs out.",
+        "action": "Top up"
+      },
+      "messages_failing": {
+        "title": "{failed, plural, one {# message wasn't delivered} other {# messages weren't delivered}} ({share}% of sent)",
+        "hint": "Most common reason: {reason}",
+        "action": "See message health"
+      },
+      "untouched_leads": {
+        "title": "{count, plural, one {# lead has had no reply} other {# leads have had no reply}}",
+        "hint": "Leads answered in the first hour buy far more often. Reply to these first.",
+        "action": "Open waiting chats"
+      },
+      "unassigned_leads": {
+        "title": "{count, plural, one {# lead has no one assigned} other {# leads have no one assigned}}",
+        "hint": "Assign them or turn on routing so every lead has an owner.",
+        "action": "Open unassigned chats"
+      },
+      "overdue_follow_ups": {
+        "title": "{count, plural, one {# follow-up is overdue} other {# follow-ups are overdue}}",
+        "hint": "Call or message these people today before they go cold.",
+        "action": "See the team"
+      },
+      "slow_replies": {
+        "title": "{name} replies in about {minutes} min (target {target} min)",
+        "hint": "Share the load or use quick replies to answer faster.",
+        "action": "See the team"
+      },
+      "low_reply_rate": {
+        "title": "Only {rate}% of new leads got a reply ({missed} missed)",
+        "hint": "Set up an auto-reply or routing so no lead waits.",
+        "action": "Open waiting chats"
+      },
+      "leads_down": {
+        "title": "New leads fell {change}% ({before} → {now})",
+        "hint": "Check your ads, forms and links for anything that stopped.",
+        "action": "Compare periods"
+      },
+      "revenue_down": {
+        "title": "Revenue won fell {change}% ({before} → {now})",
+        "hint": "Look at open deals and follow up on the biggest ones.",
+        "action": "Compare periods"
+      },
+      "costly_campaign": {
+        "title": "{name}: {spend} spent for {leads, plural, =0 {no leads} one {# lead} other {# leads}} ({cpl} a lead, average {average})",
+        "hint": "Pause it or move budget to campaigns that bring cheaper leads.",
+        "action": "Open ads"
+      },
+      "quiet_source": {
+        "title": "{source} brought {leads} leads but no deals",
+        "hint": "Check the lead quality, the first reply and the follow-up for this source.",
+        "action": "See sources"
+      },
+      "template_weak": {
+        "title": "{name} gets {reply}% replies; {best} gets {bestReply}%",
+        "hint": "Reuse what works in {best} or stop sending {name}.",
+        "action": "See templates"
+      },
+      "template_opt_outs": {
+        "title": "{name} made {optOuts} people opt out ({rate}%)",
+        "hint": "High opt-outs can lower your number's quality. Send it to fewer, better-matched people.",
+        "action": "See templates"
+      },
+      "stage_leak": {
+        "title": "{pipeline}: most deals are lost at {stage} ({lost} lost)",
+        "hint": "Find out why deals drop here and fix that step.",
+        "action": "See stages"
+      },
+      "stage_slow": {
+        "title": "{pipeline}: deals wait {days} days at {stage} ({open} open, {value})",
+        "hint": "Follow up on deals stuck here.",
+        "action": "Open pipeline"
+      },
+      "automations_failing": {
+        "title": "{failed, plural, one {# automation run failed} other {# automation runs failed}}",
+        "hint": "Open the automation to see what went wrong and fix it.",
+        "action": "Open automations"
+      },
+      "best_source": {
+        "title": "{source} turns {rate}% of leads into deals ({revenue})",
+        "hint": "Put more effort and budget into this source.",
+        "action": "See sources"
+      },
+      "best_template": {
+        "title": "{name} works best: {reply}% replies",
+        "hint": "Use it as the model for your next templates.",
+        "action": "See templates"
+      },
+      "leads_up": {
+        "title": "New leads up {change}% ({before} → {now})",
+        "hint": "Make sure the team keeps up with replies.",
+        "action": "Compare periods"
+      },
+      "revenue_up": {
+        "title": "Revenue won up {change}% ({before} → {now})",
+        "hint": "Find what worked this period and do more of it.",
+        "action": "Compare periods"
+      }
+    }
   }
 }
