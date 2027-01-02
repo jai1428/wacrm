@@ -7,6 +7,7 @@
 
 import { deflateSync } from 'node:zlib'
 
+import { fitLogo, type JpegImage } from './logo'
 import type { TrueType } from './ttf'
 
 const PAGE_W = 595.28
@@ -49,6 +50,7 @@ export class PdfWriter {
   private current = 0
   private used = new Map<number, number>()
   private readonly font: TrueType | null
+  private img: JpegImage | null = null
 
   constructor(font: TrueType | null) {
     this.font = font
@@ -127,6 +129,12 @@ export class PdfWriter {
     this.ops.push(`${fmt(gray)} g ${fmt(x)} ${fmt(PAGE_H - top - h)} ${fmt(w)} ${fmt(h)} re f`)
   }
 
+  /** A JPEG with its top-left at (x, top), drawn w × h points. One image per document (the logo). */
+  image(x: number, top: number, w: number, h: number, img: JpegImage) {
+    this.img = img
+    this.ops.push(`q ${fmt(w)} 0 0 ${fmt(h)} ${fmt(x)} ${fmt(PAGE_H - top - h)} cm /Im1 Do Q`)
+  }
+
   /** Splits text into lines no wider than `maxWidth`. */
   wrap(text: string, maxWidth: number, size = 10): string[] {
     const out: string[] = []
@@ -202,11 +210,24 @@ export class PdfWriter {
     } else {
       fontObj = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>')
     }
+    let imageRes = ''
+    if (this.img) {
+      const im = this.img
+      const head = new TextEncoder().encode(
+        `<< /Type /XObject /Subtype /Image /Width ${im.width} /Height ${im.height} /ColorSpace /${im.components === 1 ? 'DeviceGray' : 'DeviceRGB'} /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.bytes.length} >>\nstream\n`,
+      )
+      const tail = new TextEncoder().encode('\nendstream')
+      const out = new Uint8Array(head.length + im.bytes.length + tail.length)
+      out.set(head)
+      out.set(im.bytes, head.length)
+      out.set(tail, head.length + im.bytes.length)
+      imageRes = ` /XObject << /Im1 ${add(out)} 0 R >>`
+    }
     const pageRefs: number[] = []
     for (const ops of this.pages) {
       const content = add(stream('', deflate(ops.join('\n'))))
       pageRefs.push(
-        add(`<< /Type /Page /Parent ${pagesObj} 0 R /MediaBox [0 0 ${PAGE_W} ${PAGE_H}] /Resources << /Font << /F1 ${fontObj} 0 R >> >> /Contents ${content} 0 R >>`),
+        add(`<< /Type /Page /Parent ${pagesObj} 0 R /MediaBox [0 0 ${PAGE_W} ${PAGE_H}] /Resources << /Font << /F1 ${fontObj} 0 R >>${imageRes} >> /Contents ${content} 0 R >>`),
       )
     }
     objects[catalog - 1] = `<< /Type /Catalog /Pages ${pagesObj} 0 R >>`
@@ -259,6 +280,8 @@ export interface PdfQuote {
   heading: string
   number: string
   business: { name: string | null; lines: string[] }
+  /** The workspace logo, top left. */
+  logo?: JpegImage | null
   customer: { lines: string[] }
   meta: [string, string][]
   subject: string | null
@@ -277,12 +300,18 @@ export function renderQuotePdf(q: PdfQuote, font: TrueType | null): Uint8Array {
   const bottom = PAGE_H - 56
   let y = MARGIN
 
-  // Business on the left, the quotation's number and dates on the right.
+  // Logo and business on the left, the quotation's number and dates on the right.
+  let ly = y
+  if (q.logo) {
+    const { w, h } = fitLogo(q.logo.width, q.logo.height, 170, 48)
+    pdf.image(MARGIN, y, w, h, q.logo)
+    ly += h + 10
+  }
   if (q.business.name) {
-    pdf.text(MARGIN, y, q.business.name, { size: 16, bold: true })
+    pdf.text(MARGIN, ly, q.business.name, { size: q.logo ? 13 : 16, bold: true })
+    ly += q.logo ? 19 : 24
   }
   pdf.text(right, y, q.heading, { size: 18, bold: true, align: 'right', gray: 0.25 })
-  let ly = y + (q.business.name ? 24 : 0)
   for (const l of q.business.lines) {
     for (const w of pdf.wrap(l, 280, 9)) {
       pdf.text(MARGIN, ly, w, { size: 9, gray: 0.3 })
