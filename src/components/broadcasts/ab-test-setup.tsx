@@ -183,9 +183,11 @@ export function AbTestSetup({
             </div>
           </div>
 
-          <p className="text-xs text-muted-foreground">
-            {t('split', { each: num.format(each), versions, rest: num.format(restCount) })}
-          </p>
+          {versions >= 2 ? (
+            <p className="text-xs text-muted-foreground">
+              {t('split', { each: num.format(each), versions, rest: num.format(restCount) })}
+            </p>
+          ) : null}
           {versions < 2 ? <p className="text-xs text-status-serious">{t('needTwo')}</p> : null}
           {versions >= 2 && each < MIN_PER_VERSION ? (
             <p className="text-xs text-status-serious">{t('small', { min: MIN_PER_VERSION })}</p>
