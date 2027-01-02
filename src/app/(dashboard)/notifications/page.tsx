@@ -26,6 +26,7 @@ const TYPE_ICON: Record<Notification["type"], typeof Bell> = {
   broadcast_paused: PauseCircle,
   ai_limit: Gauge,
   report_digest: TrendingUp,
+  lead_assigned: UserPlus,
 };
 
 export default function NotificationsPage() {
@@ -162,6 +163,8 @@ export default function NotificationsPage() {
         router.push('/agents?tab=usage');
       } else if (n.type === 'report_digest') {
         router.push('/reports');
+      } else if (n.type === 'lead_assigned' && n.contact_id) {
+        router.push(`/contacts?contact=${n.contact_id}`);
       } else if (n.conversation_id) {
         router.push(`/inbox?c=${n.conversation_id}`);
       }
