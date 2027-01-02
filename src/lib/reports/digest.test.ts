@@ -36,8 +36,25 @@ describe('digest periods', () => {
   })
 
   it('uses the digest time zone', () => {
-    // Still 31 Dec in New York.
-    expect(digestPeriod('daily', at, 'America/New_York').from).toBe('2026-12-30')
+    // 12:00 UTC on 1 Jan: 07:00 in New York (yesterday), 17:30 in India (today so far).
+    const noonUtc = new Date('2027-01-01T12:00:00Z')
+    expect(digestPeriod('daily', noonUtc, 'America/New_York')).toEqual({ from: '2026-12-31', to: '2026-12-31', label: 'Thu 31 Dec 2026' })
+    expect(digestPeriod('daily', noonUtc, 'Asia/Kolkata').from).toBe('2027-01-01')
+  })
+
+  it('covers today so far when a daily digest goes out in the evening', () => {
+    // 19:00 in India on 1 Jan 2027
+    const evening = new Date('2027-01-01T13:30:00Z')
+    expect(digestPeriod('daily', evening, 'Asia/Kolkata')).toEqual({
+      from: '2027-01-01',
+      to: '2027-01-01',
+      label: 'Fri 1 Jan 2027, until 19:00',
+      partial: true,
+    })
+    // 11:00 is still a morning digest.
+    expect(digestPeriod('daily', new Date('2027-01-01T05:30:00Z'), 'Asia/Kolkata').partial).toBeUndefined()
+    // Weekly and monthly digests are not affected.
+    expect(digestPeriod('weekly', evening, 'Asia/Kolkata').partial).toBeUndefined()
   })
 
   it('labels weeks across months and years', () => {
@@ -53,6 +70,13 @@ describe('digest periods', () => {
 })
 
 describe('digest content', () => {
+  it('shows no change figures for today so far', () => {
+    const d = buildDigest({ name: 'Evening report', workspace: 'Acme', period: { from: '2027-01-01', to: '2027-01-01', label: 'Fri 1 Jan 2027, until 19:00', partial: true }, admin: true, business, team })
+    expect(d.title).toBe('Evening report: Fri 1 Jan 2027, until 19:00')
+    expect(d.sections[0].lines.every((l) => l.change === '')).toBe(true)
+    expect(d.sections[0].lines[0]).toMatchObject({ label: 'New leads', value: '12' })
+  })
+
   it('gives owners the business, team and warnings', () => {
     const health = parseHealth({
       wallets: { message: { balance: 0, used30d: 300 }, ai: { topupCredits: 100, planCredits: 0, used30d: 900 } },
