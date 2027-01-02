@@ -150,7 +150,8 @@
     "composer": {
       "reopenHint": "તમારું રીઓપન ટેમ્પ્લેટ મોકલો જેથી ગ્રાહક જવાબ આપી ચેટ ચાલુ રાખી શકે",
       "reopen": "ચેટ ફરી ખોલો",
-      "form": "WhatsApp ફોર્મ"
+      "form": "WhatsApp ફોર્મ",
+      "product": "પ્રોડક્ટ"
     },
     "signup": {
       "industry": "તમારો ઉદ્યોગ",
@@ -330,7 +331,8 @@
     "openComments": "{count} ખુલ્લી {count, plural, =1 {કોમેન્ટ} other {કોમેન્ટ}}",
     "calls": "કૉલ",
     "insights": "સોશિયલ ઇનસાઇટ્સ",
-    "reports": "રિપોર્ટ"
+    "reports": "રિપોર્ટ",
+    "products": "પ્રોડક્ટ"
   },
   "Partner": {
     "title": "ક્લાયન્ટ",
