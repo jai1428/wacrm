@@ -287,6 +287,17 @@ describe('parseAdvisorReport', () => {
   })
 })
 
+describe('parseAdvisorReport round trip', () => {
+  it('reads advice the API already read, as the page gets it', () => {
+    const first = parseAdvisorReport({
+      id: 'r1', created_at: '2027-01-02T10:00:00Z', created_by: 'u1', period_from: '2026-12-04', period_to: '2027-01-02', ai: false, ai_skipped: 'no_balance',
+      summary: null, signals: [], tips: [],
+    })
+    expect(parseAdvisorReport(JSON.parse(JSON.stringify(first)))).toEqual(first)
+    expect(first).toMatchObject({ createdAt: '2027-01-02T10:00:00Z', createdBy: 'u1', from: '2026-12-04', to: '2027-01-02', aiSkipped: 'no_balance' })
+  })
+})
+
 describe('sourceName', () => {
   it('turns source keys into words', () => {
     expect(sourceName('facebook_lead_form')).toBe('Facebook lead form')
