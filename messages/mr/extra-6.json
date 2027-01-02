@@ -1,5 +1,7 @@
 {
   "ChannelsCard": {
+    "colChannel": "चॅनल",
+    "colChats": "चॅट",
     "colNew": "नवीन",
     "colMessages": "मेसेज आले / पाठवले",
     "colReplied": "उत्तर दिले",
@@ -415,8 +417,7 @@
       "instagram": "Instagram",
       "messenger": "Messenger",
       "facebook": "Facebook",
-      "web_chat": "वेबसाइट चॅट",
-      "whatsapp_call": "WhatsApp कॉल"
+      "web_chat": "वेबसाइट चॅट"
     }
   }
 }
