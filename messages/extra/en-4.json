@@ -149,5 +149,20 @@
         "skipped": "Skipped"
       }
     }
+  },
+  "LeadOwner": {
+    "label": "Lead owner",
+    "none": "No owner",
+    "mine": "My leads",
+    "you": "you",
+    "allOwners": "All owners",
+    "filterLabel": "Lead owner",
+    "formerTeammate": "Former teammate",
+    "saved": "Lead owner updated",
+    "saveFailed": "The lead owner could not be changed.",
+    "agentHint": "You can take a lead with no owner, or hand back your own.",
+    "routingToggle": "Give new leads an owner",
+    "routingHint": "Leads from Meta lead forms, webhooks, links and new chats get a lead owner from this rotation, even when nobody is online, and the owner gets a notification. A chat from a lead with an owner goes to that owner.",
+    "routingNeedsOn": "Turn on automatic assignment above for this to work."
   }
 }

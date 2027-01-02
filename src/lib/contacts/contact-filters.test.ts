@@ -136,4 +136,15 @@ describe('channel filter', () => {
     expect(filterRpcParams({}).p_channel).toBeNull()
     expect(describeFilters({ channel: 'whatsapp' })).toEqual(['Channel: WhatsApp'])
   })
+
+  it('filters by lead owner', () => {
+    const id = '00000000-0000-0000-0000-00000000000b'
+    expect(normalizeFilters({ owner: id })).toEqual({ owner: id })
+    expect(normalizeFilters({ owner: 'none' })).toEqual({ owner: 'none' })
+    expect(normalizeFilters({ owner: 'me' })).toEqual({})
+    expect(filterRpcParams({ owner: id }).p_owner).toBe(id)
+    expect(filterRpcParams({}).p_owner).toBeNull()
+    expect(describeFilters({ owner: 'none' })).toEqual(['No lead owner'])
+    expect(describeFilters({ owner: id }, { members: new Map([[id, 'Richa']]) })).toEqual(['Lead owner: Richa'])
+  })
 })

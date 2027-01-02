@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { followUpBucket, followUpPresets, leadSourceLabel, toLocalInput } from '@/lib/leads/leads';
 import type { Contact, LeadDisposition } from '@/types';
+import { LeadOwnerSelect } from './lead-owner';
 
 export const DISPOSITION_DOT: Record<string, string> = {
   blue: 'bg-sky-500',
@@ -27,7 +28,8 @@ export const DISPOSITION_DOT: Record<string, string> = {
 export type LeadFields = Pick<
   Contact,
   'id' | 'disposition_id' | 'next_follow_up_at' | 'follow_up_note' | 'first_touched_at' | 'last_touched_at' | 'lead_source' | 'created_at'
->;
+> &
+  Partial<Pick<Contact, 'assigned_to'>>;
 
 let cache: { accountId: string; list: LeadDisposition[] } | null = null;
 
@@ -172,6 +174,8 @@ export function LeadPanel({
         </span>
         <span className="text-[11px] text-muted-foreground">{t('source', { source: sourceLabel(contact.lead_source) })}</span>
       </div>
+
+      <LeadOwnerSelect contactId={contact.id} value={contact.assigned_to} onChange={(owner) => onChange?.({ assigned_to: owner })} />
 
       <label className="block space-y-1">
         <span className="font-medium text-foreground">{t('disposition')}</span>

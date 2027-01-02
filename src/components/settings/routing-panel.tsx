@@ -24,9 +24,11 @@ interface Routing {
   enabled: boolean;
   team_id: string | null;
   online_only: boolean;
+  /** New leads (forms, webhooks, new chats) get a lead owner too (migration 125). */
+  assign_leads: boolean;
 }
 
-const DEFAULT_ROUTING: Routing = { enabled: false, team_id: null, online_only: true };
+const DEFAULT_ROUTING: Routing = { enabled: false, team_id: null, online_only: true, assign_leads: false };
 
 function Section({ title, description, children }: { title: string; description: string; children: React.ReactNode }) {
   return (
@@ -49,6 +51,7 @@ export function RoutingPanel() {
   const canEdit = accountRole ? hasMinRole(accountRole, 'admin') : false;
 
   const t = useTranslations('RoutingPanel');
+  const tl = useTranslations('LeadOwner');
   const format = useFormatter();
   const [loading, setLoading] = useState(true);
   const [members, setMembers] = useState<AccountMember[]>([]);
@@ -69,7 +72,7 @@ export function RoutingPanel() {
       fetchAccountMembers(),
       db.from('teams').select('id, name').eq('account_id', accountId).order('name'),
       db.from('team_members').select('team_id, user_id').eq('account_id', accountId),
-      db.from('routing_settings').select('enabled, team_id, online_only').eq('account_id', accountId).maybeSingle(),
+      db.from('routing_settings').select('enabled, team_id, online_only, assign_leads').eq('account_id', accountId).maybeSingle(),
       db.from('routing_state').select('user_id, last_assigned_at').eq('account_id', accountId),
       db.from('member_presence').select('user_id, status, last_seen_at').eq('account_id', accountId),
     ]);
@@ -101,7 +104,10 @@ export function RoutingPanel() {
     (a) => derivePresence(presence[a.user_id]?.status, presence[a.user_id]?.last_seen_at, now) === 'online',
   );
   const dirty =
-    routing.enabled !== saved.enabled || routing.team_id !== saved.team_id || routing.online_only !== saved.online_only;
+    routing.enabled !== saved.enabled ||
+    routing.team_id !== saved.team_id ||
+    routing.online_only !== saved.online_only ||
+    routing.assign_leads !== saved.assign_leads;
 
   async function saveRouting() {
     if (!accountId) return;
@@ -226,6 +232,22 @@ export function RoutingPanel() {
               </span>
             </label>
           </div>
+
+          <label className="flex items-start gap-3">
+            <input
+              type="checkbox"
+              checked={routing.assign_leads}
+              disabled={!canEdit}
+              onChange={(e) => setRouting((r) => ({ ...r, assign_leads: e.target.checked }))}
+              className="mt-0.5 h-4 w-4 accent-[var(--primary)]"
+            />
+            <span className="text-sm text-foreground">
+              {tl('routingToggle')}
+              <span className="block text-xs text-muted-foreground">
+                {routing.assign_leads && !routing.enabled ? tl('routingNeedsOn') : tl('routingHint')}
+              </span>
+            </span>
+          </label>
 
           <p className="text-xs text-muted-foreground">
             {routedAgents.length === 0

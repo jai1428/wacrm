@@ -4,6 +4,9 @@ import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { DISPOSITION_DOT, useDispositions } from '@/components/leads/lead-panel';
 import { followUpBucket, LEAD_SOURCES } from '@/lib/leads/leads';
 import { useLeadSourceLabel } from '@/components/leads/lead-panel';
+import { useLeadOwners } from '@/components/leads/lead-owner';
+import { useAuth } from '@/hooks/use-auth';
+import { memberLabel } from '@/lib/account/members';
 import { applyContactFilters, filterRpcParams, needsFilterRpc, normalizeFilters, type ChannelFilter, type ContactFilters, type FieldFilter } from '@/lib/contacts/contact-filters';
 import { InstagramGlyph, MessengerGlyph } from '@/components/inbox/channel-badge';
 import { FieldFilterMenu } from '@/components/contacts/field-filter-menu';
@@ -101,6 +104,11 @@ export default function ContactsPage() {
   const [leadSourceFilter, setLeadSourceFilter] = useState<string>('');
   const [companyFilter, setCompanyFilter] = useState<string>('');
   const [channelFilter, setChannelFilter] = useState<ChannelFilter>('');
+  // Lead owner: a teammate's id or 'none' (migration 125).
+  const [ownerFilter, setOwnerFilter] = useState<string>('');
+  const leadOwners = useLeadOwners();
+  const { user: me } = useAuth();
+  const tOwner = useTranslations('LeadOwner');
   const [fieldFilters, setFieldFilters] = useState<FieldFilter[]>([]);
   const dispositions = useDispositions();
   const companies = useCompanies();
@@ -117,12 +125,14 @@ export default function ContactsPage() {
       touched: params.get('touched') ?? undefined,
       followUp: params.get('followUp') ?? undefined,
       leadSource: params.get('source') ?? undefined,
+      owner: params.get('owner') ?? undefined,
     });
     /* eslint-disable react-hooks/set-state-in-effect -- reads the URL once on load */
     if (seeded.companyId) setCompanyFilter(seeded.companyId);
     if (seeded.touched) setTouchedFilter(seeded.touched);
     if (seeded.followUp) setFollowUpFilter(seeded.followUp);
     if (seeded.leadSource) setLeadSourceFilter(seeded.leadSource);
+    if (seeded.owner) setOwnerFilter(seeded.owner);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
@@ -132,6 +142,15 @@ export default function ContactsPage() {
   const [editContactTags, setEditContactTags] = useState<ContactTag[]>([]);
   const [detailOpen, setDetailOpen] = useState(false);
   const [detailContactId, setDetailContactId] = useState<string | null>(null);
+  // /contacts?contact=<id> opens that lead (a "new lead for you" notification links here).
+  useEffect(() => {
+    const open = new URLSearchParams(window.location.search).get('contact');
+    if (!open || !/^[0-9a-f-]{36}$/i.test(open)) return;
+    /* eslint-disable react-hooks/set-state-in-effect -- reads the URL once on load */
+    setDetailContactId(open);
+    setDetailOpen(true);
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, []);
   const [importOpen, setImportOpen] = useState(false);
   const [customFieldsOpen, setCustomFieldsOpen] = useState(false);
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
@@ -179,8 +198,9 @@ export default function ContactsPage() {
         companyId: companyFilter,
         fields: fieldFilters,
         channel: channelFilter,
+        owner: ownerFilter,
       }),
-    [search, selectedTagIds, countryCode, dispositionFilter, touchedFilter, followUpFilter, leadSourceFilter, companyFilter, fieldFilters, channelFilter],
+    [search, selectedTagIds, countryCode, dispositionFilter, touchedFilter, followUpFilter, leadSourceFilter, companyFilter, fieldFilters, channelFilter, ownerFilter],
   );
 
   /** Replaces every filter at once (applying a saved segment). */
@@ -195,6 +215,7 @@ export default function ContactsPage() {
     setCompanyFilter(f.companyId ?? '');
     setFieldFilters(f.fields ?? []);
     setChannelFilter(f.channel ?? '');
+    setOwnerFilter(f.owner ?? '');
     setPage(0);
   }, []);
 
@@ -446,6 +467,7 @@ export default function ContactsPage() {
     !!followUpFilter ||
     !!leadSourceFilter ||
     !!companyFilter ||
+    !!ownerFilter ||
     fieldFilters.length > 0;
 
   function toggleTagFilter(tagId: string) {
@@ -613,6 +635,19 @@ export default function ContactsPage() {
             <option value="">{tm('allDispositions')}</option>
             {(dispositions ?? []).map((d) => (
               <option key={d.id} value={d.id}>{d.label}</option>
+            ))}
+          </select>
+          <select
+            value={ownerFilter}
+            onChange={(e) => { setOwnerFilter(e.target.value); setPage(0); }}
+            aria-label={tOwner('filterLabel')}
+            className="h-9 shrink-0 rounded-md border border-border bg-card px-2 text-sm text-muted-foreground max-w-48"
+          >
+            <option value="">{tOwner('allOwners')}</option>
+            {me ? <option value={me.id}>{tOwner('mine')}</option> : null}
+            <option value="none">{tOwner('none')}</option>
+            {(leadOwners ?? []).filter((m) => m.user_id !== me?.id).map((m) => (
+              <option key={m.user_id} value={m.user_id}>{memberLabel(m)}</option>
             ))}
           </select>
           <select
