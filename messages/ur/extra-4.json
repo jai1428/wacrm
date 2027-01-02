@@ -1,5 +1,9 @@
 {
+  "Sidebar": {
+    "quotes": "کوٹیشن"
+  },
   "Partner": {
+    "title": "کلائنٹس",
     "description": "وہ کلائنٹ ورک اسپیس جنہیں آپ Metawox پارٹنر کے طور پر سنبھالتے ہیں۔",
     "descriptionNamed": "وہ کلائنٹ ورک اسپیس جنہیں {partner} Metawox پارٹنر کے طور پر سنبھالتا ہے۔",
     "loading": "آپ کے کلائنٹس لوڈ ہو رہے ہیں",
@@ -529,11 +533,7 @@
     "footnote": "چیٹس وہ گفتگو ہیں جن میں اس مدت میں کوئی پیغام تھا؛ نئی وہ ہیں جو اسی مدت میں شروع ہوئیں۔ عام جواب کا وقت درمیانی قدر ہے، اس لیے ایک سست جواب اسے نہیں بگاڑتا۔",
     "channel": {
       "whatsapp": "WhatsApp",
-      "instagram": "Instagram",
-      "messenger": "Messenger"
+      "instagram": "Instagram"
     }
-  },
-  "NumberTools": {
-    "title": "نمبر ٹولز"
   }
 }
