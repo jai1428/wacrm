@@ -661,11 +661,10 @@
       "businessTaxId": "GSTIN / ٹیکس نمبر",
       "businessPhone": "فون",
       "businessEmail": "ای میل",
-      "logoUrl": "لوگو لنک (https)",
-      "numbering": "نمبرنگ اور وقت",
-      "prefix": "نمبر کا سابقہ",
-      "validityDays": "درست (دن)",
-      "reminderDays": "یاد دہانی (دن بعد)"
+      "logoUrl": "لوگو",
+      "uploadLogo": "لوگو اپ لوڈ کریں",
+      "changeLogo": "لوگو بدلیں",
+      "removeLogo": "ہٹائیں"
     }
   }
 }

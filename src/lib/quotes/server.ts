@@ -5,6 +5,7 @@ import { BRAND } from '@/lib/brand'
 import { formatPrice } from '@/lib/catalog/products'
 import { mediaProxyUrl } from '@/lib/storage/media-ref'
 import { sendMessageToConversation } from '@/lib/whatsapp/send-message'
+import { loadQuoteLogo, type JpegImage } from './logo'
 import { renderQuotePdf, type PdfQuote } from './pdf'
 import {
   QUOTE_COLUMNS,
@@ -105,7 +106,7 @@ export async function currentBusiness(db: SupabaseClient, accountId: string): Pr
   }
 }
 
-export function quotePdf(q: Quote, font: TrueType | null, draftBusiness?: QuoteSnapshot['business']): Uint8Array {
+export function quotePdf(q: Quote, font: TrueType | null, draftBusiness?: QuoteSnapshot['business'], logo?: JpegImage | null): Uint8Array {
   const s: QuoteSnapshot = q.snapshot ?? { business: draftBusiness ?? { name: null, address: null, taxId: null, phone: null, email: null, logoUrl: null }, customer: { name: q.contact?.name ?? null, phone: q.contact?.phone ?? null, email: null, company: null } }
   const b = s.business
   const c = s.customer
@@ -115,6 +116,7 @@ export function quotePdf(q: Quote, font: TrueType | null, draftBusiness?: QuoteS
     title: `Quotation ${label}`,
     heading: 'QUOTATION',
     number: label,
+    logo: logo ?? null,
     business: {
       name: b.name,
       lines: [b.address, b.taxId ? `GSTIN ${b.taxId}` : null, [b.phone, b.email].filter(Boolean).join(' · ') || null].filter((x): x is string => !!x),
@@ -231,7 +233,8 @@ export async function sendQuote(db: SupabaseClient, args: { accountId: string; u
   if (!chat) return { ok: true, quote: issued, delivered: false, reason: 'no_chat' }
 
   try {
-    const pdf = quotePdf(issued, await quoteFont())
+    const logo = await loadQuoteLogo(db, args.accountId, snapshot.business.logoUrl)
+    const pdf = quotePdf(issued, await quoteFont(), undefined, logo)
     const path = `account-${args.accountId}/quotes/${pdfFileName(issued)}`
     const { error: upErr } = await db.storage.from('chat-media').upload(path, pdf, { contentType: 'application/pdf', upsert: true })
     if (upErr) throw new Error(upErr.message)
