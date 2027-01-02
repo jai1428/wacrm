@@ -1,6 +1,10 @@
 {
   "AiControls": {
     "channel": {
+      "instagram": "Instagram",
+      "messenger": "Messenger",
+      "facebook": "Facebook",
+      "web_chat": "वेबसाइट चॅट",
       "whatsapp_call": "WhatsApp कॉल",
       "none": "चॅनल नाही"
     },
@@ -538,13 +542,8 @@
         "medianDays": "टप्प्यातील दिवस",
         "waitingDays": "सध्या प्रतीक्षा",
         "movedOn": "पुढे गेल्या",
-        "movedBack": "मागे आल्या",
-        "won": "येथून जिंकल्या",
-        "lost": "येथून हरल्या"
+        "movedBack": "मागे आल्या"
       }
-    },
-    "cohorts": {
-      "title": "मासिक लीड कोहॉर्ट"
     }
   }
 }
