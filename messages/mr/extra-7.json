@@ -1,6 +1,7 @@
 {
   "AiControls": {
     "channel": {
+      "whatsapp_call": "WhatsApp कॉल",
       "none": "चॅनल नाही"
     },
     "status": {
