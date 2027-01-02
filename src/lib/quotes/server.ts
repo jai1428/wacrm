@@ -87,13 +87,26 @@ export function quoteLayout(q: Quote) {
   if (t.discountTotal > 0) totals.push({ label: 'Discount', value: `−${money(t.discountTotal)}` })
   if (t.taxes.length) totals.push({ label: 'Taxable amount', value: money(t.taxable) })
   for (const tax of t.taxes) totals.push({ label: `${TAX_WORD[tax.kind]} ${pct(tax.rate)}`, value: money(tax.amount) })
-  if (t.shipping > 0) totals.push({ label: 'Shipping', value: money(t.shipping) })
+  if (t.shipping > 0) totals.push({ label: 'Delivery charges', value: money(t.shipping) })
   totals.push({ label: 'Total', value: money(t.total), strong: true })
   return { totals, lines, computed: t }
 }
 
-export function quotePdf(q: Quote, font: TrueType | null): Uint8Array {
-  const s: QuoteSnapshot = q.snapshot ?? { business: { name: null, address: null, taxId: null, phone: null, email: null, logoUrl: null }, customer: { name: q.contact?.name ?? null, phone: q.contact?.phone ?? null, email: null, company: null } }
+/** Business details as they'd be printed now (a draft has no saved copy yet). */
+export async function currentBusiness(db: SupabaseClient, accountId: string): Promise<QuoteSnapshot['business']> {
+  const [settings, { data: account }] = await Promise.all([loadSettings(db, accountId), db.from('accounts').select('name').eq('id', accountId).maybeSingle()])
+  return {
+    name: settings.businessName || (account?.name as string | undefined) || null,
+    address: settings.businessAddress,
+    taxId: settings.businessTaxId,
+    phone: settings.businessPhone,
+    email: settings.businessEmail,
+    logoUrl: settings.logoUrl,
+  }
+}
+
+export function quotePdf(q: Quote, font: TrueType | null, draftBusiness?: QuoteSnapshot['business']): Uint8Array {
+  const s: QuoteSnapshot = q.snapshot ?? { business: draftBusiness ?? { name: null, address: null, taxId: null, phone: null, email: null, logoUrl: null }, customer: { name: q.contact?.name ?? null, phone: q.contact?.phone ?? null, email: null, company: null } }
   const b = s.business
   const c = s.customer
   const label = quoteLabel(q, 'Draft')
