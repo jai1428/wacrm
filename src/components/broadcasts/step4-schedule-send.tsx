@@ -20,6 +20,7 @@ import { ArrowLeft, Send, Loader2, Users, Save } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { CostEstimate } from './cost-estimate';
 import { SendingLimit } from './sending-limit';
+import { BroadcastTimeHint } from '@/components/templates/send-time-insights';
 
 interface Step4Props {
   name: string;
@@ -141,6 +142,7 @@ export function Step4ScheduleSend({
           recipients={loadingReach ? null : estimatedReach}
         />
         <SendingLimit recipients={loadingReach ? null : estimatedReach} />
+        <BroadcastTimeHint />
       </div>
 
       {/* Processing overlay */}

@@ -286,5 +286,67 @@
       "average": "Gets about your average replies"
     },
     "failedCount": "{count, plural, one {# failed} other {# failed}}"
+  },
+  "SendTime": {
+    "time": {
+      "title": "When to send",
+      "basisReplies": "Ranked by how often people replied to template messages sent at each time, over the last {days} days (your time zone).",
+      "basisActivity": "Ranked by when your customers write to you, over the last {days} days. Once more template messages are delivered, this switches to reply rates.",
+      "basisNone": "Suggestions appear once customers have written to you or template messages have been delivered.",
+      "notEnough": "Not enough chats or delivered messages yet to suggest a time.",
+      "liftReplies": "{times}x your average reply rate",
+      "liftActivity": "{times}x your average customer activity",
+      "bestDaysHours": "Best days: {days}. Best hours: {hours}.",
+      "heatReplies": "Reply rate by weekday and hour (darker is better)",
+      "heatActivity": "Customer messages by weekday and hour (darker is busier)"
+    },
+    "freq": {
+      "title": "How often to send marketing messages",
+      "description": "Replies and opt-outs by how many marketing messages the contact had already received in the 30 days before.",
+      "empty": "No marketing template messages in this period.",
+      "limit": "Opt-outs go up once people have had {count, plural, one {# marketing message} other {# marketing messages}} in 30 days. Stay below that.",
+      "noLimit": "No rise in opt-outs found yet. This updates as more marketing messages go out.",
+      "col": {
+        "already": "Already received in 30 days",
+        "sent": "Messages",
+        "replied": "Replied",
+        "optOuts": "Opt-outs"
+      },
+      "bucket": {
+        "b0": "None",
+        "b1": "1",
+        "b2": "2 to 3",
+        "b4": "4 to 6",
+        "b7": "7 or more"
+      }
+    },
+    "kinds": {
+      "title": "Which template types start conversations",
+      "description": "A conversation counts when someone with no chat in the 24 hours before replies within 24 hours.",
+      "empty": "No template messages in this period.",
+      "best": "{kind} templates start the most conversations for you.",
+      "col": {
+        "type": "Type",
+        "delivered": "Delivered",
+        "replied": "Replied",
+        "conversations": "New conversations"
+      }
+    },
+    "kind": {
+      "none": "Text only",
+      "text": "Text with heading",
+      "image": "Image",
+      "video": "Video",
+      "document": "Document",
+      "withQuickReplies": "{kind} with quick-reply buttons"
+    },
+    "hint": {
+      "good": "Now is a good time to send: your customers are active.",
+      "quiet": "Few customers are active right now.",
+      "ok": "Now is an average time to send.",
+      "best": "Best times: {when}.",
+      "or": " or ",
+      "frequency": "Keep marketing to under {count, plural, one {# message} other {# messages}} per person in 30 days; opt-outs go up after that."
+    }
   }
 }
