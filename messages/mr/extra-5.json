@@ -1,6 +1,7 @@
 {
   "Partner": {
     "errors": {
+      "load_failed": "तुमचे क्लायंट लोड करता आले नाहीत. कृपया पुन्हा प्रयत्न करा.",
       "not_partner": "हे पेज Metawox पार्टनरसाठी आहे.",
       "partner_paused": "तुमचे पार्टनर खाते थांबवले आहे.",
       "business_name": "व्यवसायाचे नाव टाका (80 अक्षरांपर्यंत).",
@@ -395,8 +396,6 @@
     }
   },
   "ChannelsCard": {
-    "title": "चॅनलनुसार चॅट",
-    "description": "मागील {days, plural, =1 {दिवसात} other {# दिवसांत}} WhatsApp, Instagram आणि Messenger.",
-    "inbox": "इनबॉक्स"
+    "title": "चॅनलनुसार चॅट"
   }
 }
