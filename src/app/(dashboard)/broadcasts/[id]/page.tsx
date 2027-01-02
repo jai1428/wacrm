@@ -35,6 +35,7 @@ import {
   Trash2,
   PlayCircle,
   RotateCcw,
+  CalendarClock,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import {
@@ -155,6 +156,7 @@ export default function BroadcastDetailPage() {
   const t = useTranslations('Broadcasts.detail');
   const tStatus = useTranslations('Broadcasts.status');
   const tSafety = useTranslations('BroadcastSafety');
+  const tSchedule = useTranslations('BroadcastSchedule');
   const broadcastId = params.id as string;
 
   const [broadcast, setBroadcast] = useState<Broadcast | null>(null);
@@ -205,6 +207,63 @@ export default function BroadcastDetailPage() {
   useEffect(() => {
     fetchData();
   }, [fetchData]);
+
+  // Keep the numbers moving while Metawox sends (or waits to send) it.
+  const live = broadcast?.status === 'sending' || broadcast?.status === 'scheduled' || deliveryInFlight;
+  useEffect(() => {
+    if (!live) return;
+    const id = window.setInterval(() => {
+      if (document.visibilityState === 'visible') fetchData();
+    }, 5000);
+    return () => window.clearInterval(id);
+  }, [live, fetchData]);
+
+  const [scheduleBusy, setScheduleBusy] = useState<'now' | 'cancel' | null>(null);
+
+  /** Scheduled broadcast: send it now instead of waiting. */
+  async function handleSendScheduledNow() {
+    setScheduleBusy('now');
+    try {
+      const supabase = createClient();
+      const { error: upErr } = await supabase
+        .from('broadcasts')
+        .update({ status: 'sending' })
+        .eq('id', broadcastId)
+        .eq('status', 'scheduled');
+      if (upErr) throw upErr;
+      await fetch(`/api/whatsapp/broadcast/${broadcastId}/resume`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ scope: 'pending' }),
+      }).catch(() => null);
+      toast.success(tSchedule('toastStarted'));
+      await fetchData();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : tSchedule('actionFailed'));
+    } finally {
+      setScheduleBusy(null);
+    }
+  }
+
+  /** Scheduled broadcast: don't send it; it goes back to a draft. */
+  async function handleCancelSchedule() {
+    setScheduleBusy('cancel');
+    try {
+      const supabase = createClient();
+      const { error: upErr } = await supabase
+        .from('broadcasts')
+        .update({ status: 'draft' })
+        .eq('id', broadcastId)
+        .eq('status', 'scheduled');
+      if (upErr) throw upErr;
+      toast.success(tSchedule('toastCancelled'));
+      await fetchData();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : tSchedule('actionFailed'));
+    } finally {
+      setScheduleBusy(null);
+    }
+  }
 
   const filteredRecipients = useMemo(
     () =>
@@ -334,7 +393,8 @@ export default function BroadcastDetailPage() {
   // A campaign whose tab went away sits in 'sending' with recipients
   // still pending and nothing left to move them. Name that state rather
   // than leaving a permanently pulsing "sending" badge.
-  const isStalled = broadcast.status === 'sending' && pendingCount > 0;
+  const serverSending = broadcast.send_mode === 'server' && broadcast.status === 'sending' && pendingCount > 0;
+  const isStalled = broadcast.status === 'sending' && pendingCount > 0 && !serverSending;
 
   const funnelSteps: FunnelStep[] = [
     { label: t('stats.sent'), value: broadcast.sent_count, color: 'bg-primary' },
@@ -430,9 +490,55 @@ export default function BroadcastDetailPage() {
         />
       )}
 
+      {/* Scheduled (migration 128): when, send now, or cancel. */}
+      {broadcast.status === 'scheduled' && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/5 p-4">
+          <div className="flex items-start gap-2 text-sm">
+            <CalendarClock className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+            <div>
+              <p className="font-medium text-foreground">
+                {tSchedule('scheduledFor', {
+                  when: broadcast.scheduled_at
+                    ? new Intl.DateTimeFormat(undefined, { dateStyle: 'full', timeStyle: 'short' }).format(new Date(broadcast.scheduled_at))
+                    : '',
+                })}
+              </p>
+              <p className="mt-0.5 text-muted-foreground">{tSchedule('scheduledHint', { count: pendingCount })}</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button size="sm" onClick={handleSendScheduledNow} disabled={scheduleBusy !== null}>
+              {scheduleBusy === 'now' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <PlayCircle className="h-3.5 w-3.5" />}
+              {tSchedule('sendNow')}
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleCancelSchedule}
+              disabled={scheduleBusy !== null}
+              className="border-border text-muted-foreground hover:bg-muted"
+            >
+              {scheduleBusy === 'cancel' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+              {tSchedule('cancelSchedule')}
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {/* Sent by Metawox's servers: nothing to do but wait. */}
+      {serverSending && (
+        <div className="flex items-start gap-2 rounded-xl border border-border bg-card p-4 text-sm">
+          <Loader2 className="mt-0.5 h-4 w-4 shrink-0 animate-spin text-primary" />
+          <div>
+            <p className="font-medium text-foreground">{tSchedule('serverSendingTitle', { count: pendingCount })}</p>
+            <p className="mt-0.5 text-muted-foreground">{tSchedule('serverSendingHint')}</p>
+          </div>
+        </div>
+      )}
+
       {/* Resume / retry (issue #472). Only rendered when there is
           actually something outstanding. */}
-      {!deliveryInFlight && broadcast.status !== 'paused' && (pendingCount > 0 || retryableCount > 0) && (
+      {!deliveryInFlight && !serverSending && broadcast.status !== 'paused' && broadcast.status !== 'scheduled' && (pendingCount > 0 || retryableCount > 0) && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-4">
           <div className="text-sm">
             <p className="font-medium text-foreground">

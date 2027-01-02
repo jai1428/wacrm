@@ -144,7 +144,7 @@ export async function planBroadcastResume(
 ): Promise<ResumePlan> {
   const { data: broadcast, error: bcError } = await db
     .from('broadcasts')
-    .select('id, template_name, template_language')
+    .select('id, template_name, template_language, header_media_url')
     .eq('id', broadcastId)
     .eq('account_id', accountId)
     .maybeSingle();
@@ -252,6 +252,11 @@ export async function planBroadcastResume(
     );
   }
 
+  const headerMediaUrl =
+    typeof (broadcast as { header_media_url?: unknown }).header_media_url === 'string'
+      ? ((broadcast as { header_media_url: string }).header_media_url.trim() || null)
+      : null;
+
   const plan: BroadcastPlan = {
     broadcastId,
     accountId,
@@ -259,7 +264,11 @@ export async function planBroadcastResume(
     templateLanguage: resolvedTemplate.language,
     phoneNumberId: config.phone_number_id,
     accessToken: decrypt(config.access_token),
-    templateRow: resolvedTemplate.row,
+    // The broadcast's own header media (migration 128) wins over the template's stored one.
+    templateRow:
+      resolvedTemplate.row && headerMediaUrl
+        ? { ...resolvedTemplate.row, header_media_url: headerMediaUrl }
+        : resolvedTemplate.row,
     planned: slice.map((row) => ({
       recipientRowId: row.id,
       phone: sanitizePhoneForMeta(contactPhone(row) ?? ''),

@@ -524,6 +524,9 @@ export interface Broadcast {
   pause_detail?: Record<string, number | string> | null;
   resumed_at?: string | null;
   number_quality?: string | null;
+  /** 'server': sent by Metawox's servers, can be scheduled (migration 128). */
+  send_mode?: 'browser' | 'server';
+  header_media_url?: string | null;
   created_at: string;
 }
 

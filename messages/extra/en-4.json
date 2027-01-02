@@ -348,5 +348,34 @@
       "or": " or ",
       "frequency": "Keep marketing to under {count, plural, one {# message} other {# messages}} per person in 30 days; opt-outs go up after that."
     }
+  },
+  "BroadcastSchedule": {
+    "title": "When to send",
+    "now": "Send now",
+    "nowHint": "Starts in a few seconds.",
+    "later": "Schedule for later",
+    "laterHint": "Pick a day and time, up to 60 days ahead.",
+    "at": "Send on",
+    "suggested": "Best times for your customers:",
+    "problem": {
+      "missing": "Pick a date and time.",
+      "past": "Pick a time at least a few minutes from now.",
+      "tooFar": "Pick a time within the next 60 days."
+    },
+    "serverNote": "Metawox sends it from its servers, so you can close this page once it has started or been scheduled.",
+    "schedule": "Schedule",
+    "confirmTitle": "Schedule this broadcast?",
+    "confirmDesc": "It will go to <b>{count, plural, =1 {# contact} other {# contacts}}</b> using the <b>{template}</b> template on <b>{when}</b>. You can send it earlier or cancel it until then.",
+    "toastScheduled": "Broadcast scheduled",
+    "toastStarted": "Broadcast is sending. You can close this page.",
+    "startFailed": "Could not start the broadcast: {error}",
+    "scheduledFor": "Scheduled for {when}",
+    "scheduledHint": "{count, plural, =1 {# person is} other {# people are}} waiting for it. Metawox sends it at that time, even if nobody has Metawox open.",
+    "sendNow": "Send now",
+    "cancelSchedule": "Cancel schedule",
+    "toastCancelled": "Schedule cancelled. The broadcast is now a draft.",
+    "actionFailed": "That didn't work. Try again.",
+    "serverSendingTitle": "Sending: {count, plural, =1 {# message} other {# messages}} to go",
+    "serverSendingHint": "Metawox is sending this from its servers. You can close this page; the numbers here update by themselves."
   }
 }
