@@ -1,11 +1,14 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { MessageTemplate } from '@/types';
 import { Button } from '@/components/ui/button';
 import { Loader2, FileText, ArrowRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { addDays, todayIn } from '@/lib/reports/period';
+import { scoreTemplates, templateHint } from '@/lib/templates/performance';
+import { ScoreBadge, useTemplatePerformance } from '@/components/templates/template-performance';
 
 const categoryColors: Record<string, string> = {
   Marketing: 'bg-purple-500/10 text-purple-400 border-purple-500/20',
@@ -25,6 +28,10 @@ export function Step1ChooseTemplate({ selectedTemplate, onSelect, onNext, onBack
   const [templates, setTemplates] = useState<MessageTemplate[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const ts = useTranslations('TemplateStats');
+  const [today] = useState(() => todayIn());
+  const stats = useTemplatePerformance(addDays(today, -89), today);
+  const scored = useMemo(() => (stats.data ? scoreTemplates(stats.data.templates) : []), [stats.data]);
 
   useEffect(() => {
     async function fetchTemplates() {
@@ -107,6 +114,7 @@ export function Step1ChooseTemplate({ selectedTemplate, onSelect, onNext, onBack
                   </span>
                 </div>
                 <p className="line-clamp-3 text-xs text-muted-foreground">{template.body_text}</p>
+                <TemplatePick hint={templateHint(scored, { name: template.name, language: template.language ?? null })} ts={ts} />
                 <div className="flex items-center gap-2 text-[10px] text-muted-foreground">
                   <span>{template.language ?? 'en_US'}</span>
                   {/* Status is omitted on purpose — every template
@@ -132,6 +140,30 @@ export function Step1ChooseTemplate({ selectedTemplate, onSelect, onNext, onBack
           <ArrowRight className="h-4 w-4" />
         </Button>
       </div>
+    </div>
+  );
+}
+
+function TemplatePick({
+  hint,
+  ts,
+}: {
+  hint: ReturnType<typeof templateHint>;
+  ts: ReturnType<typeof useTranslations<'TemplateStats'>>;
+}) {
+  if (!hint) return null;
+  const text =
+    hint.kind === 'better'
+      ? ts('hint.better', { times: hint.times })
+      : hint.kind === 'worse'
+        ? ts('hint.worse')
+        : ts('hint.average');
+  return (
+    <div className="flex flex-wrap items-center gap-2 text-[11px]">
+      <ScoreBadge t={hint} />
+      <span className={hint.kind === 'better' ? 'text-status-good' : hint.kind === 'worse' ? 'text-status-serious' : 'text-muted-foreground'}>
+        {text}
+      </span>
     </div>
   );
 }

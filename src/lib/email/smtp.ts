@@ -1,5 +1,6 @@
 import { connect as tlsConnect } from 'node:tls'
 import { randomBytes } from 'node:crypto'
+import { BRAND } from '@/lib/brand'
 
 /**
  * A small SMTP client for sending report emails through a mailbox such
@@ -169,7 +170,7 @@ export async function smtpSend(
 
   try {
     await expect([220], 'Mail server greeting')
-    send('EHLO metawox.com')
+    send(`EHLO ${BRAND.domain}`)
     await expect([250], 'Mail server hello')
     send(`AUTH PLAIN ${b64(`\u0000${cfg.user}\u0000${cfg.pass}`)}`)
     await expect([235], 'Mail sign-in was refused (check the mailbox and its app password)')
