@@ -26,7 +26,8 @@
     "composer": {
       "reopenHint": "ഉപഭോക്താവിന് മറുപടി നൽകി ചാറ്റ് തുടരാൻ നിങ്ങളുടെ റീഓപ്പൺ ടെംപ്ലേറ്റ് അയയ്ക്കുക",
       "reopen": "ചാറ്റ് വീണ്ടും തുറക്കുക",
-      "form": "WhatsApp ഫോം"
+      "form": "WhatsApp ഫോം",
+      "product": "ഉൽപ്പന്നം"
     },
     "signup": {
       "industry": "നിങ്ങളുടെ ഇൻഡസ്ട്രി",
@@ -206,7 +207,8 @@
     "openComments": "{count} തുറന്ന {count, plural, =1 {കമന്റ്} other {കമന്റുകൾ}}",
     "calls": "കോളുകൾ",
     "insights": "സോഷ്യൽ ഇൻസൈറ്റ്സ്",
-    "reports": "റിപ്പോർട്ടുകൾ"
+    "reports": "റിപ്പോർട്ടുകൾ",
+    "products": "ഉൽപ്പന്നങ്ങൾ"
   },
   "Partner": {
     "title": "ക്ലയന്റുകൾ",
@@ -385,9 +387,7 @@
     "conversationList": {
       "filterWhatsApp": "WhatsApp",
       "filterInstagram": "Instagram",
-      "channelInstagram": "Instagram",
-      "sourceLabel": "ഇവിടെനിന്നുള്ള ചാറ്റുകൾ കാണിക്കുക",
-      "sourceAll": "എല്ലാ ചാനലുകളും"
+      "channelInstagram": "Instagram"
     }
   }
 }
