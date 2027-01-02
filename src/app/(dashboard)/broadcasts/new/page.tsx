@@ -27,6 +27,7 @@ export default function NewBroadcastPage() {
   const router = useRouter();
   const t = useTranslations('Broadcasts.new');
   const tSafety = useTranslations('BroadcastSafety');
+  const tSchedule = useTranslations('BroadcastSchedule');
   const { accountId } = useAuth();
   const { createAndSendBroadcast, isProcessing, progress } = useBroadcastSending();
 
@@ -63,7 +64,7 @@ export default function NewBroadcastPage() {
     );
   }, []);
 
-  async function handleSend() {
+  async function handleSend(scheduledAt?: string) {
     if (!template) return;
 
     try {
@@ -83,7 +84,9 @@ export default function NewBroadcastPage() {
         },
         variables,
         headerMediaUrl,
-      });
+      }, { scheduledAt: scheduledAt ?? null });
+      if (scheduledAt) toast.success(tSchedule('toastScheduled'));
+      else toast.success(tSchedule('toastStarted'));
       if (interruption === 'lease_lost') toast.warning(t('toastSendTakenOver'));
       if (interruption === 'lease_error') toast.error(t('toastSendInterrupted'));
       if (interruption === 'paused') toast.warning(tSafety('toastPaused'));
