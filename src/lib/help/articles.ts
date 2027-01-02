@@ -871,6 +871,36 @@ export const HELP_ARTICLES: HelpArticle[] = [
     links: [{ label: 'Open Products', href: '/products' }],
   },
   {
+    slug: 'quotations',
+    title: 'Quotations',
+    category: 'Sales',
+    summary: 'Build a quotation from your products, send it on WhatsApp as a PDF, and let the customer accept it from a link.',
+    sections: [
+      {
+        steps: [
+          'Owners and admins: open Quotations → Quotation settings once and add your business name, address, GSTIN, phone, the number prefix, how many days a quotation is valid, and your usual terms.',
+          'Press New quotation (or + → Quotation in a chat). Pick the customer and, if there is one, their deal. Add items from your products or type your own lines, with quantity, rate, discount % and GST %. Add an extra discount or delivery charges if needed.',
+          'Pick how tax is shown: one GST line per rate, CGST + SGST for a customer in your state, or IGST for another state. Press Send on WhatsApp.',
+        ],
+      },
+      {
+        heading: 'What the customer gets',
+        paragraphs: [
+          'A PDF of the quotation with a short message and a link. The link opens the quotation on any phone, where they can download it, accept it with their name, or decline it and say what they\'d like changed. You get a notification when they open it and when they answer, and an accepted quotation marks its deal won with the quotation\'s total.',
+          'If the customer wrote to you more than 24 hours ago, WhatsApp may not accept the PDF. The quotation still gets its number: copy the link and send it after reopening the chat with a template.',
+        ],
+      },
+      {
+        heading: 'Changes, reminders and expiry',
+        paragraphs: [
+          'A sent quotation can\'t be edited. Press Revise to make version 2 with the same number; sending it replaces the old one. Duplicate starts a fresh quotation with the same items. If there is no answer after the reminder days you set, whoever sent it gets a reminder, and after the valid-until date it shows as expired.',
+          'The Quotations page shows how many were sent, how many are waiting, your win rate and the value accepted.',
+        ],
+      },
+    ],
+    links: [{ label: 'Open Quotations', href: '/quotes' }],
+  },
+  {
     slug: 'team-and-roles',
     title: 'Team, roles and auto-assign',
     category: 'Team and account',
