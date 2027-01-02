@@ -491,7 +491,8 @@
     "composer": {
       "reopenHint": "اپنا دوبارہ کھولنے والا ٹیمپلیٹ بھیجیں تاکہ گاہک جواب دے کر چیٹ جاری رکھ سکے",
       "reopen": "چیٹ دوبارہ کھولیں",
-      "form": "WhatsApp فارم"
+      "form": "WhatsApp فارم",
+      "product": "مصنوعہ"
     },
     "signup": {
       "industry": "آپ کی صنعت",
@@ -671,7 +672,8 @@
     "openComments": "{count} کھلے {count, plural, =1 {کمنٹ} other {کمنٹس}}",
     "calls": "کالز",
     "insights": "سوشل انسائٹس",
-    "reports": "رپورٹس"
+    "reports": "رپورٹس",
+    "products": "مصنوعات"
   },
   "Partner": {
     "title": "کلائنٹس"

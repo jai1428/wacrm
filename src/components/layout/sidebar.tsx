@@ -41,6 +41,7 @@ import {
   Zap,
   BarChart3,
   TrendingUp,
+  Package,
 } from "lucide-react";
 import type { AccountRole } from "@/lib/auth/roles";
 
@@ -129,6 +130,7 @@ const navGroups: { labelKey: string | null; items: NavItem[] }[] = [
       { href: "/contacts", labelKey: "contacts", icon: Users },
       { href: "/companies", labelKey: "companies", icon: Building2 },
       { href: "/pipelines", labelKey: "pipelines", icon: GitBranch },
+      { href: "/products", labelKey: "products", icon: Package },
     ],
   },
   {

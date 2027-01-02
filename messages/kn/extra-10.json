@@ -2,38 +2,191 @@
   "Advisor": {
     "signal": {
       "stage_leak": {
-        "action": "\u0cb9\u0c82\u0ca4\u0c97\u0cb3\u0ca8\u0ccd\u0ca8\u0cc1 \u0ca8\u0ccb\u0ca1\u0cbf"
+        "action": "ಹಂತಗಳನ್ನು ನೋಡಿ"
       },
       "stage_slow": {
-        "title": "{pipeline}: \u0ca1\u0cc0\u0cb2\u0ccd\u200c\u0c97\u0cb3\u0cc1 {stage} \u0ca8\u0cb2\u0ccd\u0cb2\u0cbf {days} \u0ca6\u0cbf\u0ca8 \u0c95\u0cbe\u0caf\u0cc1\u0ca4\u0ccd\u0ca4\u0cb5\u0cc6 ({open} \u0ca4\u0cc6\u0cb0\u0cc6\u0ca6\u0cb5\u0cc1, {value})",
-        "hint": "\u0c87\u0cb2\u0ccd\u0cb2\u0cbf \u0cb8\u0cbf\u0cb2\u0cc1\u0c95\u0cbf\u0ca6 \u0ca1\u0cc0\u0cb2\u0ccd\u200c\u0c97\u0cb3\u0ca8\u0ccd\u0ca8\u0cc1 \u0cab\u0cbe\u0cb2\u0ccb-\u0c85\u0caa\u0ccd \u0cae\u0cbe\u0ca1\u0cbf.",
-        "action": "\u0caa\u0cc8\u0caa\u0ccd\u200c\u0cb2\u0cc8\u0ca8\u0ccd \u0ca4\u0cc6\u0cb0\u0cc6\u0caf\u0cbf\u0cb0\u0cbf"
+        "title": "{pipeline}: ಡೀಲ್‌ಗಳು {stage} ನಲ್ಲಿ {days} ದಿನ ಕಾಯುತ್ತವೆ ({open} ತೆರೆದವು, {value})",
+        "hint": "ಇಲ್ಲಿ ಸಿಲುಕಿದ ಡೀಲ್‌ಗಳನ್ನು ಫಾಲೋ-ಅಪ್ ಮಾಡಿ.",
+        "action": "ಪೈಪ್‌ಲೈನ್ ತೆರೆಯಿರಿ"
       },
       "automations_failing": {
-        "title": "{failed, plural, one {# \u0c86\u0c9f\u0ccb\u0cae\u0cc7\u0cb7\u0ca8\u0ccd \u0cb0\u0ca8\u0ccd \u0cb5\u0cbf\u0cab\u0cb2\u0cb5\u0cbe\u0caf\u0cbf\u0ca4\u0cc1} other {# \u0c86\u0c9f\u0ccb\u0cae\u0cc7\u0cb7\u0ca8\u0ccd \u0cb0\u0ca8\u0ccd\u200c\u0c97\u0cb3\u0cc1 \u0cb5\u0cbf\u0cab\u0cb2\u0cb5\u0cbe\u0ca6\u0cb5\u0cc1}}",
-        "hint": "\u0c8f\u0ca8\u0cc1 \u0ca4\u0caa\u0ccd\u0caa\u0cbe\u0caf\u0cbf\u0ca4\u0cc1 \u0c8e\u0c82\u0ca6\u0cc1 \u0ca8\u0ccb\u0ca1\u0cb2\u0cc1 \u0c86\u0c9f\u0ccb\u0cae\u0cc7\u0cb7\u0ca8\u0ccd \u0ca4\u0cc6\u0cb0\u0cc6\u0ca6\u0cc1 \u0cb8\u0cb0\u0cbf\u0caa\u0ca1\u0cbf\u0cb8\u0cbf.",
-        "action": "\u0c86\u0c9f\u0ccb\u0cae\u0cc7\u0cb7\u0ca8\u0ccd\u200c\u0c97\u0cb3\u0ca8\u0ccd\u0ca8\u0cc1 \u0ca4\u0cc6\u0cb0\u0cc6\u0caf\u0cbf\u0cb0\u0cbf"
+        "title": "{failed, plural, one {# ಆಟೋಮೇಷನ್ ರನ್ ವಿಫಲವಾಯಿತು} other {# ಆಟೋಮೇಷನ್ ರನ್‌ಗಳು ವಿಫಲವಾದವು}}",
+        "hint": "ಏನು ತಪ್ಪಾಯಿತು ಎಂದು ನೋಡಲು ಆಟೋಮೇಷನ್ ತೆರೆದು ಸರಿಪಡಿಸಿ.",
+        "action": "ಆಟೋಮೇಷನ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ"
       },
       "best_source": {
-        "title": "{source} {rate}% \u0cb2\u0cc0\u0ca1\u0ccd\u200c\u0c97\u0cb3\u0ca8\u0ccd\u0ca8\u0cc1 \u0ca1\u0cc0\u0cb2\u0ccd\u200c\u0c97\u0cb3\u0cbe\u0c97\u0cbf \u0cae\u0cbe\u0ca1\u0cc1\u0ca4\u0ccd\u0ca4\u0ca6\u0cc6 ({revenue})",
-        "hint": "\u0c88 \u0cb8\u0ccb\u0cb0\u0ccd\u0cb8\u0ccd\u200c\u0c97\u0cc6 \u0cb9\u0cc6\u0c9a\u0ccd\u0c9a\u0cc1 \u0cb6\u0ccd\u0cb0\u0cae \u0cae\u0ca4\u0ccd\u0ca4\u0cc1 \u0cac\u0c9c\u0cc6\u0c9f\u0ccd \u0cb9\u0cbe\u0c95\u0cbf.",
-        "action": "\u0cb8\u0ccb\u0cb0\u0ccd\u0cb8\u0ccd\u200c\u0c97\u0cb3\u0ca8\u0ccd\u0ca8\u0cc1 \u0ca8\u0ccb\u0ca1\u0cbf"
+        "title": "{source} {rate}% ಲೀಡ್‌ಗಳನ್ನು ಡೀಲ್‌ಗಳಾಗಿ ಮಾಡುತ್ತದೆ ({revenue})",
+        "hint": "ಈ ಸೋರ್ಸ್‌ಗೆ ಹೆಚ್ಚು ಶ್ರಮ ಮತ್ತು ಬಜೆಟ್ ಹಾಕಿ.",
+        "action": "ಸೋರ್ಸ್‌ಗಳನ್ನು ನೋಡಿ"
       },
       "best_template": {
-        "title": "{name} \u0c85\u0ca4\u0ccd\u0caf\u0cc1\u0ca4\u0ccd\u0ca4\u0cae\u0cb5\u0cbe\u0c97\u0cbf \u0c95\u0cc6\u0cb2\u0cb8 \u0cae\u0cbe\u0ca1\u0cc1\u0ca4\u0ccd\u0ca4\u0ca6\u0cc6: {reply}% \u0c89\u0ca4\u0ccd\u0ca4\u0cb0\u0c97\u0cb3\u0cc1",
-        "hint": "\u0cae\u0cc1\u0c82\u0ca6\u0cbf\u0ca8 \u0c9f\u0cc6\u0c82\u0caa\u0ccd\u0cb2\u0cc7\u0c9f\u0ccd\u200c\u0c97\u0cb3\u0ca8\u0ccd\u0ca8\u0cc1 \u0c87\u0ca6\u0cb0\u0c82\u0ca4\u0cc6\u0caf\u0cc7 \u0cae\u0cbe\u0ca1\u0cbf.",
-        "action": "\u0c9f\u0cc6\u0c82\u0caa\u0ccd\u0cb2\u0cc7\u0c9f\u0ccd\u200c\u0c97\u0cb3\u0ca8\u0ccd\u0ca8\u0cc1 \u0ca8\u0ccb\u0ca1\u0cbf"
+        "title": "{name} ಅತ್ಯುತ್ತಮವಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ: {reply}% ಉತ್ತರಗಳು",
+        "hint": "ಮುಂದಿನ ಟೆಂಪ್ಲೇಟ್‌ಗಳನ್ನು ಇದರಂತೆಯೇ ಮಾಡಿ.",
+        "action": "ಟೆಂಪ್ಲೇಟ್‌ಗಳನ್ನು ನೋಡಿ"
       },
       "leads_up": {
-        "title": "\u0cb9\u0cca\u0cb8 \u0cb2\u0cc0\u0ca1\u0ccd\u200c\u0c97\u0cb3\u0cc1 {change}% \u0cb9\u0cc6\u0c9a\u0ccd\u0c9a\u0cbe\u0ca6\u0cb5\u0cc1 ({before} \u2192 {now})",
-        "hint": "\u0ca4\u0c82\u0ca1 \u0c89\u0ca4\u0ccd\u0ca4\u0cb0\u0cbf\u0cb8\u0cc1\u0cb5\u0cc1\u0ca6\u0cb0\u0cb2\u0ccd\u0cb2\u0cbf \u0cb9\u0cbf\u0c82\u0ca6\u0cc6 \u0cac\u0cc0\u0cb3\u0ca6\u0c82\u0ca4\u0cc6 \u0ca8\u0ccb\u0ca1\u0cbf\u0c95\u0cca\u0cb3\u0ccd\u0cb3\u0cbf.",
-        "action": "\u0c85\u0cb5\u0ca7\u0cbf\u0c97\u0cb3\u0ca8\u0ccd\u0ca8\u0cc1 \u0cb9\u0ccb\u0cb2\u0cbf\u0cb8\u0cbf"
+        "title": "ಹೊಸ ಲೀಡ್‌ಗಳು {change}% ಹೆಚ್ಚಾದವು ({before} → {now})",
+        "hint": "ತಂಡ ಉತ್ತರಿಸುವುದರಲ್ಲಿ ಹಿಂದೆ ಬೀಳದಂತೆ ನೋಡಿಕೊಳ್ಳಿ.",
+        "action": "ಅವಧಿಗಳನ್ನು ಹೋಲಿಸಿ"
       },
       "revenue_up": {
-        "title": "\u0c97\u0cc6\u0ca6\u0ccd\u0ca6 \u0c86\u0ca6\u0cbe\u0caf {change}% \u0cb9\u0cc6\u0c9a\u0ccd\u0c9a\u0cbe\u0caf\u0cbf\u0ca4\u0cc1 ({before} \u2192 {now})",
-        "hint": "\u0c88 \u0c85\u0cb5\u0ca7\u0cbf\u0caf\u0cb2\u0ccd\u0cb2\u0cbf \u0c8f\u0ca8\u0cc1 \u0c95\u0cc6\u0cb2\u0cb8 \u0cae\u0cbe\u0ca1\u0cbf\u0ca4\u0cc1 \u0c8e\u0c82\u0ca6\u0cc1 \u0c97\u0cc1\u0cb0\u0cc1\u0ca4\u0cbf\u0cb8\u0cbf \u0cb9\u0cc6\u0c9a\u0ccd\u0c9a\u0cc1 \u0cae\u0cbe\u0ca1\u0cbf.",
-        "action": "\u0c85\u0cb5\u0ca7\u0cbf\u0c97\u0cb3\u0ca8\u0ccd\u0ca8\u0cc1 \u0cb9\u0ccb\u0cb2\u0cbf\u0cb8\u0cbf"
+        "title": "ಗೆದ್ದ ಆದಾಯ {change}% ಹೆಚ್ಚಾಯಿತು ({before} → {now})",
+        "hint": "ಈ ಅವಧಿಯಲ್ಲಿ ಏನು ಕೆಲಸ ಮಾಡಿತು ಎಂದು ಗುರುತಿಸಿ ಹೆಚ್ಚು ಮಾಡಿ.",
+        "action": "ಅವಧಿಗಳನ್ನು ಹೋಲಿಸಿ"
       }
+    }
+  },
+  "Products": {
+    "title": "ಉತ್ಪನ್ನಗಳು",
+    "descriptionManager": "ನಿಮ್ಮ ಉತ್ಪನ್ನಗಳು ಮತ್ತು ಸೇವೆಗಳು, ಬೆಲೆ, ಫೋಟೋಗಳು ಮತ್ತು ಬ್ರೋಷರ್‌ಗಳೊಂದಿಗೆ. ನಿಮ್ಮ ತಂಡ ಇವುಗಳನ್ನು ಇನ್‌ಬಾಕ್ಸ್‌ನಿಂದ ಕಳುಹಿಸುತ್ತದೆ.",
+    "descriptionAgent": "ನಿಮ್ಮ ವರ್ಕ್‌ಸ್ಪೇಸ್‌ನ ಉತ್ಪನ್ನಗಳು ಮತ್ತು ಸೇವೆಗಳು. ಇನ್‌ಬಾಕ್ಸ್‌ನಿಂದ ಗ್ರಾಹಕರಿಗೆ ಕಳುಹಿಸಿ.",
+    "addButton": "ಉತ್ಪನ್ನ ಸೇರಿಸಿ",
+    "importButton": "ಆಮದು",
+    "search": "ಹೆಸರು, ಕೋಡ್ ಅಥವಾ ವರ್ಗದಿಂದ ಹುಡುಕಿ",
+    "allCategories": "ಎಲ್ಲಾ ವರ್ಗಗಳು",
+    "showHidden": "ಮರೆಮಾಡಿದವುಗಳನ್ನು ತೋರಿಸಿ ({count})",
+    "loadFailed": "ಉತ್ಪನ್ನಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಪುಟವನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ.",
+    "emptyTitle": "ಇನ್ನೂ ಉತ್ಪನ್ನಗಳಿಲ್ಲ",
+    "emptyManager": "ನಿಮ್ಮ ಉತ್ಪನ್ನಗಳು ಮತ್ತು ಸೇವೆಗಳನ್ನು ಒಂದೊಂದಾಗಿ ಸೇರಿಸಿ, ಅಥವಾ CSV ಅಥವಾ Excel ಫೈಲ್‌ನಿಂದ ಆಮದು ಮಾಡಿ. ಬೆಲೆ ನಿಗದಿತ, ಒಂದು ಶ್ರೇಣಿ, ಅಥವಾ ಕೇಳಿದರೆ ಆಗಿರಬಹುದು.",
+    "emptyAgent": "ಮಾಲೀಕರು ಅಥವಾ ಅಡ್ಮಿನ್ ಇನ್ನೂ ಉತ್ಪನ್ನಗಳನ್ನು ಸೇರಿಸಿಲ್ಲ.",
+    "noMatch": "ಯಾವ ಉತ್ಪನ್ನವೂ ಹೊಂದುತ್ತಿಲ್ಲ.",
+    "hidden": "ಮರೆಮಾಡಲಾಗಿದೆ",
+    "hasBrochure": "ಬ್ರೋಷರ್ ಇದೆ",
+    "moq": "ಕನಿಷ್ಠ ಆರ್ಡರ್ {qty} {unit}",
+    "taxLine": "GST/ತೆರಿಗೆ {rate}%",
+    "stockLine": "{qty} ಸ್ಟಾಕ್‌ನಲ್ಲಿ",
+    "outOfStock": "ಸ್ಟಾಕ್‌ನಲ್ಲಿ ಇಲ್ಲ",
+    "actions": "ಉತ್ಪನ್ನ ಆಯ್ಕೆಗಳು",
+    "edit": "ಸಂಪಾದಿಸಿ",
+    "delete": "ಅಳಿಸಿ",
+    "deleteConfirm": "{name} ಅಳಿಸಬೇಕೆ? ಇದನ್ನು ಹಿಂಪಡೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+    "deleted": "ಉತ್ಪನ್ನ ಅಳಿಸಲಾಗಿದೆ",
+    "deleteFailed": "ಉತ್ಪನ್ನ ಅಳಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "price": {
+      "onRequest": "ಕೇಳಿದರೆ ಬೆಲೆ",
+      "perUnit": "{price} / {unit}"
+    },
+    "priceType": {
+      "fixed": "ನಿಗದಿತ ಬೆಲೆ",
+      "range": "ಬೆಲೆ ಶ್ರೇಣಿ",
+      "on_request": "ಕೇಳಿದರೆ ಬೆಲೆ"
+    },
+    "card": {
+      "price": "ಬೆಲೆ",
+      "minOrder": "ಕನಿಷ್ಠ ಆರ್ಡರ್: {qty}",
+      "minOrderUnit": "ಕನಿಷ್ಠ ಆರ್ಡರ್: {qty} {unit}",
+      "inStock": "ಸ್ಟಾಕ್‌ನಲ್ಲಿ: {qty}",
+      "outOfStock": "ಸ್ಟಾಕ್‌ನಲ್ಲಿ ಇಲ್ಲ",
+      "more": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ"
+    },
+    "fields": {
+      "name": "ಹೆಸರು",
+      "sku": "ಕೋಡ್ (SKU)",
+      "category": "ವರ್ಗ",
+      "description": "ವಿವರಣೆ",
+      "price": "ಬೆಲೆ",
+      "priceFrom": "ಬೆಲೆ ಇಂದ",
+      "priceTo": "ಬೆಲೆ ವರೆಗೆ",
+      "priceMax": "ಗರಿಷ್ಠ ಬೆಲೆ",
+      "priceType": "ಬೆಲೆಯ ಪ್ರಕಾರ",
+      "currency": "ಕರೆನ್ಸಿ",
+      "unit": "ಘಟಕ",
+      "minOrder": "ಕನಿಷ್ಠ ಆರ್ಡರ್",
+      "taxRate": "GST / ತೆರಿಗೆ %",
+      "taxCode": "HSN / SAC ಕೋಡ್",
+      "stock": "ಸ್ಟಾಕ್",
+      "image": "ಫೋಟೋ ಲಿಂಕ್",
+      "brochure": "ಬ್ರೋಷರ್ ಲಿಂಕ್",
+      "link": "ಉತ್ಪನ್ನ ಪುಟ ಲಿಂಕ್",
+      "active": "ತಂಡಕ್ಕೆ ತೋರಿಸಿ"
+    },
+    "form": {
+      "addTitle": "ಉತ್ಪನ್ನ ಸೇರಿಸಿ",
+      "editTitle": "ಉತ್ಪನ್ನ ಸಂಪಾದಿಸಿ",
+      "description": "ಹೆಸರು ಮತ್ತು ಬೆಲೆ ಮಾತ್ರ ಬೇಕು. ಉಳಿದವು ನಿಮ್ಮ ತಂಡ ಬೇಗ ಉತ್ತರಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತವೆ.",
+      "namePlaceholder": "ಉದಾ. ಸ್ಟೀಲ್ ಸ್ಟೋರೇಜ್ ರ್ಯಾಕ್",
+      "priceSection": "ಬೆಲೆ ಮತ್ತು ಆರ್ಡರ್",
+      "unitPlaceholder": "ಪೀಸ್, ಕೆಜಿ, ಚದರ ಅಡಿ, ಗಂಟೆ…",
+      "stockPlaceholder": "ಸ್ಟಾಕ್ ಟ್ರ್ಯಾಕ್ ಮಾಡದಿದ್ದರೆ ಖಾಲಿ ಬಿಡಿ",
+      "mediaSection": "ಫೋಟೋಗಳು, ಬ್ರೋಷರ್ ಮತ್ತು ಲಿಂಕ್",
+      "addImage": "ಫೋಟೋ ಸೇರಿಸಿ",
+      "mainImage": "ಮುಖ್ಯ",
+      "removeImage": "ಫೋಟೋ ತೆಗೆದುಹಾಕಿ",
+      "addBrochure": "ಬ್ರೋಷರ್ ಸೇರಿಸಿ (PDF)",
+      "brochure": "ಬ್ರೋಷರ್",
+      "removeBrochure": "ಬ್ರೋಷರ್ ತೆಗೆದುಹಾಕಿ",
+      "specsSection": "ವಿವರಣೆಗಳು",
+      "specLabel": "ಲೇಬಲ್, ಉದಾ. ಗಾತ್ರ",
+      "specValue": "ಮೌಲ್ಯ, ಉದಾ. 6 x 3 ಅಡಿ",
+      "addSpec": "ವಿವರಣೆ ಸೇರಿಸಿ",
+      "removeSpec": "ವಿವರಣೆ ತೆಗೆದುಹಾಕಿ",
+      "activeHint": "ಮರೆಮಾಡಿದ ಉತ್ಪನ್ನಗಳು ಪಟ್ಟಿಯಲ್ಲಿರುತ್ತವೆ ಆದರೆ ಇನ್‌ಬಾಕ್ಸ್‌ನಿಂದ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.",
+      "fileTooBig": "{name} ತುಂಬಾ ದೊಡ್ಡದು (ಗರಿಷ್ಠ {mb} MB).",
+      "pdfOnly": "ಬ್ರೋಷರ್ PDF ಆಗಿರಬೇಕು.",
+      "uploadFailed": "ಅಪ್‌ಲೋಡ್ ವಿಫಲವಾಯಿತು. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "fixErrors": "ಹೈಲೈಟ್ ಮಾಡಿದ ಕ್ಷೇತ್ರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
+      "saveFailed": "ಉತ್ಪನ್ನ ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "saved": "ಉತ್ಪನ್ನ ಉಳಿಸಲಾಗಿದೆ",
+      "added": "ಉತ್ಪನ್ನ ಸೇರಿಸಲಾಗಿದೆ",
+      "cancel": "ರದ್ದು",
+      "save": "ಉಳಿಸಿ",
+      "add": "ಉತ್ಪನ್ನ ಸೇರಿಸಿ"
+    },
+    "errors": {
+      "nameRequired": "ಹೆಸರು ನಮೂದಿಸಿ.",
+      "nameTooLong": "ಹೆಸರು ತುಂಬಾ ಉದ್ದವಾಗಿದೆ.",
+      "priceRequired": "ಬೆಲೆ ನಮೂದಿಸಿ.",
+      "priceInvalid": "ಒಂದು ಸಂಖ್ಯೆ ನಮೂದಿಸಿ, ಉದಾ. 1200 ಅಥವಾ 1250.50.",
+      "rangeInvalid": "ಗರಿಷ್ಠ ಬೆಲೆ ಕನಿಷ್ಠ ಬೆಲೆಯಷ್ಟಾದರೂ ಇರಬೇಕು.",
+      "currencyInvalid": "INR ಅಥವಾ USD ನಂತಹ 3 ಅಕ್ಷರದ ಕೋಡ್ ಬಳಸಿ.",
+      "minOrderInvalid": "0 ಕ್ಕಿಂತ ಹೆಚ್ಚಿನ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.",
+      "taxRateInvalid": "0 ರಿಂದ 100 ರ ನಡುವೆ ಶೇಕಡಾ ನಮೂದಿಸಿ.",
+      "stockInvalid": "ಪೂರ್ಣ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ, ಅಥವಾ ಖಾಲಿ ಬಿಡಿ.",
+      "linkInvalid": "https:// ನಿಂದ ಪ್ರಾರಂಭವಾಗುವ ಲಿಂಕ್ ನಮೂದಿಸಿ",
+      "mediaInvalid": "ಫೈಲ್ ಅನ್ನು ಮತ್ತೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.",
+      "tooLong": "ಇದು ತುಂಬಾ ಉದ್ದವಾಗಿದೆ.",
+      "duplicate": "ಈ ಕೋಡ್‌ನ ಇನ್ನೊಂದು ಉತ್ಪನ್ನ ಈಗಾಗಲೇ ಇದೆ.",
+      "duplicateSku": "ಈ ಕೋಡ್‌ನ ಇನ್ನೊಂದು ಉತ್ಪನ್ನ ಈಗಾಗಲೇ ಇದೆ."
+    },
+    "import": {
+      "title": "ಉತ್ಪನ್ನಗಳನ್ನು ಆಮದು ಮಾಡಿ",
+      "description": "ಪ್ರತಿ ಸಾಲಿನಲ್ಲಿ ಒಂದು ಉತ್ಪನ್ನವಿರುವ CSV ಅಥವಾ Excel (.xlsx) ಫೈಲ್ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ, ಒಮ್ಮೆಗೆ {max} ವರೆಗೆ.",
+      "choose": "CSV ಅಥವಾ Excel ಫೈಲ್ ಆರಿಸಿ",
+      "chooseHint": "ಮೊದಲ ಸಾಲಿನಲ್ಲಿ ಕಾಲಮ್ ಶೀರ್ಷಿಕೆಗಳಿರಬೇಕು.",
+      "sampleHint": "ಹೇಗೆ ಜೋಡಿಸಬೇಕೆಂದು ತಿಳಿದಿಲ್ಲವೇ? ಮಾದರಿಯಿಂದ ಪ್ರಾರಂಭಿಸಿ.",
+      "sample": "ಮಾದರಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+      "wrongType": ".csv ಅಥವಾ .xlsx ಫೈಲ್ ಆರಿಸಿ.",
+      "empty": "ಶೀರ್ಷಿಕೆ ಸಾಲಿನ ಕೆಳಗೆ ಯಾವುದೇ ಉತ್ಪನ್ನಗಳಿಲ್ಲ.",
+      "readFailed": "ಆ ಫೈಲ್ ಓದಲಾಗಲಿಲ್ಲ. CSV ಅಥವಾ .xlsx ಆಗಿ ಉಳಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "columnsHint": "{file}: {count, plural, one {# ಉತ್ಪನ್ನ} other {# ಉತ್ಪನ್ನಗಳು}} ಕಂಡುಬಂದಿವೆ. ಪ್ರತಿ ಕಾಲಮ್‌ನಲ್ಲಿ ಏನಿದೆ ಎಂದು ಪರಿಶೀಲಿಸಿ.",
+      "column": "ಕಾಲಮ್",
+      "example": "ಉದಾಹರಣೆ",
+      "useAs": "ಹೀಗೆ ಬಳಸಿ",
+      "noHeading": "ಕಾಲಮ್ {n}",
+      "leaveOut": "ಬಿಟ್ಟುಬಿಡಿ",
+      "spec": "ವಿವರಣೆ",
+      "needName": "ಉತ್ಪನ್ನದ ಹೆಸರಿರುವ ಕಾಲಮ್ ಆರಿಸಿ.",
+      "summary": "{ready, plural, one {# ಉತ್ಪನ್ನ ಸಿದ್ಧವಾಗಿದೆ.} other {# ಉತ್ಪನ್ನಗಳು ಸಿದ್ಧವಾಗಿವೆ.}} {problems, plural, =0 {} one {# ಸಾಲಿನಲ್ಲಿ ಸಮಸ್ಯೆ ಇದೆ, ಅದನ್ನು ಬಿಡಲಾಗುತ್ತದೆ.} other {# ಸಾಲುಗಳಲ್ಲಿ ಸಮಸ್ಯೆಗಳಿವೆ, ಅವನ್ನು ಬಿಡಲಾಗುತ್ತದೆ.}}",
+      "tooMany": "ಮೊದಲ {max} ಮಾತ್ರ ಆಮದಾಗುತ್ತವೆ.",
+      "skuHint": "ನಿಮ್ಮ ಪಟ್ಟಿಯಲ್ಲಿ ಈಗಾಗಲೇ ಇರುವ ಕೋಡ್ (SKU) ಹೊಂದಿರುವ ಸಾಲುಗಳು ಆ ಉತ್ಪನ್ನವನ್ನು ನವೀಕರಿಸುತ್ತವೆ, ಹಾಗಾಗಿ ಬೆಲೆ ಬದಲಿಸಿ ಅದೇ ಫೈಲ್ ಅನ್ನು ಮತ್ತೆ ಆಮದು ಮಾಡಬಹುದು.",
+      "importCount": "{count, plural, one {# ಉತ್ಪನ್ನ ಆಮದು ಮಾಡಿ} other {# ಉತ್ಪನ್ನಗಳನ್ನು ಆಮದು ಮಾಡಿ}}",
+      "otherFile": "ಬೇರೆ ಫೈಲ್ ಆರಿಸಿ",
+      "failed": "ಆಮದು ವಿಫಲವಾಯಿತು. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "done": "{created} ಸೇರಿಸಲಾಗಿದೆ, {updated} ನವೀಕರಿಸಲಾಗಿದೆ.",
+      "failedRows": "{count, plural, one {# ಸಾಲು ಬಿಡಲಾಗಿದೆ:} other {# ಸಾಲುಗಳನ್ನು ಬಿಡಲಾಗಿದೆ:}}",
+      "rowProblem": "ಸಾಲು {row}: {fields} ಪರಿಶೀಲಿಸಿ",
+      "close": "ಮುಗಿದಿದೆ"
+    },
+    "picker": {
+      "title": "ಉತ್ಪನ್ನ ಕಳುಹಿಸಿ",
+      "description": "ಕಳುಹಿಸುವ ಮೊದಲು ಪರಿಶೀಲಿಸಲು ಇದು ಸಂದೇಶ ಪೆಟ್ಟಿಗೆಗೆ ಬರುತ್ತದೆ.",
+      "search": "ಉತ್ಪನ್ನಗಳನ್ನು ಹುಡುಕಿ",
+      "loading": "ಲೋಡ್ ಆಗುತ್ತಿದೆ…",
+      "empty": "ಇನ್ನೂ ಉತ್ಪನ್ನಗಳಿಲ್ಲ.",
+      "openProducts": "ಉತ್ಪನ್ನಗಳನ್ನು ಸೇರಿಸಿ",
+      "noMatch": "ಯಾವ ಉತ್ಪನ್ನವೂ ಹೊಂದುತ್ತಿಲ್ಲ.",
+      "choose": "ಬಳಸಿ",
+      "brochure": "ಬ್ರೋಷರ್ ಕಳುಹಿಸಿ"
     }
   }
 }

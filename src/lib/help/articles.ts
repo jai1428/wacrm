@@ -848,6 +848,29 @@ export const HELP_ARTICLES: HelpArticle[] = [
     links: [{ label: 'Open Pipelines', href: '/pipelines' }],
   },
   {
+    slug: 'products',
+    title: 'Products and services',
+    category: 'Sales',
+    summary: 'Keep one list of what you sell, with prices, photos and brochures, and send any of it in a chat.',
+    sections: [
+      {
+        steps: [
+          'Open Products. Owners and admins press Add product, or Import to bring in a CSV or Excel file (download the sample to see the layout).',
+          'Give each product a name and a price: a fixed price, a range (for example ₹40 – ₹65 per sq ft) or price on request. Add the unit, minimum order, GST / tax % and HSN / SAC code, specifications, photos, a brochure PDF and a link if you like.',
+          'In a chat, press + → Product, pick it, check the message and send. The main photo goes with the name, price, minimum order, details and link; the paper icon sends the brochure instead.',
+        ],
+      },
+      {
+        heading: 'Importing again',
+        paragraphs: [
+          'A row whose code (SKU) is already in your list updates that product, so you can change prices in your spreadsheet and import it again. Columns are matched by their heading (Name, SKU, Price, MRP, MOQ, GST, HSN and so on); headings like "Spec: Size" become specifications. A price such as 40-65 becomes a range and "On request" becomes price on request.',
+          'Hidden products stay in the list but can\'t be sent from the inbox. Agents can see and send products; only owners and admins can change the list.',
+        ],
+      },
+    ],
+    links: [{ label: 'Open Products', href: '/products' }],
+  },
+  {
     slug: 'team-and-roles',
     title: 'Team, roles and auto-assign',
     category: 'Team and account',

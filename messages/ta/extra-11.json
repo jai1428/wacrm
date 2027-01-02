@@ -2,24 +2,177 @@
   "Advisor": {
     "signal": {
       "best_source": {
-        "hint": "\u0b87\u0ba8\u0bcd\u0ba4 \u0b9a\u0bcb\u0bb0\u0bcd\u0bb8\u0bbf\u0bb2\u0bcd \u0b85\u0ba4\u0bbf\u0b95 \u0bae\u0bc1\u0baf\u0bb1\u0bcd\u0b9a\u0bbf\u0baf\u0bc1\u0bae\u0bcd \u0baa\u0b9f\u0bcd\u0b9c\u0bc6\u0b9f\u0bcd\u0b9f\u0bc1\u0bae\u0bcd \u0b9a\u0bc6\u0bb2\u0bc1\u0ba4\u0bcd\u0ba4\u0bc1\u0b99\u0bcd\u0b95\u0bb3\u0bcd.",
-        "action": "\u0b9a\u0bcb\u0bb0\u0bcd\u0bb8\u0bcd\u0b95\u0bb3\u0bc8\u0baa\u0bcd \u0baa\u0bbe\u0bb0\u0bcd"
+        "hint": "இந்த சோர்ஸில் அதிக முயற்சியும் பட்ஜெட்டும் செலுத்துங்கள்.",
+        "action": "சோர்ஸ்களைப் பார்"
       },
       "best_template": {
-        "title": "{name} \u0b9a\u0bbf\u0bb1\u0baa\u0bcd\u0baa\u0bbe\u0b95\u0b9a\u0bcd \u0b9a\u0bc6\u0baf\u0bb2\u0bcd\u0baa\u0b9f\u0bc1\u0b95\u0bbf\u0bb1\u0ba4\u0bc1: {reply}% \u0baa\u0ba4\u0bbf\u0bb2\u0bcd\u0b95\u0bb3\u0bcd",
-        "hint": "\u0b85\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4 \u0b9f\u0bc6\u0bae\u0bcd\u0baa\u0bcd\u0bb3\u0bc7\u0b9f\u0bcd\u0b95\u0bb3\u0bc8 \u0b87\u0ba4\u0bc8\u0baa\u0bcd \u0baa\u0bcb\u0bb2\u0bb5\u0bc7 \u0b89\u0bb0\u0bc1\u0bb5\u0bbe\u0b95\u0bcd\u0b95\u0bc1\u0b99\u0bcd\u0b95\u0bb3\u0bcd.",
-        "action": "\u0b9f\u0bc6\u0bae\u0bcd\u0baa\u0bcd\u0bb3\u0bc7\u0b9f\u0bcd\u0b95\u0bb3\u0bc8\u0baa\u0bcd \u0baa\u0bbe\u0bb0\u0bcd"
+        "title": "{name} சிறப்பாகச் செயல்படுகிறது: {reply}% பதில்கள்",
+        "hint": "அடுத்த டெம்ப்ளேட்களை இதைப் போலவே உருவாக்குங்கள்.",
+        "action": "டெம்ப்ளேட்களைப் பார்"
       },
       "leads_up": {
-        "title": "\u0baa\u0bc1\u0ba4\u0bbf\u0baf \u0bb2\u0bc0\u0b9f\u0bcd\u0b95\u0bb3\u0bcd {change}% \u0b85\u0ba4\u0bbf\u0b95\u0bb0\u0bbf\u0ba4\u0bcd\u0ba4\u0ba9 ({before} \u2192 {now})",
-        "hint": "\u0b95\u0bc1\u0bb4\u0bc1 \u0baa\u0ba4\u0bbf\u0bb2\u0bb3\u0bbf\u0baa\u0bcd\u0baa\u0ba4\u0bbf\u0bb2\u0bcd \u0baa\u0bbf\u0ba9\u0bcd\u0ba4\u0b99\u0bcd\u0b95\u0bbe\u0bae\u0bb2\u0bcd \u0baa\u0bbe\u0bb0\u0bcd\u0ba4\u0bcd\u0ba4\u0bc1\u0b95\u0bcd\u0b95\u0bca\u0bb3\u0bcd\u0bb3\u0bc1\u0b99\u0bcd\u0b95\u0bb3\u0bcd.",
-        "action": "\u0b95\u0bbe\u0bb2\u0b99\u0bcd\u0b95\u0bb3\u0bc8 \u0b92\u0baa\u0bcd\u0baa\u0bbf\u0b9f\u0bc1"
+        "title": "புதிய லீட்கள் {change}% அதிகரித்தன ({before} → {now})",
+        "hint": "குழு பதிலளிப்பதில் பின்தங்காமல் பார்த்துக்கொள்ளுங்கள்.",
+        "action": "காலங்களை ஒப்பிடு"
       },
       "revenue_up": {
-        "title": "\u0bb5\u0bc6\u0ba9\u0bcd\u0bb1 \u0bb5\u0bb0\u0bc1\u0bb5\u0bbe\u0baf\u0bcd {change}% \u0b85\u0ba4\u0bbf\u0b95\u0bb0\u0bbf\u0ba4\u0bcd\u0ba4\u0ba4\u0bc1 ({before} \u2192 {now})",
-        "hint": "\u0b87\u0ba8\u0bcd\u0ba4\u0b95\u0bcd \u0b95\u0bbe\u0bb2\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd \u0baa\u0bb2\u0ba9\u0bcd \u0ba4\u0ba8\u0bcd\u0ba4\u0ba4\u0bc8\u0b95\u0bcd \u0b95\u0ba3\u0bcd\u0b9f\u0bb1\u0bbf\u0ba8\u0bcd\u0ba4\u0bc1 \u0b85\u0ba4\u0bbf\u0b95\u0bae\u0bcd \u0b9a\u0bc6\u0baf\u0bcd\u0baf\u0bc1\u0b99\u0bcd\u0b95\u0bb3\u0bcd.",
-        "action": "\u0b95\u0bbe\u0bb2\u0b99\u0bcd\u0b95\u0bb3\u0bc8 \u0b92\u0baa\u0bcd\u0baa\u0bbf\u0b9f\u0bc1"
+        "title": "வென்ற வருவாய் {change}% அதிகரித்தது ({before} → {now})",
+        "hint": "இந்தக் காலத்தில் பலன் தந்ததைக் கண்டறிந்து அதிகம் செய்யுங்கள்.",
+        "action": "காலங்களை ஒப்பிடு"
       }
+    }
+  },
+  "Products": {
+    "title": "தயாரிப்புகள்",
+    "descriptionManager": "உங்கள் தயாரிப்புகள் மற்றும் சேவைகள், விலை, படங்கள் மற்றும் சிற்றேடுகளுடன். உங்கள் குழு இவற்றை இன்பாக்ஸிலிருந்து அனுப்புகிறது.",
+    "descriptionAgent": "உங்கள் பணியிடத்தின் தயாரிப்புகள் மற்றும் சேவைகள். இன்பாக்ஸிலிருந்து வாடிக்கையாளர்களுக்கு அனுப்புங்கள்.",
+    "addButton": "தயாரிப்பைச் சேர்",
+    "importButton": "இறக்குமதி",
+    "search": "பெயர், குறியீடு அல்லது வகையால் தேடு",
+    "allCategories": "அனைத்து வகைகளும்",
+    "showHidden": "மறைத்தவற்றைக் காட்டு ({count})",
+    "loadFailed": "தயாரிப்புகளை ஏற்ற முடியவில்லை. மீண்டும் முயல பக்கத்தைப் புதுப்பிக்கவும்.",
+    "emptyTitle": "இன்னும் தயாரிப்புகள் இல்லை",
+    "emptyManager": "உங்கள் தயாரிப்புகள் மற்றும் சேவைகளை ஒவ்வொன்றாகச் சேர்க்கவும், அல்லது CSV அல்லது Excel கோப்பிலிருந்து இறக்குமதி செய்யவும். விலை நிலையானதாக, ஒரு வரம்பாக, அல்லது கேட்டால் என இருக்கலாம்.",
+    "emptyAgent": "உரிமையாளர் அல்லது நிர்வாகி இன்னும் தயாரிப்புகளைச் சேர்க்கவில்லை.",
+    "noMatch": "எந்தத் தயாரிப்பும் பொருந்தவில்லை.",
+    "hidden": "மறைக்கப்பட்டது",
+    "hasBrochure": "சிற்றேடு உள்ளது",
+    "moq": "குறைந்தபட்ச ஆர்டர் {qty} {unit}",
+    "taxLine": "GST/வரி {rate}%",
+    "stockLine": "{qty} கையிருப்பில்",
+    "outOfStock": "கையிருப்பில் இல்லை",
+    "actions": "தயாரிப்பு விருப்பங்கள்",
+    "edit": "திருத்து",
+    "delete": "நீக்கு",
+    "deleteConfirm": "{name} ஐ நீக்கவா? இதைத் திரும்பப் பெற முடியாது.",
+    "deleted": "தயாரிப்பு நீக்கப்பட்டது",
+    "deleteFailed": "தயாரிப்பை நீக்க முடியவில்லை. மீண்டும் முயலுங்கள்.",
+    "price": {
+      "onRequest": "கேட்டால் விலை",
+      "perUnit": "{price} / {unit}"
+    },
+    "priceType": {
+      "fixed": "நிலையான விலை",
+      "range": "விலை வரம்பு",
+      "on_request": "கேட்டால் விலை"
+    },
+    "card": {
+      "price": "விலை",
+      "minOrder": "குறைந்தபட்ச ஆர்டர்: {qty}",
+      "minOrderUnit": "குறைந்தபட்ச ஆர்டர்: {qty} {unit}",
+      "inStock": "கையிருப்பில்: {qty}",
+      "outOfStock": "கையிருப்பில் இல்லை",
+      "more": "மேலும் அறிய"
+    },
+    "fields": {
+      "name": "பெயர்",
+      "sku": "குறியீடு (SKU)",
+      "category": "வகை",
+      "description": "விளக்கம்",
+      "price": "விலை",
+      "priceFrom": "விலை முதல்",
+      "priceTo": "விலை வரை",
+      "priceMax": "அதிகபட்ச விலை",
+      "priceType": "விலை வகை",
+      "currency": "நாணயம்",
+      "unit": "அலகு",
+      "minOrder": "குறைந்தபட்ச ஆர்டர்",
+      "taxRate": "GST / வரி %",
+      "taxCode": "HSN / SAC குறியீடு",
+      "stock": "கையிருப்பு",
+      "image": "பட இணைப்பு",
+      "brochure": "சிற்றேடு இணைப்பு",
+      "link": "தயாரிப்புப் பக்க இணைப்பு",
+      "active": "குழுவுக்குக் காட்டு"
+    },
+    "form": {
+      "addTitle": "தயாரிப்பைச் சேர்",
+      "editTitle": "தயாரிப்பைத் திருத்து",
+      "description": "பெயரும் விலையும் மட்டுமே தேவை. மற்றவை உங்கள் குழு வேகமாகப் பதிலளிக்க உதவும்.",
+      "namePlaceholder": "எ.கா. ஸ்டீல் ஸ்டோரேஜ் ரேக்",
+      "priceSection": "விலை மற்றும் ஆர்டர்",
+      "unitPlaceholder": "பீஸ், கிலோ, சதுர அடி, மணி நேரம்…",
+      "stockPlaceholder": "கையிருப்பைக் கண்காணிக்காவிட்டால் காலியாக விடுங்கள்",
+      "mediaSection": "படங்கள், சிற்றேடு மற்றும் இணைப்பு",
+      "addImage": "படம் சேர்",
+      "mainImage": "முதன்மை",
+      "removeImage": "படத்தை அகற்று",
+      "addBrochure": "சிற்றேடு சேர் (PDF)",
+      "brochure": "சிற்றேடு",
+      "removeBrochure": "சிற்றேட்டை அகற்று",
+      "specsSection": "விவரக்குறிப்புகள்",
+      "specLabel": "லேபிள், எ.கா. அளவு",
+      "specValue": "மதிப்பு, எ.கா. 6 x 3 அடி",
+      "addSpec": "விவரக்குறிப்பு சேர்",
+      "removeSpec": "விவரக்குறிப்பை அகற்று",
+      "activeHint": "மறைத்த தயாரிப்புகள் பட்டியலில் இருக்கும், ஆனால் இன்பாக்ஸிலிருந்து அனுப்ப முடியாது.",
+      "fileTooBig": "{name} மிகப் பெரியது (அதிகபட்சம் {mb} MB).",
+      "pdfOnly": "சிற்றேடு PDF ஆக இருக்க வேண்டும்.",
+      "uploadFailed": "பதிவேற்றம் தோல்வி. மீண்டும் முயலுங்கள்.",
+      "fixErrors": "குறிக்கப்பட்ட புலங்களைச் சரிபார்க்கவும்.",
+      "saveFailed": "தயாரிப்பைச் சேமிக்க முடியவில்லை. மீண்டும் முயலுங்கள்.",
+      "saved": "தயாரிப்பு சேமிக்கப்பட்டது",
+      "added": "தயாரிப்பு சேர்க்கப்பட்டது",
+      "cancel": "ரத்து",
+      "save": "சேமி",
+      "add": "தயாரிப்பைச் சேர்"
+    },
+    "errors": {
+      "nameRequired": "பெயரை உள்ளிடவும்.",
+      "nameTooLong": "பெயர் மிக நீளமானது.",
+      "priceRequired": "விலையை உள்ளிடவும்.",
+      "priceInvalid": "ஒரு எண்ணை உள்ளிடவும், எ.கா. 1200 அல்லது 1250.50.",
+      "rangeInvalid": "அதிகபட்ச விலை குறைந்தபட்ச விலைக்குச் சமமாகவாவது இருக்க வேண்டும்.",
+      "currencyInvalid": "INR அல்லது USD போன்ற 3 எழுத்துக் குறியீட்டைப் பயன்படுத்தவும்.",
+      "minOrderInvalid": "0-க்கு மேல் ஒரு எண்ணை உள்ளிடவும்.",
+      "taxRateInvalid": "0 முதல் 100 வரை சதவீதத்தை உள்ளிடவும்.",
+      "stockInvalid": "முழு எண்ணை உள்ளிடவும், அல்லது காலியாக விடவும்.",
+      "linkInvalid": "https:// என்று தொடங்கும் இணைப்பை உள்ளிடவும்",
+      "mediaInvalid": "கோப்பை மீண்டும் பதிவேற்றவும்.",
+      "tooLong": "இது மிக நீளமானது.",
+      "duplicate": "இந்தக் குறியீட்டுடன் மற்றொரு தயாரிப்பு ஏற்கனவே உள்ளது.",
+      "duplicateSku": "இந்தக் குறியீட்டுடன் மற்றொரு தயாரிப்பு ஏற்கனவே உள்ளது."
+    },
+    "import": {
+      "title": "தயாரிப்புகளை இறக்குமதி செய்",
+      "description": "ஒவ்வொரு வரியிலும் ஒரு தயாரிப்பு கொண்ட CSV அல்லது Excel (.xlsx) கோப்பைப் பதிவேற்றவும், ஒரே நேரத்தில் {max} வரை.",
+      "choose": "CSV அல்லது Excel கோப்பைத் தேர்ந்தெடு",
+      "chooseHint": "முதல் வரியில் நெடுவரிசைத் தலைப்புகள் இருக்க வேண்டும்.",
+      "sampleHint": "எப்படி அமைப்பது என்று தெரியவில்லையா? மாதிரியிலிருந்து தொடங்குங்கள்.",
+      "sample": "மாதிரியைப் பதிவிறக்கு",
+      "wrongType": ".csv அல்லது .xlsx கோப்பைத் தேர்ந்தெடுக்கவும்.",
+      "empty": "தலைப்பு வரிக்குக் கீழே எந்தத் தயாரிப்பும் இல்லை.",
+      "readFailed": "அந்தக் கோப்பைப் படிக்க முடியவில்லை. CSV அல்லது .xlsx ஆகச் சேமித்து மீண்டும் முயலுங்கள்.",
+      "columnsHint": "{file}: {count, plural, one {# தயாரிப்பு} other {# தயாரிப்புகள்}} கண்டறியப்பட்டன. ஒவ்வொரு நெடுவரிசையிலும் என்ன உள்ளது எனச் சரிபாருங்கள்.",
+      "column": "நெடுவரிசை",
+      "example": "உதாரணம்",
+      "useAs": "இதாகப் பயன்படுத்து",
+      "noHeading": "நெடுவரிசை {n}",
+      "leaveOut": "விடு",
+      "spec": "விவரக்குறிப்பு",
+      "needName": "தயாரிப்புப் பெயர் உள்ள நெடுவரிசையைத் தேர்ந்தெடுக்கவும்.",
+      "summary": "{ready, plural, one {# தயாரிப்பு தயார்.} other {# தயாரிப்புகள் தயார்.}} {problems, plural, =0 {} one {# வரியில் சிக்கல் உள்ளது, அது தவிர்க்கப்படும்.} other {# வரிகளில் சிக்கல் உள்ளது, அவை தவிர்க்கப்படும்.}}",
+      "tooMany": "முதல் {max} மட்டுமே இறக்குமதி செய்யப்படும்.",
+      "skuHint": "உங்கள் பட்டியலில் ஏற்கனவே உள்ள குறியீடு (SKU) கொண்ட வரிகள் அந்தத் தயாரிப்பைப் புதுப்பிக்கும், எனவே விலைகளை மாற்றி அதே கோப்பை மீண்டும் இறக்குமதி செய்யலாம்.",
+      "importCount": "{count, plural, one {# தயாரிப்பை இறக்குமதி செய்} other {# தயாரிப்புகளை இறக்குமதி செய்}}",
+      "otherFile": "வேறு கோப்பைத் தேர்ந்தெடு",
+      "failed": "இறக்குமதி தோல்வி. மீண்டும் முயலுங்கள்.",
+      "done": "{created} சேர்க்கப்பட்டன, {updated} புதுப்பிக்கப்பட்டன.",
+      "failedRows": "{count, plural, one {# வரி தவிர்க்கப்பட்டது:} other {# வரிகள் தவிர்க்கப்பட்டன:}}",
+      "rowProblem": "வரி {row}: {fields} சரிபார்க்கவும்",
+      "close": "முடிந்தது"
+    },
+    "picker": {
+      "title": "தயாரிப்பை அனுப்பு",
+      "description": "அனுப்பும் முன் சரிபார்க்க இது செய்திப் பெட்டியில் வரும்.",
+      "search": "தயாரிப்புகளைத் தேடு",
+      "loading": "ஏற்றுகிறது…",
+      "empty": "இன்னும் தயாரிப்புகள் இல்லை.",
+      "openProducts": "தயாரிப்புகளைச் சேர்",
+      "noMatch": "எந்தத் தயாரிப்பும் பொருந்தவில்லை.",
+      "choose": "பயன்படுத்து",
+      "brochure": "சிற்றேடு அனுப்பு"
     }
   }
 }

@@ -24,6 +24,7 @@ import {
   Zap,
   MessageCircleReply,
   ClipboardList,
+  Package,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GatedButton } from "@/components/ui/gated-button";
@@ -59,6 +60,7 @@ import { validateInteractivePayload } from "@/lib/whatsapp/interactive";
 import type { InteractiveMessagePayload, QuickReply } from "@/types";
 import { QuickReplyPicker } from "./quick-reply-picker";
 import { FormPicker } from "./form-picker";
+import { ProductPicker, type ProductPick } from "./product-picker";
 import { ComposerTranslateButton } from "./translate";
 
 /** Media content types an agent can send from the composer. */
@@ -198,6 +200,7 @@ export function MessageComposer({
   // Media attachment state. `draft` holds an uploaded-but-not-yet-sent
   // attachment; `busy` covers the upload/transcode window.
   const [draft, setDraft] = useState<MediaDraft | null>(null);
+  const [productPickerOpen, setProductPickerOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const imageInputRef = useRef<HTMLInputElement>(null);
   const videoInputRef = useRef<HTMLInputElement>(null);
@@ -591,6 +594,25 @@ export function MessageComposer({
     setDraft((d) => (d ? { ...d, caption } : d));
   }, []);
 
+  // A product from the catalog goes into the composer to check before
+  // sending. Its media stays in the catalog, so the draft has no staged
+  // path to clean up.
+  const pickProduct = useCallback(
+    (pick: ProductPick) => {
+      removeStaged(draftRef.current?.path);
+      const p = pick.product;
+      if (pick.kind === "brochure" && p.brochureUrl) {
+        setDraft({ kind: "document", mediaUrl: p.brochureUrl, path: "", filename: p.brochureName || `${p.name}.pdf`, caption: p.name });
+      } else if (pick.kind === "card" && p.images[0]) {
+        setDraft({ kind: "image", mediaUrl: p.images[0], path: "", filename: p.name, caption: pick.caption.slice(0, MEDIA_CAPTION_MAX) });
+      } else if (pick.kind === "card") {
+        setDraft(null);
+        setText(pick.caption);
+      }
+    },
+    [removeStaged],
+  );
+
   // ---- Render --------------------------------------------------------
 
   return (
@@ -785,6 +807,12 @@ export function MessageComposer({
                 {t("quickReplies")}
               </DropdownMenuItem>
               {!isMetaDm && (
+                <DropdownMenuItem onClick={() => setProductPickerOpen(true)}>
+                  <Package className="mr-2 h-4 w-4" />
+                  {tm("product")}
+                </DropdownMenuItem>
+              )}
+              {!isMetaDm && (
                 <DropdownMenuItem onClick={() => setFormPickerOpen(true)}>
                   <ClipboardList className="mr-2 h-4 w-4" />
                   {tm("form")}
@@ -932,6 +960,7 @@ export function MessageComposer({
         onPick={handlePickQuickReply}
       />
       <FormPicker open={formPickerOpen} onOpenChange={setFormPickerOpen} conversationId={conversationId} />
+      <ProductPicker open={productPickerOpen} onOpenChange={setProductPickerOpen} onPick={pickProduct} />
     </div>
   );
 }

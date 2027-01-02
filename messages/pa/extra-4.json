@@ -201,7 +201,8 @@
     "composer": {
       "reopenHint": "ਆਪਣਾ ਮੁੜ-ਖੋਲ੍ਹੋ ਟੈਂਪਲੇਟ ਭੇਜੋ ਤਾਂ ਜੋ ਗਾਹਕ ਜਵਾਬ ਦੇ ਕੇ ਚੈਟ ਜਾਰੀ ਰੱਖ ਸਕੇ",
       "reopen": "ਚੈਟ ਮੁੜ ਖੋਲ੍ਹੋ",
-      "form": "WhatsApp ਫਾਰਮ"
+      "form": "WhatsApp ਫਾਰਮ",
+      "product": "ਉਤਪਾਦ"
     },
     "signup": {
       "industry": "ਤੁਹਾਡਾ ਉਦਯੋਗ",
@@ -381,7 +382,8 @@
     "openComments": "{count} ਖੁੱਲ੍ਹੇ {count, plural, =1 {ਕਮੈਂਟ} other {ਕਮੈਂਟ}}",
     "calls": "ਕਾਲਾਂ",
     "insights": "ਸੋਸ਼ਲ ਇਨਸਾਈਟਸ",
-    "reports": "ਰਿਪੋਰਟਾਂ"
+    "reports": "ਰਿਪੋਰਟਾਂ",
+    "products": "ਉਤਪਾਦ"
   },
   "Partner": {
     "title": "ਕਲਾਇੰਟ",

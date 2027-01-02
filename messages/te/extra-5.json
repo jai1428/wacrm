@@ -69,7 +69,8 @@
     "openComments": "{count} ఓపెన్ {count, plural, =1 {కామెంట్} other {కామెంట్‌లు}}",
     "calls": "కాల్స్",
     "insights": "సోషల్ ఇన్‌సైట్స్",
-    "reports": "రిపోర్టులు"
+    "reports": "రిపోర్టులు",
+    "products": "ఉత్పత్తులు"
   },
   "Partner": {
     "title": "క్లయింట్‌లు",
@@ -402,7 +403,6 @@
     "replyInMessenger": "Messenger‌లో జవాబివ్వండి",
     "messengerToast": "Messenger జవాబు పంపబడింది",
     "connectFacebookLink": "Facebook Page కనెక్ట్ చేయండి",
-    "channelLabel": "ఎవరి కామెంట్‌లు చూపాలి",
-    "channelAll": "అన్ని ఛానెల్‌లు"
+    "channelLabel": "ఎవరి కామెంట్‌లు చూపాలి"
   }
 }

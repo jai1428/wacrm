@@ -43,6 +43,8 @@ const tablesWithoutDomainData = new Set([
   // Advisor (131): advice written from reports, and its schedule. No customer data.
   "advisor_reports",
   "advisor_settings",
+  // Product catalog (132): what the business sells, not customer data.
+  "products",
   // Security & privacy settings (098): no customer data.
   "account_security",
   // AI switches (087) are settings; insights only exist for conversations,

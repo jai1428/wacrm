@@ -2,35 +2,188 @@
   "Advisor": {
     "signal": {
       "stage_slow": {
-        "title": "{pipeline}: \u0c21\u0c40\u0c32\u0c4d\u200c\u0c32\u0c41 {stage} \u0c35\u0c26\u0c4d\u0c26 {days} \u0c30\u0c4b\u0c1c\u0c41\u0c32\u0c41 \u0c06\u0c17\u0c41\u0c24\u0c41\u0c28\u0c4d\u0c28\u0c3e\u0c2f\u0c3f ({open} \u0c24\u0c46\u0c30\u0c3f\u0c1a\u0c3f\u0c28\u0c35\u0c3f, {value})",
-        "hint": "\u0c07\u0c15\u0c4d\u0c15\u0c21 \u0c1a\u0c3f\u0c15\u0c4d\u0c15\u0c41\u0c15\u0c41\u0c28\u0c4d\u0c28 \u0c21\u0c40\u0c32\u0c4d\u200c\u0c32\u0c28\u0c41 \u0c2b\u0c3e\u0c32\u0c4b-\u0c05\u0c2a\u0c4d \u0c1a\u0c47\u0c2f\u0c02\u0c21\u0c3f.",
-        "action": "\u0c2a\u0c48\u0c2a\u0c4d\u200c\u0c32\u0c48\u0c28\u0c4d \u0c24\u0c46\u0c30\u0c35\u0c02\u0c21\u0c3f"
+        "title": "{pipeline}: డీల్‌లు {stage} వద్ద {days} రోజులు ఆగుతున్నాయి ({open} తెరిచినవి, {value})",
+        "hint": "ఇక్కడ చిక్కుకున్న డీల్‌లను ఫాలో-అప్ చేయండి.",
+        "action": "పైప్‌లైన్ తెరవండి"
       },
       "automations_failing": {
-        "title": "{failed, plural, one {# \u0c06\u0c1f\u0c4b\u0c2e\u0c47\u0c37\u0c28\u0c4d \u0c30\u0c28\u0c4d \u0c35\u0c3f\u0c2b\u0c32\u0c2e\u0c48\u0c02\u0c26\u0c3f} other {# \u0c06\u0c1f\u0c4b\u0c2e\u0c47\u0c37\u0c28\u0c4d \u0c30\u0c28\u0c4d\u200c\u0c32\u0c41 \u0c35\u0c3f\u0c2b\u0c32\u0c2e\u0c2f\u0c4d\u0c2f\u0c3e\u0c2f\u0c3f}}",
-        "hint": "\u0c0f\u0c2e\u0c3f \u0c24\u0c2a\u0c4d\u0c2a\u0c41 \u0c1c\u0c30\u0c3f\u0c17\u0c3f\u0c02\u0c26\u0c4b \u0c1a\u0c42\u0c21\u0c1f\u0c3e\u0c28\u0c3f\u0c15\u0c3f \u0c06\u0c1f\u0c4b\u0c2e\u0c47\u0c37\u0c28\u0c4d \u0c24\u0c46\u0c30\u0c3f\u0c1a\u0c3f \u0c38\u0c30\u0c3f\u0c1a\u0c47\u0c2f\u0c02\u0c21\u0c3f.",
-        "action": "\u0c06\u0c1f\u0c4b\u0c2e\u0c47\u0c37\u0c28\u0c4d\u200c\u0c32\u0c41 \u0c24\u0c46\u0c30\u0c35\u0c02\u0c21\u0c3f"
+        "title": "{failed, plural, one {# ఆటోమేషన్ రన్ విఫలమైంది} other {# ఆటోమేషన్ రన్‌లు విఫలమయ్యాయి}}",
+        "hint": "ఏమి తప్పు జరిగిందో చూడటానికి ఆటోమేషన్ తెరిచి సరిచేయండి.",
+        "action": "ఆటోమేషన్‌లు తెరవండి"
       },
       "best_source": {
-        "title": "{source} {rate}% \u0c32\u0c40\u0c21\u0c4d\u200c\u0c32\u0c28\u0c41 \u0c21\u0c40\u0c32\u0c4d\u200c\u0c32\u0c41\u0c17\u0c3e \u0c2e\u0c3e\u0c30\u0c41\u0c38\u0c4d\u0c24\u0c41\u0c02\u0c26\u0c3f ({revenue})",
-        "hint": "\u0c08 \u0c38\u0c4b\u0c30\u0c4d\u0c38\u0c4d\u200c\u0c2a\u0c48 \u0c0e\u0c15\u0c4d\u0c15\u0c41\u0c35 \u0c15\u0c43\u0c37\u0c3f, \u0c2c\u0c21\u0c4d\u0c1c\u0c46\u0c1f\u0c4d \u0c2a\u0c46\u0c1f\u0c4d\u0c1f\u0c02\u0c21\u0c3f.",
-        "action": "\u0c38\u0c4b\u0c30\u0c4d\u0c38\u0c4d\u200c\u0c32\u0c41 \u0c1a\u0c42\u0c21\u0c02\u0c21\u0c3f"
+        "title": "{source} {rate}% లీడ్‌లను డీల్‌లుగా మారుస్తుంది ({revenue})",
+        "hint": "ఈ సోర్స్‌పై ఎక్కువ కృషి, బడ్జెట్ పెట్టండి.",
+        "action": "సోర్స్‌లు చూడండి"
       },
       "best_template": {
-        "title": "{name} \u0c09\u0c24\u0c4d\u0c24\u0c2e\u0c02\u0c17\u0c3e \u0c2a\u0c28\u0c3f\u0c1a\u0c47\u0c38\u0c4d\u0c24\u0c41\u0c02\u0c26\u0c3f: {reply}% \u0c1c\u0c35\u0c3e\u0c2c\u0c41\u0c32\u0c41",
-        "hint": "\u0c24\u0c26\u0c41\u0c2a\u0c30\u0c3f \u0c1f\u0c46\u0c02\u0c2a\u0c4d\u0c32\u0c47\u0c1f\u0c4d\u200c\u0c32\u0c28\u0c41 \u0c26\u0c40\u0c28\u0c3f\u0c32\u0c3e\u0c17\u0c47 \u0c24\u0c2f\u0c3e\u0c30\u0c41 \u0c1a\u0c47\u0c2f\u0c02\u0c21\u0c3f.",
-        "action": "\u0c1f\u0c46\u0c02\u0c2a\u0c4d\u0c32\u0c47\u0c1f\u0c4d\u200c\u0c32\u0c41 \u0c1a\u0c42\u0c21\u0c02\u0c21\u0c3f"
+        "title": "{name} ఉత్తమంగా పనిచేస్తుంది: {reply}% జవాబులు",
+        "hint": "తదుపరి టెంప్లేట్‌లను దీనిలాగే తయారు చేయండి.",
+        "action": "టెంప్లేట్‌లు చూడండి"
       },
       "leads_up": {
-        "title": "\u0c15\u0c4a\u0c24\u0c4d\u0c24 \u0c32\u0c40\u0c21\u0c4d\u200c\u0c32\u0c41 {change}% \u0c2a\u0c46\u0c30\u0c3f\u0c17\u0c3e\u0c2f\u0c3f ({before} \u2192 {now})",
-        "hint": "\u0c1f\u0c40\u0c2e\u0c4d \u0c1c\u0c35\u0c3e\u0c2c\u0c41\u0c32\u0c32\u0c4b \u0c35\u0c46\u0c28\u0c41\u0c15\u0c2c\u0c21\u0c15\u0c41\u0c02\u0c21\u0c3e \u0c1a\u0c42\u0c38\u0c41\u0c15\u0c4b\u0c02\u0c21\u0c3f.",
-        "action": "\u0c15\u0c3e\u0c32\u0c3e\u0c32\u0c28\u0c41 \u0c2a\u0c4b\u0c32\u0c4d\u0c1a\u0c02\u0c21\u0c3f"
+        "title": "కొత్త లీడ్‌లు {change}% పెరిగాయి ({before} → {now})",
+        "hint": "టీమ్ జవాబులలో వెనుకబడకుండా చూసుకోండి.",
+        "action": "కాలాలను పోల్చండి"
       },
       "revenue_up": {
-        "title": "\u0c17\u0c46\u0c32\u0c3f\u0c1a\u0c3f\u0c28 \u0c06\u0c26\u0c3e\u0c2f\u0c02 {change}% \u0c2a\u0c46\u0c30\u0c3f\u0c17\u0c3f\u0c02\u0c26\u0c3f ({before} \u2192 {now})",
-        "hint": "\u0c08 \u0c15\u0c3e\u0c32\u0c02\u0c32\u0c4b \u0c0f\u0c26\u0c3f \u0c2a\u0c28\u0c3f\u0c1a\u0c47\u0c38\u0c3f\u0c02\u0c26\u0c4b \u0c17\u0c41\u0c30\u0c4d\u0c24\u0c3f\u0c02\u0c1a\u0c3f \u0c0e\u0c15\u0c4d\u0c15\u0c41\u0c35 \u0c1a\u0c47\u0c2f\u0c02\u0c21\u0c3f.",
-        "action": "\u0c15\u0c3e\u0c32\u0c3e\u0c32\u0c28\u0c41 \u0c2a\u0c4b\u0c32\u0c4d\u0c1a\u0c02\u0c21\u0c3f"
+        "title": "గెలిచిన ఆదాయం {change}% పెరిగింది ({before} → {now})",
+        "hint": "ఈ కాలంలో ఏది పనిచేసిందో గుర్తించి ఎక్కువ చేయండి.",
+        "action": "కాలాలను పోల్చండి"
       }
+    }
+  },
+  "Products": {
+    "title": "ఉత్పత్తులు",
+    "descriptionManager": "మీ ఉత్పత్తులు మరియు సేవలు, ధర, ఫోటోలు మరియు బ్రోచర్‌లతో. మీ టీమ్ వీటిని ఇన్‌బాక్స్ నుండి పంపుతుంది.",
+    "descriptionAgent": "మీ వర్క్‌స్పేస్ ఉత్పత్తులు మరియు సేవలు. ఇన్‌బాక్స్ నుండి కస్టమర్‌లకు పంపండి.",
+    "addButton": "ఉత్పత్తిని జోడించండి",
+    "importButton": "దిగుమతి",
+    "search": "పేరు, కోడ్ లేదా కేటగిరీతో వెతకండి",
+    "allCategories": "అన్ని కేటగిరీలు",
+    "showHidden": "దాచినవి చూపించు ({count})",
+    "loadFailed": "ఉత్పత్తులు లోడ్ కాలేదు. మళ్లీ ప్రయత్నించడానికి పేజీని రిఫ్రెష్ చేయండి.",
+    "emptyTitle": "ఇంకా ఉత్పత్తులు లేవు",
+    "emptyManager": "మీ ఉత్పత్తులు మరియు సేవలను ఒక్కొక్కటిగా జోడించండి, లేదా CSV లేదా Excel ఫైల్ నుండి దిగుమతి చేయండి. ధర స్థిరంగా, ఒక పరిధిగా, లేదా అడిగితే అని ఉండవచ్చు.",
+    "emptyAgent": "యజమాని లేదా అడ్మిన్ ఇంకా ఉత్పత్తులను జోడించలేదు.",
+    "noMatch": "ఏ ఉత్పత్తీ సరిపోలలేదు.",
+    "hidden": "దాచబడింది",
+    "hasBrochure": "బ్రోచర్ ఉంది",
+    "moq": "కనీస ఆర్డర్ {qty} {unit}",
+    "taxLine": "GST/పన్ను {rate}%",
+    "stockLine": "{qty} స్టాక్‌లో",
+    "outOfStock": "స్టాక్‌లో లేదు",
+    "actions": "ఉత్పత్తి ఎంపికలు",
+    "edit": "సవరించు",
+    "delete": "తొలగించు",
+    "deleteConfirm": "{name} తొలగించాలా? దీన్ని తిరిగి పొందలేరు.",
+    "deleted": "ఉత్పత్తి తొలగించబడింది",
+    "deleteFailed": "ఉత్పత్తిని తొలగించలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+    "price": {
+      "onRequest": "అడిగితే ధర",
+      "perUnit": "{price} / {unit}"
+    },
+    "priceType": {
+      "fixed": "స్థిర ధర",
+      "range": "ధర పరిధి",
+      "on_request": "అడిగితే ధర"
+    },
+    "card": {
+      "price": "ధర",
+      "minOrder": "కనీస ఆర్డర్: {qty}",
+      "minOrderUnit": "కనీస ఆర్డర్: {qty} {unit}",
+      "inStock": "స్టాక్‌లో: {qty}",
+      "outOfStock": "స్టాక్‌లో లేదు",
+      "more": "మరింత తెలుసుకోండి"
+    },
+    "fields": {
+      "name": "పేరు",
+      "sku": "కోడ్ (SKU)",
+      "category": "కేటగిరీ",
+      "description": "వివరణ",
+      "price": "ధర",
+      "priceFrom": "ధర నుండి",
+      "priceTo": "ధర వరకు",
+      "priceMax": "గరిష్ఠ ధర",
+      "priceType": "ధర రకం",
+      "currency": "కరెన్సీ",
+      "unit": "యూనిట్",
+      "minOrder": "కనీస ఆర్డర్",
+      "taxRate": "GST / పన్ను %",
+      "taxCode": "HSN / SAC కోడ్",
+      "stock": "స్టాక్",
+      "image": "ఫోటో లింక్",
+      "brochure": "బ్రోచర్ లింక్",
+      "link": "ఉత్పత్తి పేజీ లింక్",
+      "active": "టీమ్‌కు చూపించు"
+    },
+    "form": {
+      "addTitle": "ఉత్పత్తిని జోడించండి",
+      "editTitle": "ఉత్పత్తిని సవరించండి",
+      "description": "పేరు మరియు ధర మాత్రమే అవసరం. మిగతావి మీ టీమ్ త్వరగా జవాబివ్వడానికి సహాయపడతాయి.",
+      "namePlaceholder": "ఉదా. స్టీల్ స్టోరేజ్ ర్యాక్",
+      "priceSection": "ధర మరియు ఆర్డర్",
+      "unitPlaceholder": "పీస్, కిలో, చ. అడుగు, గంట…",
+      "stockPlaceholder": "స్టాక్ ట్రాక్ చేయకపోతే ఖాళీగా ఉంచండి",
+      "mediaSection": "ఫోటోలు, బ్రోచర్ మరియు లింక్",
+      "addImage": "ఫోటో జోడించు",
+      "mainImage": "ప్రధాన",
+      "removeImage": "ఫోటో తీసివేయి",
+      "addBrochure": "బ్రోచర్ జోడించు (PDF)",
+      "brochure": "బ్రోచర్",
+      "removeBrochure": "బ్రోచర్ తీసివేయి",
+      "specsSection": "స్పెసిఫికేషన్‌లు",
+      "specLabel": "లేబుల్, ఉదా. సైజు",
+      "specValue": "విలువ, ఉదా. 6 x 3 అడుగులు",
+      "addSpec": "స్పెసిఫికేషన్ జోడించు",
+      "removeSpec": "స్పెసిఫికేషన్ తీసివేయి",
+      "activeHint": "దాచిన ఉత్పత్తులు జాబితాలో ఉంటాయి కానీ ఇన్‌బాక్స్ నుండి పంపలేరు.",
+      "fileTooBig": "{name} చాలా పెద్దది (గరిష్ఠం {mb} MB).",
+      "pdfOnly": "బ్రోచర్ PDF అయి ఉండాలి.",
+      "uploadFailed": "అప్‌లోడ్ విఫలమైంది. మళ్లీ ప్రయత్నించండి.",
+      "fixErrors": "హైలైట్ చేసిన ఫీల్డ్‌లను తనిఖీ చేయండి.",
+      "saveFailed": "ఉత్పత్తిని సేవ్ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+      "saved": "ఉత్పత్తి సేవ్ అయింది",
+      "added": "ఉత్పత్తి జోడించబడింది",
+      "cancel": "రద్దు",
+      "save": "సేవ్ చేయి",
+      "add": "ఉత్పత్తిని జోడించండి"
+    },
+    "errors": {
+      "nameRequired": "పేరు నమోదు చేయండి.",
+      "nameTooLong": "పేరు చాలా పొడవుగా ఉంది.",
+      "priceRequired": "ధర నమోదు చేయండి.",
+      "priceInvalid": "ఒక సంఖ్య నమోదు చేయండి, ఉదా. 1200 లేదా 1250.50.",
+      "rangeInvalid": "గరిష్ఠ ధర కనీసం కనిష్ఠ ధరంత ఉండాలి.",
+      "currencyInvalid": "INR లేదా USD వంటి 3 అక్షరాల కోడ్ వాడండి.",
+      "minOrderInvalid": "0 కంటే ఎక్కువ సంఖ్య నమోదు చేయండి.",
+      "taxRateInvalid": "0 నుండి 100 మధ్య శాతం నమోదు చేయండి.",
+      "stockInvalid": "పూర్ణ సంఖ్య నమోదు చేయండి, లేదా ఖాళీగా ఉంచండి.",
+      "linkInvalid": "https:// తో మొదలయ్యే లింక్ నమోదు చేయండి",
+      "mediaInvalid": "ఫైల్‌ను మళ్లీ అప్‌లోడ్ చేయండి.",
+      "tooLong": "ఇది చాలా పొడవుగా ఉంది.",
+      "duplicate": "ఈ కోడ్‌తో మరో ఉత్పత్తి ఇప్పటికే ఉంది.",
+      "duplicateSku": "ఈ కోడ్‌తో మరో ఉత్పత్తి ఇప్పటికే ఉంది."
+    },
+    "import": {
+      "title": "ఉత్పత్తులను దిగుమతి చేయండి",
+      "description": "ప్రతి వరుసలో ఒక ఉత్పత్తి ఉన్న CSV లేదా Excel (.xlsx) ఫైల్‌ను అప్‌లోడ్ చేయండి, ఒకేసారి {max} వరకు.",
+      "choose": "CSV లేదా Excel ఫైల్ ఎంచుకోండి",
+      "chooseHint": "మొదటి వరుసలో కాలమ్ శీర్షికలు ఉండాలి.",
+      "sampleHint": "ఎలా అమర్చాలో తెలియదా? నమూనాతో ప్రారంభించండి.",
+      "sample": "నమూనా డౌన్‌లోడ్ చేయండి",
+      "wrongType": ".csv లేదా .xlsx ఫైల్ ఎంచుకోండి.",
+      "empty": "శీర్షిక వరుస కింద ఉత్పత్తులు లేవు.",
+      "readFailed": "ఆ ఫైల్‌ను చదవలేకపోయాం. CSV లేదా .xlsx గా సేవ్ చేసి మళ్లీ ప్రయత్నించండి.",
+      "columnsHint": "{file}: {count, plural, one {# ఉత్పత్తి} other {# ఉత్పత్తులు}} కనుగొనబడ్డాయి. ప్రతి కాలమ్‌లో ఏముందో తనిఖీ చేయండి.",
+      "column": "కాలమ్",
+      "example": "ఉదాహరణ",
+      "useAs": "ఇలా వాడు",
+      "noHeading": "కాలమ్ {n}",
+      "leaveOut": "వదిలేయి",
+      "spec": "స్పెసిఫికేషన్",
+      "needName": "ఉత్పత్తి పేరు ఉన్న కాలమ్‌ను ఎంచుకోండి.",
+      "summary": "{ready, plural, one {# ఉత్పత్తి సిద్ధంగా ఉంది.} other {# ఉత్పత్తులు సిద్ధంగా ఉన్నాయి.}} {problems, plural, =0 {} one {# వరుసలో సమస్య ఉంది, దాన్ని వదిలేస్తాం.} other {# వరుసల్లో సమస్యలు ఉన్నాయి, వాటిని వదిలేస్తాం.}}",
+      "tooMany": "మొదటి {max} మాత్రమే దిగుమతి అవుతాయి.",
+      "skuHint": "మీ జాబితాలో ఇప్పటికే ఉన్న కోడ్ (SKU) ఉన్న వరుసలు ఆ ఉత్పత్తిని అప్‌డేట్ చేస్తాయి, కాబట్టి ధరలు మార్చి అదే ఫైల్‌ను మళ్లీ దిగుమతి చేయవచ్చు.",
+      "importCount": "{count, plural, one {# ఉత్పత్తిని దిగుమతి చేయి} other {# ఉత్పత్తులను దిగుమతి చేయి}}",
+      "otherFile": "మరో ఫైల్ ఎంచుకోండి",
+      "failed": "దిగుమతి విఫలమైంది. మళ్లీ ప్రయత్నించండి.",
+      "done": "{created} జోడించబడ్డాయి, {updated} అప్‌డేట్ అయ్యాయి.",
+      "failedRows": "{count, plural, one {# వరుస వదిలేశాం:} other {# వరుసలు వదిలేశాం:}}",
+      "rowProblem": "వరుస {row}: {fields} తనిఖీ చేయండి",
+      "close": "పూర్తయింది"
+    },
+    "picker": {
+      "title": "ఉత్పత్తిని పంపండి",
+      "description": "పంపే ముందు తనిఖీ చేయడానికి ఇది మెసేజ్ బాక్స్‌లోకి వస్తుంది.",
+      "search": "ఉత్పత్తులను వెతకండి",
+      "loading": "లోడ్ అవుతోంది…",
+      "empty": "ఇంకా ఉత్పత్తులు లేవు.",
+      "openProducts": "ఉత్పత్తులను జోడించండి",
+      "noMatch": "ఏ ఉత్పత్తీ సరిపోలలేదు.",
+      "choose": "వాడు",
+      "brochure": "బ్రోచర్ పంపు"
     }
   }
 }
