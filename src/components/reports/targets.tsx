@@ -130,7 +130,7 @@ export function TargetsButton({ currency }: { currency: string }) {
 
   return (
     <>
-      <Button variant="outline" size="sm" onClick={openDialog}>
+      <Button variant="outline" size="sm" className="print:hidden" onClick={openDialog}>
         <TargetIcon className="mr-1.5 size-4" aria-hidden />
         {t('button')}
       </Button>

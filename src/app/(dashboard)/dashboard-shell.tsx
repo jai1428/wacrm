@@ -50,7 +50,7 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
   if (!user) return null;
 
   return (
-    <div className="flex h-screen overflow-hidden bg-background">
+    <div className="flex h-screen overflow-hidden bg-background print:block print:h-auto print:overflow-visible">
       {/* Reports this tab's online/away presence once we know a user is
           signed in. Headless — renders nothing. */}
       <PresenceHeartbeat />
@@ -60,13 +60,20 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
       {/* Installable app: service worker for push and the install prompt. */}
       <AppServiceWorker />
       {/* WhatsApp Calling (roadmap #33): rings and holds calls on every page. */}
-      <CallDock />
+      <div className="contents print:hidden">
+        <CallDock />
+      </div>
       <TimeZoneCookie />
-      <Sidebar open={sidebarOpen} onClose={closeSidebar} />
-      <div className="flex flex-1 flex-col overflow-hidden">
-        <Header onOpenSidebar={() => setSidebarOpen(true)} />
+      {/* Printing a page (Reports → Download → PDF) leaves out the menus. */}
+      <div className="contents print:hidden">
+        <Sidebar open={sidebarOpen} onClose={closeSidebar} />
+      </div>
+      <div className="flex flex-1 flex-col overflow-hidden print:block print:overflow-visible">
+        <div className="contents print:hidden">
+          <Header onOpenSidebar={() => setSidebarOpen(true)} />
+        </div>
         {/* Thinner horizontal padding on mobile so cards have room to breathe. */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6">
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6 print:overflow-visible print:p-0">
           {/* Above every page: writes are being rejected and here's why.
               Renders nothing unless the account/role failed to resolve. */}
           <AccountAccessAlert />

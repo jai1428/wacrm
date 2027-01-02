@@ -28,7 +28,8 @@ import { usePeriodLabel } from './period-picker'
 import { DASH, ReportCard, ReportError, ReportSkeleton } from './report-parts'
 import { useReport } from './use-report'
 
-type Against = 'previous' | 'lastYear' | 'custom'
+export type Against = 'previous' | 'lastYear' | 'custom'
+export const AGAINST: Against[] = ['previous', 'lastYear', 'custom']
 
 /** Change between the two periods, green when it is better. */
 function Delta({ a, b, lowerBetter = false }: { a: number | null; b: number | null; lowerBetter?: boolean }) {
@@ -46,13 +47,24 @@ function Delta({ a, b, lowerBetter = false }: { a: number | null; b: number | nu
 }
 
 /** Owners and admins: this period next to another one, with the change. */
-export function CompareReport({ period, today }: { period: Period; today: string }) {
+export function CompareReport({
+  period,
+  today,
+  against,
+  custom,
+  onChange,
+}: {
+  period: Period
+  today: string
+  /** Kept in the page address (vs, vsFrom, vsTo) so saved reports and links keep it. */
+  against: Against
+  custom: Period | null
+  onChange: (against: Against, custom?: Period | null) => void
+}) {
   const t = useTranslations('Reports.compare')
   const label = usePeriodLabel()
-  const [against, setAgainst] = useState<Against>('previous')
   const prev = previousPeriod(period)
-  const [draft, setDraft] = useState(prev)
-  const [custom, setCustom] = useState<Period | null>(null)
+  const [draft, setDraft] = useState<{ from: string; to: string }>(custom ?? prev)
 
   const other: Period =
     against === 'lastYear'
@@ -72,7 +84,7 @@ export function CompareReport({ period, today }: { period: Period; today: string
       <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-card px-4 py-3 text-sm">
         <span className="font-medium text-foreground">{label(period)}</span>
         <span className="text-muted-foreground">{t('against')}</span>
-        <Select value={against} onValueChange={(v) => setAgainst(v as Against)}>
+        <Select value={against} onValueChange={(v) => onChange(v as Against, v === 'custom' ? custom : null)}>
           <SelectTrigger className="w-52" aria-label={t('againstLabel')}>
             <SelectValue />
           </SelectTrigger>
@@ -87,7 +99,7 @@ export function CompareReport({ period, today }: { period: Period; today: string
             className="flex flex-wrap items-center gap-2"
             onSubmit={(e) => {
               e.preventDefault()
-              if (validDraft) setCustom(validDraft)
+              if (validDraft) onChange('custom', validDraft)
             }}
           >
             <Input type="date" value={draft.from} max={today} onChange={(e) => setDraft((d) => ({ ...d, from: e.target.value }))} aria-label={t('from')} className="w-40" />

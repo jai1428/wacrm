@@ -82,14 +82,14 @@ export function messagePreview(contentType: string, text: string | null): string
 /** Delivers the push for a new notification or customer message. */
 export async function deliverPush(db: SupabaseClient, kind: 'notification' | 'message', id: string): Promise<number> {
   if (kind === 'notification') {
-    const { data: n } = await db.from('notifications').select('user_id, title, body, conversation_id, created_at').eq('id', id).maybeSingle()
+    const { data: n } = await db.from('notifications').select('user_id, type, title, body, conversation_id, created_at').eq('id', id).maybeSingle()
     if (!n) return 0
     // A late retry of an old notification is noise.
     if (Date.now() - Date.parse(n.created_at as string) > 30 * 60_000) return 0
     return pushToUser(db, n.user_id as string, {
       title: brandText(String(n.title ?? BRAND.name)).slice(0, 100),
       body: brandText(String(n.body ?? '')).slice(0, 200),
-      url: n.conversation_id ? `/inbox?c=${n.conversation_id}` : '/notifications',
+      url: n.conversation_id ? `/inbox?c=${n.conversation_id}` : n.type === 'report_digest' ? '/reports' : '/notifications',
       tag: `n-${id}`,
     })
   }

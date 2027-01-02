@@ -26,11 +26,11 @@ import { DASH, ReportCard, ReportError, ReportSkeleton } from './report-parts'
 import { useReport } from './use-report'
 
 /** Owners and admins: how deals move through each pipeline, and what each month's leads became. */
-export function StagesReport({ period }: { period: Period }) {
+export function StagesReport({ period, months, onMonths }: { period: Period; months: number; onMonths: (m: number) => void }) {
   return (
     <div className="space-y-4">
       <StageTiming period={period} />
-      <Cohorts />
+      <Cohorts months={months} onMonths={onMonths} />
     </div>
   )
 }
@@ -139,12 +139,11 @@ function StageTiming({ period }: { period: Period }) {
   )
 }
 
-const MONTH_CHOICES = [3, 6, 12] as const
+export const MONTH_CHOICES = [3, 6, 12] as const
 
-function Cohorts() {
+function Cohorts({ months, onMonths }: { months: number; onMonths: (m: number) => void }) {
   const t = useTranslations('Reports.cohorts')
   const format = useFormatter()
-  const [months, setMonths] = useState<number>(6)
   const [state, setState] = useState<{ key: number; data: ReturnType<typeof parseCohorts> | null; error: boolean }>({ key: 0, data: null, error: false })
 
   useEffect(() => {
@@ -178,7 +177,7 @@ function Cohorts() {
       title={t('title')}
       description={t('description')}
       action={
-        <Select value={String(months)} onValueChange={(v) => setMonths(Number(v))}>
+        <Select value={String(months)} onValueChange={(v) => onMonths(Number(v))}>
           <SelectTrigger className="w-40" aria-label={t('monthsLabel')}>
             <SelectValue />
           </SelectTrigger>
