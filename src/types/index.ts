@@ -139,6 +139,8 @@ export interface Contact {
   next_follow_up_at?: string | null;
   follow_up_note?: string | null;
   first_touched_at?: string | null;
+  /** Lead owner: the teammate who looks after this lead (migration 125). */
+  assigned_to?: string | null;
   last_touched_at?: string | null;
   lead_source?: string | null;
   company_id?: string | null;
@@ -278,7 +280,7 @@ export interface Conversation {
 // Notifications (migration 027)
 // ============================================================
 
-export type NotificationType = 'conversation_assigned' | 'wallet_low' | 'mention' | 'follow_up_due' | 'partner_request' | 'broadcast_paused' | 'ai_limit' | 'report_digest';
+export type NotificationType = 'conversation_assigned' | 'wallet_low' | 'mention' | 'follow_up_due' | 'partner_request' | 'broadcast_paused' | 'ai_limit' | 'report_digest' | 'lead_assigned';
 
 export interface Notification {
   id: string;
