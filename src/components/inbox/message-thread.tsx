@@ -1353,6 +1353,7 @@ export function MessageThread({
         replyTo={replyTo}
         onClearReply={() => setReplyTo(null)}
         channel={conversation.channel === "instagram" || conversation.channel === "messenger" ? conversation.channel : "whatsapp"}
+        contactId={conversation.contact_id ?? null}
       />
 
       <TemplatePicker
