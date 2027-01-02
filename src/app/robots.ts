@@ -17,6 +17,7 @@ const APP_PATHS = [
   "/login",
   "/signup",
   "/join",
+  "/q/",
   "/auth/",
   "/forgot-password",
   "/reset-password",
