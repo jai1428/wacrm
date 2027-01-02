@@ -1,6 +1,8 @@
 {
   "Inbox": {
     "conversationList": {
+      "sourceLabel": "ഇവിടെനിന്നുള്ള ചാറ്റുകൾ കാണിക്കുക",
+      "sourceAll": "എല്ലാ ചാനലുകളും",
       "filterMessenger": "Messenger",
       "channelMessenger": "Messenger"
     },
@@ -345,7 +347,6 @@
     "colNew": "പുതിയവ",
     "colMessages": "വന്ന / അയച്ച സന്ദേശങ്ങൾ",
     "colReplied": "മറുപടി നൽകിയവ",
-    "colReplyTime": "സാധാരണ മറുപടി സമയം",
-    "repliedHelp": "ഉപഭോക്തൃ സന്ദേശങ്ങളിൽ ടീം, AI അല്ലെങ്കിൽ ബോട്ടിൽ നിന്ന് മറുപടി ലഭിച്ചവയുടെ പങ്ക്."
+    "colReplyTime": "സാധാരണ മറുപടി സമയം"
   }
 }
